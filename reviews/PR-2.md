@@ -1,6 +1,6 @@
 # Revisão do PR #2
 
-Consulta em 2026-11-26. [PR #2](https://github.com/gasparcsneto/swsc/pull/2) aberto, rascunho e sem merge. SHA submetido `b1052961d4538c2cd575441279139bef8e757a4a` corresponde ao head observado. A consulta aos pareceres e comentários retornou listas vazias. O texto do PR registra avaliação preliminar favorável condicionada. Parecer humano independente e aceite explícito do proprietário seguem pendentes.
+Consulta em 2026-11-26. [PR #2](https://github.com/gasparcsneto/swsc/pull/2) integrado à main no commit `ed10c892407d699840622884c7a60a32ad896d5d`. SHA submetido `b1052961d4538c2cd575441279139bef8e757a4a` corresponde ao head observado. A consulta aos pareceres e comentários retornou listas vazias. O texto do PR registra avaliação preliminar favorável condicionada. O parecer humano independente segue pendente. [Aceite explícito do proprietário](PHASE2-OWNER-ACCEPTANCE.md) registrado.
 
 | Condição | Material apresentado | Situação |
 | --- | --- | --- |
@@ -22,5 +22,5 @@ O perfil Verification Engineer analisou o gate e o handoff em leitura. Participo
 - Revisor humano, vínculo com a autoria, data e link do parecer — pendentes.
 - SHA efetivamente examinado e conclusão individual C01–C08 — pendentes.
 - Objeções, resolução e evidência — pendentes.
-- Aceite do proprietário, data, escopo, SHA e link — pendentes.
+- Aceite do proprietário — [registrado para o SHA submetido](PHASE2-OWNER-ACCEPTANCE.md).
 - Base aceita para 2.0 e justificativa de correspondência — pendentes.

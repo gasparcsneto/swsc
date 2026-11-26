@@ -11,7 +11,9 @@
   },
   "governance": {
     "branch": "governance/operational-foundation",
-    "status": "proposed"
+    "status": "integrated",
+    "pr": 3,
+    "merge_sha": "92beb6f4306e5e007fea409ccbd751861af5989b"
   },
   "swsc_baseline": {
     "branch": "main",
@@ -22,9 +24,10 @@
     "url": "https://github.com/gasparcsneto/swsc/pull/2",
     "head_branch": "research/phase-1-architecture",
     "head_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
-    "status": "open_draft",
-    "merged": false,
-    "review_evidence": "reviews/PR-2.md"
+    "status": "merged",
+    "merged": true,
+    "review_evidence": "reviews/PR-2.md",
+    "merge_sha": "ed10c892407d699840622884c7a60a32ad896d5d"
   },
   "duke_reference": {
     "repository": "gasparcsneto/rust-os",
@@ -45,17 +48,28 @@
       "C08"
     ],
     "independent_human_review": null,
-    "owner_acceptance": null,
+    "owner_acceptance": {
+      "date": "2026-11-26",
+      "reviewed_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
+      "scope": "Implementação e validação do simulador Rust no SWSC, conforme o PR #2 e sujeitas aos demais requisitos de entrada.",
+      "source": "Conversa com o proprietário",
+      "record": "reviews/PHASE2-OWNER-ACCEPTANCE.md"
+    },
     "accepted_implementation_base": null,
     "blocker_ids": [
       "B01",
-      "B02",
       "B03"
-    ]
+    ],
+    "candidate_implementation_base": {
+      "branch": "main",
+      "sha": "ed10c892407d699840622884c7a60a32ad896d5d",
+      "phase1_document_blobs_verified": 13,
+      "status": "candidate_pending_gate"
+    }
   },
   "next_action": {
     "task": "C01",
-    "action": "Obter parecer humano independente para C01–C08 no SHA do PR #2. Acompanhamento e preparação documental são permitidos."
+    "action": "Obter parecer humano independente para C01–C08 no SHA do PR #2 e resolver objeções impeditivas. O aceite do proprietário foi registrado. Após o parecer, fixar a base aceita para 2.0."
   },
   "registries": [
     "TASK_QUEUE.json",

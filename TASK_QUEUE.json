@@ -15,12 +15,14 @@
       "id": "GOV-01",
       "priority": 1,
       "kind": "documentation",
-      "status": "in_review",
+      "status": "accepted",
       "role": "Chief Architect Executivo",
       "depends_on": [],
       "blockers": [],
       "acceptance": "Aprovar o PR exclusivo após conferir os registros, integridade da fila e retomada a partir do GitHub.",
-      "branch": "governance/operational-foundation"
+      "branch": "governance/operational-foundation",
+      "pr": 3,
+      "evidence": "https://github.com/gasparcsneto/swsc/pull/3"
     },
     {
       "id": "C01",
@@ -151,12 +153,12 @@
         "C08"
       ],
       "blockers": [
-        "B01",
-        "B02"
+        "B01"
       ],
       "acceptance": "Registrar parecer humano, fechamento C01–C08, resolução de objeções e aceite explícito do proprietário no mesmo SHA.",
       "authority": "proprietário",
-      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md"
+      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
+      "owner_acceptance_record": "reviews/PHASE2-OWNER-ACCEPTANCE.md"
     },
     {
       "id": "P2-BASE",
@@ -184,7 +186,6 @@
       ],
       "blockers": [
         "B01",
-        "B02",
         "B03"
       ],
       "acceptance": "Fixar toolchain e lockfile, validar esquema, tetos e orçamento agregado. Passar testes de configuração válida e inválida, resultado determinístico e preservação da saída anterior.",
