@@ -3,15 +3,16 @@
   "observed_on": "2026-11-26",
   "repository": "gasparcsneto/swsc",
   "phase": {
-    "current": 1,
-    "status": "documentary_review",
-    "next": 2,
-    "authorization": "pending",
-    "implementation_started": false
+    "current": 2,
+    "status": "increment_2_0_in_review",
+    "authorization": "granted",
+    "implementation_started": true
   },
   "governance": {
     "branch": "governance/operational-foundation",
-    "status": "proposed"
+    "status": "integrated",
+    "pr": 3,
+    "merge_sha": "92beb6f4306e5e007fea409ccbd751861af5989b"
   },
   "swsc_baseline": {
     "branch": "main",
@@ -22,9 +23,10 @@
     "url": "https://github.com/gasparcsneto/swsc/pull/2",
     "head_branch": "research/phase-1-architecture",
     "head_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
-    "status": "open_draft",
-    "merged": false,
-    "review_evidence": "reviews/PR-2.md"
+    "status": "merged",
+    "merged": true,
+    "review_evidence": "reviews/PR-2.md",
+    "merge_sha": "ed10c892407d699840622884c7a60a32ad896d5d"
   },
   "duke_reference": {
     "repository": "gasparcsneto/rust-os",
@@ -45,17 +47,27 @@
       "C08"
     ],
     "independent_human_review": null,
-    "owner_acceptance": null,
-    "accepted_implementation_base": null,
-    "blocker_ids": [
-      "B01",
-      "B02",
-      "B03"
-    ]
+    "owner_acceptance": {
+      "date": "2026-11-26",
+      "reviewed_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
+      "scope": "Fase 2 no SWSC: decisões técnicas, código, operações ordinárias no GitHub e coordenação de agentes.",
+      "source": "Conversa com o proprietário",
+      "record": "reviews/PHASE2-OWNER-ACCEPTANCE.md"
+    },
+    "accepted_implementation_base": {
+      "branch": "main",
+      "sha": "ed10c892407d699840622884c7a60a32ad896d5d",
+      "phase1_document_blobs_verified": 13
+    },
+    "blocker_ids": [],
+    "human_review_requirement": {
+      "status": "waived_by_owner_for_phase_2",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md"
+    }
   },
   "next_action": {
-    "task": "C01",
-    "action": "Obter parecer humano independente para C01–C08 no SHA do PR #2. Acompanhamento e preparação documental são permitidos."
+    "task": "P2-0",
+    "action": "Conferir o PR #5 e registrar o aceite técnico e a base para o incremento 2.1 após a integração do 2.0."
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -63,5 +75,12 @@
     "BLOCKERS.md",
     "HANDOFF.md",
     "RISK_REGISTER.md"
-  ]
+  ],
+  "phase2_increment_2_0": {
+    "number": 5,
+    "url": "https://github.com/gasparcsneto/swsc/pull/5",
+    "head_sha": "95e5a90f77dfb31619b8660cd6f609240579174b",
+    "status": "open",
+    "verification": "10 testes de integração, formatação, Clippy, build release e comparação de manifestos verificados"
+  }
 }

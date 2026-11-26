@@ -31,7 +31,7 @@ Os papéis são responsabilidades. Delegue a agentes disponíveis em trabalho au
 
 ## Autoridade e fontes
 
-Decisões de implementação dentro de tarefa elegível podem ser tomadas sem nova confirmação. A governança autoriza preparação documental. A Fase 2 requer a revisão humana independente, o fechamento documental C01–C08, a resolução das objeções impeditivas e o aceite explícito do proprietário sobre a revisão exata. O PR de governança tem escopo próprio e sua aprovação não fecha o gate da Fase 2.
+Decisões de implementação dentro de tarefa elegível podem ser tomadas sem nova confirmação. A governança autoriza preparação documental. A revisão original da Fase 2 previa parecer humano. O proprietário autorizou o início no SHA submetido e dispensou esse parecer em decisão expressa. Os critérios executáveis de C01–C08 e a revisão técnica por perfis disponíveis continuam aplicáveis. [Decisão da Fase 2](reviews/PHASE2-OWNER-ACCEPTANCE.md) O PR de governança tem escopo próprio e sua aprovação não fecha o gate da Fase 2.
 
 Despesas, fabricação, divulgação de propriedade intelectual, mudanças no Duke OS e merge automático requerem autorização específica. O uso corrente do [Duke OS](https://github.com/gasparcsneto/rust-os) é somente leitura. Registre branch, SHA, data da consulta, recursos lidos, método e limitações em cada análise. Use referências fixadas e diferencie previsão, hipótese e resultado executado.
 
