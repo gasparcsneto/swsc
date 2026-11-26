@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "fixture": "synthetic_shake256_11_mib",
+  "raw_sha256": "4c7ceed3111cfa30681453a8a169fb5c43468306d8b8e740f191f8f9eefa8490",
+  "raw_bytes": 11534336,
+  "segment_raw_bytes": [
+    9437184,
+    2097152
+  ],
+  "published": [
+    {
+      "pin": "e5e363fc2c9aa472494d9b5dc1fbdf10bb1cfe13bf1691e720ce2c440a1d147a",
+      "bytes": 9437682,
+      "stored_sha256": "d5871a1b40828cf768e919cb6e364713cd1b2a80d882fa4b2d62afc0f543ca31",
+      "upload_ms": 13133,
+      "list_ms": 600,
+      "metadata_ms": 378,
+      "fetch_ms": 2786,
+      "materialize_ms": 2745
+    },
+    {
+      "pin": "f08e09917296387c47d040a18492d7eb0ebf9c093e9cf6bedda5adefc27daf74",
+      "bytes": 2097314,
+      "stored_sha256": "e7072f7bebf91b747783789cfecaa42176726dabb590ac2ad00b73f5ea026e47",
+      "upload_ms": 8974,
+      "list_ms": 607,
+      "reconciliation_list_ms": 586,
+      "metadata_ms": 606,
+      "fetch_ms": 2344,
+      "materialize_ms": 1416
+    },
+    {
+      "pin": "e0fe703a5667737081bfefe3702fec1387b1e23b6024a5de7c392cf4afd903cf",
+      "bytes": 607,
+      "manifest_sha256": "08186a7edd2ed08a92c3c066da63e2d5c82d67d18f28a9c2a58b8a198d40d13a",
+      "upload_ms": 7987,
+      "list_ms": 540,
+      "metadata_ms": 465,
+      "fetch_ms": 1953,
+      "materialize_ms": 546
+    }
+  ],
+  "recovery": {
+    "status": "restored",
+    "raw_sha256": "4c7ceed3111cfa30681453a8a169fb5c43468306d8b8e740f191f8f9eefa8490",
+    "raw_bytes": 11534336,
+    "distinct_objects": 2,
+    "isolated_posix_session": true,
+    "separate_codex_environment": false,
+    "fresh_cas": true,
+    "original_preserved": true,
+    "cmp_exact": true,
+    "restore_ms": 540,
+    "recovery_allocated_logical_bytes": 23071312,
+    "downloads": [
+      {
+        "k": "object1",
+        "metadata_ms": 413,
+        "fetch_ms": 2967,
+        "materialize_ms": 2616,
+        "bytes": 9437682
+      },
+      {
+        "k": "object2",
+        "metadata_ms": 414,
+        "fetch_ms": 1979,
+        "materialize_ms": 1405,
+        "bytes": 2097314
+      },
+      {
+        "k": "final",
+        "metadata_ms": 518,
+        "fetch_ms": 2281,
+        "materialize_ms": 548,
+        "bytes": 607
+      }
+    ]
+  },
+  "interruption": {
+    "boundary": "upload_completed_before_confirmation",
+    "resumed_object2_without_second_upload": true,
+    "transport_byte_resume_tested": false
+  },
+  "anomaly": {
+    "count": 2,
+    "list_ms": 581,
+    "reason": "initial_pilot_reconciler_used_raw_name_instead_of_connector_title",
+    "selected_previously_returned_exact_id": true,
+    "duplicate_retained": true
+  },
+  "nominal_account_capacity_bytes": 5000000000000,
+  "effective_quota_bytes": null,
+  "transfer_quota_bytes_per_day": null,
+  "connector_stable_limits_unmeasured": [
+    "session",
+    "operation_rate",
+    "bandwidth"
+  ],
+  "synthetic_uploads_only": true,
+  "production_written": false,
+  "total_confirmed_ciphertext_bytes": 11535603,
+  "total_uploaded_ciphertext_bytes_including_preserved_duplicate": 20973285,
+  "total_materialized_ciphertext_bytes": 23071206,
+  "canonical_publication_call_count": 15,
+  "cold_readback_call_count": 9,
+  "sqlite_rebuild": {
+    "deliveries": 1,
+    "plans": 1,
+    "receipts": 2,
+    "status": "rebuilt",
+    "authoritative_delivery_preserved": true,
+    "index_previous_copy_preserved": true
+  },
+  "final_binary_recheck": {
+    "binary_sha256": "7b066059247a0c5d28be3c515977c43883001141c39f10bc11d0bc8c384a8295",
+    "cmp_exact": true,
+    "fresh_cas": true,
+    "same_vm": true,
+    "measure": {
+      "child_system_seconds": 0.5112,
+      "child_user_seconds": 0.128831,
+      "peak_rss_kib_linux": 46524,
+      "status": 0,
+      "wall_ns": 501399173
+    }
+  }
+}

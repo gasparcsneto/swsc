@@ -62,3 +62,7 @@ P2-EFF permite validar codec, índice, estatística, build e capacidade em incre
 ## Candidato de armazenamento Google Drive
 
 O escopo P2-DURABLE-DRIVE valida tecnologia sem despesas. A qualificação ativa exige autorização OAuth privada, área SWSC exclusiva, um único escritor, cifra antes da transferência, cota residual e restauração em ambiente separado. Mantenha chave e token fora do GitHub e dos registros. Preserve os brutos integrais e use P2-REGEN para auditoria complementar enquanto o orçamento e C07 permanecem abertos. [Runbook](docs/phase2/DRIVE.md) · [Impedimentos](BLOCKERS.md)
+
+## Evidência segmentada SCES
+
+SCES v1 admite objetos científicos nativos cifrados de até 10 MiB, com um escritor, IDs opacos e recibos privados. O software mantém um contrato local e o agente usa somente operações oficiais do conector. O teto de materialização de 32 MiB continua aplicável. Publique o manifesto após confirmação de todas as partes e mantenha âncoras de verificação e chave em custódia separada do acervo. Use apenas dados sintéticos e área privada autorizada enquanto cotas, auditoria, staging integral e recuperação em outro ambiente estiverem pendentes. Retenha todos os dados científicos exigidos e mantenha C07 e o gate 2.6. [Contrato](docs/phase2/SCES.md) · [Impedimentos](BLOCKERS.md)
