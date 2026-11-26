@@ -1,5 +1,7 @@
 //! Deterministic packet transitions with explicitly supplied routes.
 
+mod hsf;
+pub use hsf::*;
 mod memory;
 mod state;
 pub use memory::*;
@@ -113,6 +115,8 @@ pub enum Refusal {
     MemoryBounds,
     MemoryObject,
     WrongMemoryOwner,
+    PolicyDenied,
+    ReplayUnavailable,
     Closed,
     StaleSession,
     StaleEpoch,
@@ -124,6 +128,9 @@ pub enum DropReason {
     Closed,
     StaleSession,
     StaleEpoch,
+    PolicyDenied,
+    ReplayDuplicate,
+    ReplayTooOld,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -276,7 +283,7 @@ pub fn run_with_controls(
     controls: &[Control],
 ) -> Result<EngineResult> {
     let topology = validate::validate(config, offers)?;
-    let agenda = validate::control_agenda(config, controls)?;
+    let agenda = validate::control_agenda(config, controls, 0)?;
     state::Simulation::new(config, offers, topology, agenda, None)?
         .run()
         .map(|(engine, _)| engine)

@@ -6,6 +6,7 @@ use crate::routing::{RoutePlanner, RoutingMode, MAX_ROUTED_HOPS, MAX_ROUTED_OFFE
 use crate::scenario::{MAX_PACKET_BYTES, MAX_QUEUE_SLOTS, MAX_SLOTS_PER_QUEUE};
 use crate::{canonical_json, Result};
 
+use super::hsf::{HsfConfig, HsfState};
 use super::{validate, Counts, EngineConfig, EngineResult, Offer, PacketState, Refusal};
 
 /// The high bit distinguishes generated response IDs from external requests.
@@ -124,6 +125,26 @@ pub fn run_memory(
     offers: &[MemoryOffer],
     response_slots: Option<u64>,
 ) -> Result<MemoryResult> {
+    run_memory_profile(
+        config,
+        mode,
+        failed_tiles,
+        objects,
+        offers,
+        response_slots,
+        None,
+    )
+}
+
+pub(super) fn run_memory_profile(
+    config: &EngineConfig,
+    mode: RoutingMode,
+    failed_tiles: &[u64],
+    objects: &[MemoryObject],
+    offers: &[MemoryOffer],
+    response_slots: Option<u64>,
+    hsf: Option<(&HsfConfig, HsfState)>,
+) -> Result<MemoryResult> {
     if offers.len() > MAX_ROUTED_OFFERS || objects.len() > MAX_ROUTED_OFFERS {
         return Err("memory: offer or object count exceeds routed profile limit".into());
     }
@@ -138,18 +159,24 @@ pub fn run_memory(
             ));
         }
     }
-    let (requests, memory) =
+    let (requests, mut memory) =
         Memory::prepare(&router, topology.len(), objects, offers, response_slots)?;
     let active_config = router.execution_config(config);
     let topology = validate::validate(&active_config, &requests)?;
-    let (engine, memory_output) = super::state::Simulation::new(
-        &active_config,
-        &requests,
-        topology,
-        Vec::new(),
-        Some(memory),
-    )?
-    .run()?;
+    let (agenda, epoch) = match hsf {
+        Some((settings, state)) => {
+            memory.hsf = Some(state);
+            (
+                validate::control_agenda(config, &settings.controls, settings.initial_epoch)?,
+                settings.initial_epoch,
+            )
+        }
+        None => (Vec::new(), 0),
+    };
+    let (engine, memory_output) =
+        super::state::Simulation::new(config, &requests, topology, agenda, Some(memory))?
+            .with_epoch(epoch)
+            .run()?;
     let memory_output = memory_output.ok_or("memory: missing result")?;
     Ok(MemoryResult {
         engine,
@@ -181,7 +208,8 @@ struct Scratchpad {
 
 pub(super) struct Memory {
     objects: BTreeMap<u64, Scratchpad>,
-    operations: Vec<MemoryOperation>,
+    pub(super) operations: Vec<MemoryOperation>,
+    pub(super) hsf: Option<HsfState>,
     pub(super) reply_offers: Vec<Option<Offer>>,
     pub(super) response_slots: usize,
     commits: Vec<Commit>,
@@ -262,6 +290,7 @@ impl Memory {
         let memory = Self {
             objects: scratchpads,
             operations,
+            hsf: None,
             reply_offers,
             response_slots: response_slots.unwrap_or(0) as usize,
             commits: Vec::new(),
