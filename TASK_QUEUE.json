@@ -1014,7 +1014,7 @@
       "blockers": [
         "B-SCES-RECOVERY"
       ],
-      "acceptance": "Recuperar em sessão Codex com VM distinta, sem CAS antigo, a partir de chave e âncoras sob custódia autorizada. Conferir acesso, hashes e margem operacional.",
+      "acceptance": "Validar os mesmos objetos cifrados por SHA-256 no ChatGPT e no Codex e restaurar em VM independente, sem CAS antigo, a partir de chave e âncoras em custódia autorizada.",
       "evidence": "evidence/phase2-sces.md",
       "outcome": "Piloto inicial em nova sessão POSIX da mesma VM. Oferecer execução maior somente dentro de cotas oficiais."
     },
@@ -1031,9 +1031,9 @@
       "blockers": [
         "B-SCES-QUOTA"
       ],
-      "acceptance": "Medir cota e limites, durações, taxa sustentada, memória, staging e auditoria num lote científico representativo autorizado.",
+      "acceptance": "Dimensionar a reserva, verificar saldo durante a execução por fonte autorizada e medir limites aplicáveis do conector, taxa sustentada, memória, staging, auditoria e automação num lote representativo autorizado.",
       "evidence": "reports/phase2-sces-preflight.md",
-      "outcome": "Latências isoladas, aproximação de chamadas e piso de staging registrados. Escala operacional pendente.",
+      "outcome": "Capacidade preliminar atendida por declaração direta do proprietário. Latências isoladas e staging histórico registrados. Saldo operacional, reserva e limites do conector continuam pendentes.",
       "pr": 50,
       "branch": "phase2/durable-sces-v1",
       "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",

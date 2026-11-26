@@ -1,6 +1,6 @@
 # Preflight da campanha integral da Fase 2
 
-**Decisão operacional em 2026-11-26.** A campanha 2.6 permanece bloqueada. O arquivo sem perdas e a retomada foram verificados por execução. O armazenamento integral estimado supera a capacidade do ambiente disponível mesmo na faixa inferior de sensibilidade. Falta demonstrar um destino de retenção durável e gratuito para o conjunto completo. [Estado](../PROJECT_STATE.json) · [Impedimentos](../BLOCKERS.md)
+**Decisão operacional em 2026-11-26.** A campanha 2.6 permanece bloqueada. O arquivo sem perdas e a retomada foram verificados por execução. O armazenamento integral estimado supera o disco local observado mesmo na faixa inferior. O proprietário declarou aproximadamente 4.999,93 GB livres no Google One, de 5 TB totais com 0,07 GB usados. Esse saldo atende preliminarmente ao dimensionamento da retenção integral comprimida. A verificação durante a execução, a reserva operacional, os limites de transferência, o staging e a recuperação independente permanecem requisitos. [Preflight SCES](phase2-sces-preflight.md) · [Estado](../PROJECT_STATE.json) · [Impedimentos](../BLOCKERS.md)
 
 ## Volume fixado no protocolo
 
