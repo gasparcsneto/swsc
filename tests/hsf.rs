@@ -843,3 +843,13 @@ fn policy_rule_count_and_exact_duplicate_limits_match_the_published_contract() {
     let overflow = run_config(&hsf).unwrap_err();
     assert!(overflow.contains("rule"), "{overflow}");
 }
+
+#[test]
+fn oversized_geometry_preempts_hsf_provisioning() {
+    let mut config = line(17, 16);
+    config.height = 16;
+    let mut hsf = policy();
+    hsf.contexts[0].source = u64::MAX;
+    let error = run_hsf(&config, RoutingMode::Xy, &[], &[memory()], &[], &hsf).unwrap_err();
+    assert!(error.contains("geometry"), "{error}");
+}

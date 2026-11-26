@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use crate::routing::{RoutingMode, MAX_ROUTED_OFFERS};
+use crate::routing::{RoutingMode, MAX_ROUTED_OFFERS, MAX_ROUTING_TILES};
 use crate::scenario::{MAX_CONTEXTS_PER_DESTINATION, MAX_REPLAY_BITS, MAX_REPLAY_WINDOW};
 use crate::Result;
 
@@ -74,6 +74,15 @@ pub fn run_hsf(
     offers: &[HsfOffer],
     hsf: &HsfConfig,
 ) -> Result<MemoryResult> {
+    if config
+        .width
+        .checked_mul(config.height)
+        .is_none_or(|tiles| tiles > MAX_ROUTING_TILES as u64)
+    {
+        return Err(format!(
+            "hsf: routing geometry exceeds {MAX_ROUTING_TILES} tiles"
+        ));
+    }
     let tiles = super::validate::validate(config, &[])?.len() as u64;
     if offers.len() > MAX_ROUTED_OFFERS || objects.len() > MAX_ROUTED_OFFERS {
         return Err("hsf: offer or object count exceeds routed profile limit".into());
