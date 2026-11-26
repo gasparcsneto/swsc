@@ -3,6 +3,7 @@ resolver = "2"
 
 [package]
 name = "swsc"
+default-run = "swsc"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.85.1"

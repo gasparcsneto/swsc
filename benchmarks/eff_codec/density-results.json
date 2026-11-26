@@ -1,0 +1,517 @@
+{
+  "cases": [
+    {
+      "event_count": 876772,
+      "id": "hp1-seed0-prefix-65536",
+      "original_request_offers": 65536,
+      "original_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 9819744,
+          "bytes_per_event": 11.199883207949158,
+          "bytes_per_request_offer": 149.83740234375,
+          "fraction_of_raw_bytes": 0.07300010261911273
+        },
+        "ndjson": {
+          "bytes": 134516852,
+          "bytes_per_event": 153.4228419703184,
+          "bytes_per_request_offer": 2052.5642700195312,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 5873747,
+          "bytes_per_event": 6.699286701673867,
+          "bytes_per_request_offer": 89.62626647949219,
+          "fraction_of_raw_bytes": 0.04366551040013931
+        },
+        "wire_zstd_1": {
+          "bytes": 3560033,
+          "bytes_per_event": 4.060386280583778,
+          "bytes_per_request_offer": 54.32179260253906,
+          "fraction_of_raw_bytes": 0.02646533090143977
+        }
+      }
+    },
+    {
+      "event_count": 934535,
+      "id": "hp1-seed0",
+      "original_request_offers": 70156,
+      "original_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 10465531,
+          "bytes_per_event": 11.19865066583916,
+          "bytes_per_request_offer": 149.17513826329895,
+          "fraction_of_raw_bytes": 0.0729246219600677
+        },
+        "ndjson": {
+          "bytes": 143511625,
+          "bytes_per_event": 153.56474075342283,
+          "bytes_per_request_offer": 2045.607289469183,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 6260734,
+          "bytes_per_event": 6.699303931901962,
+          "bytes_per_request_offer": 89.2401790295912,
+          "fraction_of_raw_bytes": 0.04362527425914103
+        },
+        "wire_zstd_1": {
+          "bytes": 3791282,
+          "bytes_per_event": 4.056864643913818,
+          "bytes_per_request_offer": 54.04073778436627,
+          "fraction_of_raw_bytes": 0.026417943494124605
+        }
+      }
+    },
+    {
+      "event_count": 1304690,
+      "id": "mesh8-seed29",
+      "original_request_offers": 175483,
+      "original_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 13136371,
+          "bytes_per_event": 10.068576443446336,
+          "bytes_per_request_offer": 74.85836804704729,
+          "fraction_of_raw_bytes": 0.0643172349399347
+        },
+        "ndjson": {
+          "bytes": 204243404,
+          "bytes_per_event": 156.54554261931952,
+          "bytes_per_request_offer": 1163.8928215268716,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 7827788,
+          "bytes_per_event": 5.999730204109788,
+          "bytes_per_request_offer": 44.607101542599565,
+          "fraction_of_raw_bytes": 0.03832578113514011
+        },
+        "wire_zstd_1": {
+          "bytes": 4076087,
+          "bytes_per_event": 3.124180456660203,
+          "bytes_per_request_offer": 23.227816939532605,
+          "fraction_of_raw_bytes": 0.019957006787842214
+        }
+      }
+    },
+    {
+      "event_count": 3812864,
+      "id": "mesh16-seed29",
+      "original_request_offers": 703522,
+      "original_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 36682334,
+          "bytes_per_event": 9.620677265173896,
+          "bytes_per_request_offer": 52.14099061578742,
+          "fraction_of_raw_bytes": 0.059002506834160244
+        },
+        "ndjson": {
+          "bytes": 621708059,
+          "bytes_per_event": 163.05539851408284,
+          "bytes_per_request_offer": 883.7080560380485,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 24989621,
+          "bytes_per_event": 6.554028939925473,
+          "bytes_per_request_offer": 35.52073851279704,
+          "fraction_of_raw_bytes": 0.040195105465087755
+        },
+        "wire_zstd_1": {
+          "bytes": 12654253,
+          "bytes_per_event": 3.3188314610749297,
+          "bytes_per_request_offer": 17.987003960075164,
+          "fraction_of_raw_bytes": 0.02035401152810213
+        }
+      }
+    },
+    {
+      "event_count": 2352624,
+      "id": "hs2-load25-seed29",
+      "original_request_offers": 175483,
+      "original_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 26230060,
+          "bytes_per_event": 11.149278422731385,
+          "bytes_per_request_offer": 149.47351025455458,
+          "fraction_of_raw_bytes": 0.06813389438648673
+        },
+        "ndjson": {
+          "bytes": 384978141,
+          "bytes_per_event": 163.6377682961663,
+          "bytes_per_request_offer": 2193.8201478205865,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 41728838,
+          "bytes_per_event": 17.73714711743143,
+          "bytes_per_request_offer": 237.79419089028568,
+          "fraction_of_raw_bytes": 0.10839274638193029
+        },
+        "wire_zstd_1": {
+          "bytes": 11123304,
+          "bytes_per_event": 4.728041539999592,
+          "bytes_per_request_offer": 63.38678960355134,
+          "fraction_of_raw_bytes": 0.02889333916753471
+        }
+      }
+    },
+    {
+      "event_count": 8149406,
+      "id": "exploratory-mesh16-load25-seed29",
+      "original_request_offers": 703522,
+      "original_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 87925779,
+          "bytes_per_event": 10.789225496925788,
+          "bytes_per_request_offer": 124.97943063614215,
+          "fraction_of_raw_bytes": 0.06639468006965728
+        },
+        "ndjson": {
+          "bytes": 1324289520,
+          "bytes_per_event": 162.50135531350384,
+          "bytes_per_request_offer": 1882.3711554151826,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 112483250,
+          "bytes_per_event": 13.802631750093196,
+          "bytes_per_request_offer": 159.88590264412485,
+          "fraction_of_raw_bytes": 0.08493856388744962
+        },
+        "wire_zstd_1": {
+          "bytes": 41825900,
+          "bytes_per_event": 5.132386335887548,
+          "bytes_per_request_offer": 59.45215643576178,
+          "fraction_of_raw_bytes": 0.031583652493149685
+        }
+      }
+    },
+    {
+      "event_count": 5018,
+      "id": "eff-8-M0-uniform-1-32-xy-3",
+      "original_request_offers": 308,
+      "original_sha256": "1a0bb27fbc1879068c86874b3a6059a0e95645ee05703607fa65b0b01fac2a8f",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 48897,
+          "bytes_per_event": 9.744320446392985,
+          "bytes_per_request_offer": 158.7564935064935,
+          "fraction_of_raw_bytes": 0.06745018518901695
+        },
+        "ndjson": {
+          "bytes": 724935,
+          "bytes_per_event": 144.46691909127142,
+          "bytes_per_request_offer": 2353.685064935065,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 27530,
+          "bytes_per_event": 5.4862495017935435,
+          "bytes_per_request_offer": 89.38311688311688,
+          "fraction_of_raw_bytes": 0.03797581852166056
+        },
+        "wire_zstd_1": {
+          "bytes": 15073,
+          "bytes_per_event": 3.003786369071343,
+          "bytes_per_request_offer": 48.938311688311686,
+          "fraction_of_raw_bytes": 0.02079220895666508
+        }
+      }
+    },
+    {
+      "event_count": 12076,
+      "id": "eff-8-M1-hotspot-5-128-up_down-7",
+      "original_request_offers": 1618,
+      "original_sha256": "f5c55c8db3aa3320590a3bf57f6c5a5bac3151a45038e2f4e2f010a626301964",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 133073,
+          "bytes_per_event": 11.019625703875455,
+          "bytes_per_request_offer": 82.24536464771323,
+          "fraction_of_raw_bytes": 0.07352615349253787
+        },
+        "ndjson": {
+          "bytes": 1809873,
+          "bytes_per_event": 149.87355084465054,
+          "bytes_per_request_offer": 1118.5865265760199,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 71370,
+          "bytes_per_event": 5.910069559456773,
+          "bytes_per_request_offer": 44.11001236093943,
+          "fraction_of_raw_bytes": 0.039433706121921264
+        },
+        "wire_zstd_1": {
+          "bytes": 40113,
+          "bytes_per_event": 3.3217124875786683,
+          "bytes_per_request_offer": 24.791718170580964,
+          "fraction_of_raw_bytes": 0.022163433566885632
+        }
+      }
+    },
+    {
+      "event_count": 33499,
+      "id": "eff-8-M2-uniform-10-128-xy-9",
+      "original_request_offers": 3215,
+      "original_sha256": "6e7a595d120facfe33e198fcba8f874c9cf7e479f65b86212a0e82c9b0d5c45d",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 371214,
+          "bytes_per_event": 11.081345711812293,
+          "bytes_per_request_offer": 115.46314152410575,
+          "fraction_of_raw_bytes": 0.07458950694618727
+        },
+        "ndjson": {
+          "bytes": 4976759,
+          "bytes_per_event": 148.56440490760917,
+          "bytes_per_request_offer": 1547.9810264385692,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 201401,
+          "bytes_per_event": 6.01214961640646,
+          "bytes_per_request_offer": 62.64416796267496,
+          "fraction_of_raw_bytes": 0.04046830477425167
+        },
+        "wire_zstd_1": {
+          "bytes": 118121,
+          "bytes_per_event": 3.5261052568733393,
+          "bytes_per_request_offer": 36.74059097978227,
+          "fraction_of_raw_bytes": 0.023734522808920425
+        }
+      }
+    },
+    {
+      "event_count": 34198,
+      "id": "eff-8-M3-hotspot-25-32-up_down-15",
+      "original_request_offers": 8284,
+      "original_sha256": "c00ebcefd3cd044f00b7bda82a1e50e9d435859667c8e7fa9e08ba22fe704b46",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 323061,
+          "bytes_per_event": 9.44678051348032,
+          "bytes_per_request_offer": 38.9981892805408,
+          "fraction_of_raw_bytes": 0.059182338781477044
+        },
+        "ndjson": {
+          "bytes": 5458740,
+          "bytes_per_event": 159.6216152991403,
+          "bytes_per_request_offer": 658.949782713665,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 200641,
+          "bytes_per_event": 5.86703900812913,
+          "bytes_per_request_offer": 24.220304200869144,
+          "fraction_of_raw_bytes": 0.03675591803236644
+        },
+        "wire_zstd_1": {
+          "bytes": 77840,
+          "bytes_per_event": 2.2761565003801394,
+          "bytes_per_request_offer": 9.39642684693385,
+          "fraction_of_raw_bytes": 0.014259700956631018
+        }
+      }
+    },
+    {
+      "event_count": 32055,
+      "id": "eff-8-M4-hotspot-25-128-xy-23",
+      "original_request_offers": 8128,
+      "original_sha256": "073d0b279081f8c44c2b36a504dc826dcc8f9996d5a67efab6c1df0aedf6e514",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 314668,
+          "bytes_per_event": 9.816502885665264,
+          "bytes_per_request_offer": 38.71407480314961,
+          "fraction_of_raw_bytes": 0.06186683024606707
+        },
+        "ndjson": {
+          "bytes": 5086215,
+          "bytes_per_event": 158.67150210575574,
+          "bytes_per_request_offer": 625.7646407480315,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 187016,
+          "bytes_per_event": 5.834222430198097,
+          "bytes_per_request_offer": 23.008858267716537,
+          "fraction_of_raw_bytes": 0.03676918887620755
+        },
+        "wire_zstd_1": {
+          "bytes": 76698,
+          "bytes_per_event": 2.392700046794572,
+          "bytes_per_request_offer": 9.43626968503937,
+          "fraction_of_raw_bytes": 0.01507958275456307
+        }
+      }
+    },
+    {
+      "event_count": 157329,
+      "id": "eff-16-M3-uniform-5-32-up_down-29",
+      "original_request_offers": 6398,
+      "original_sha256": "f2d012183742a6b132a7e0b9b0cfe520d3238e9b7b2b4edb3f348090f67428a1",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 1741666,
+          "bytes_per_event": 11.070215916963814,
+          "bytes_per_request_offer": 272.22038136917786,
+          "fraction_of_raw_bytes": 0.07490002455574951
+        },
+        "ndjson": {
+          "bytes": 23253210,
+          "bytes_per_event": 147.7998970310623,
+          "bytes_per_request_offer": 3634.4498280712723,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 1080830,
+          "bytes_per_event": 6.869871415950016,
+          "bytes_per_request_offer": 168.93247889965613,
+          "fraction_of_raw_bytes": 0.046480894465753333
+        },
+        "wire_zstd_1": {
+          "bytes": 700147,
+          "bytes_per_event": 4.450209433734404,
+          "bytes_per_request_offer": 109.43216630196936,
+          "fraction_of_raw_bytes": 0.03010969238225604
+        }
+      }
+    },
+    {
+      "event_count": 2,
+      "id": "V05-denied-read",
+      "original_request_offers": 1,
+      "original_sha256": "f416f826688c91d6d853d808d962c5f477c5ce652c6a33fdab51a78797405f0c",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 506,
+          "bytes_per_event": 253.0,
+          "bytes_per_request_offer": 506.0,
+          "fraction_of_raw_bytes": 0.44153577661431065
+        },
+        "ndjson": {
+          "bytes": 1146,
+          "bytes_per_event": 573.0,
+          "bytes_per_request_offer": 1146.0,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 926,
+          "bytes_per_event": 463.0,
+          "bytes_per_request_offer": 926.0,
+          "fraction_of_raw_bytes": 0.8080279232111692
+        },
+        "wire_zstd_1": {
+          "bytes": 531,
+          "bytes_per_event": 265.5,
+          "bytes_per_request_offer": 531.0,
+          "fraction_of_raw_bytes": 0.46335078534031415
+        }
+      }
+    },
+    {
+      "event_count": 28,
+      "id": "V06-replay-before-after",
+      "original_request_offers": 3,
+      "original_sha256": "6e0136db075f269f626e839b59a99c89d89ef6480309081c2703b09fb8dab2b4",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 1117,
+          "bytes_per_event": 39.892857142857146,
+          "bytes_per_request_offer": 372.3333333333333,
+          "fraction_of_raw_bytes": 0.20992294681450854
+        },
+        "ndjson": {
+          "bytes": 5321,
+          "bytes_per_event": 190.03571428571428,
+          "bytes_per_request_offer": 1773.6666666666667,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 1501,
+          "bytes_per_event": 53.607142857142854,
+          "bytes_per_request_offer": 500.3333333333333,
+          "fraction_of_raw_bytes": 0.2820898327382071
+        },
+        "wire_zstd_1": {
+          "bytes": 839,
+          "bytes_per_event": 29.964285714285715,
+          "bytes_per_request_offer": 279.6666666666667,
+          "fraction_of_raw_bytes": 0.15767712835933095
+        }
+      }
+    },
+    {
+      "event_count": 64,
+      "id": "V06-response-congested",
+      "original_request_offers": 6,
+      "original_sha256": "4496e5f9ffa01fe2f69cff763f52e851710527deed6f30c3173d3808c28ab282",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 1445,
+          "bytes_per_event": 22.578125,
+          "bytes_per_request_offer": 240.83333333333334,
+          "fraction_of_raw_bytes": 0.11557226265696233
+        },
+        "ndjson": {
+          "bytes": 12503,
+          "bytes_per_event": 195.359375,
+          "bytes_per_request_offer": 2083.8333333333335,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 3353,
+          "bytes_per_event": 52.390625,
+          "bytes_per_request_offer": 558.8333333333334,
+          "fraction_of_raw_bytes": 0.2681756378469167
+        },
+        "wire_zstd_1": {
+          "bytes": 916,
+          "bytes_per_event": 14.3125,
+          "bytes_per_request_offer": 152.66666666666666,
+          "fraction_of_raw_bytes": 0.07326241701991522
+        }
+      }
+    },
+    {
+      "event_count": 16,
+      "id": "V06-reset-in-reply",
+      "original_request_offers": 1,
+      "original_sha256": "f1c1a7aeee8df4e59d815283794ca14860721281cdb64fd10a2e14af3cfc3223",
+      "variants": {
+        "jsonl_zstd_1": {
+          "bytes": 945,
+          "bytes_per_event": 59.0625,
+          "bytes_per_request_offer": 945.0,
+          "fraction_of_raw_bytes": 0.271786022433132
+        },
+        "ndjson": {
+          "bytes": 3477,
+          "bytes_per_event": 217.3125,
+          "bytes_per_request_offer": 3477.0,
+          "fraction_of_raw_bytes": 1.0
+        },
+        "wire": {
+          "bytes": 1540,
+          "bytes_per_event": 96.25,
+          "bytes_per_request_offer": 1540.0,
+          "fraction_of_raw_bytes": 0.44291055507621513
+        },
+        "wire_zstd_1": {
+          "bytes": 819,
+          "bytes_per_event": 51.1875,
+          "bytes_per_request_offer": 819.0,
+          "fraction_of_raw_bytes": 0.2355478861087144
+        }
+      }
+    }
+  ],
+  "schema_version": 1
+}

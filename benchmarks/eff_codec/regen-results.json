@@ -1,0 +1,429 @@
+{
+  "cases": [
+    {
+      "classification": "technical_prefix_only",
+      "expected_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d",
+      "id": "hp1-seed0-prefix-65536",
+      "input_bytes": 134516852,
+      "kind": "regen_pinned",
+      "offers": 65536,
+      "original_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d",
+      "profile": "baseline",
+      "variants": {
+        "jsonl_zstd_1": {
+          "archive_bytes": 9819744,
+          "archive_sha256": "53f2e096365a66aa010061597c454e017f4cce2719449f6c232281d6b277aa9f",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.109501,
+            "child_user_seconds": 0.174869,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 143319635
+          },
+          "encode": {
+            "child_system_seconds": 0.06634999999999999,
+            "child_user_seconds": 0.216215,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 216962017
+          },
+          "restored_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d"
+        },
+        "wire": {
+          "archive_bytes": 5873747,
+          "archive_sha256": "54957456d32123c22c73788ab75f09f7c3a4e4e843f86380634a0322aba388bb",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.085246,
+            "child_user_seconds": 0.35834099999999997,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 382690526
+          },
+          "encode": {
+            "child_system_seconds": 0.032864,
+            "child_user_seconds": 0.272034,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 305704591
+          },
+          "restored_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d"
+        },
+        "wire_zstd_1": {
+          "archive_bytes": 3560033,
+          "archive_sha256": "9e8036b92ed42d7c13a3e1857ed097d534e35fafc454c6288a8ac3c14483cea9",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.35183,
+            "child_user_seconds": 0.318415,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 485149254
+          },
+          "encode": {
+            "child_system_seconds": 0.034362,
+            "child_user_seconds": 0.312924,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 308619787
+          },
+          "restored_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d"
+        }
+      }
+    },
+    {
+      "classification": "preregistered_input",
+      "expected_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3",
+      "id": "hp1-seed0",
+      "input_bytes": 143511625,
+      "kind": "regen_pinned",
+      "offers": 70156,
+      "original_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3",
+      "profile": "baseline",
+      "variants": {
+        "jsonl_zstd_1": {
+          "archive_bytes": 10465531,
+          "archive_sha256": "22911740e4679fba7cecdf2edf29a9129fabe45afff717cbe6dba7a54d5f4725",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.111458,
+            "child_user_seconds": 0.214007,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 159714306
+          },
+          "encode": {
+            "child_system_seconds": 0.096469,
+            "child_user_seconds": 0.202731,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 242154944
+          },
+          "restored_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3"
+        },
+        "wire": {
+          "archive_bytes": 6260734,
+          "archive_sha256": "562072c6adcf4a6efebfff2cce81e96491a1eeb3b5edc344b73ddb703d1f051d",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.091233,
+            "child_user_seconds": 0.391845,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 434294517
+          },
+          "encode": {
+            "child_system_seconds": 0.027854999999999998,
+            "child_user_seconds": 0.288734,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 318131571
+          },
+          "restored_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3"
+        },
+        "wire_zstd_1": {
+          "archive_bytes": 3791282,
+          "archive_sha256": "4bbcc975afbb420d0a587c5292145d2300ddca9701e954026dc3e7309b9a4d11",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.176221,
+            "child_user_seconds": 0.46560399999999996,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 511423821
+          },
+          "encode": {
+            "child_system_seconds": 0.048749999999999995,
+            "child_user_seconds": 0.32958299999999996,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 329216287
+          },
+          "restored_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3"
+        }
+      }
+    },
+    {
+      "classification": "preregistered_input",
+      "expected_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986",
+      "id": "mesh8-seed29",
+      "input_bytes": 204243404,
+      "kind": "regen_pinned",
+      "offers": 175483,
+      "original_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986",
+      "profile": "baseline",
+      "variants": {
+        "jsonl_zstd_1": {
+          "archive_bytes": 13136371,
+          "archive_sha256": "01f320626c673e6212fe326e0a55e319a929948d74e524ba649f526d0255cf1c",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.15431,
+            "child_user_seconds": 0.308568,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 215289320
+          },
+          "encode": {
+            "child_system_seconds": 0.100035,
+            "child_user_seconds": 0.252152,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 280213294
+          },
+          "restored_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986"
+        },
+        "wire": {
+          "archive_bytes": 7827788,
+          "archive_sha256": "e44e480aabc9708d69f0647586e1dbcbdd8be56a37129c4b71de5894f349803f",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.13039,
+            "child_user_seconds": 0.528911,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 569983275
+          },
+          "encode": {
+            "child_system_seconds": 0.035203,
+            "child_user_seconds": 0.411989,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 447760701
+          },
+          "restored_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986"
+        },
+        "wire_zstd_1": {
+          "archive_bytes": 4076087,
+          "archive_sha256": "c280be31b9c2f4a855454e96d33ced7970399f5b1533b40b453ae05f56de7484",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.233946,
+            "child_user_seconds": 0.5277459999999999,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 631974877
+          },
+          "encode": {
+            "child_system_seconds": 0.057877,
+            "child_user_seconds": 0.44243899999999997,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 454635730
+          },
+          "restored_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986"
+        }
+      }
+    },
+    {
+      "classification": "preregistered_input",
+      "expected_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+      "id": "mesh16-seed29",
+      "input_bytes": 621708059,
+      "kind": "regen_pinned",
+      "offers": 703522,
+      "original_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+      "profile": "baseline",
+      "variants": {
+        "jsonl_zstd_1": {
+          "archive_bytes": 36682334,
+          "archive_sha256": "709967cc18401de01de55710299af5171d7d9e90dd06c351223d30d3163cf634",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.392322,
+            "child_user_seconds": 0.7964289999999999,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 566867493
+          },
+          "encode": {
+            "child_system_seconds": 0.230159,
+            "child_user_seconds": 0.6763359999999999,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 706029470
+          },
+          "restored_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656"
+        },
+        "wire": {
+          "archive_bytes": 24989621,
+          "archive_sha256": "e6917c32cbf590ef8adec12e208411d37a913f97380ed7dce3284e53d2bc6c0d",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.32468199999999997,
+            "child_user_seconds": 1.459916,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 1621136374
+          },
+          "encode": {
+            "child_system_seconds": 0.11946699999999999,
+            "child_user_seconds": 1.27291,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 1395450258
+          },
+          "restored_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656"
+        },
+        "wire_zstd_1": {
+          "archive_bytes": 12654253,
+          "archive_sha256": "bea73e4b22e7a03a842dbcad367564b5533310d486337caa54aa479dffa06f19",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.41134,
+            "child_user_seconds": 1.591275,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 1746074619
+          },
+          "encode": {
+            "child_system_seconds": 0.247997,
+            "child_user_seconds": 1.357001,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 1439368691
+          },
+          "restored_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656"
+        }
+      }
+    },
+    {
+      "classification": "pre_registered_m0_xy",
+      "expected_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60",
+      "id": "hs2-load25-seed29",
+      "input_bytes": 384978141,
+      "kind": "regen_pinned",
+      "offers": 175483,
+      "original_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60",
+      "profile": "hsf",
+      "variants": {
+        "jsonl_zstd_1": {
+          "archive_bytes": 26230060,
+          "archive_sha256": "8a680fc4c9c1b041da664eaff73ea442d257be047cd1b3b9d6caed8b671fea01",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.268325,
+            "child_user_seconds": 0.567825,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 405453915
+          },
+          "encode": {
+            "child_system_seconds": 0.234502,
+            "child_user_seconds": 0.518699,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 532771439
+          },
+          "restored_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60"
+        },
+        "wire": {
+          "archive_bytes": 41728838,
+          "archive_sha256": "f1f281075263b661fc09170ebd717aed928db7a606b7ce744d9968468446da5e",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.22147,
+            "child_user_seconds": 0.893505,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 1023064417
+          },
+          "encode": {
+            "child_system_seconds": 0.229921,
+            "child_user_seconds": 0.744845,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 983928548
+          },
+          "restored_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60"
+        },
+        "wire_zstd_1": {
+          "archive_bytes": 11123304,
+          "archive_sha256": "808b0924895a180374e3ed4c67912267a81227efe4a1bb4e54cb2bae9e37da33",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.205977,
+            "child_user_seconds": 0.9883989999999999,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 1023160350
+          },
+          "encode": {
+            "child_system_seconds": 0.192157,
+            "child_user_seconds": 0.858837,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 905542289
+          },
+          "restored_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60"
+        }
+      }
+    },
+    {
+      "classification": "exploratory_outside_hs2",
+      "expected_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3",
+      "id": "exploratory-mesh16-load25-seed29",
+      "input_bytes": 1324289520,
+      "kind": "regen_pinned",
+      "offers": 703522,
+      "original_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3",
+      "profile": "hsf",
+      "variants": {
+        "jsonl_zstd_1": {
+          "archive_bytes": 87925779,
+          "archive_sha256": "28446bd7ca788f397af023cdcbbc7839488541daf3c1078b880d1c9a1610ee44",
+          "decode_with_sha256": {
+            "child_system_seconds": 1.029203,
+            "child_user_seconds": 1.792706,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 1299495922
+          },
+          "encode": {
+            "child_system_seconds": 0.755181,
+            "child_user_seconds": 1.631834,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 1751144428
+          },
+          "restored_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3"
+        },
+        "wire": {
+          "archive_bytes": 112483250,
+          "archive_sha256": "8f5a64f5ea46f9e4f747c64bd6052853778b1d7bc6d7eab2e391fe1bae672a74",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.8141339999999999,
+            "child_user_seconds": 3.325576,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 3737154830
+          },
+          "encode": {
+            "child_system_seconds": 0.328032,
+            "child_user_seconds": 2.686317,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 3020077311
+          },
+          "restored_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3"
+        },
+        "wire_zstd_1": {
+          "archive_bytes": 41825900,
+          "archive_sha256": "3718f8a25fe988e8560d3b42110ed90a4860b2b68dfe6ef3426140aff731742f",
+          "decode_with_sha256": {
+            "child_system_seconds": 1.136824,
+            "child_user_seconds": 3.547891,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 3954624585
+          },
+          "encode": {
+            "child_system_seconds": 0.63317,
+            "child_user_seconds": 3.275552,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 3278364994
+          },
+          "restored_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3"
+        }
+      }
+    }
+  ],
+  "codec_binary_sha256": "70ea792e460786f18b821d9def901e5a3827430c38c288a57146614600b61f02",
+  "measurement": {
+    "cache": "no eviction, host page cache, sequential cases and variants",
+    "decode": "pipe restoration into sha256sum (included in wall/CPU/RSS)",
+    "encode": "write one temporary archive, no fsync in measurement",
+    "repeats": 1,
+    "rss": "largest individual process peak over the waited process tree, KiB (Linux)",
+    "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***"
+  },
+  "schema_version": 1,
+  "status": "local_technical_controls_only"
+}
