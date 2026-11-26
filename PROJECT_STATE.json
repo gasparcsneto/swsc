@@ -21,7 +21,7 @@
   },
   "swsc_baseline": {
     "branch": "main",
-    "sha": "ed357ad6ffb88bc69134da0b9bb7156989bba88a"
+    "sha": "0528e0b4e28e2cc164a27af0347679e1a67f41a5"
   },
   "phase1_pr": {
     "number": 2,
@@ -72,14 +72,16 @@
     }
   },
   "next_action": {
-    "task": "P2-DRIVE-AUTH",
-    "eligibility": "awaiting_human",
+    "task": "P2-NATIVE-SCALE",
+    "eligibility": "blocked",
     "blockers": [
-      "B-DRIVE-AUTH"
+      "B-NATIVE-MATERIALIZE",
+      "B-NATIVE-QUOTA"
     ],
-    "action": "Configurar OAuth drive.file na pasta privada e provisionar a chave fora do Git. Depois medir a quota e qualificar sentinela e recuperação independente sem gasto.",
-    "minimum_base_sha": "ed357ad6ffb88bc69134da0b9bb7156989bba88a",
-    "runbook": "docs/phase2/DRIVE.md"
+    "action": "Confirmar pelo conector uma materialização autorizada do binário integral de 100 MiB e obter evidência autorizada da cota efetiva. Preservar os limites e a estrutura vazia.",
+    "minimum_base_sha": "0528e0b4e28e2cc164a27af0347679e1a67f41a5",
+    "evidence": "evidence/phase2-native-drive.md",
+    "runbook": "docs/phase2/NATIVE-DRIVE.md"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -225,15 +227,20 @@
       "P2-REGEN",
       "P2-EFF",
       "P2-DURABLE-DRIVE",
-      "P2-DRIVE-AUTH",
+      "P2-NATIVE-DISCOVERY",
+      "P2-NATIVE-PILOT",
+      "P2-NATIVE-FOLDERS",
+      "P2-NATIVE-SCALE",
+      "P2-NATIVE-BRIDGE",
       "P2-DRIVE-QUALIFY",
       "P2-DRIVE-PREFLIGHT",
+      "P2-NATIVE-BACKEND",
       "REGEN-ADOPTION",
       "P2-PREFLIGHT-V3",
       "P2-6"
     ],
     "financial_policy": "zero_additional_cost",
-    "decision": "D-GOV-024"
+    "decision": "D-GOV-025"
   },
   "phase2_hsf_capacity": {
     "number": 26,
@@ -459,6 +466,38 @@
       "head_sha": "fe20d991e8fe387550273945923316d577d988c1",
       "base_sha": "adfaacc3676589c18d3ce8d336d5fb30c789b732",
       "merge_sha": "ed357ad6ffb88bc69134da0b9bb7156989bba88a"
+    }
+  },
+  "phase2_native_drive": {
+    "status": "partial_native_validation_production_structure_only",
+    "nominal_capacity_bytes": 5000000000000,
+    "effective_quota_bytes": null,
+    "native_access_verified": true,
+    "test_folder_id": "13sBtp3koDn8w0lSItoqlQUZP2lIH7g-I",
+    "production_folder_id": "1J9YC_ZQryhZ5R-woV05t_CZcL9qd4w7H",
+    "production_empty_children": 12,
+    "production_payload_count": 0,
+    "native_materializer_limit_mib": 32,
+    "local_verified_supervisor_mib": 11,
+    "native_roundtrips_mib": [
+      1,
+      10
+    ],
+    "test_100mib_materialized": false,
+    "resumable_connector_verified": false,
+    "portable_reference_bridge_verified": false,
+    "second_executor_restore_verified": false,
+    "user_sharing_changed": false,
+    "retention_policy": "full_integral_compressed",
+    "financial_policy": "zero_additional_cost",
+    "phase26_gate": "blocked",
+    "evidence": "evidence/phase2-native-drive.md",
+    "preflight": "reports/phase2-native-drive-preflight.md",
+    "qualification_pr": {
+      "number": 48,
+      "base_sha": "3d4bdcb13adef26ee9ba612b6285d4fb062da405",
+      "head_sha": "e4caca5a29eb3a1c20f46da8b8c1a181feb70c23",
+      "merge_sha": "0528e0b4e28e2cc164a27af0347679e1a67f41a5"
     }
   }
 }

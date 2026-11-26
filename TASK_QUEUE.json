@@ -789,10 +789,10 @@
     },
     {
       "id": "P2-DRIVE-AUTH",
-      "priority": 42,
+      "priority": 52,
       "kind": "owner_authorization",
       "title": "Configurar Drive privado com OAuth de escopo mínimo",
-      "status": "awaiting_human",
+      "status": "blocked",
       "role": "Proprietário e Technical Coordinator",
       "depends_on": [
         "P2-DURABLE-DRIVE"
@@ -802,28 +802,146 @@
       ],
       "pr": null,
       "acceptance": "Validar conta, Standard Tier, pasta exclusiva criada pelo mesmo aplicativo, novo consentimento drive.file, chave externa ao Git e consulta autenticada de quota.",
-      "evidence": "docs/phase2/DRIVE.md"
+      "evidence": "docs/phase2/DRIVE.md",
+      "outcome": "Rclone permanece como alternativa condicionada a escolha técnica posterior. O conector nativo já respondeu sem nova configuração OAuth."
+    },
+    {
+      "id": "P2-NATIVE-DISCOVERY",
+      "priority": 42,
+      "kind": "verification",
+      "title": "Descobrir e autenticar o conector nativo do Drive",
+      "role": "Technical Coordinator",
+      "status": "accepted",
+      "depends_on": [
+        "P2-DURABLE"
+      ],
+      "blockers": [],
+      "acceptance": "Confirmar as superfícies expostas, perfil, pasta autorizada e metadados por ID.",
+      "outcome": "Conector autenticado e metadados disponíveis. Sem ação de cota, retomada ou API Rust exposta.",
+      "pr": 48,
+      "head_sha": "e4caca5a29eb3a1c20f46da8b8c1a181feb70c23",
+      "base_sha": "3d4bdcb13adef26ee9ba612b6285d4fb062da405",
+      "merge_sha": "0528e0b4e28e2cc164a27af0347679e1a67f41a5",
+      "branch": "phase2/native-drive-qualification",
+      "evidence": "evidence/phase2-native-drive.md",
+      "review": "reviews/phase2-native-drive.md"
+    },
+    {
+      "id": "P2-NATIVE-PILOT",
+      "priority": 43,
+      "kind": "verification",
+      "title": "Validar os tamanhos materializáveis entre Supervisor e Codex",
+      "role": "Verification Engineer",
+      "status": "accepted",
+      "depends_on": [
+        "P2-NATIVE-DISCOVERY"
+      ],
+      "blockers": [],
+      "acceptance": "Registrar tamanhos e hashes locais e ida e volta exata de fixtures que passaram no materializador.",
+      "outcome": "Referências de 1 e 10 MiB recuperadas e fixtures próprias de 1 e 10 MiB passaram por cmp. Referência de 100 MiB sem bytes locais.",
+      "pr": 48,
+      "head_sha": "e4caca5a29eb3a1c20f46da8b8c1a181feb70c23",
+      "base_sha": "3d4bdcb13adef26ee9ba612b6285d4fb062da405",
+      "merge_sha": "0528e0b4e28e2cc164a27af0347679e1a67f41a5",
+      "branch": "phase2/native-drive-qualification",
+      "evidence": "evidence/phase2-native-drive.md",
+      "review": "reviews/phase2-native-drive.md"
+    },
+    {
+      "id": "P2-NATIVE-FOLDERS",
+      "priority": 44,
+      "kind": "documentation",
+      "title": "Preparar a hierarquia privada do SWSC",
+      "role": "Technical Coordinator",
+      "status": "accepted",
+      "depends_on": [
+        "P2-NATIVE-PILOT"
+      ],
+      "blockers": [],
+      "acceptance": "Criar SWSC e doze subpastas, verificar shared=false e listas vazias.",
+      "outcome": "Hierarquia vazia preparada. Publicação científica permanece bloqueada.",
+      "pr": 48,
+      "head_sha": "e4caca5a29eb3a1c20f46da8b8c1a181feb70c23",
+      "base_sha": "3d4bdcb13adef26ee9ba612b6285d4fb062da405",
+      "merge_sha": "0528e0b4e28e2cc164a27af0347679e1a67f41a5",
+      "branch": "phase2/native-drive-qualification",
+      "evidence": "evidence/phase2-native-drive.md",
+      "review": "reviews/phase2-native-drive.md"
+    },
+    {
+      "id": "P2-NATIVE-SCALE",
+      "priority": 45,
+      "kind": "verification",
+      "title": "Qualificar materialização, limites e retomada do Modo A",
+      "role": "Verification Engineer",
+      "status": "blocked",
+      "depends_on": [
+        "P2-NATIVE-PILOT"
+      ],
+      "blockers": [
+        "B-NATIVE-MATERIALIZE"
+      ],
+      "pr": null,
+      "acceptance": "Materializar o objeto integral de 100 MiB, verificar SHA-256, medir tamanhos crescentes até o primeiro limite aceito e provar retomada e recuperação em sessão independente.",
+      "evidence": "evidence/phase2-native-drive.md"
+    },
+    {
+      "id": "P2-NATIVE-BRIDGE",
+      "priority": 46,
+      "kind": "verification",
+      "title": "Qualificar, se disponível, a referência intermediada do Modo B",
+      "role": "Technical Coordinator",
+      "status": "blocked",
+      "depends_on": [
+        "P2-NATIVE-DISCOVERY"
+      ],
+      "blockers": [
+        "B-NATIVE-MATERIALIZE"
+      ],
+      "pr": null,
+      "acceptance": "Obter em sessão separada uma referência oficialmente portável, materializar o mesmo binário completo e cotejar SHA-256.",
+      "evidence": "evidence/phase2-native-drive.md"
+    },
+    {
+      "id": "P2-NATIVE-BACKEND",
+      "priority": 49,
+      "kind": "implementation",
+      "title": "Implementar o backend nativo separado do simulador",
+      "role": "Chief Architect Executivo",
+      "status": "blocked",
+      "depends_on": [
+        "P2-NATIVE-FOLDERS",
+        "P2-DRIVE-QUALIFY"
+      ],
+      "blockers": [
+        "B-NATIVE-MATERIALIZE",
+        "B-NATIVE-QUOTA"
+      ],
+      "pr": null,
+      "acceptance": "Após qualificação, integrar put/get/exists/verify/list/recover/publish/health_check com recibos, envelope e commit lógico.",
+      "evidence": "docs/phase2/NATIVE-DRIVE.md"
     },
     {
       "id": "P2-DRIVE-QUALIFY",
-      "priority": 43,
+      "priority": 47,
       "kind": "verification",
       "title": "Qualificar transferência e restauração independente",
       "status": "blocked",
       "role": "Verification Engineer",
       "depends_on": [
-        "P2-DRIVE-AUTH"
+        "P2-NATIVE-PILOT"
       ],
       "blockers": [
-        "B-DRIVE-AUTH"
+        "B-NATIVE-MATERIALIZE",
+        "B-NATIVE-QUOTA"
       ],
       "pr": null,
-      "acceptance": "Publicar sentinela sintética, retomar upload e download, conferir SHA-256 e restaurar em ambiente independente com o mesmo acesso autorizado.",
-      "evidence": "evidence/phase2-drive.md"
+      "acceptance": "Na rota escolhida, demonstrar cota, integridade de artefatos representativos, retomada, recuperação independente, privacidade, custo adicional zero e persistência.",
+      "evidence": "evidence/phase2-native-drive.md"
     },
     {
       "id": "P2-DRIVE-PREFLIGHT",
-      "priority": 44,
+      "priority": 48,
       "kind": "verification",
       "title": "Fechar orçamento de retenção integral e auditoria",
       "status": "blocked",
@@ -832,15 +950,16 @@
         "P2-DRIVE-QUALIFY"
       ],
       "blockers": [
-        "B-REGEN-DURABLE"
+        "B-REGEN-DURABLE",
+        "B-NATIVE-QUOTA"
       ],
       "pr": null,
       "acceptance": "Medir cota residual, limites aplicáveis, taxa, estágio e auditoria. Comparar retenção integral, preservação dos frames vigentes e REGEN complementar.",
-      "evidence": "reports/phase2-drive-preflight.md"
+      "evidence": "reports/phase2-native-drive-preflight.md"
     },
     {
       "id": "REGEN-ADOPTION",
-      "priority": 45,
+      "priority": 53,
       "kind": "verification",
       "title": "Demonstrar retenção e liberar gate científico",
       "status": "blocked",
@@ -870,7 +989,7 @@
     },
     {
       "id": "P2-PREFLIGHT-V3",
-      "priority": 46,
+      "priority": 54,
       "kind": "verification",
       "title": "Orçamento integral e auditoria de lote",
       "status": "blocked",
@@ -898,7 +1017,7 @@
     },
     {
       "id": "P2-6",
-      "priority": 47,
+      "priority": 55,
       "kind": "implementation",
       "status": "blocked",
       "role": "Chief Architect Executivo",
@@ -919,8 +1038,9 @@
       "branch": "phase2/2.6-experiments",
       "pr": null,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "minimum_base_sha": "ed357ad6ffb88bc69134da0b9bb7156989bba88a",
-      "blocker_evidence": "reports/phase2-drive-preflight.md"
+      "minimum_base_sha": "0528e0b4e28e2cc164a27af0347679e1a67f41a5",
+      "blocker_evidence": "reports/phase2-native-drive-preflight.md",
+      "evidence": "reports/phase2-native-drive-preflight.md"
     }
   ]
 }
