@@ -1,5 +1,6 @@
 use std::collections::{BTreeMap, VecDeque};
 
+use super::hsf::{refusal, Identity, Origin};
 use super::memory::{response_id, Memory, MemoryOutput};
 use super::validate::Topology;
 use super::{
@@ -42,6 +43,7 @@ struct Stamp {
     source_generation: u64,
     destination_generation: u64,
     epoch: u64,
+    identity: Option<Identity>,
 }
 
 struct Grant {
@@ -110,7 +112,8 @@ impl<'a> Simulation<'a> {
             .map_err(|error| error.to_string())?;
         states.resize(packet_slots, None);
         let mut stamps = Vec::new();
-        if !control_agenda.is_empty() {
+        if !control_agenda.is_empty() || memory.as_ref().is_some_and(|memory| memory.hsf.is_some())
+        {
             stamps
                 .try_reserve_exact(offers.len())
                 .map_err(|error| error.to_string())?;
@@ -135,6 +138,11 @@ impl<'a> Simulation<'a> {
             epoch: 0,
             last_progress: None,
         })
+    }
+
+    pub(super) fn with_epoch(mut self, epoch: u64) -> Self {
+        self.epoch = epoch;
+        self
     }
 
     pub(super) fn run(mut self) -> Result<(EngineResult, Option<MemoryOutput>)> {
@@ -209,6 +217,9 @@ impl<'a> Simulation<'a> {
                         .ok_or("control generation overflow")?;
                     endpoint.closed = true;
                     endpoint.generation = generation;
+                    if let Some(hsf) = self.memory.as_mut().and_then(|memory| memory.hsf.as_mut()) {
+                        hsf.reset(tile);
+                    }
                 }
                 ControlAction::Restore { tile } => self.tiles[tile as usize].closed = false,
                 ControlAction::Revoke { epoch } => self.epoch = epoch,
@@ -227,7 +238,7 @@ impl<'a> Simulation<'a> {
     }
 
     fn stamp(&mut self, id: Packet) -> Option<Refusal> {
-        if self.control_agenda.is_empty() {
+        if self.stamps.is_empty() {
             return None;
         }
         let offer = &self.offers[id];
@@ -236,17 +247,35 @@ impl<'a> Simulation<'a> {
         if source.closed || destination.closed {
             return Some(Refusal::Closed);
         }
+        let identity =
+            if let Some(hsf) = self.memory.as_mut().and_then(|memory| memory.hsf.as_mut()) {
+                match hsf.origins[id] {
+                    Origin::Context(context) => match hsf.issue(context, offer.destination) {
+                        Some(identity) => Some(identity),
+                        None => return Some(Refusal::PolicyDenied),
+                    },
+                    Origin::Replay(original) => {
+                        self.stamps[id] = self.stamps[original];
+                        return self.stamps[id]
+                            .is_none()
+                            .then_some(Refusal::ReplayUnavailable);
+                    }
+                }
+            } else {
+                None
+            };
         self.stamps[id] = Some(Stamp {
             source_generation: source.generation,
             destination_generation: destination.generation,
             epoch: self.epoch,
+            identity,
         });
         None
     }
 
-    fn stale(&self, id: Packet) -> Option<DropReason> {
-        let stamp = self.stamps.get(id).copied().flatten()?;
-        let offer = &self.offers[id];
+    fn stale(&self, request: Packet) -> Option<DropReason> {
+        let stamp = self.stamps.get(request).copied().flatten()?;
+        let offer = &self.offers[request];
         let source = &self.tiles[offer.source as usize];
         let destination = &self.tiles[offer.destination as usize];
         if stamp.source_generation != source.generation
@@ -260,6 +289,35 @@ impl<'a> Simulation<'a> {
         } else {
             None
         }
+    }
+
+    fn identity(&self, request: Packet) -> Option<Identity> {
+        self.stamps.get(request).copied().flatten()?.identity
+    }
+
+    fn authorize(&self, request: Packet) -> bool {
+        let Some(memory) = &self.memory else {
+            return true;
+        };
+        let Some(hsf) = &memory.hsf else {
+            return true;
+        };
+        self.identity(request)
+            .is_some_and(|identity| hsf.allows(identity, memory.operations[request], self.epoch))
+    }
+
+    fn denied_at_destination(&self, request: Packet, response: bool) -> Option<DropReason> {
+        if let Some(reason) = self.stale(request) {
+            return Some(reason);
+        }
+        if !self.authorize(request) {
+            return Some(DropReason::PolicyDenied);
+        }
+        if response {
+            return None;
+        }
+        let hsf = self.memory.as_ref()?.hsf.as_ref()?;
+        hsf.check_replay(self.identity(request)?)
     }
 
     fn arrive(&mut self, cycle: u64) -> Result<()> {
@@ -341,7 +399,9 @@ impl<'a> Simulation<'a> {
     }
 
     fn complete(&mut self, cycle: u64, position: usize, packet: Packet) -> Result<()> {
-        if let Some(reason) = self.stale(packet) {
+        let response = packet.checked_sub(self.offers.len());
+        let request = response.unwrap_or(packet);
+        if let Some(reason) = self.denied_at_destination(request, response.is_some()) {
             self.tiles[position].service = None;
             let tile = position as u64;
             self.states[packet] = Some(PacketState::Dropped {
@@ -357,11 +417,15 @@ impl<'a> Simulation<'a> {
                 EventKind::Dropped { tile, reason },
             );
         }
+        let identity = self.identity(request);
         if let Some(memory) = &mut self.memory {
-            if let Some(request) = packet.checked_sub(self.offers.len()) {
+            if response.is_some() {
                 memory.confirm(request, cycle);
             } else {
-                memory.commit(packet, position as u64, cycle)?;
+                memory.commit(request, position as u64, cycle)?;
+                if let (Some(hsf), Some(identity)) = (&mut memory.hsf, identity) {
+                    hsf.consume(identity);
+                }
             }
         }
         self.tiles[position].service = None;
@@ -532,20 +596,15 @@ impl<'a> Simulation<'a> {
 
     fn admit(&mut self, cycle: u64, position: usize, id: Packet) -> Result<()> {
         if let Some(reason) = self.stale(id) {
-            return self.refuse(
-                cycle,
-                id,
-                match reason {
-                    DropReason::Closed => Refusal::Closed,
-                    DropReason::StaleSession => Refusal::StaleSession,
-                    DropReason::StaleEpoch => Refusal::StaleEpoch,
-                },
-            );
+            return self.refuse(cycle, id, refusal(reason));
         }
         if let Some(memory) = &self.memory {
             if let Err(reason) = memory.validate_operation(id, self.offers[id].destination) {
                 return self.refuse(cycle, id, reason);
             }
+        }
+        if !self.authorize(id) {
+            return self.refuse(cycle, id, Refusal::PolicyDenied);
         }
         let offer = &self.offers[id];
         if offer.route.is_empty() {

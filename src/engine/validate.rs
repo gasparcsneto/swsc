@@ -129,6 +129,7 @@ fn check_tile(tile: u64, tile_count: u64) -> Result<()> {
 pub(super) fn control_agenda(
     config: &EngineConfig,
     controls: &[Control],
+    initial_epoch: u64,
 ) -> Result<Vec<(usize, Control)>> {
     if controls.len() as u64 > MAX_ATTEMPTS {
         return Err("engine controls: count exceeds 2^24".into());
@@ -150,7 +151,7 @@ pub(super) fn control_agenda(
     let mut last_target_cycle = BTreeMap::new();
     let mut closed = BTreeSet::new();
     let mut last_revocation = None;
-    let mut last_epoch = 0;
+    let mut last_epoch = initial_epoch;
     for &(index, control) in &agenda {
         let invalid = || -> Result<()> {
             if control.cycle >= config.horizon_cycles {
