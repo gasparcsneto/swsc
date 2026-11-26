@@ -3,6 +3,8 @@
 mod state;
 mod validate;
 
+pub(crate) use validate::topology;
+
 use serde::Serialize;
 
 use crate::Result;
