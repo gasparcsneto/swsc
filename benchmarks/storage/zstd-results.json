@@ -1,0 +1,861 @@
+{
+  "cases": [
+    {
+      "group": "cap06_baseline",
+      "levels": [
+        {
+          "archive_sha256": "53f2e096365a66aa010061597c454e017f4cce2719449f6c232281d6b277aa9f",
+          "compressed_bytes": 9819744,
+          "compressed_over_original": 0.07300010261911273,
+          "level": 1,
+          "original_over_compressed": 13.69861088028364,
+          "trials": [
+            {
+              "archive_sha256": "53f2e096365a66aa010061597c454e017f4cce2719449f6c232281d6b277aa9f",
+              "compressed_bytes": 9819744,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.08562399999999999,
+                "user_seconds": 0.182914,
+                "wall_ns": 218680316
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.020627,
+                "user_seconds": 0.06676699999999999,
+                "wall_ns": 81830088
+              },
+              "restored_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d"
+            },
+            {
+              "archive_sha256": "53f2e096365a66aa010061597c454e017f4cce2719449f6c232281d6b277aa9f",
+              "compressed_bytes": 9819744,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.083482,
+                "user_seconds": 0.227091,
+                "wall_ns": 230779371
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.008147999999999999,
+                "user_seconds": 0.099244,
+                "wall_ns": 99904121
+              },
+              "restored_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "92c3bd5e9fd22de4859b0a1aaa1a699602458f94ad5d651939fff0bef8a49167",
+          "compressed_bytes": 11197098,
+          "compressed_over_original": 0.08323936988950649,
+          "level": 3,
+          "original_over_compressed": 12.013546009867914,
+          "trials": [
+            {
+              "archive_sha256": "92c3bd5e9fd22de4859b0a1aaa1a699602458f94ad5d651939fff0bef8a49167",
+              "compressed_bytes": 11197098,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.059198999999999995,
+                "user_seconds": 0.220613,
+                "wall_ns": 235510355
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.016971,
+                "user_seconds": 0.110511,
+                "wall_ns": 121802508
+              },
+              "restored_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d"
+            },
+            {
+              "archive_sha256": "92c3bd5e9fd22de4859b0a1aaa1a699602458f94ad5d651939fff0bef8a49167",
+              "compressed_bytes": 11197098,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.058391,
+                "user_seconds": 0.22908099999999998,
+                "wall_ns": 247635161
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.008546999999999999,
+                "user_seconds": 0.084397,
+                "wall_ns": 88224676
+              },
+              "restored_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "4f696cca2860c06d584016de79cf5881fdef8ca92514ffa7c60239b82195de44",
+          "compressed_bytes": 8279516,
+          "compressed_over_original": 0.061550027947427734,
+          "level": 9,
+          "original_over_compressed": 16.24694631908435,
+          "trials": [
+            {
+              "archive_sha256": "4f696cca2860c06d584016de79cf5881fdef8ca92514ffa7c60239b82195de44",
+              "compressed_bytes": 8279516,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.195146,
+                "user_seconds": 1.4969869999999998,
+                "wall_ns": 1580251539
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.03682,
+                "user_seconds": 0.059003,
+                "wall_ns": 79697036
+              },
+              "restored_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d"
+            },
+            {
+              "archive_sha256": "4f696cca2860c06d584016de79cf5881fdef8ca92514ffa7c60239b82195de44",
+              "compressed_bytes": 8279516,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.158105,
+                "user_seconds": 1.6037439999999998,
+                "wall_ns": 1677784269
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.033159,
+                "user_seconds": 0.07013,
+                "wall_ns": 90868425
+              },
+              "restored_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d"
+            }
+          ]
+        }
+      ],
+      "name": "hp1-seed0-prefix-65536",
+      "original_bytes": 134516852,
+      "original_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d",
+      "source_filename": "hp1-seed0-prefix-65536-result.jsonl"
+    },
+    {
+      "group": "cap06_baseline",
+      "levels": [
+        {
+          "archive_sha256": "22911740e4679fba7cecdf2edf29a9129fabe45afff717cbe6dba7a54d5f4725",
+          "compressed_bytes": 10465531,
+          "compressed_over_original": 0.0729246219600677,
+          "level": 1,
+          "original_over_compressed": 13.712789632938835,
+          "trials": [
+            {
+              "archive_sha256": "22911740e4679fba7cecdf2edf29a9129fabe45afff717cbe6dba7a54d5f4725",
+              "compressed_bytes": 10465531,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.032683,
+                "user_seconds": 0.196455,
+                "wall_ns": 185323490
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.026716,
+                "user_seconds": 0.090713,
+                "wall_ns": 112011366
+              },
+              "restored_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3"
+            },
+            {
+              "archive_sha256": "22911740e4679fba7cecdf2edf29a9129fabe45afff717cbe6dba7a54d5f4725",
+              "compressed_bytes": 10465531,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.061309999999999996,
+                "user_seconds": 0.233557,
+                "wall_ns": 242368840
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.02011,
+                "user_seconds": 0.109609,
+                "wall_ns": 122669387
+              },
+              "restored_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "25ec2b744b196cf0a02f557132c5556ca29dfd90d6ee7eef12c192ec677348fb",
+          "compressed_bytes": 11932650,
+          "compressed_over_original": 0.08314761957437246,
+          "level": 3,
+          "original_over_compressed": 12.02680251243437,
+          "trials": [
+            {
+              "archive_sha256": "25ec2b744b196cf0a02f557132c5556ca29dfd90d6ee7eef12c192ec677348fb",
+              "compressed_bytes": 11932650,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.050821,
+                "user_seconds": 0.256088,
+                "wall_ns": 263465798
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.0,
+                "user_seconds": 0.09986199999999999,
+                "wall_ns": 94677429
+              },
+              "restored_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3"
+            },
+            {
+              "archive_sha256": "25ec2b744b196cf0a02f557132c5556ca29dfd90d6ee7eef12c192ec677348fb",
+              "compressed_bytes": 11932650,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.17108399999999999,
+                "user_seconds": 0.317859,
+                "wall_ns": 381822596
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.020685,
+                "user_seconds": 0.079292,
+                "wall_ns": 88364486
+              },
+              "restored_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "8ef5673e04dc4837e7c91d3d2cb9023c7d3cd64ec8a228e4532fc876673322a1",
+          "compressed_bytes": 8820767,
+          "compressed_over_original": 0.061463780373192764,
+          "level": 9,
+          "original_over_compressed": 16.2697444564628,
+          "trials": [
+            {
+              "archive_sha256": "8ef5673e04dc4837e7c91d3d2cb9023c7d3cd64ec8a228e4532fc876673322a1",
+              "compressed_bytes": 8820767,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.156891,
+                "user_seconds": 1.465764,
+                "wall_ns": 1550815751
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.021079,
+                "user_seconds": 0.054556999999999994,
+                "wall_ns": 71147884
+              },
+              "restored_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3"
+            },
+            {
+              "archive_sha256": "8ef5673e04dc4837e7c91d3d2cb9023c7d3cd64ec8a228e4532fc876673322a1",
+              "compressed_bytes": 8820767,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.155191,
+                "user_seconds": 1.440738,
+                "wall_ns": 1505088829
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.017412,
+                "user_seconds": 0.083674,
+                "wall_ns": 93928837
+              },
+              "restored_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3"
+            }
+          ]
+        }
+      ],
+      "name": "hp1-seed0",
+      "original_bytes": 143511625,
+      "original_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3",
+      "source_filename": "hp1-seed0-result.jsonl"
+    },
+    {
+      "group": "cap06_baseline",
+      "levels": [
+        {
+          "archive_sha256": "01f320626c673e6212fe326e0a55e319a929948d74e524ba649f526d0255cf1c",
+          "compressed_bytes": 13136371,
+          "compressed_over_original": 0.0643172349399347,
+          "level": 1,
+          "original_over_compressed": 15.547932073477522,
+          "trials": [
+            {
+              "archive_sha256": "01f320626c673e6212fe326e0a55e319a929948d74e524ba649f526d0255cf1c",
+              "compressed_bytes": 13136371,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.072031,
+                "user_seconds": 0.28307099999999996,
+                "wall_ns": 302185579
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.012169,
+                "user_seconds": 0.103378,
+                "wall_ns": 110733162
+              },
+              "restored_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986"
+            },
+            {
+              "archive_sha256": "01f320626c673e6212fe326e0a55e319a929948d74e524ba649f526d0255cf1c",
+              "compressed_bytes": 13136371,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.12420099999999999,
+                "user_seconds": 0.201091,
+                "wall_ns": 249181096
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.045767999999999996,
+                "user_seconds": 0.167093,
+                "wall_ns": 216624913
+              },
+              "restored_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "ce609ab44ec73c6e9ed58c8cb464913ca990a774cc9c73941fbc059e4dd6a9e9",
+          "compressed_bytes": 15289986,
+          "compressed_over_original": 0.07486159014466875,
+          "level": 3,
+          "original_over_compressed": 13.357985023661891,
+          "trials": [
+            {
+              "archive_sha256": "ce609ab44ec73c6e9ed58c8cb464913ca990a774cc9c73941fbc059e4dd6a9e9",
+              "compressed_bytes": 15289986,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.10771599999999999,
+                "user_seconds": 0.34354,
+                "wall_ns": 366117231
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.021304,
+                "user_seconds": 0.117086,
+                "wall_ns": 126637088
+              },
+              "restored_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986"
+            },
+            {
+              "archive_sha256": "ce609ab44ec73c6e9ed58c8cb464913ca990a774cc9c73941fbc059e4dd6a9e9",
+              "compressed_bytes": 15289986,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.10187099999999999,
+                "user_seconds": 0.331246,
+                "wall_ns": 368729889
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.027999999999999997,
+                "user_seconds": 0.15198499999999998,
+                "wall_ns": 167501642
+              },
+              "restored_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "3b0bb3e8dec3c19b89e86fe5f1c9adf349760d0128f1555feb60be87f77825d1",
+          "compressed_bytes": 11381246,
+          "compressed_over_original": 0.05572393417414841,
+          "level": 9,
+          "original_over_compressed": 17.945610173086497,
+          "trials": [
+            {
+              "archive_sha256": "3b0bb3e8dec3c19b89e86fe5f1c9adf349760d0128f1555feb60be87f77825d1",
+              "compressed_bytes": 11381246,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.148634,
+                "user_seconds": 2.106677,
+                "wall_ns": 2193678106
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.031723999999999995,
+                "user_seconds": 0.074267,
+                "wall_ns": 99872549
+              },
+              "restored_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986"
+            },
+            {
+              "archive_sha256": "3b0bb3e8dec3c19b89e86fe5f1c9adf349760d0128f1555feb60be87f77825d1",
+              "compressed_bytes": 11381246,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.109119,
+                "user_seconds": 2.220376,
+                "wall_ns": 2248160692
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.026976,
+                "user_seconds": 0.096409,
+                "wall_ns": 116519628
+              },
+              "restored_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986"
+            }
+          ]
+        }
+      ],
+      "name": "mesh8-seed29",
+      "original_bytes": 204243404,
+      "original_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986",
+      "source_filename": "mesh8-seed29-result.jsonl"
+    },
+    {
+      "group": "cap06_baseline",
+      "levels": [
+        {
+          "archive_sha256": "709967cc18401de01de55710299af5171d7d9e90dd06c351223d30d3163cf634",
+          "compressed_bytes": 36682334,
+          "compressed_over_original": 0.059002506834160244,
+          "level": 1,
+          "original_over_compressed": 16.94843242526498,
+          "trials": [
+            {
+              "archive_sha256": "709967cc18401de01de55710299af5171d7d9e90dd06c351223d30d3163cf634",
+              "compressed_bytes": 36682334,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.327027,
+                "user_seconds": 0.699715,
+                "wall_ns": 744757365
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.079923,
+                "user_seconds": 0.290663,
+                "wall_ns": 363272871
+              },
+              "restored_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656"
+            },
+            {
+              "archive_sha256": "709967cc18401de01de55710299af5171d7d9e90dd06c351223d30d3163cf634",
+              "compressed_bytes": 36682334,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.338705,
+                "user_seconds": 0.700472,
+                "wall_ns": 781571464
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.045396,
+                "user_seconds": 0.320648,
+                "wall_ns": 341956230
+              },
+              "restored_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "a45957b158a0a529ec71bc487b94d17bdd0f23d6d7d43656170ca3bc789bdc8b",
+          "compressed_bytes": 43432291,
+          "compressed_over_original": 0.06985962361475517,
+          "level": 3,
+          "original_over_compressed": 14.314420093565868,
+          "trials": [
+            {
+              "archive_sha256": "a45957b158a0a529ec71bc487b94d17bdd0f23d6d7d43656170ca3bc789bdc8b",
+              "compressed_bytes": 43432291,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.231485,
+                "user_seconds": 0.885394,
+                "wall_ns": 900512571
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.056984999999999994,
+                "user_seconds": 0.307226,
+                "wall_ns": 344427830
+              },
+              "restored_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656"
+            },
+            {
+              "archive_sha256": "a45957b158a0a529ec71bc487b94d17bdd0f23d6d7d43656170ca3bc789bdc8b",
+              "compressed_bytes": 43432291,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.23763099999999998,
+                "user_seconds": 0.9377629999999999,
+                "wall_ns": 1035896028
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.041339,
+                "user_seconds": 0.359255,
+                "wall_ns": 377246160
+              },
+              "restored_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "2b5f8c13b74b2921c15c24a41f20e643dd42fcc54a7133d2cd1b552d542c9d9a",
+          "compressed_bytes": 32803487,
+          "compressed_over_original": 0.052763490074044544,
+          "level": 9,
+          "original_over_compressed": 18.95249913522913,
+          "trials": [
+            {
+              "archive_sha256": "2b5f8c13b74b2921c15c24a41f20e643dd42fcc54a7133d2cd1b552d542c9d9a",
+              "compressed_bytes": 32803487,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.5268619999999999,
+                "user_seconds": 6.354214,
+                "wall_ns": 6439935538
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.113855,
+                "user_seconds": 0.267139,
+                "wall_ns": 290646033
+              },
+              "restored_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656"
+            },
+            {
+              "archive_sha256": "2b5f8c13b74b2921c15c24a41f20e643dd42fcc54a7133d2cd1b552d542c9d9a",
+              "compressed_bytes": 32803487,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.5284059999999999,
+                "user_seconds": 6.158794,
+                "wall_ns": 6251006980
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.065825,
+                "user_seconds": 0.26095599999999997,
+                "wall_ns": 286810455
+              },
+              "restored_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656"
+            }
+          ]
+        }
+      ],
+      "name": "mesh16-seed29",
+      "original_bytes": 621708059,
+      "original_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+      "source_filename": "mesh16-seed29-result.jsonl"
+    },
+    {
+      "group": "cap06_baseline",
+      "levels": [
+        {
+          "archive_sha256": "549d65649c508dd0686a2c38bbdb985fa6430b5da66f1cccddb72689902076c0",
+          "compressed_bytes": 691070,
+          "compressed_over_original": 0.027832434623360186,
+          "level": 1,
+          "original_over_compressed": 35.92930383318622,
+          "trials": [
+            {
+              "archive_sha256": "549d65649c508dd0686a2c38bbdb985fa6430b5da66f1cccddb72689902076c0",
+              "compressed_bytes": 691070,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.017514,
+                "user_seconds": 0.014719999999999999,
+                "wall_ns": 25666908
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.0,
+                "user_seconds": 0.01217,
+                "wall_ns": 11597102
+              },
+              "restored_sha256": "8a74a85c19d15471a22b0ab3d41d390e32685eae74662b59ff612b8015a971ca"
+            },
+            {
+              "archive_sha256": "549d65649c508dd0686a2c38bbdb985fa6430b5da66f1cccddb72689902076c0",
+              "compressed_bytes": 691070,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.010003,
+                "user_seconds": 0.020038999999999998,
+                "wall_ns": 24363065
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.0053289999999999995,
+                "user_seconds": 0.011033999999999999,
+                "wall_ns": 13333914
+              },
+              "restored_sha256": "8a74a85c19d15471a22b0ab3d41d390e32685eae74662b59ff612b8015a971ca"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "84c749a3dc5c5c5f9b4970bedb8d50cdae4655c1154f7d5911ecfdef14f104be",
+          "compressed_bytes": 679502,
+          "compressed_over_original": 0.027366540280206773,
+          "level": 3,
+          "original_over_compressed": 36.54097265350212,
+          "trials": [
+            {
+              "archive_sha256": "84c749a3dc5c5c5f9b4970bedb8d50cdae4655c1154f7d5911ecfdef14f104be",
+              "compressed_bytes": 679502,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.011593,
+                "user_seconds": 0.022768,
+                "wall_ns": 29001704
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.0048319999999999995,
+                "user_seconds": 0.009354,
+                "wall_ns": 13560794
+              },
+              "restored_sha256": "8a74a85c19d15471a22b0ab3d41d390e32685eae74662b59ff612b8015a971ca"
+            },
+            {
+              "archive_sha256": "84c749a3dc5c5c5f9b4970bedb8d50cdae4655c1154f7d5911ecfdef14f104be",
+              "compressed_bytes": 679502,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.012539,
+                "user_seconds": 0.01686,
+                "wall_ns": 24917677
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.008695999999999999,
+                "user_seconds": 0.004421,
+                "wall_ns": 12526334
+              },
+              "restored_sha256": "8a74a85c19d15471a22b0ab3d41d390e32685eae74662b59ff612b8015a971ca"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "4c4e8dcdd2c97b3bb6fa463cd62c4d170bbaa84aa75efde0321e48e4c6128eae",
+          "compressed_bytes": 544301,
+          "compressed_over_original": 0.02192140014460123,
+          "level": 9,
+          "original_over_compressed": 45.61752412727517,
+          "trials": [
+            {
+              "archive_sha256": "4c4e8dcdd2c97b3bb6fa463cd62c4d170bbaa84aa75efde0321e48e4c6128eae",
+              "compressed_bytes": 544301,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.007898,
+                "user_seconds": 0.140655,
+                "wall_ns": 143398807
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.004614,
+                "user_seconds": 0.013836,
+                "wall_ns": 17832652
+              },
+              "restored_sha256": "8a74a85c19d15471a22b0ab3d41d390e32685eae74662b59ff612b8015a971ca"
+            },
+            {
+              "archive_sha256": "4c4e8dcdd2c97b3bb6fa463cd62c4d170bbaa84aa75efde0321e48e4c6128eae",
+              "compressed_bytes": 544301,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.009375999999999999,
+                "user_seconds": 0.162333,
+                "wall_ns": 166098000
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.004332,
+                "user_seconds": 0.008624,
+                "wall_ns": 12476680
+              },
+              "restored_sha256": "8a74a85c19d15471a22b0ab3d41d390e32685eae74662b59ff612b8015a971ca"
+            }
+          ]
+        }
+      ],
+      "name": "hp1-seed0-edge-concentrated",
+      "original_bytes": 24829664,
+      "original_sha256": "8a74a85c19d15471a22b0ab3d41d390e32685eae74662b59ff612b8015a971ca",
+      "source_filename": "hp1-seed0-edge-concentrated-result.jsonl"
+    },
+    {
+      "group": "hsf_supplementary",
+      "levels": [
+        {
+          "archive_sha256": "8a680fc4c9c1b041da664eaff73ea442d257be047cd1b3b9d6caed8b671fea01",
+          "compressed_bytes": 26230060,
+          "compressed_over_original": 0.06813389438648673,
+          "level": 1,
+          "original_over_compressed": 14.676982858598112,
+          "trials": [
+            {
+              "archive_sha256": "8a680fc4c9c1b041da664eaff73ea442d257be047cd1b3b9d6caed8b671fea01",
+              "compressed_bytes": 26230060,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.18833999999999998,
+                "user_seconds": 0.472205,
+                "wall_ns": 527560796
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.021539,
+                "user_seconds": 0.207032,
+                "wall_ns": 215658717
+              },
+              "restored_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60"
+            },
+            {
+              "archive_sha256": "8a680fc4c9c1b041da664eaff73ea442d257be047cd1b3b9d6caed8b671fea01",
+              "compressed_bytes": 26230060,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.16308899999999998,
+                "user_seconds": 0.523509,
+                "wall_ns": 571286697
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.025407,
+                "user_seconds": 0.207192,
+                "wall_ns": 221881883
+              },
+              "restored_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "090f061b3774a99f76c8099a57614d34e0bae1911cdda64f1147683eb6175b9d",
+          "compressed_bytes": 31015660,
+          "compressed_over_original": 0.08056473003749062,
+          "level": 3,
+          "original_over_compressed": 12.412379456055424,
+          "trials": [
+            {
+              "archive_sha256": "090f061b3774a99f76c8099a57614d34e0bae1911cdda64f1147683eb6175b9d",
+              "compressed_bytes": 31015660,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.15195599999999998,
+                "user_seconds": 0.6529849999999999,
+                "wall_ns": 683338971
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.024104999999999998,
+                "user_seconds": 0.246963,
+                "wall_ns": 256358307
+              },
+              "restored_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60"
+            },
+            {
+              "archive_sha256": "090f061b3774a99f76c8099a57614d34e0bae1911cdda64f1147683eb6175b9d",
+              "compressed_bytes": 31015660,
+              "compression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.21928899999999998,
+                "user_seconds": 0.591592,
+                "wall_ns": 670360893
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.042329,
+                "user_seconds": 0.222083,
+                "wall_ns": 290204821
+              },
+              "restored_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60"
+            }
+          ]
+        },
+        {
+          "archive_sha256": "ffc70fb187a3df922400f1146f3e95d7b9d7f917b2cd0df5678582742d7a34fa",
+          "compressed_bytes": 22347112,
+          "compressed_over_original": 0.058047742508060995,
+          "level": 9,
+          "original_over_compressed": 17.227198798663558,
+          "trials": [
+            {
+              "archive_sha256": "ffc70fb187a3df922400f1146f3e95d7b9d7f917b2cd0df5678582742d7a34fa",
+              "compressed_bytes": 22347112,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.422035,
+                "user_seconds": 4.403672,
+                "wall_ns": 4495728068
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.095403,
+                "user_seconds": 0.24168499999999998,
+                "wall_ns": 277425307
+              },
+              "restored_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60"
+            },
+            {
+              "archive_sha256": "ffc70fb187a3df922400f1146f3e95d7b9d7f917b2cd0df5678582742d7a34fa",
+              "compressed_bytes": 22347112,
+              "compression": {
+                "peak_rss_kib_linux": 16896,
+                "system_seconds": 0.621421,
+                "user_seconds": 4.294577,
+                "wall_ns": 4428026222
+              },
+              "decompression": {
+                "peak_rss_kib_linux": 12032,
+                "system_seconds": 0.047034,
+                "user_seconds": 0.17918399999999998,
+                "wall_ns": 199477356
+              },
+              "restored_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60"
+            }
+          ]
+        }
+      ],
+      "name": "hs2-load25-seed29",
+      "original_bytes": 384978141,
+      "original_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60",
+      "source_filename": "hsf-1.jsonl"
+    }
+  ],
+  "environment": {
+    "cpu_quota": "400000 100000",
+    "memory_limit_bytes": "17179869184",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "method": {
+    "compression": "zstd -q --single-thread --check -LEVEL -c -- SOURCE > TEMP_ARCHIVE",
+    "decompression": "zstd -q -d --check -c -- TEMP_ARCHIVE > /dev/null",
+    "extrapolation": {
+      "space": "Account for retained archives, input/output overlap, one staging archive per writer, maximum result sizes and operational headroom. Do not infer a campaign total from a single compression ratio or transfer HSF ratios to baseline.",
+      "stored_bytes": "Stratify by simulator profile, mesh size, traffic pattern, load, fault map and payload. Use measured paired uncompressed and compressed bytes per representative artifact per stratum. Sum planned artifact counts times representative compressed bytes per stratum, with uncertainty and separate staged capacity.",
+      "time": "Sum per-stratum job counts times observed compression and decode time; separately measure concurrency, I/O contention and validation/decode frequency. Treat sample RSS as one-process observations."
+    },
+    "ratio": "Both exact byte counts and both ratio directions are given. An archive is retained only until its own restoration has been checked.",
+    "restoration": "Separate untimed streaming decode; Python SHA-256 on stdout",
+    "scheduling": "Sequential source, ascending level, consecutive replicates; no cache eviction. Source read before timing for input validation. Warm or uncontrolled page cache; shared host.",
+    "timing": "Monotonic wall clock, child Linux wait4 CPU and peak RSS; archive write uses host page cache, with no fsync. Validation, hashing, temp cleanup and deletion are outside timed subprocesses."
+  },
+  "schema_version": 1,
+  "source_evidence": {
+    "cap06_sha256": "516fe6e4ff5e387f932072c8b6e629efa996f5afeea2bba4e10ab59b4ff6e4a8",
+    "hsf_sha256": "76802b96a45f4f45e881924b32fbe1869508237519623b58605e4f22f9b075e3"
+  },
+  "status": "measured_local_technical_sample",
+  "zstd": {
+    "program_sha256": "3eb7744cf8fd1ecd46d617098ee870b3e7911fe570ffaba662c1c5b7d6456020",
+    "version": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***"
+  }
+}

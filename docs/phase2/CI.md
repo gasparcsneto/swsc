@@ -22,3 +22,5 @@ Enquanto o runner não estiver habilitado, o fluxo bootstrap usa as mesmas verif
 O gate também executa `*_test.py` em `tests/` para o executor de retomada. O runner precisa de Python 3.11+ com biblioteca padrão.
 
 Os testes rápidos do gerador e do oráculo CAP-06 também são obrigatórios. As execuções grandes são reproduzidas separadamente, com o orçamento local e evidência por SHA.
+
+O gate de armazenamento usa o executável `zstd` local para reconstrução sem perdas e a biblioteca padrão Python. A configuração do runner precisa disponibilizar esse binário antes da execução. O gate local de P2-STORAGE usou Zstandard 1.5.7. [ADR de armazenamento](STORAGE.md)

@@ -36,3 +36,4 @@ python3 verification/mutation_checks.py
 python3 benchmarks/hsf_cap/parity.py --adapter "$reference" \
   --binary "${CARGO_TARGET_DIR:-target}/release/swsc" --revision "$commit" \
   --out "$temp_dir/hsf-parity"
+python3 -m unittest discover -s benchmarks/storage -p 'binary_probe_test.py'

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source": "CAP-06 mesh16-seed29",
+  "origin_preserved": true,
+  "restored_equals_source": true,
+  "restored_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+  "manifest": {
+    "compressed": {
+      "bytes": 36682330,
+      "codec": "zstd",
+      "encoder": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+      "level": 1,
+      "sha256": "694065a4949a3f6b9323739e18d549561eb57d001e6b2fd36c57109e16f4a55b",
+      "threads": 1
+    },
+    "raw": {
+      "bytes": 621708059,
+      "sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656"
+    },
+    "schema_version": 1
+  },
+  "archive_process": {
+    "child_system_seconds": 1.042686,
+    "child_user_seconds": 1.989827,
+    "peak_rss_kib_linux": 14336,
+    "status": 0,
+    "wall_ns": 1777894020
+  },
+  "restore_process": {
+    "child_system_seconds": 1.979511,
+    "child_user_seconds": 0.9433269999999999,
+    "peak_rss_kib_linux": 14276,
+    "status": 0,
+    "wall_ns": 2504498693
+  }
+}
