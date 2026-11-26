@@ -1,0 +1,50 @@
+{
+  "fixture": "complete existing H-S2 8x8 load .25 seed 29",
+  "measurement": {
+    "child_system_seconds": 0.951276,
+    "child_user_seconds": 25.562484,
+    "peak_rss_kib_linux": 12288,
+    "status": 0,
+    "wall_ns": 26648332293
+  },
+  "schema_version": 1,
+  "summary": {
+    "bytes": 384978141,
+    "commit_count": 135309,
+    "confirmation_count": 0,
+    "control_count": 0,
+    "counts": {
+      "admitted": 135309,
+      "delivered": 135309,
+      "dropped": 0,
+      "in_flight": 0,
+      "offered": 175483,
+      "pending_admission": 0,
+      "refused": 40174
+    },
+    "event_count": 2352624,
+    "horizon_cycles": 21000,
+    "last_progress_cycle": 11088,
+    "peak_active_packets": 686,
+    "request_counts": {
+      "admitted": 135309,
+      "delivered": 135309,
+      "dropped": 0,
+      "in_flight": 0,
+      "offered": 175483,
+      "pending_admission": 0,
+      "refused": 40174
+    },
+    "response_counts": {
+      "admitted": 0,
+      "delivered": 0,
+      "dropped": 0,
+      "in_flight": 0,
+      "offered": 0,
+      "pending_admission": 0,
+      "refused": 0
+    },
+    "sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60",
+    "terminal_count": 175483
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "fixture": "complete existing CAP-06 16x16 M0 load .25 seed 29",
+  "measurement": {
+    "child_system_seconds": 0.584372,
+    "child_user_seconds": 13.840138,
+    "peak_rss_kib_linux": 13312,
+    "status": 0,
+    "wall_ns": 14485024918
+  },
+  "schema_version": 1,
+  "summary": {
+    "bytes": 621708059,
+    "counts": {
+      "admitted": 109616,
+      "delivered": 109616,
+      "dropped": 0,
+      "in_flight": 0,
+      "offered": 703522,
+      "pending_admission": 0,
+      "refused": 593906
+    },
+    "event_count": 3812864,
+    "sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+    "terminal_count": 703522
+  }
+}

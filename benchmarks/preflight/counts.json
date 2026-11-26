@@ -1,0 +1,4716 @@
+{
+  "schema_version": 1,
+  "scope": "primary_baseline_preregistered_routing_campaign_offers_only",
+  "generator": "splitmix64_rejection_upper_tail",
+  "denominator": 100,
+  "windows": {
+    "warmup": [
+      0,
+      1000
+    ],
+    "cohort": [
+      1000,
+      11000
+    ],
+    "drain": [
+      11000,
+      21000
+    ]
+  },
+  "multiplicity": 40,
+  "unique_regimes": 240,
+  "campaign_runs": 9600,
+  "anchors": [
+    {
+      "n": 8,
+      "seed": 0,
+      "load_numerator": 1,
+      "reference": {
+        "offered": 6937,
+        "warmup_offered": 623,
+        "cohort_offered": 6314,
+        "drain_offered": 0
+      },
+      "actual": {
+        "offered": 6937,
+        "warmup_offered": 623,
+        "cohort_offered": 6314,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 29,
+      "load_numerator": 25,
+      "reference": {
+        "offered": 175483,
+        "warmup_offered": 16003,
+        "cohort_offered": 159480,
+        "drain_offered": 0
+      },
+      "actual": {
+        "offered": 175483,
+        "warmup_offered": 16003,
+        "cohort_offered": 159480,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 29,
+      "load_numerator": 25,
+      "reference": {
+        "offered": 703522,
+        "warmup_offered": 63751,
+        "cohort_offered": 639771,
+        "drain_offered": 0
+      },
+      "actual": {
+        "offered": 703522,
+        "warmup_offered": 63751,
+        "cohort_offered": 639771,
+        "drain_offered": 0
+      }
+    }
+  ],
+  "groups": [
+    {
+      "n": 8,
+      "load_numerator": 1,
+      "counts_across_seeds": {
+        "actual": {
+          "offered": 211288,
+          "warmup_offered": 19005,
+          "cohort_offered": 192283,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 211200,
+          "warmup_offered": 19200,
+          "cohort_offered": 192000,
+          "drain_offered": 0
+        }
+      },
+      "counts_across_campaign": {
+        "actual": {
+          "offered": 8451520,
+          "warmup_offered": 760200,
+          "cohort_offered": 7691320,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 8448000,
+          "warmup_offered": 768000,
+          "cohort_offered": 7680000,
+          "drain_offered": 0
+        }
+      },
+      "max_offered": 7216,
+      "max_offered_seed": 25,
+      "max_cohort_offered": 6616,
+      "max_cohort_offered_seed": 13
+    },
+    {
+      "n": 8,
+      "load_numerator": 5,
+      "counts_across_seeds": {
+        "actual": {
+          "offered": 1055895,
+          "warmup_offered": 96282,
+          "cohort_offered": 959613,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 1056000,
+          "warmup_offered": 96000,
+          "cohort_offered": 960000,
+          "drain_offered": 0
+        }
+      },
+      "counts_across_campaign": {
+        "actual": {
+          "offered": 42235800,
+          "warmup_offered": 3851280,
+          "cohort_offered": 38384520,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 42240000,
+          "warmup_offered": 3840000,
+          "cohort_offered": 38400000,
+          "drain_offered": 0
+        }
+      },
+      "max_offered": 35807,
+      "max_offered_seed": 13,
+      "max_cohort_offered": 32657,
+      "max_cohort_offered_seed": 13
+    },
+    {
+      "n": 8,
+      "load_numerator": 10,
+      "counts_across_seeds": {
+        "actual": {
+          "offered": 2111841,
+          "warmup_offered": 192386,
+          "cohort_offered": 1919455,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 2112000,
+          "warmup_offered": 192000,
+          "cohort_offered": 1920000,
+          "drain_offered": 0
+        }
+      },
+      "counts_across_campaign": {
+        "actual": {
+          "offered": 84473640,
+          "warmup_offered": 7695440,
+          "cohort_offered": 76778200,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 84480000,
+          "warmup_offered": 7680000,
+          "cohort_offered": 76800000,
+          "drain_offered": 0
+        }
+      },
+      "max_offered": 70933,
+      "max_offered_seed": 13,
+      "max_cohort_offered": 64514,
+      "max_cohort_offered_seed": 13
+    },
+    {
+      "n": 8,
+      "load_numerator": 25,
+      "counts_across_seeds": {
+        "actual": {
+          "offered": 5278579,
+          "warmup_offered": 480017,
+          "cohort_offered": 4798562,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 5280000,
+          "warmup_offered": 480000,
+          "cohort_offered": 4800000,
+          "drain_offered": 0
+        }
+      },
+      "counts_across_campaign": {
+        "actual": {
+          "offered": 211143160,
+          "warmup_offered": 19200680,
+          "cohort_offered": 191942480,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 211200000,
+          "warmup_offered": 19200000,
+          "cohort_offered": 192000000,
+          "drain_offered": 0
+        }
+      },
+      "max_offered": 176780,
+      "max_offered_seed": 13,
+      "max_cohort_offered": 160733,
+      "max_cohort_offered_seed": 13
+    },
+    {
+      "n": 16,
+      "load_numerator": 1,
+      "counts_across_seeds": {
+        "actual": {
+          "offered": 844824,
+          "warmup_offered": 76704,
+          "cohort_offered": 768120,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 844800,
+          "warmup_offered": 76800,
+          "cohort_offered": 768000,
+          "drain_offered": 0
+        }
+      },
+      "counts_across_campaign": {
+        "actual": {
+          "offered": 33792960,
+          "warmup_offered": 3068160,
+          "cohort_offered": 30724800,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 33792000,
+          "warmup_offered": 3072000,
+          "cohort_offered": 30720000,
+          "drain_offered": 0
+        }
+      },
+      "max_offered": 28473,
+      "max_offered_seed": 13,
+      "max_cohort_offered": 25954,
+      "max_cohort_offered_seed": 7
+    },
+    {
+      "n": 16,
+      "load_numerator": 5,
+      "counts_across_seeds": {
+        "actual": {
+          "offered": 4223785,
+          "warmup_offered": 384013,
+          "cohort_offered": 3839772,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 4224000,
+          "warmup_offered": 384000,
+          "cohort_offered": 3840000,
+          "drain_offered": 0
+        }
+      },
+      "counts_across_campaign": {
+        "actual": {
+          "offered": 168951400,
+          "warmup_offered": 15360520,
+          "cohort_offered": 153590880,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 168960000,
+          "warmup_offered": 15360000,
+          "cohort_offered": 153600000,
+          "drain_offered": 0
+        }
+      },
+      "max_offered": 142122,
+      "max_offered_seed": 13,
+      "max_cohort_offered": 129142,
+      "max_cohort_offered_seed": 13
+    },
+    {
+      "n": 16,
+      "load_numerator": 10,
+      "counts_across_seeds": {
+        "actual": {
+          "offered": 8451731,
+          "warmup_offered": 767559,
+          "cohort_offered": 7684172,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 8448000,
+          "warmup_offered": 768000,
+          "cohort_offered": 7680000,
+          "drain_offered": 0
+        }
+      },
+      "counts_across_campaign": {
+        "actual": {
+          "offered": 338069240,
+          "warmup_offered": 30702360,
+          "cohort_offered": 307366880,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 337920000,
+          "warmup_offered": 30720000,
+          "cohort_offered": 307200000,
+          "drain_offered": 0
+        }
+      },
+      "max_offered": 282961,
+      "max_offered_seed": 13,
+      "max_cohort_offered": 257290,
+      "max_cohort_offered_seed": 13
+    },
+    {
+      "n": 16,
+      "load_numerator": 25,
+      "counts_across_seeds": {
+        "actual": {
+          "offered": 21123379,
+          "warmup_offered": 1918808,
+          "cohort_offered": 19204571,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 21120000,
+          "warmup_offered": 1920000,
+          "cohort_offered": 19200000,
+          "drain_offered": 0
+        }
+      },
+      "counts_across_campaign": {
+        "actual": {
+          "offered": 844935160,
+          "warmup_offered": 76752320,
+          "cohort_offered": 768182840,
+          "drain_offered": 0
+        },
+        "expectation": {
+          "offered": 844800000,
+          "warmup_offered": 76800000,
+          "cohort_offered": 768000000,
+          "drain_offered": 0
+        }
+      },
+      "max_offered": 705662,
+      "max_offered_seed": 21,
+      "max_cohort_offered": 641610,
+      "max_cohort_offered_seed": 21
+    }
+  ],
+  "totals_across_regimes": {
+    "actual": {
+      "offered": 43301322,
+      "warmup_offered": 3934774,
+      "cohort_offered": 39366548,
+      "drain_offered": 0
+    },
+    "expectation": {
+      "offered": 43296000,
+      "warmup_offered": 3936000,
+      "cohort_offered": 39360000,
+      "drain_offered": 0
+    }
+  },
+  "totals_across_campaign": {
+    "actual": {
+      "offered": 1732052880,
+      "warmup_offered": 157390960,
+      "cohort_offered": 1574661920,
+      "drain_offered": 0
+    },
+    "expectation": {
+      "offered": 1731840000,
+      "warmup_offered": 157440000,
+      "cohort_offered": 1574400000,
+      "drain_offered": 0
+    }
+  },
+  "regimes": [
+    {
+      "n": 8,
+      "seed": 0,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 6937,
+        "warmup_offered": 623,
+        "cohort_offered": 6314,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 0,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35190,
+        "warmup_offered": 3209,
+        "cohort_offered": 31981,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 0,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70301,
+        "warmup_offered": 6498,
+        "cohort_offered": 63803,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 0,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175845,
+        "warmup_offered": 16100,
+        "cohort_offered": 159745,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 1,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 6949,
+        "warmup_offered": 591,
+        "cohort_offered": 6358,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 1,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35146,
+        "warmup_offered": 3172,
+        "cohort_offered": 31974,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 1,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70246,
+        "warmup_offered": 6388,
+        "cohort_offered": 63858,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 1,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175724,
+        "warmup_offered": 15996,
+        "cohort_offered": 159728,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 2,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7094,
+        "warmup_offered": 598,
+        "cohort_offered": 6496,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 2,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35195,
+        "warmup_offered": 3222,
+        "cohort_offered": 31973,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 2,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70325,
+        "warmup_offered": 6434,
+        "cohort_offered": 63891,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 2,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175611,
+        "warmup_offered": 15936,
+        "cohort_offered": 159675,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 3,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 6953,
+        "warmup_offered": 642,
+        "cohort_offered": 6311,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 3,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 34980,
+        "warmup_offered": 3232,
+        "cohort_offered": 31748,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 3,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70472,
+        "warmup_offered": 6461,
+        "cohort_offered": 64011,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 3,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176554,
+        "warmup_offered": 16117,
+        "cohort_offered": 160437,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 4,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7010,
+        "warmup_offered": 604,
+        "cohort_offered": 6406,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 4,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 34997,
+        "warmup_offered": 3109,
+        "cohort_offered": 31888,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 4,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70331,
+        "warmup_offered": 6332,
+        "cohort_offered": 63999,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 4,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175529,
+        "warmup_offered": 15963,
+        "cohort_offered": 159566,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 5,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 6968,
+        "warmup_offered": 651,
+        "cohort_offered": 6317,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 5,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 34906,
+        "warmup_offered": 3217,
+        "cohort_offered": 31689,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 5,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 69915,
+        "warmup_offered": 6430,
+        "cohort_offered": 63485,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 5,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175829,
+        "warmup_offered": 15999,
+        "cohort_offered": 159830,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 6,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7017,
+        "warmup_offered": 642,
+        "cohort_offered": 6375,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 6,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35132,
+        "warmup_offered": 3175,
+        "cohort_offered": 31957,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 6,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70374,
+        "warmup_offered": 6487,
+        "cohort_offered": 63887,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 6,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176223,
+        "warmup_offered": 15966,
+        "cohort_offered": 160257,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 7,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 6992,
+        "warmup_offered": 616,
+        "cohort_offered": 6376,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 7,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35080,
+        "warmup_offered": 3164,
+        "cohort_offered": 31916,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 7,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70338,
+        "warmup_offered": 6353,
+        "cohort_offered": 63985,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 7,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175955,
+        "warmup_offered": 15862,
+        "cohort_offered": 160093,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 8,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7002,
+        "warmup_offered": 646,
+        "cohort_offered": 6356,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 8,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 34681,
+        "warmup_offered": 3270,
+        "cohort_offered": 31411,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 8,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 69851,
+        "warmup_offered": 6436,
+        "cohort_offered": 63415,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 8,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175856,
+        "warmup_offered": 16110,
+        "cohort_offered": 159746,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 9,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7114,
+        "warmup_offered": 652,
+        "cohort_offered": 6462,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 9,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35247,
+        "warmup_offered": 3250,
+        "cohort_offered": 31997,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 9,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70374,
+        "warmup_offered": 6468,
+        "cohort_offered": 63906,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 9,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176059,
+        "warmup_offered": 15979,
+        "cohort_offered": 160080,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 10,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7155,
+        "warmup_offered": 657,
+        "cohort_offered": 6498,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 10,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35158,
+        "warmup_offered": 3193,
+        "cohort_offered": 31965,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 10,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70177,
+        "warmup_offered": 6329,
+        "cohort_offered": 63848,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 10,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175281,
+        "warmup_offered": 15945,
+        "cohort_offered": 159336,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 11,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7040,
+        "warmup_offered": 594,
+        "cohort_offered": 6446,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 11,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35307,
+        "warmup_offered": 3159,
+        "cohort_offered": 32148,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 11,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70380,
+        "warmup_offered": 6493,
+        "cohort_offered": 63887,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 11,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175778,
+        "warmup_offered": 15951,
+        "cohort_offered": 159827,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 12,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7115,
+        "warmup_offered": 661,
+        "cohort_offered": 6454,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 12,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35085,
+        "warmup_offered": 3204,
+        "cohort_offered": 31881,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 12,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70095,
+        "warmup_offered": 6417,
+        "cohort_offered": 63678,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 12,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175611,
+        "warmup_offered": 15950,
+        "cohort_offered": 159661,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 13,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7194,
+        "warmup_offered": 578,
+        "cohort_offered": 6616,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 13,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35807,
+        "warmup_offered": 3150,
+        "cohort_offered": 32657,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 13,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70933,
+        "warmup_offered": 6419,
+        "cohort_offered": 64514,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 13,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176780,
+        "warmup_offered": 16047,
+        "cohort_offered": 160733,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 14,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7079,
+        "warmup_offered": 662,
+        "cohort_offered": 6417,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 14,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35214,
+        "warmup_offered": 3236,
+        "cohort_offered": 31978,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 14,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70715,
+        "warmup_offered": 6441,
+        "cohort_offered": 64274,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 14,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176596,
+        "warmup_offered": 16173,
+        "cohort_offered": 160423,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 15,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7050,
+        "warmup_offered": 658,
+        "cohort_offered": 6392,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 15,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35408,
+        "warmup_offered": 3264,
+        "cohort_offered": 32144,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 15,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70467,
+        "warmup_offered": 6468,
+        "cohort_offered": 63999,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 15,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175995,
+        "warmup_offered": 16118,
+        "cohort_offered": 159877,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 16,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7019,
+        "warmup_offered": 636,
+        "cohort_offered": 6383,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 16,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35306,
+        "warmup_offered": 3262,
+        "cohort_offered": 32044,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 16,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70756,
+        "warmup_offered": 6388,
+        "cohort_offered": 64368,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 16,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176200,
+        "warmup_offered": 15953,
+        "cohort_offered": 160247,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 17,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7049,
+        "warmup_offered": 628,
+        "cohort_offered": 6421,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 17,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35429,
+        "warmup_offered": 3210,
+        "cohort_offered": 32219,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 17,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70661,
+        "warmup_offered": 6388,
+        "cohort_offered": 64273,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 17,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175881,
+        "warmup_offered": 16020,
+        "cohort_offered": 159861,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 18,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7042,
+        "warmup_offered": 665,
+        "cohort_offered": 6377,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 18,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35275,
+        "warmup_offered": 3219,
+        "cohort_offered": 32056,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 18,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70237,
+        "warmup_offered": 6347,
+        "cohort_offered": 63890,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 18,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175360,
+        "warmup_offered": 16033,
+        "cohort_offered": 159327,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 19,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7054,
+        "warmup_offered": 613,
+        "cohort_offered": 6441,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 19,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35217,
+        "warmup_offered": 3136,
+        "cohort_offered": 32081,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 19,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70304,
+        "warmup_offered": 6279,
+        "cohort_offered": 64025,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 19,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175863,
+        "warmup_offered": 15922,
+        "cohort_offered": 159941,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 20,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7006,
+        "warmup_offered": 634,
+        "cohort_offered": 6372,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 20,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 34946,
+        "warmup_offered": 3173,
+        "cohort_offered": 31773,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 20,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70151,
+        "warmup_offered": 6409,
+        "cohort_offered": 63742,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 20,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176062,
+        "warmup_offered": 15898,
+        "cohort_offered": 160164,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 21,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 6988,
+        "warmup_offered": 589,
+        "cohort_offered": 6399,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 21,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35347,
+        "warmup_offered": 3125,
+        "cohort_offered": 32222,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 21,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70880,
+        "warmup_offered": 6368,
+        "cohort_offered": 64512,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 21,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176556,
+        "warmup_offered": 15949,
+        "cohort_offered": 160607,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 22,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 6983,
+        "warmup_offered": 687,
+        "cohort_offered": 6296,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 22,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35292,
+        "warmup_offered": 3312,
+        "cohort_offered": 31980,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 22,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70570,
+        "warmup_offered": 6468,
+        "cohort_offered": 64102,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 22,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175916,
+        "warmup_offered": 16053,
+        "cohort_offered": 159863,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 23,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7005,
+        "warmup_offered": 660,
+        "cohort_offered": 6345,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 23,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35060,
+        "warmup_offered": 3273,
+        "cohort_offered": 31787,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 23,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70194,
+        "warmup_offered": 6440,
+        "cohort_offered": 63754,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 23,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 174942,
+        "warmup_offered": 15937,
+        "cohort_offered": 159005,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 24,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7085,
+        "warmup_offered": 639,
+        "cohort_offered": 6446,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 24,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35330,
+        "warmup_offered": 3196,
+        "cohort_offered": 32134,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 24,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70744,
+        "warmup_offered": 6451,
+        "cohort_offered": 64293,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 24,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176242,
+        "warmup_offered": 16001,
+        "cohort_offered": 160241,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 25,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7216,
+        "warmup_offered": 652,
+        "cohort_offered": 6564,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 25,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35308,
+        "warmup_offered": 3318,
+        "cohort_offered": 31990,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 25,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70578,
+        "warmup_offered": 6466,
+        "cohort_offered": 64112,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 25,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176292,
+        "warmup_offered": 16002,
+        "cohort_offered": 160290,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 26,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7057,
+        "warmup_offered": 653,
+        "cohort_offered": 6404,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 26,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35319,
+        "warmup_offered": 3265,
+        "cohort_offered": 32054,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 26,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70482,
+        "warmup_offered": 6373,
+        "cohort_offered": 64109,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 26,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176466,
+        "warmup_offered": 16009,
+        "cohort_offered": 160457,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 27,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7152,
+        "warmup_offered": 661,
+        "cohort_offered": 6491,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 27,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35406,
+        "warmup_offered": 3312,
+        "cohort_offered": 32094,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 27,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70640,
+        "warmup_offered": 6499,
+        "cohort_offered": 64141,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 27,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 176373,
+        "warmup_offered": 16074,
+        "cohort_offered": 160299,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 28,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 7003,
+        "warmup_offered": 617,
+        "cohort_offered": 6386,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 28,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 35187,
+        "warmup_offered": 3139,
+        "cohort_offered": 32048,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 28,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 70376,
+        "warmup_offered": 6295,
+        "cohort_offered": 64081,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 28,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175717,
+        "warmup_offered": 15951,
+        "cohort_offered": 159766,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 29,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 6960,
+        "warmup_offered": 596,
+        "cohort_offered": 6364,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 7040,
+        "warmup_offered": 640,
+        "cohort_offered": 6400,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 29,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 34940,
+        "warmup_offered": 3116,
+        "cohort_offered": 31824,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 35200,
+        "warmup_offered": 3200,
+        "cohort_offered": 32000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 29,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 69974,
+        "warmup_offered": 6361,
+        "cohort_offered": 63613,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 70400,
+        "warmup_offered": 6400,
+        "cohort_offered": 64000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 8,
+      "seed": 29,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 175483,
+        "warmup_offered": 16003,
+        "cohort_offered": 159480,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 176000,
+        "warmup_offered": 16000,
+        "cohort_offered": 160000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 0,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 27955,
+        "warmup_offered": 2500,
+        "cohort_offered": 25455,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 0,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140461,
+        "warmup_offered": 12676,
+        "cohort_offered": 127785,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 0,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 280714,
+        "warmup_offered": 25462,
+        "cohort_offered": 255252,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 0,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703785,
+        "warmup_offered": 63792,
+        "cohort_offered": 639993,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 1,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28121,
+        "warmup_offered": 2512,
+        "cohort_offered": 25609,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 1,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140628,
+        "warmup_offered": 12819,
+        "cohort_offered": 127809,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 1,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281825,
+        "warmup_offered": 25458,
+        "cohort_offered": 256367,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 1,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703584,
+        "warmup_offered": 63947,
+        "cohort_offered": 639637,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 2,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28148,
+        "warmup_offered": 2602,
+        "cohort_offered": 25546,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 2,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 141098,
+        "warmup_offered": 12900,
+        "cohort_offered": 128198,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 2,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281825,
+        "warmup_offered": 25673,
+        "cohort_offered": 256152,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 2,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704046,
+        "warmup_offered": 63822,
+        "cohort_offered": 640224,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 3,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 27951,
+        "warmup_offered": 2534,
+        "cohort_offered": 25417,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 3,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140626,
+        "warmup_offered": 12777,
+        "cohort_offered": 127849,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 3,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281558,
+        "warmup_offered": 25530,
+        "cohort_offered": 256028,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 3,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703659,
+        "warmup_offered": 64290,
+        "cohort_offered": 639369,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 4,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 27996,
+        "warmup_offered": 2504,
+        "cohort_offered": 25492,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 4,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140694,
+        "warmup_offered": 12528,
+        "cohort_offered": 128166,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 4,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281263,
+        "warmup_offered": 25379,
+        "cohort_offered": 255884,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 4,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704078,
+        "warmup_offered": 63588,
+        "cohort_offered": 640490,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 5,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28000,
+        "warmup_offered": 2530,
+        "cohort_offered": 25470,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 5,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140515,
+        "warmup_offered": 12690,
+        "cohort_offered": 127825,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 5,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281228,
+        "warmup_offered": 25481,
+        "cohort_offered": 255747,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 5,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703225,
+        "warmup_offered": 63929,
+        "cohort_offered": 639296,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 6,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28140,
+        "warmup_offered": 2539,
+        "cohort_offered": 25601,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 6,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140586,
+        "warmup_offered": 12807,
+        "cohort_offered": 127779,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 6,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281488,
+        "warmup_offered": 25674,
+        "cohort_offered": 255814,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 6,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703627,
+        "warmup_offered": 64117,
+        "cohort_offered": 639510,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 7,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28452,
+        "warmup_offered": 2498,
+        "cohort_offered": 25954,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 7,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140995,
+        "warmup_offered": 12768,
+        "cohort_offered": 128227,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 7,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281523,
+        "warmup_offered": 25624,
+        "cohort_offered": 255899,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 7,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704199,
+        "warmup_offered": 64082,
+        "cohort_offered": 640117,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 8,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28244,
+        "warmup_offered": 2608,
+        "cohort_offered": 25636,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 8,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140265,
+        "warmup_offered": 12874,
+        "cohort_offered": 127391,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 8,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281294,
+        "warmup_offered": 25630,
+        "cohort_offered": 255664,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 8,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704265,
+        "warmup_offered": 64010,
+        "cohort_offered": 640255,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 9,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28262,
+        "warmup_offered": 2580,
+        "cohort_offered": 25682,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 9,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140260,
+        "warmup_offered": 12883,
+        "cohort_offered": 127377,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 9,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281738,
+        "warmup_offered": 25801,
+        "cohort_offered": 255937,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 9,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704594,
+        "warmup_offered": 64112,
+        "cohort_offered": 640482,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 10,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28093,
+        "warmup_offered": 2599,
+        "cohort_offered": 25494,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 10,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140897,
+        "warmup_offered": 12799,
+        "cohort_offered": 128098,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 10,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281627,
+        "warmup_offered": 25365,
+        "cohort_offered": 256262,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 10,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703528,
+        "warmup_offered": 63548,
+        "cohort_offered": 639980,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 11,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28145,
+        "warmup_offered": 2513,
+        "cohort_offered": 25632,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 11,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140878,
+        "warmup_offered": 12928,
+        "cohort_offered": 127950,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 11,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281397,
+        "warmup_offered": 25782,
+        "cohort_offered": 255615,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 11,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703579,
+        "warmup_offered": 63799,
+        "cohort_offered": 639780,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 12,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28259,
+        "warmup_offered": 2578,
+        "cohort_offered": 25681,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 12,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140306,
+        "warmup_offered": 12747,
+        "cohort_offered": 127559,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 12,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 280816,
+        "warmup_offered": 25428,
+        "cohort_offered": 255388,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 12,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703000,
+        "warmup_offered": 63789,
+        "cohort_offered": 639211,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 13,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28473,
+        "warmup_offered": 2555,
+        "cohort_offered": 25918,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 13,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 142122,
+        "warmup_offered": 12980,
+        "cohort_offered": 129142,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 13,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 282961,
+        "warmup_offered": 25671,
+        "cohort_offered": 257290,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 13,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 705551,
+        "warmup_offered": 64239,
+        "cohort_offered": 641312,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 14,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28034,
+        "warmup_offered": 2602,
+        "cohort_offered": 25432,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 14,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140965,
+        "warmup_offered": 12718,
+        "cohort_offered": 128247,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 14,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 282260,
+        "warmup_offered": 25602,
+        "cohort_offered": 256658,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 14,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 705604,
+        "warmup_offered": 64300,
+        "cohort_offered": 641304,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 15,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28129,
+        "warmup_offered": 2635,
+        "cohort_offered": 25494,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 15,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140879,
+        "warmup_offered": 12898,
+        "cohort_offered": 127981,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 15,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 282027,
+        "warmup_offered": 25707,
+        "cohort_offered": 256320,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 15,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704661,
+        "warmup_offered": 64287,
+        "cohort_offered": 640374,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 16,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28057,
+        "warmup_offered": 2584,
+        "cohort_offered": 25473,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 16,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140589,
+        "warmup_offered": 12955,
+        "cohort_offered": 127634,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 16,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281855,
+        "warmup_offered": 25913,
+        "cohort_offered": 255942,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 16,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703937,
+        "warmup_offered": 64250,
+        "cohort_offered": 639687,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 17,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28154,
+        "warmup_offered": 2506,
+        "cohort_offered": 25648,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 17,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140903,
+        "warmup_offered": 12884,
+        "cohort_offered": 128019,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 17,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 282102,
+        "warmup_offered": 25646,
+        "cohort_offered": 256456,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 17,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704635,
+        "warmup_offered": 63926,
+        "cohort_offered": 640709,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 18,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28076,
+        "warmup_offered": 2541,
+        "cohort_offered": 25535,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 18,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140935,
+        "warmup_offered": 12608,
+        "cohort_offered": 128327,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 18,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281483,
+        "warmup_offered": 25336,
+        "cohort_offered": 256147,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 18,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703381,
+        "warmup_offered": 63730,
+        "cohort_offered": 639651,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 19,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 27805,
+        "warmup_offered": 2543,
+        "cohort_offered": 25262,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 19,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140709,
+        "warmup_offered": 12776,
+        "cohort_offered": 127933,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 19,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281864,
+        "warmup_offered": 25533,
+        "cohort_offered": 256331,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 19,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704150,
+        "warmup_offered": 63863,
+        "cohort_offered": 640287,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 20,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28245,
+        "warmup_offered": 2558,
+        "cohort_offered": 25687,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 20,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140921,
+        "warmup_offered": 12729,
+        "cohort_offered": 128192,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 20,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 282154,
+        "warmup_offered": 25552,
+        "cohort_offered": 256602,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 20,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704475,
+        "warmup_offered": 63801,
+        "cohort_offered": 640674,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 21,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28169,
+        "warmup_offered": 2471,
+        "cohort_offered": 25698,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 21,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 141228,
+        "warmup_offered": 12748,
+        "cohort_offered": 128480,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 21,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 282759,
+        "warmup_offered": 25626,
+        "cohort_offered": 257133,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 21,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 705662,
+        "warmup_offered": 64052,
+        "cohort_offered": 641610,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 22,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28301,
+        "warmup_offered": 2586,
+        "cohort_offered": 25715,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 22,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140874,
+        "warmup_offered": 12851,
+        "cohort_offered": 128023,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 22,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281316,
+        "warmup_offered": 25588,
+        "cohort_offered": 255728,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 22,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704359,
+        "warmup_offered": 63805,
+        "cohort_offered": 640554,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 23,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28165,
+        "warmup_offered": 2518,
+        "cohort_offered": 25647,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 23,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140751,
+        "warmup_offered": 12722,
+        "cohort_offered": 128029,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 23,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281490,
+        "warmup_offered": 25582,
+        "cohort_offered": 255908,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 23,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 702966,
+        "warmup_offered": 63862,
+        "cohort_offered": 639104,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 24,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28185,
+        "warmup_offered": 2596,
+        "cohort_offered": 25589,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 24,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140780,
+        "warmup_offered": 12757,
+        "cohort_offered": 128023,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 24,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 282062,
+        "warmup_offered": 25527,
+        "cohort_offered": 256535,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 24,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704635,
+        "warmup_offered": 64017,
+        "cohort_offered": 640618,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 25,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28294,
+        "warmup_offered": 2634,
+        "cohort_offered": 25660,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 25,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140705,
+        "warmup_offered": 12916,
+        "cohort_offered": 127789,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 25,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281406,
+        "warmup_offered": 25704,
+        "cohort_offered": 255702,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 25,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703792,
+        "warmup_offered": 64032,
+        "cohort_offered": 639760,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 26,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28247,
+        "warmup_offered": 2589,
+        "cohort_offered": 25658,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 26,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140768,
+        "warmup_offered": 12924,
+        "cohort_offered": 127844,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 26,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281365,
+        "warmup_offered": 25619,
+        "cohort_offered": 255746,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 26,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704041,
+        "warmup_offered": 64203,
+        "cohort_offered": 639838,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 27,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28291,
+        "warmup_offered": 2674,
+        "cohort_offered": 25617,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 27,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 141061,
+        "warmup_offered": 12968,
+        "cohort_offered": 128093,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 27,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 282233,
+        "warmup_offered": 25733,
+        "cohort_offered": 256500,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 27,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704371,
+        "warmup_offered": 64175,
+        "cohort_offered": 640196,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 28,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28185,
+        "warmup_offered": 2508,
+        "cohort_offered": 25677,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 28,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 141005,
+        "warmup_offered": 12661,
+        "cohort_offered": 128344,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 28,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 282650,
+        "warmup_offered": 25483,
+        "cohort_offered": 257167,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 28,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 704468,
+        "warmup_offered": 63690,
+        "cohort_offered": 640778,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 29,
+      "load_numerator": 1,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 28248,
+        "warmup_offered": 2507,
+        "cohort_offered": 25741,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 28160,
+        "warmup_offered": 2560,
+        "cohort_offered": 25600,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 29,
+      "load_numerator": 5,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 140381,
+        "warmup_offered": 12722,
+        "cohort_offered": 127659,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 140800,
+        "warmup_offered": 12800,
+        "cohort_offered": 128000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 29,
+      "load_numerator": 10,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 281448,
+        "warmup_offered": 25450,
+        "cohort_offered": 255998,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 281600,
+        "warmup_offered": 25600,
+        "cohort_offered": 256000,
+        "drain_offered": 0
+      }
+    },
+    {
+      "n": 16,
+      "seed": 29,
+      "load_numerator": 25,
+      "multiplicity": 40,
+      "actual": {
+        "offered": 703522,
+        "warmup_offered": 63751,
+        "cohort_offered": 639771,
+        "drain_offered": 0
+      },
+      "expectation": {
+        "offered": 704000,
+        "warmup_offered": 64000,
+        "cohort_offered": 640000,
+        "drain_offered": 0
+      }
+    }
+  ]
+}

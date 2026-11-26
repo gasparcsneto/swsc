@@ -25,7 +25,8 @@ done
 cmp "$temp_dir/first.json" "$temp_dir/second.json"
 sha256sum "$temp_dir/first.json"
 
-python3 -m unittest discover -s tests -p '*_test.py'
+SWSC_TEST_BINARY="${CARGO_TARGET_DIR:-target}/release/swsc" \
+  python3 -m unittest discover -s tests -p '*_test.py'
 python3 -m unittest discover -s benchmarks/cap06/tools -p 'test_*.py'
 
 cargo build "${cargo_flags[@]}" --release --example phase2_differential
@@ -37,3 +38,6 @@ python3 benchmarks/hsf_cap/parity.py --adapter "$reference" \
   --binary "${CARGO_TARGET_DIR:-target}/release/swsc" --revision "$commit" \
   --out "$temp_dir/hsf-parity"
 python3 -m unittest discover -s benchmarks/storage -p 'binary_probe_test.py'
+cargo run "${cargo_flags[@]}" --release --example preregistered_counts \
+  > "$temp_dir/preregistered-counts.json"
+cmp benchmarks/preflight/counts.json "$temp_dir/preregistered-counts.json"
