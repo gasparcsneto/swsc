@@ -76,6 +76,61 @@ def as_case(scenario, trace):
                 offer_mode="stream")
 
 
+class EventLedger:
+    """Reconstruct conservation from the independent observable log by ID."""
+    TRANSITIONS = {"offered": (0, 1), "admitted": (1, 2), "refused": (1, 3),
+                   "delivered": (2, 4), "dropped": (2, 5)}
+    STATE = {"pending_admission": 1, "queued": 2, "in_transit": 2, "reception": 2,
+             "in_service": 2, "refused": 3, "delivered": 4, "dropped": 5}
+
+    def __init__(self, size):
+        self.ids = bytearray(size)
+        self.totals = [size, 0, 0, 0, 0, 0]
+        self.offered = 0
+        self.admitted = 0
+        self.phase = None
+
+    def event(self, event):
+        phase = (event["cycle"], event["phase"])
+        if phase != self.phase:
+            self.verify()
+            self.phase = phase
+        packet = event["packet"]
+        if not 0 <= packet < len(self.ids):
+            raise ValueError(f"unknown packet ID {packet}")
+        kind = event["kind"]["type"]
+        transition = self.TRANSITIONS.get(kind)
+        if transition is None:
+            expected = 1 if kind == "pending_admission" else 2
+            if self.ids[packet] != expected:
+                raise ValueError(f"invalid {kind} for ID {packet}")
+            return
+        before, after = transition
+        if self.ids[packet] != before:
+            raise ValueError(f"invalid {kind} transition for ID {packet}")
+        self.ids[packet] = after
+        self.totals[before] -= 1
+        self.totals[after] += 1
+        self.offered += kind == "offered"
+        self.admitted += kind == "admitted"
+
+    def verify(self):
+        _, pending, active, refused, delivered, dropped = self.totals
+        if self.offered != self.admitted + pending + refused or self.admitted != active + delivered + dropped:
+            raise ValueError("observable conservation fails at the microphase boundary")
+
+    def finish(self, second):
+        self.verify()
+        for packet, state in enumerate(second["packets"]):
+            if self.STATE[state["state"]] != self.ids[packet]:
+                raise ValueError(f"event ledger disagrees with final state for ID {packet}")
+        unseen, pending, active, refused, delivered, dropped = self.totals
+        actual = dict(offered=self.offered, admitted=self.admitted, pending_admission=pending,
+                      in_flight=active, refused=refused, delivered=delivered, dropped=dropped)
+        if unseen or actual != second["counts"]:
+            raise ValueError("event ledger disagrees with the primary footer")
+
+
 def compare(out, entry, binary, revision):
     name = entry["name"]
     scenario_file = out / f"{name}.scenario.json"
@@ -99,6 +154,7 @@ def compare(out, entry, binary, revision):
     pending_path = independent_file.with_suffix(".partial")
     event_count = 0
     terminal_count = 0
+    ledger = EventLedger(entry["offers"])
 
     with primary_file.open("rb") as expected, pending_path.open("xb") as observed:
         header = json.loads(expected.readline())
@@ -135,6 +191,7 @@ def compare(out, entry, binary, revision):
                 raise RuntimeError(f"{name}: independent event sequence lost at {event_count}")
             row = {"record": "event", "event": event}
             left = next_event_or_footer()
+            ledger.event(event)
             if left != row:
                 mismatch(left, row)
             observed.write(canonical(row))
@@ -142,8 +199,9 @@ def compare(out, entry, binary, revision):
             event_count += 1
 
         start = time.perf_counter_ns()
-        second = run(case, event_sink=on_event)
+        second = run(case, event_sink=on_event, verify_each_phase="resources")
         independent_ns = time.perf_counter_ns() - start
+        ledger.finish(second)
         footer = next_event_or_footer()
         if footer is None or footer["record"] != "footer" or expected.readline():
             mismatch(footer, {"record": "footer"})

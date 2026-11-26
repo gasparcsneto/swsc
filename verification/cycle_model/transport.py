@@ -119,8 +119,11 @@ class Simulation:
         self.event_sink = event_sink
         self.phase_events = (
             {event: set() for event in ("offered", "admitted", "refused", "delivered", "dropped")}
-            if verify_each_phase else None
+            if verify_each_phase is True else None
         )
+        self.audit_resources = verify_each_phase == "resources"
+        if verify_each_phase is not True and verify_each_phase is not False and not self.audit_resources:
+            raise ValueError("verify_each_phase must be False, True, or 'resources'")
 
 
         self.horizon = self.config["horizon_cycles"]
@@ -434,7 +437,7 @@ class Simulation:
             self._state(packet_id, "in_transit", **fields)
             self._event(cycle, "arbitration", packet_id, "granted", **fields)
 
-    def _verify_storage(self):
+    def _verify_storage(self, include_terminal_history=True):
         stored = set()
 
         def register(packet_id, status):
@@ -471,12 +474,15 @@ class Simulation:
             if tile.service is not None:
                 register(tile.service[0], "in_service")
 
-        nonterminal = {
-            packet_id for packet_id, state in self.states.items()
-            if state["state"] not in ("delivered", "refused", "dropped")
-        }
-        if stored != self.packets.keys() or stored != nonterminal:
+        if stored != self.packets.keys():
             raise RuntimeError("live packet accounting violated")
+        if include_terminal_history:
+            nonterminal = {
+                packet_id for packet_id, state in self.states.items()
+                if state["state"] not in ("delivered", "refused", "dropped")
+            }
+            if stored != nonterminal:
+                raise RuntimeError("live packet states disagree with storage")
 
     def _verify_phase(self):
         self._verify_storage()
@@ -502,6 +508,14 @@ class Simulation:
         ):
             raise RuntimeError("phase counts violate conservation")
 
+    def _audit_phase(self):
+        if self.phase_events is not None:
+            self._verify_phase()
+        elif self.audit_resources:
+            # Recount actual occupancy and reservations without scanning the
+            # already terminal IDs. Terminal conservation is checked at finish.
+            self._verify_storage(include_terminal_history=False)
+
     def run(self):
         self.responses = {}
         phases = (
@@ -516,12 +530,10 @@ class Simulation:
                     "id": control_id,
                     "sequence": self._advance_log(cycle),
                 })
-            if self.phase_events is not None:
-                self._verify_phase()
+            self._audit_phase()
             for phase in phases:
                 phase(cycle)
-                if self.phase_events is not None:
-                    self._verify_phase()
+                self._audit_phase()
 
         self._verify_storage()
         packets = [self.states[packet_id] for packet_id in range(len(self.case["offers"]))]
@@ -552,5 +564,9 @@ class Simulation:
 
 
 def run(case, event_sink=None, verify_each_phase=False):
-    """Execute all cycles. An optional sink consumes each event as it occurs."""
+    """Execute all cycles, with optional event streaming and phase audits.
+
+    The 'resources' audit recounts only live storage at each microphase.
+    True also reconstructs the complete ID and event ledger.
+    """
     return Simulation(case, event_sink, verify_each_phase).run()
