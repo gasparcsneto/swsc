@@ -1,3 +1,3 @@
 # Status
 
-Os incrementos 2.0–2.4 estão integrados. O [2.4](https://github.com/gasparcsneto/swsc/pull/13) passou em 65 testes locais. P2-CAP é a próxima tarefa elegível. [Estado](../PROJECT_STATE.json) · [Fila](../TASK_QUEUE.json) · [Plano de capacidade](phase2/CAPACITY.md)
+Os incrementos 2.0–2.4 e CAP-01–CAP-06 estão integrados. Os testes iniciais de capacidade validaram o fluxo baseline unidirecional até 703.522 ofertas. O próximo incremento elegível é o 2.5, com o modelo independente por ciclos. A campanha 2.6 aguarda essa verificação, a validação do HSF em alta carga e o preflight de recursos. [Estado](../PROJECT_STATE.json) · [Fila](../TASK_QUEUE.json) · [Validação](../evidence/cap-06.md)

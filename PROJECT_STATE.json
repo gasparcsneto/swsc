@@ -4,7 +4,7 @@
   "repository": "gasparcsneto/swsc",
   "phase": {
     "current": 2,
-    "status": "capacity_in_progress",
+    "status": "independent_verification_ready",
     "authorization": "granted",
     "implementation_started": true
   },
@@ -21,7 +21,7 @@
   },
   "swsc_baseline": {
     "branch": "main",
-    "sha": "5caaad86d39e8996ace37937f7f10184316593f2"
+    "sha": "c927c96d17e1b9a2857c7ad87a0dcb879e5426fa"
   },
   "phase1_pr": {
     "number": 2,
@@ -72,8 +72,9 @@
     }
   },
   "next_action": {
-    "task": "CAP-01",
-    "action": "Publicar perfil do baseline 2.4 e avançar em ordem pelos incrementos CAP elegíveis."
+    "task": "P2-5",
+    "action": "Implementar e verificar o modelo independente por ciclos na branch phase2/2.5-verification. Preservar o gate de cobertura V01–V08, equivalência, independência e reprodução.",
+    "minimum_base_sha": "c927c96d17e1b9a2857c7ad87a0dcb879e5426fa"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -132,6 +133,67 @@
   "capacity": {
     "issue": 15,
     "policy": "zero_additional_cost",
-    "status": "in_progress"
+    "status": "initial_validation_accepted",
+    "decision": "D-GOV-015",
+    "increments": [
+      {
+        "id": "CAP-01",
+        "branch": "phase2/cap-01-perfil",
+        "pr": 17,
+        "base_sha": "61f9faaf417dcd4c85fc6ca395da6ac83ab40939",
+        "head_sha": "6eb29d4b320de453bcc52a30c703aa11a270fa71",
+        "merge_sha": "d8178793d674e6cc98ff899b4c9103577aa7b8f9",
+        "evidence": "benchmarks/cap01/RESULTS.md"
+      },
+      {
+        "id": "CAP-02",
+        "branch": "phase2/cap-02-rotas",
+        "pr": 18,
+        "base_sha": "d8178793d674e6cc98ff899b4c9103577aa7b8f9",
+        "head_sha": "27dbe4c9949d4f5d7f5cf2052e07b7ed89313443",
+        "merge_sha": "32941eeecad8dd6f87d11632b70771c91f0dd6dd",
+        "evidence": "evidence/cap-02.md"
+      },
+      {
+        "id": "CAP-03",
+        "branch": "phase2/cap-03-fluxo",
+        "pr": 19,
+        "base_sha": "32941eeecad8dd6f87d11632b70771c91f0dd6dd",
+        "head_sha": "5e6ef21c7419d069d9db9badb4d89747147fd043",
+        "merge_sha": "b76d446b8ec57a0ccb79d1626a3aafb1e13fe9d7",
+        "evidence": "evidence/cap-03.md"
+      },
+      {
+        "id": "CAP-04",
+        "branch": "phase2/cap-04-memoria",
+        "pr": 20,
+        "base_sha": "b76d446b8ec57a0ccb79d1626a3aafb1e13fe9d7",
+        "head_sha": "7cc3216577f02bb0f730094691a900b7a2bfcbb2",
+        "merge_sha": "28d20f7253aa869e31f3b237c13cdd332ba4373f",
+        "evidence": "evidence/cap-04.md"
+      },
+      {
+        "id": "CAP-05",
+        "branch": "phase2/cap-05-retomada",
+        "pr": 21,
+        "base_sha": "28d20f7253aa869e31f3b237c13cdd332ba4373f",
+        "head_sha": "e829e80ec833caf0ec3899156005badf0a05724c",
+        "merge_sha": "6a88d4e87c21c3598a87ee0ff8197aef7ed6fc12",
+        "evidence": "evidence/cap-05.md"
+      },
+      {
+        "id": "CAP-06",
+        "branch": "phase2/cap-06-validacao",
+        "pr": 22,
+        "base_sha": "6a88d4e87c21c3598a87ee0ff8197aef7ed6fc12",
+        "head_sha": "d9a25b08f3d76345a89a1ab46cf4ce790b2db74f",
+        "merge_sha": "c927c96d17e1b9a2857c7ad87a0dcb879e5426fa",
+        "evidence": "evidence/cap-06.md"
+      }
+    ],
+    "evidence": "evidence/cap-06.md",
+    "reproduction": "benchmarks/cap06/README.md",
+    "remaining_blocker": "B-P2-6-CAP",
+    "remaining_scope": "Fluxo validado para o perfil baseline unidirecional. H-S2 em alta carga ainda depende de suporte HSF em fluxo e de validação de equivalência no perfil de segurança. A capacidade da campanha integral precisa de preflight com 30 sementes e 9.600 execuções principais."
   }
 }
