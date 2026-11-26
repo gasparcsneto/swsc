@@ -765,8 +765,79 @@
       "outcome": "Estudo de capacidade e restauração local aceito. Nenhum destino qualificado. B-REGEN-DURABLE aberto."
     },
     {
-      "id": "REGEN-ADOPTION",
+      "id": "P2-DURABLE-DRIVE",
       "priority": 41,
+      "kind": "implementation",
+      "title": "Adaptador de evidências para Google Drive",
+      "status": "accepted",
+      "role": "Chief Architect Executivo",
+      "depends_on": [
+        "P2-DURABLE",
+        "REGEN-03",
+        "P2-INDEX"
+      ],
+      "blockers": [],
+      "branch": "phase2/drive-durable-adapter",
+      "pr": null,
+      "acceptance": "Provar compressão e cifra, índice publicado no fim, SHA-256, cotas conservadoras e retomada em bancada local reproduzível.",
+      "evidence": "evidence/phase2-drive.md",
+      "review": "reviews/phase2-drive.md",
+      "outcome": "Adaptador e sonda local aceitos. A operação autenticada e a durabilidade continuam pendentes."
+    },
+    {
+      "id": "P2-DRIVE-AUTH",
+      "priority": 42,
+      "kind": "owner_authorization",
+      "title": "Configurar Drive privado com OAuth de escopo mínimo",
+      "status": "awaiting_human",
+      "role": "Proprietário e Technical Coordinator",
+      "depends_on": [
+        "P2-DURABLE-DRIVE"
+      ],
+      "blockers": [
+        "B-DRIVE-AUTH"
+      ],
+      "pr": null,
+      "acceptance": "Validar conta, Standard Tier, pasta exclusiva criada pelo mesmo aplicativo, novo consentimento drive.file, chave externa ao Git e consulta autenticada de quota.",
+      "evidence": "docs/phase2/DRIVE.md"
+    },
+    {
+      "id": "P2-DRIVE-QUALIFY",
+      "priority": 43,
+      "kind": "verification",
+      "title": "Qualificar transferência e restauração independente",
+      "status": "blocked",
+      "role": "Verification Engineer",
+      "depends_on": [
+        "P2-DRIVE-AUTH"
+      ],
+      "blockers": [
+        "B-DRIVE-AUTH"
+      ],
+      "pr": null,
+      "acceptance": "Publicar sentinela sintética, retomar upload e download, conferir SHA-256 e restaurar em ambiente independente com o mesmo acesso autorizado.",
+      "evidence": "evidence/phase2-drive.md"
+    },
+    {
+      "id": "P2-DRIVE-PREFLIGHT",
+      "priority": 44,
+      "kind": "verification",
+      "title": "Fechar orçamento de retenção integral e auditoria",
+      "status": "blocked",
+      "role": "Physical Design Engineer e Technical Coordinator",
+      "depends_on": [
+        "P2-DRIVE-QUALIFY"
+      ],
+      "blockers": [
+        "B-REGEN-DURABLE"
+      ],
+      "pr": null,
+      "acceptance": "Medir cota residual, limites aplicáveis, taxa, estágio e auditoria. Comparar retenção integral, preservação dos frames vigentes e REGEN complementar.",
+      "evidence": "reports/phase2-drive-preflight.md"
+    },
+    {
+      "id": "REGEN-ADOPTION",
+      "priority": 45,
       "kind": "verification",
       "title": "Demonstrar retenção e liberar gate científico",
       "status": "blocked",
@@ -777,7 +848,8 @@
         "P2-INDEX",
         "P2-STAT",
         "P2-BUILD",
-        "P2-DURABLE"
+        "P2-DURABLE",
+        "P2-DRIVE-PREFLIGHT"
       ],
       "blockers": [
         "B-REGEN-DURABLE",
@@ -795,7 +867,7 @@
     },
     {
       "id": "P2-PREFLIGHT-V3",
-      "priority": 42,
+      "priority": 46,
       "kind": "verification",
       "title": "Orçamento integral e auditoria de lote",
       "status": "blocked",
@@ -823,7 +895,7 @@
     },
     {
       "id": "P2-6",
-      "priority": 43,
+      "priority": 47,
       "kind": "implementation",
       "status": "blocked",
       "role": "Chief Architect Executivo",
@@ -834,7 +906,8 @@
         "P2-PREFLIGHT",
         "REGEN-07",
         "REGEN-ADOPTION",
-        "P2-PREFLIGHT-V3"
+        "P2-PREFLIGHT-V3",
+        "P2-DRIVE-PREFLIGHT"
       ],
       "blockers": [
         "B-P2-6-CAP"
@@ -843,8 +916,8 @@
       "branch": "phase2/2.6-experiments",
       "pr": null,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "minimum_base_sha": "301f6ada8067b068004cc02a47d54a47e0498eb8",
-      "blocker_evidence": "reports/phase2-eff-preflight.md"
+      "minimum_base_sha": "adfaacc3676589c18d3ce8d336d5fb30c789b732",
+      "blocker_evidence": "reports/phase2-drive-preflight.md"
     }
   ]
 }
