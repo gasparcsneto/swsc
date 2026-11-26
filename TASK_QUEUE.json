@@ -933,7 +933,12 @@
       "blockers": [],
       "acceptance": "Empacotar e restaurar os quatro controles com SHA-256, ordem e limites verificados.",
       "evidence": "evidence/phase2-sces.md",
-      "outcome": "V1 comprovado com segmentos brutos de 9 MiB, Zstandard e CAS."
+      "outcome": "V1 comprovado com segmentos brutos de 9 MiB, Zstandard e CAS.",
+      "pr": 50,
+      "branch": "phase2/durable-sces-v1",
+      "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
+      "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
+      "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410"
     },
     {
       "id": "SCES-02",
@@ -948,7 +953,12 @@
       "blockers": [],
       "acceptance": "Reiniciar com reserva pendente, autenticar readback, reconstruir SQLite e publicar manifesto por último.",
       "evidence": "evidence/phase2-sces.md",
-      "outcome": "Piloto com readback e reconstrução local verificados. Um escritor por área e chave."
+      "outcome": "Piloto com readback e reconstrução local verificados. Um escritor por área e chave.",
+      "pr": 50,
+      "branch": "phase2/durable-sces-v1",
+      "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
+      "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
+      "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410"
     },
     {
       "id": "SCES-05",
@@ -963,7 +973,12 @@
       "blockers": [],
       "acceptance": "Testar AEAD, contexto, SHA exato, conflito de saída, chave privada e teto do envelope.",
       "evidence": "docs/phase2/SCES.md",
-      "outcome": "AES-256-GCM validado no escopo do piloto. Custódia operacional e recuperação de chaves pertencem à qualificação."
+      "outcome": "AES-256-GCM validado no escopo do piloto. Custódia operacional e recuperação de chaves pertencem à qualificação.",
+      "pr": 50,
+      "branch": "phase2/durable-sces-v1",
+      "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
+      "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
+      "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410"
     },
     {
       "id": "SCES-03",
@@ -979,7 +994,12 @@
       "blockers": [],
       "acceptance": "Validar 100, 250, 500 e 1024 MiB localmente, copiar objetos sintéticos no Drive, retomar e recuperar em uma raiz nova.",
       "evidence": "evidence/phase2-sces.md",
-      "outcome": "Quatro controles locais e piloto remoto concluídos. Recuperação em outra VM continua em SCES-03-QUALIFY."
+      "outcome": "Quatro controles locais e piloto remoto concluídos. Recuperação em outra VM continua em SCES-03-QUALIFY.",
+      "pr": 50,
+      "branch": "phase2/durable-sces-v1",
+      "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
+      "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
+      "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410"
     },
     {
       "id": "SCES-03-QUALIFY",
@@ -1013,7 +1033,12 @@
       ],
       "acceptance": "Medir cota e limites, durações, taxa sustentada, memória, staging e auditoria num lote científico representativo autorizado.",
       "evidence": "reports/phase2-sces-preflight.md",
-      "outcome": "Latências isoladas, aproximação de chamadas e piso de staging registrados. Escala operacional pendente."
+      "outcome": "Latências isoladas, aproximação de chamadas e piso de staging registrados. Escala operacional pendente.",
+      "pr": 50,
+      "branch": "phase2/durable-sces-v1",
+      "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
+      "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
+      "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410"
     },
     {
       "id": "SCES-06",
@@ -1029,7 +1054,12 @@
       "blockers": [],
       "acceptance": "Demonstrar orçamento completo, alternativa Zero Additional Cost, durabilidade, recuperação, auditoria e compatibilidade com C07.",
       "evidence": "reports/phase2-sces-preflight.md",
-      "outcome": "Preflight condicional sobre 148,42 GB e 9.600 execuções. Campanha permanece bloqueada."
+      "outcome": "Preflight condicional sobre 148,42 GB e 9.600 execuções. Campanha permanece bloqueada.",
+      "pr": 50,
+      "branch": "phase2/durable-sces-v1",
+      "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
+      "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
+      "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410"
     }
   ]
 }

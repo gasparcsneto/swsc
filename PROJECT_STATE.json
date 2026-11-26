@@ -490,6 +490,18 @@
       "B-P2-6-CAP",
       "B-REGEN-POLICY",
       "B-CI01"
-    ]
+    ],
+    "pr": {
+      "number": 50,
+      "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
+      "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
+      "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410",
+      "branch": "phase2/durable-sces-v1",
+      "local_gate": "passed",
+      "github_actions": "skipped",
+      "rust_tests": 82,
+      "python_tests": 114,
+      "gate_evidence": "evidence/phase2-sces-gate.md"
+    }
   }
 }
