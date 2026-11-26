@@ -14,5 +14,6 @@
 | D-GOV-010 | Vigente | Aceite técnico e integração de 2.1. Head `747cfc99efed7e678c0089c896c0f1d2e51aa3b5`, commit integrado `c86424f4330742c1e84384dba357a9eb37c88b29`. O 2.2 é elegível. [Evidência](evidence/phase2-2.1.md) |
 | D-GOV-011 | Vigente | Aceite técnico do 2.2 no head `fac913aa9c3cfa20608726df318faa976fe3f2cb`, integrado em `b5e5623b3d0546d880fe99f137eb8394faa4dbdb`. A campanha 2.6 depende da validação de capacidade dos cenários completos. [Evidência](evidence/phase2-2.2.md) |
 | D-GOV-012 | Vigente | 2.3 aceito e integrado em `cae58ef9d107ea76d2072e9dc82a576f7a1232d5`. P2-CAP antecede 2.5 porque entradas integrais da comparação excedem o limite corrente. [Memória](evidence/phase2-2.3.md) · [Volume](evidence/phase2-volume-preflight.md) |
+| D-GOV-013 | Vigente | Aceite técnico do 2.4 no head `f47522398be8699bc92b317b7d6ace5e4b1a5536`, integrado em `a6ed4211f7773c281cc7800bda9770df62140ca1`. HSF exercitado por fixtures da API. P2-CAP está elegível e precede a comparação integral. [Evidência](evidence/phase2-2.4.md) |
 
 Para novas decisões, acrescente ID, data, autor, estado, alternativas relevantes, evidência, impacto e condição de reconsideração. Preserve histórico de decisões substituídas.

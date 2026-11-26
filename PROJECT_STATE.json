@@ -4,7 +4,7 @@
   "repository": "gasparcsneto/swsc",
   "phase": {
     "current": 2,
-    "status": "increment_2_4_in_progress",
+    "status": "increment_2_4_accepted_capacity_ready",
     "authorization": "granted",
     "implementation_started": true
   },
@@ -71,8 +71,8 @@
     }
   },
   "next_action": {
-    "task": "P2-4",
-    "action": "Implementar HSF abstrato e verificar identidade de ingresso, autorização no efeito e na resposta, replay e revogação. Depois, resolver capacidade antes da comparação integral."
+    "task": "P2-CAP",
+    "action": "Implementar a via de capacidade com rotas compartilhadas e traços preservados. Demonstrar que as entradas integrais cabem antes de 2.5 e 2.6."
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -119,5 +119,13 @@
     "merge_sha": "cae58ef9d107ea76d2072e9dc82a576f7a1232d5",
     "status": "accepted",
     "evidence": "evidence/phase2-2.3.md"
+  },
+  "phase2_increment_2_4": {
+    "number": 13,
+    "url": "https://github.com/gasparcsneto/swsc/pull/13",
+    "head_sha": "f47522398be8699bc92b317b7d6ace5e4b1a5536",
+    "merge_sha": "a6ed4211f7773c281cc7800bda9770df62140ca1",
+    "status": "accepted",
+    "evidence": "evidence/phase2-2.4.md"
   }
 }
