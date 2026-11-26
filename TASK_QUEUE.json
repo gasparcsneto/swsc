@@ -193,7 +193,7 @@
       "id": "P2-0",
       "priority": 12,
       "kind": "implementation",
-      "status": "in_progress",
+      "status": "in_review",
       "role": "Technical Coordinator",
       "depends_on": [
         "P2-GATE",
@@ -202,8 +202,10 @@
       "blockers": [],
       "acceptance": "Fixar toolchain e lockfile, validar esquema, tetos e orçamento agregado. Passar testes de configuração válida e inválida, resultado determinístico e preservação da saída anterior.",
       "branch": "phase2/2.0-infra",
-      "pr": null,
-      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md"
+      "pr": 5,
+      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
+      "head_sha": "95e5a90f77dfb31619b8660cd6f609240579174b",
+      "evidence": "https://github.com/gasparcsneto/swsc/blob/95e5a90f77dfb31619b8660cd6f609240579174b/evidence/phase2-2.0.md"
     },
     {
       "id": "P2-1",
