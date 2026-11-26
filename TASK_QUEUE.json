@@ -289,7 +289,7 @@
       "id": "P2-CAP",
       "priority": 17,
       "kind": "implementation",
-      "status": "ready",
+      "status": "in_progress",
       "role": "NoC Engineer",
       "depends_on": [
         "P2-4"
@@ -300,11 +300,110 @@
       "pr": null,
       "source": "evidence/phase2-volume-preflight.md",
       "base_sha": "a6ed4211f7773c281cc7800bda9770df62140ca1",
-      "design": "docs/phase2/CAPACITY.md"
+      "design": "docs/phase2/CAPACITY.md",
+      "issue": 15,
+      "increments": [
+        "CAP-01",
+        "CAP-02",
+        "CAP-03",
+        "CAP-04",
+        "CAP-05",
+        "CAP-06"
+      ]
+    },
+    {
+      "id": "CAP-01",
+      "priority": 18,
+      "kind": "implementation",
+      "status": "in_progress",
+      "role": "Physical Design Engineer",
+      "depends_on": [
+        "P2-4"
+      ],
+      "blockers": [],
+      "acceptance": "Medir baseline exato em RSS, alocações, tempo e complexidade. Registrar comandos, entradas, hashes e limites.",
+      "branch": "phase2/cap-01-perfil",
+      "issue": 15,
+      "pr": null
+    },
+    {
+      "id": "CAP-02",
+      "priority": 19,
+      "kind": "implementation",
+      "status": "blocked",
+      "role": "NoC Engineer",
+      "depends_on": [
+        "CAP-01"
+      ],
+      "blockers": [],
+      "acceptance": "Compartilhar rotas congeladas por par e verificar equivalência de rotas, falhas, contabilidade e redução de alocações.",
+      "branch": "phase2/cap-02-rotas",
+      "issue": 15,
+      "pr": null
+    },
+    {
+      "id": "CAP-03",
+      "priority": 20,
+      "kind": "implementation",
+      "status": "blocked",
+      "role": "Rust OS Engineer",
+      "depends_on": [
+        "CAP-02"
+      ],
+      "blockers": [],
+      "acceptance": "Ler e publicar progressivamente com integridade e ordem verificadas. Preservar todo o estado temporal.",
+      "branch": "phase2/cap-03-fluxo",
+      "issue": 15,
+      "pr": null
+    },
+    {
+      "id": "CAP-04",
+      "priority": 21,
+      "kind": "implementation",
+      "status": "blocked",
+      "role": "Memory Engineer",
+      "depends_on": [
+        "CAP-03"
+      ],
+      "blockers": [],
+      "acceptance": "Documentar e testar as otimizações aplicadas, limites, contadores e regressões de memória e segurança.",
+      "branch": "phase2/cap-04-memoria",
+      "issue": 15,
+      "pr": null
+    },
+    {
+      "id": "CAP-05",
+      "priority": 22,
+      "kind": "implementation",
+      "status": "blocked",
+      "role": "Technical Coordinator",
+      "depends_on": [
+        "CAP-04"
+      ],
+      "blockers": [],
+      "acceptance": "Retomar campanha por execuções íntegras e verificáveis, com revisão, configuração, semente e hashes.",
+      "branch": "phase2/cap-05-retomada",
+      "issue": 15,
+      "pr": null
+    },
+    {
+      "id": "CAP-06",
+      "priority": 23,
+      "kind": "implementation",
+      "status": "blocked",
+      "role": "Verification Engineer",
+      "depends_on": [
+        "CAP-05"
+      ],
+      "blockers": [],
+      "acceptance": "Executar os quatro volumes, comparar resultados quando o baseline comportar e fechar o impedimento só com evidência de capacidade.",
+      "branch": "phase2/cap-06-validacao",
+      "issue": 15,
+      "pr": null
     },
     {
       "id": "P2-5",
-      "priority": 18,
+      "priority": 24,
       "kind": "implementation",
       "status": "blocked",
       "role": "Verification Engineer",
@@ -322,7 +421,7 @@
     },
     {
       "id": "P2-6",
-      "priority": 19,
+      "priority": 25,
       "kind": "implementation",
       "status": "blocked",
       "role": "Chief Architect Executivo",

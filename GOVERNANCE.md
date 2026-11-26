@@ -46,3 +46,7 @@ Despesas, fabricação, divulgação de propriedade intelectual, e mudanças no 
 4. Compare os resultados aos critérios de aceitação. Resolva impedimentos técnicos críticos antes do merge. Registre evidências, limitações, decisões e condição de avanço na fila.
 5. Releia head, base, estado, revisões e checks do PR. Use o SHA esperado como condição da API de merge. Se a plataforma recusar, preserve a proteção e registre o motivo. O merge não autoriza gastos ou avanço de fase.
 6. Após o merge, confirme o commit integrado e sua relação com o SHA submetido. Reversões usam PR com evidência do defeito, verificação do impacto e o mesmo gate.
+
+## Zero Additional Cost
+
+A execução do P2-CAP usa os recursos já disponíveis e ferramentas locais sem custo adicional. Runner contratado, upgrade de assinatura, cotas faturáveis, fabricação, implantação, propriedade intelectual externa e alterações no Duke ficam fora desse escopo. Dimensione disco e memória antes dos casos completos. Se a capacidade local não comportar um caso, registre o limite e preserve o pré-registro. Mudanças de protocolo seguem ADR científico anterior à coleta. [Issue #15](https://github.com/gasparcsneto/swsc/issues/15)

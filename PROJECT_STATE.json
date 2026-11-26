@@ -4,7 +4,7 @@
   "repository": "gasparcsneto/swsc",
   "phase": {
     "current": 2,
-    "status": "increment_2_4_accepted_capacity_ready",
+    "status": "capacity_in_progress",
     "authorization": "granted",
     "implementation_started": true
   },
@@ -67,12 +67,13 @@
     "blocker_ids": [],
     "human_review_requirement": {
       "status": "waived_by_owner_for_phase_2",
-      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md"
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md",
+      "provenance": "reviews/ISSUE-15-PROVENANCE.md"
     }
   },
   "next_action": {
-    "task": "P2-CAP",
-    "action": "Implementar a via de capacidade com rotas compartilhadas e traços preservados. Demonstrar que as entradas integrais cabem antes de 2.5 e 2.6."
+    "task": "CAP-01",
+    "action": "Publicar perfil do baseline 2.4 e avançar em ordem pelos incrementos CAP elegíveis."
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -127,5 +128,10 @@
     "merge_sha": "a6ed4211f7773c281cc7800bda9770df62140ca1",
     "status": "accepted",
     "evidence": "evidence/phase2-2.4.md"
+  },
+  "capacity": {
+    "issue": 15,
+    "policy": "zero_additional_cost",
+    "status": "in_progress"
   }
 }
