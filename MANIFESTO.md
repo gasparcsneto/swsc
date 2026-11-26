@@ -1,0 +1,2 @@
+# Manifesto
+Investigate a heterogeneous general-purpose wafer-scale computer with open RISC-V ISA, Rust kernel, distributed memory, fault-tolerant interconnect and hardware-enforced isolation. Prefer measurable evidence over novelty claims. Compare monolithic WSI and heterogeneous SoW; do not assume one process node or physical feasibility. Preserve interoperability and explicit trust boundaries. Optimize only against documented workloads and constraints.

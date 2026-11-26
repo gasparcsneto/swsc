@@ -1,0 +1,2 @@
+# Codex first task
+Read all foundation documents. Create a separate branch. Research primary sources and write a source register plus ADRs for simulator language, routing, memory model and security trust root. Then propose a minimal Rust simulator specification with deterministic tests and explicit units. Do not implement physical claims, modify Rust OS, purchase resources or merge main. Submit a PR with evidence, commands and unresolved decisions. Owner approves phase gate before implementation.
