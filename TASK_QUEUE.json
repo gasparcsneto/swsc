@@ -535,106 +535,143 @@
       "id": "REGEN-01",
       "priority": 29,
       "kind": "documentation",
-      "status": "ready",
+      "status": "accepted",
       "role": "Chief Architect Executivo",
       "depends_on": [
         "P2-PREFLIGHT"
       ],
       "blockers": [],
-      "branch": "phase2/regen-01-classificacao",
+      "branch": "phase2/regen-retention-proposal",
       "acceptance": "Classificar A–E e publicar ADR/proposta versionada sem alterar política vigente.",
       "title": "Classificação e ADR científico",
-      "pr": null
+      "pr": 33,
+      "head_sha": "b855f15b96e9275d1792d3d7de1367327b9c65d6",
+      "evidence": "docs/phase2/REGEN-ADR.md"
     },
     {
       "id": "REGEN-02",
       "priority": 30,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Verification Engineer",
       "depends_on": [
         "REGEN-01"
       ],
       "blockers": [],
-      "branch": "phase2/regen-02-manifesto",
+      "branch": "phase2/regen-manifest-rebuild",
       "acceptance": "Fixar identidade, configuração, insumos, origem, toolchain e hashes exatos, métricas e auditoria por execução.",
       "title": "Manifesto científico versionado",
-      "pr": null
+      "pr": 34,
+      "head_sha": "0ba81857062635e875f52b7fa770177723f36cfd",
+      "evidence": "docs/phase2/REGEN.md"
     },
     {
       "id": "REGEN-03",
       "priority": 31,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Security Engineer",
       "depends_on": [
         "REGEN-02"
       ],
       "blockers": [],
-      "branch": "phase2/regen-03-reconstrucao",
+      "branch": "phase2/regen-manifest-rebuild",
       "acceptance": "Verificar manifesto autenticado e insumos, executar binário fixado ou reconstruí-lo em ambiente controlado, publicar somente em igualdade.",
       "title": "Reconstrução determinística",
-      "pr": null
+      "pr": 34,
+      "head_sha": "0ba81857062635e875f52b7fa770177723f36cfd",
+      "evidence": "docs/phase2/REGEN.md"
     },
     {
       "id": "REGEN-04",
       "priority": 32,
       "kind": "verification",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Verification Engineer",
       "depends_on": [
         "REGEN-03"
       ],
       "blockers": [],
-      "branch": "phase2/regen-04-validacao",
+      "branch": "phase2/regen-control-validation",
       "acceptance": "Executar os quatro controles CAP-06 e dois HSF, preservar originais e testar rejeições, interrupção e retomada.",
       "title": "Validação de seis cenários e falhas",
-      "pr": null
+      "pr": 35,
+      "head_sha": "fa922288db378220973b3d9bbfbe0f5f16be597c",
+      "evidence": "evidence/phase2-regen.md"
     },
     {
       "id": "REGEN-05",
       "priority": 33,
       "kind": "documentation",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Technical Coordinator",
       "depends_on": [
-        "REGEN-04"
+        "REGEN-01"
       ],
       "blockers": [],
-      "branch": "phase2/regen-05-retencao",
+      "branch": "phase2/regen-retention-proposal",
       "acceptance": "Especificar seleção prévia, retenção íntegra obrigatória e decisão formal. Preservar adversos, divergências e dados atuais.",
       "title": "Desenho de retenção híbrida",
-      "pr": null
+      "pr": 33,
+      "head_sha": "b855f15b96e9275d1792d3d7de1367327b9c65d6",
+      "evidence": "docs/phase2/REGEN-PROTOCOL-PROPOSAL.md",
+      "outcome": "Proposta candidata integrada tecnicamente. Aceite científico e adoção são controlados em REGEN-ADOPTION."
     },
     {
       "id": "REGEN-06",
       "priority": 34,
       "kind": "verification",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Physical Design Engineer",
       "depends_on": [
+        "REGEN-04",
         "REGEN-05"
       ],
       "blockers": [],
-      "branch": "phase2/regen-06-orcamento",
+      "branch": "phase2/regen-control-validation",
       "acceptance": "Medir reconstrução e staging. Projetar lotes, reauditoria e retenção, separar capacidade durável e C07.",
       "title": "Orçamento e viabilidade",
-      "pr": null
+      "pr": 35,
+      "head_sha": "fa922288db378220973b3d9bbfbe0f5f16be597c",
+      "evidence": "reports/phase2-regen-budget.md",
+      "outcome": "Preflight reavaliado. Orçamento e durabilidade permanecem impeditivos para 2.6."
     },
     {
       "id": "REGEN-07",
       "priority": 35,
       "kind": "verification",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Chief Architect Executivo",
       "depends_on": [
         "REGEN-06"
       ],
       "blockers": [],
-      "branch": "phase2/regen-07-revisao",
+      "branch": "phase2/regen-control-validation",
       "acceptance": "Conferir evidências, aceitação da política, C01–C08, C07, custo e capacidade. Manter 2.6 bloqueada se algum critério estiver pendente.",
       "title": "Revisão separada e gate",
-      "pr": null
+      "pr": 35,
+      "head_sha": "fa922288db378220973b3d9bbfbe0f5f16be597c",
+      "evidence": "reviews/phase2-regen-gate.md",
+      "outcome": "Revisão técnica por IA separada da autoria das ferramentas e medições. Gate 2.6 bloqueado."
+    },
+    {
+      "id": "REGEN-ADOPTION",
+      "priority": 36,
+      "kind": "verification",
+      "title": "Demonstrar retenção e liberar gate científico",
+      "status": "blocked",
+      "role": "Chief Architect Executivo e Technical Coordinator",
+      "depends_on": [
+        "REGEN-07"
+      ],
+      "blockers": [
+        "B-REGEN-DURABLE",
+        "B-REGEN-POLICY"
+      ],
+      "branch": "phase2/regen-adoption",
+      "pr": null,
+      "acceptance": "Demonstrar destino durável recuperável a custo adicional zero; aprovar a política por SHA, fechar orçamento integral e C07 e verificar os nove critérios antes da coleta.",
+      "evidence": "evidence/phase2-regen.md"
     },
     {
       "id": "P2-6",
@@ -647,7 +684,8 @@
         "P2-CAP-HSF",
         "P2-STORAGE",
         "P2-PREFLIGHT",
-        "REGEN-07"
+        "REGEN-07",
+        "REGEN-ADOPTION"
       ],
       "blockers": [
         "B-P2-6-CAP"
@@ -656,8 +694,8 @@
       "branch": "phase2/2.6-experiments",
       "pr": null,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "minimum_base_sha": "3220710215de8695cd8f22b9b2f0fff981f5b472",
-      "blocker_evidence": "reports/phase2-preflight.md"
+      "minimum_base_sha": "f1312bcd9d1cd1df4302b4609589493c61537463",
+      "blocker_evidence": "evidence/phase2-regen.md"
     }
   ]
 }
