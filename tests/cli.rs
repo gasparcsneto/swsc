@@ -421,3 +421,54 @@ fn validates_input_file_budget_before_processing() {
     fs::write(&path, &padded_json).unwrap();
     assert_failure(validate(&path), "scenario input exceeds");
 }
+
+#[test]
+fn stream_output_cannot_alias_input_scenario_or_trace() {
+    use sha2::{Digest, Sha256};
+
+    let scratch = TempDir::new().unwrap();
+    let scenario = write_scenario(&scratch, &scenario());
+    let original_scenario = fs::read(&scenario).unwrap();
+    let trace = scratch.path().join("trace.jsonl");
+    let trace_bytes = b"{\"record\":\"header\",\"schema_version\":1}\n";
+    fs::write(&trace, trace_bytes).unwrap();
+    let trace_digest = format!("{:x}", Sha256::digest(trace_bytes));
+
+    let stream = |scenario: &Path, output: &Path| {
+        launch(&[
+            "stream",
+            "--scenario",
+            path_str(scenario),
+            "--trace",
+            path_str(&trace),
+            "--trace-sha256",
+            &trace_digest,
+            "--output",
+            path_str(output),
+            "--commit",
+            COMMIT,
+        ])
+    };
+
+    let alias_dir = scratch.path().join("alias");
+    fs::create_dir(&alias_dir).unwrap();
+    let scenario_alias = alias_dir.join("../scenario.json");
+    let trace_alias = alias_dir.join("../trace.jsonl");
+
+    assert_failure(stream(&scenario, &scenario), "input scenario");
+    assert_failure(stream(&scenario, &scenario_alias), "input scenario");
+    assert_failure(stream(&scenario, &trace), "input trace");
+    assert_failure(stream(&scenario, &trace_alias), "input trace");
+
+    #[cfg(unix)]
+    {
+        let symlink = alias_dir.join("scenario-link.json");
+        std::os::unix::fs::symlink(&scenario, &symlink).unwrap();
+        assert_failure(stream(&symlink, &scenario), "input scenario");
+        assert_failure(stream(&scenario, &symlink), "input scenario");
+        assert!(fs::symlink_metadata(&symlink).unwrap().is_symlink());
+    }
+
+    assert_eq!(fs::read(scenario).unwrap(), original_scenario);
+    assert_eq!(fs::read(trace).unwrap(), trace_bytes);
+}

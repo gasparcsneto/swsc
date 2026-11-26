@@ -5,6 +5,7 @@ pub use hsf::*;
 mod memory;
 mod offers;
 mod state;
+mod streaming;
 pub use memory::*;
 mod validate;
 
@@ -325,4 +326,25 @@ fn cycle_after(cycle: u64, delta: u64, field: &str) -> Result<u64> {
     cycle
         .checked_add(delta)
         .ok_or_else(|| format!("{field} cycle: overflow"))
+}
+
+pub(crate) use streaming::StreamSink;
+pub use streaming::StreamSummary;
+
+pub(crate) fn run_stream(
+    config: &EngineConfig,
+    routes: &crate::routing::RouteTable,
+    source: &mut dyn Iterator<Item = Result<crate::routing::UnroutedOffer>>,
+    sink: &mut dyn StreamSink,
+) -> Result<StreamSummary> {
+    let topology = validate::topology(config)?;
+    let stream = streaming::Streaming::new(config, routes, source, sink)?;
+    state::Simulation::new(
+        config,
+        offers::Offers::Explicit(&[]),
+        topology,
+        Vec::new(),
+        None,
+    )?
+    .run_streaming(stream)
 }

@@ -226,6 +226,64 @@ impl ValidatedScenario {
         canonical_json(&self.scenario)
     }
 
+    pub(crate) fn streaming_config(&self) -> Result<crate::stream::StreamConfig> {
+        let scenario = &self.scenario;
+        if scenario.policy.mode != PolicyMode::Baseline
+            || !scenario.policy.objects.is_empty()
+            || scenario.queues.response.is_some()
+        {
+            return Err("stream profile requires baseline without objects or responses".into());
+        }
+
+        let disabled_tiles: BTreeSet<_> = scenario.faults.tiles.iter().copied().collect();
+        let disabled_links: BTreeSet<_> = scenario.faults.links.iter().copied().collect();
+        let links = scenario
+            .links
+            .iter()
+            .filter_map(|link| {
+                (!disabled_tiles.contains(&link.from)
+                    && !disabled_tiles.contains(&link.to)
+                    && !disabled_links.contains(&LinkRef {
+                        from: link.from,
+                        to: link.to,
+                    }))
+                .then_some(crate::engine::Link {
+                    from: link.from,
+                    to: link.to,
+                    bytes_per_cycle: link.bytes_per_cycle,
+                    latency_cycles: link.latency_cycles,
+                })
+            })
+            .collect();
+        let config = crate::engine::EngineConfig {
+            width: scenario.geometry.width,
+            height: scenario.geometry.height,
+            links,
+            injection_slots: scenario.queues.injection,
+            directional_slots: scenario.queues.directional,
+            reception_slots: scenario.queues.reception,
+            ingress_cycles: scenario.timing.ingress_cycles,
+            service_cycles: scenario.timing.service_cycles,
+            horizon_cycles: self.budgets.horizon_cycles,
+        };
+        let mode = match scenario.routing {
+            Routing::Xy => crate::routing::RoutingMode::Xy,
+            Routing::UpDown => crate::routing::RoutingMode::UpDown,
+        };
+        let limits = crate::stream::TraceLimits {
+            tiles: self.budgets.tile_count,
+            duration: scenario.timing.duration_cycles,
+            max_packet_bytes: scenario.max_packet_bytes,
+            attempt_limit: scenario.traffic.attempt_limit,
+        };
+        Ok(crate::stream::StreamConfig {
+            engine: config,
+            mode,
+            failed_tiles: scenario.faults.tiles.clone(),
+            limits,
+        })
+    }
+
     pub(crate) fn manifest_scenario(&self) -> &impl Serialize {
         &self.scenario
     }
