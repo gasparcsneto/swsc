@@ -1,0 +1,40 @@
+# SWSC · Fase 1 — pesquisa e arquitetura
+
+Proposta para revisão. A base documental é o [commit fundador do SWSC](https://github.com/gasparcsneto/swsc/tree/5caaad86d39e8996ace37937f7f10184316593f2). O Duke OS foi examinado em leitura estática, com árvore e referências fixadas em [05fc5e2115f6b506ffa6c051740634510d1e12a4](https://github.com/gasparcsneto/rust-os/tree/05fc5e2115f6b506ffa6c051740634510d1e12a4), ponta observada da branch `claude/modest-pascal-vy8p8k`. A referência de curto prazo é uma malha simulada em Rust com scratchpads, isolamento por domínio e aplicação de política nos adaptadores. A viabilidade industrial e a integração com o kernel são investigações separadas do simulador.
+
+## Entregáveis e responsabilidades
+
+| Perfis de [ROLES.md](../../agents/ROLES.md) | Entrega e responsabilidade de revisão |
+| --- | --- |
+| Chief Architect | Este parecer, escopo, encadeamento dos ADRs, resolução de inconsistências e coordenação do gate. |
+| Semiconductor Researcher e Physical Design Engineer | [Integração física e industrial](PHYSICAL.md). Evidência de processo, rendimento, empacotamento, potência e térmica. |
+| RISC-V Engineer e Rust OS Engineer | [Duke OS, requisitos RV64 e matriz](DUKE.md). Evidência de portabilidade, ABI, dispositivos, ferramentas e licenças. |
+| NoC Engineer e Memory Engineer | [Rede e memória](NOC.md). ADRs de roteamento e scratchpad, dependências, ordenação e hipóteses. |
+| Security Engineer | [HSF e contrato com NSF](SECURITY.md). ADR da raiz de confiança, mediação, modelo adversarial, revogação e DMA. |
+| RTL Engineer e Verification Engineer | [Oráculos, verificação e critérios](VERIFICATION_PLAN.md). Contratos de interface para RTL futuro e comparação independente. |
+| Chief Architect, com revisão dos perfis acima | [Especificação do simulador](SIMULATOR.md). ADR de Rust, semântica de eventos e medições reprodutíveis. |
+
+A autoria foi distribuída por frente de pesquisa e reunida em um PR de arquitetura para revisão conjunta. O perfil Verification Engineer participou da autoria. O parecer independente exigido pelo projeto cabe a um revisor distinto dos autores.
+
+## Decisões em revisão
+
+O ADR-001 seleciona Rust e eventos discretos no host. Os ADRs de NoC e memória selecionam malha XY como controle, up*/down* como candidato para mapas estáticos e scratchpads com troca explícita de mensagens. O ADR-004 propõe raiz de política protegida e aplicação nos adaptadores, com o NSF do Duke como consumidor de resultados e sinais de auditoria. Para RV64, a plataforma de emulação padronizada é o primeiro alvo de um estudo de portabilidade posterior. A seleção de núcleo, produto físico ou microarquitetura de roteador exige decisões próprias. A cadeia de evidência é código Duke e especificações ratificadas para a porta, experiências reproduzíveis para o simulador e dados de processo e empacotamento para a implementação física.
+
+## Protocolo experimental proposto
+
+As hipóteses H-N1–H-N3 e H-M1 constam no [ADR de rede e memória](NOC.md). A hipótese H-P1 vincula distribuição de falhas, alcançabilidade e capacidade útil no [estudo de integração física](PHYSICAL.md). Fixar os mapas e as cargas antes das execuções, incluindo malha intacta, corte que admite desvio, falhas esparsas e agrupadas e uma partição. Registrar as amostras pareadas por mapa e semente, o efeito e o intervalo de confiança de 95% por reamostragem pareada de sementes, com pelo menos 30 sementes para as condições estocásticas iniciais. Execuções determinísticas de casos mínimos exigem igualdade exata. Reportar dados brutos, censura, resultados nulos e negativos. Fixar a janela e os denominadores conforme a especificação.
+
+| Hipótese adicional | Controle, métrica e possibilidade de refutação |
+| --- | --- |
+| H-S1 · Mediação distribuída | Reproduzir um traço fixo com operações válidas, fora da delegação, identidade alegada incompatível, DMA sem delegação e época antiga. Na malha intacta sem saturação, o controle sem política deve entregar ao menos a operação estruturalmente válida fora da delegação. Com HSF, exigir zero efeitos fora da delegação ou da época e entrega do controle autorizado. Um efeito proibido refuta a hipótese para o cenário. Publicar tentativas, entregas, efeitos por classe e justificativas. |
+| H-S2 · Custo no modelo | Reexecutar o mesmo fluxo inteiramente autorizado e isolado com HSF e sem política. A diferença de latência é a soma das demoras configuradas nas duas verificações quando ambas têm capacidade disponível. Um resíduo diferente de zero refuta o modelo de atraso do caso. Sob carga, medir delta de p50/p95/p99 e vazão e reportar dispersão. Custos físicos de criptografia e revogação distribuída requerem outra campanha. |
+
+## Inventário e método de verificação documental
+
+A matriz do Duke referencia caminhos no commit fixado. Os registros de fontes externas estão nos documentos de [plataforma](DUKE.md), [rede e memória](NOC.md), [segurança](SECURITY.md) e [integração industrial](PHYSICAL.md), com vínculo entre evidência e limites. Evidência de fabricante, especificações normativas, publicações experimentais e inferências de projeto têm alcances distintos. Busca bibliográfica e leitura estática não comprovam novidade, liberdade de operação, conformidade de plataforma ou desempenho. Tratar patentes e licenças de núcleo, firmware, drivers e dependências como diligência pendente antes da seleção correspondente.
+
+A recuperação documental usou operações de leitura GitHub equivalentes a `GET /repos/{owner}/{repo}/branches/{branch}`, `GET /repos/{owner}/{repo}/git/trees/{ref}?recursive=1` e `GET /repos/{owner}/{repo}/contents/{path}?ref={ref}`. O conector foi usado porque o acesso Git direto no ambiente falhou no proxy. Consultas de literatura usaram catálogos de autores, editoras, órgãos normativos e fabricantes. Não houve execução de Duke, QEMU, BookSim, simulador SWSC ou ferramentas RTL. Os resultados numéricos apresentados como valores de oráculo são previsões analíticas.
+
+## Revisão condicionada e gate
+
+A revisão complementar do PR #2 define a [matriz de encerramento, as decisões pendentes e os incrementos 2.0–2.6](PHASE2_GATE.md). Os contratos de [eventos](EVENTS.md), [dependências](DEPENDENCIES.md), [HSF](HSF.md) e [verificação e experimentos](PROTOCOL.md) detalham o escopo submetido. A [auditoria das fontes físicas](PHYSICAL_AUDIT.md) registra as verificações da revisão. A implementação depende do parecer humano independente e do aceite explícito do proprietário no SHA submetido.
