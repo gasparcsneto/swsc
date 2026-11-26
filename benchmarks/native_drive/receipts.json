@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "folder": {
+    "id": "13sBtp3koDn8w0lSItoqlQUZP2lIH7g-I",
+    "url": "https://drive.google.com/drive/folders/13sBtp3koDn8w0lSItoqlQUZP2lIH7g-I",
+    "visibility": "not_shared"
+  },
+  "base_sha": "3d4bdcb13adef26ee9ba612b6285d4fb062da405",
+  "connector_access": "authorized",
+  "profile_quota_exposed": false,
+  "metadata_checksum_exposed": false,
+  "scope": "test_folder_only",
+  "executor_materializer_limit_mib": 32,
+  "supervisor": [
+    {
+      "name": "swsc-test-1MiB.bin",
+      "id": "1bHt1BGaJxuGDn-Nh9xwB4mJs5lownBHZ",
+      "bytes": 1048576,
+      "sha256": "0a3ce9f4e894ee5b730b72ff67b2455bf9f50526cd9334fdef24ab030b53be67",
+      "local_verified": true
+    },
+    {
+      "name": "swsc-test-10MiB.bin",
+      "id": "1zLqgH-qf3P_XhsnMJM4LQCXO_hrsNOKz",
+      "bytes": 10485760,
+      "sha256": "7b90a8bd1ae6aa6932e660b87a2088901b2b47f87745e5884ae3eb307e5136a9",
+      "local_verified": true,
+      "raw_fetch_ms": 3640,
+      "materialize_ms": 2919
+    },
+    {
+      "name": "swsc-test-100MiB.bin",
+      "id": "1-YL8Ina9AQHmIYmqyrLqlPgze5wTKFwF",
+      "bytes": 104857600,
+      "sha256": null,
+      "local_verified": false,
+      "raw_fetch_ms": 8763,
+      "materialize_ms": 20,
+      "refusal": "file exceeds the executor transfer limit of 32 MiB"
+    }
+  ],
+  "synthetic": [
+    {
+      "id": "12SnumbxuU6QeKiOMxJnI0ExmKhIhYTfY",
+      "url": "https://drive.google.com/file/d/12SnumbxuU6QeKiOMxJnI0ExmKhIhYTfY/view?usp=drivesdk",
+      "name": "swsc-codex-20261126-native-a-1MiB.bin",
+      "bytes": 1048576,
+      "sha256": "b5fe43cbed697a0ddbfc9b7a43ca2af588019bbc4b1239fccbb59fd79cf24244",
+      "byte_compare": "identical",
+      "upload_ms": 8404,
+      "raw_fetch_ms": 2473,
+      "materialize_ms": 1571,
+      "download_measured_ms": 4044,
+      "upload_effective_mib_s": 0.11899095668729176,
+      "download_effective_mib_s": 0.24727992087042533
+    },
+    {
+      "id": "13mDaIamF9TALf2HiiDdQxoMCtpBhkHYz",
+      "url": "https://drive.google.com/file/d/13mDaIamF9TALf2HiiDdQxoMCtpBhkHYz/view?usp=drivesdk",
+      "name": "swsc-codex-20261126-native-a-10MiB.bin",
+      "bytes": 10485760,
+      "sha256": "01d9bac79e64138b2b47b56b7c9631dc264ab07762c0f163a59776209f64a613",
+      "byte_compare": "identical",
+      "upload_ms": 10088,
+      "raw_fetch_ms": 2728,
+      "materialize_ms": 2650,
+      "download_measured_ms": 5378,
+      "upload_effective_mib_s": 0.9912767644726408,
+      "download_effective_mib_s": 1.859427296392711
+    }
+  ],
+  "supervisor_original_metadata_unchanged": true,
+  "proven_payload_bytes": {
+    "originals_in": 11534336,
+    "synthetic_out": 11534336,
+    "synthetic_in": 11534336
+  },
+  "cross_service_artifact_reference_bridge_verified": false,
+  "resumable_transfer_verified": false,
+  "production_folder_created": true,
+  "production": {
+    "id": "1J9YC_ZQryhZ5R-woV05t_CZcL9qd4w7H",
+    "url": "https://drive.google.com/drive/folders/1J9YC_ZQryhZ5R-woV05t_CZcL9qd4w7H",
+    "shared": false,
+    "children": {
+      "campaigns": {
+        "id": "1ZKKC1XxGMM8Spv78y43Zs3ILoyhSCkav",
+        "url": "https://drive.google.com/drive/folders/1ZKKC1XxGMM8Spv78y43Zs3ILoyhSCkav",
+        "shared": false
+      },
+      "raw": {
+        "id": "1Zylyu0N2SVbI8SjEKrsy-ap0tyfoU7Fh",
+        "url": "https://drive.google.com/drive/folders/1Zylyu0N2SVbI8SjEKrsy-ap0tyfoU7Fh",
+        "shared": false
+      },
+      "inputs": {
+        "id": "1fQhguTckKozaLnehAEUtcKW2ndJS4A3N",
+        "url": "https://drive.google.com/drive/folders/1fQhguTckKozaLnehAEUtcKW2ndJS4A3N",
+        "shared": false
+      },
+      "manifests": {
+        "id": "1aoiYGl2jJKU4Nh1W4qT1MpwkIAdtRV9m",
+        "url": "https://drive.google.com/drive/folders/1aoiYGl2jJKU4Nh1W4qT1MpwkIAdtRV9m",
+        "shared": false
+      },
+      "checkpoints": {
+        "id": "1XI8nj5kTSJ33IEhhlxmt1hoR8MsG1kN6",
+        "url": "https://drive.google.com/drive/folders/1XI8nj5kTSJ33IEhhlxmt1hoR8MsG1kN6",
+        "shared": false
+      },
+      "verification": {
+        "id": "1J0pSHFJt9x53lQ-NiFTRGWXZR8BkS4h8",
+        "url": "https://drive.google.com/drive/folders/1J0pSHFJt9x53lQ-NiFTRGWXZR8BkS4h8",
+        "shared": false
+      },
+      "binaries": {
+        "id": "1a9xUH1op52Mc1csCtuUKBHdlhWUTTeft",
+        "url": "https://drive.google.com/drive/folders/1a9xUH1op52Mc1csCtuUKBHdlhWUTTeft",
+        "shared": false
+      },
+      "dependencies": {
+        "id": "1Lq_8_dr_gtwDxrkGnDckYumXFDUgI1Nc",
+        "url": "https://drive.google.com/drive/folders/1Lq_8_dr_gtwDxrkGnDckYumXFDUgI1Nc",
+        "shared": false
+      },
+      "statistics": {
+        "id": "1wWboUhCX0r-J2K_I5r1Of06-ZUlNucx8",
+        "url": "https://drive.google.com/drive/folders/1wWboUhCX0r-J2K_I5r1Of06-ZUlNucx8",
+        "shared": false
+      },
+      "audit": {
+        "id": "1Z0MlkLGtDimD0lIw8DE_VZ3Y48K25T6C",
+        "url": "https://drive.google.com/drive/folders/1Z0MlkLGtDimD0lIw8DE_VZ3Y48K25T6C",
+        "shared": false
+      },
+      "staging": {
+        "id": "1bcEr2mEpHJVS50lEeGnzfvMisesXbf_3",
+        "url": "https://drive.google.com/drive/folders/1bcEr2mEpHJVS50lEeGnzfvMisesXbf_3",
+        "shared": false
+      },
+      "recovery": {
+        "id": "1sdBMAjDEfAwRi33cBqJuzc8uhQhLneG4",
+        "url": "https://drive.google.com/drive/folders/1sdBMAjDEfAwRi33cBqJuzc8uhQhLneG4",
+        "shared": false
+      }
+    },
+    "empty_children_verified": true,
+    "archival_payloads_uploaded": false
+  },
+  "local_resource": {
+    "linux_python_sha256_wall_ns": 64371447,
+    "linux_python_peak_rss_kib": 9728,
+    "retained_local_logical_bytes": 34603008,
+    "retained_local_allocated_bytes": 34603008,
+    "files": 6
+  }
+}
