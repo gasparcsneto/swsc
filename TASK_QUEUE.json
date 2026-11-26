@@ -270,7 +270,7 @@
       "id": "P2-4",
       "priority": 16,
       "kind": "implementation",
-      "status": "in_progress",
+      "status": "accepted",
       "role": "Security Engineer",
       "depends_on": [
         "P2-3"
@@ -278,24 +278,29 @@
       "blockers": [],
       "acceptance": "Passar V05–V06, controles autorizados, replay testado, identidade protegida, revogação, reset e janelas com estado limitado.",
       "branch": "phase2/2.4-hsf",
-      "pr": null,
+      "pr": 13,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "base_sha": "cae58ef9d107ea76d2072e9dc82a576f7a1232d5"
+      "base_sha": "1092b6db411104f0f6362913597d2db4c221aa1e",
+      "head_sha": "f47522398be8699bc92b317b7d6ace5e4b1a5536",
+      "merge_sha": "a6ed4211f7773c281cc7800bda9770df62140ca1",
+      "evidence": "evidence/phase2-2.4.md"
     },
     {
       "id": "P2-CAP",
       "priority": 17,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "ready",
       "role": "NoC Engineer",
       "depends_on": [
         "P2-4"
       ],
       "blockers": [],
-      "acceptance": "Demonstrar com entradas integrais pré-registradas admissão de volume, preservação dos IDs, ordem, hashes, contabilidade e censura. Medir memória, disco e tempo, e verificar execução retomável sem truncamento. Resolver B-P2-6-CAP somente com evidencia reproduzível.",
+      "acceptance": "Demonstrar com entradas integrais pré-registradas admissão de volume, preservação dos IDs, ordem, hashes, contabilidade e censura. Medir memória, disco e tempo, e verificar execução retomável sem truncamento. Resolver B-P2-6-CAP somente com evidência reproduzível.",
       "branch": "phase2/capacity-preflight",
       "pr": null,
-      "source": "evidence/phase2-volume-preflight.md"
+      "source": "evidence/phase2-volume-preflight.md",
+      "base_sha": "a6ed4211f7773c281cc7800bda9770df62140ca1",
+      "design": "docs/phase2/CAPACITY.md"
     },
     {
       "id": "P2-5",
