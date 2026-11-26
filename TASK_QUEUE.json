@@ -1076,7 +1076,7 @@
       "branch": "phase2/sces-native-reconcile",
       "acceptance": "Validar seleção segura em transcrições paginadas sintéticas, com rejeição de ambiguidade, cadeia incompleta e incompatibilidade de metadados, sem transferir nem divulgar IDs.",
       "evidence": "evidence/phase2-sces.md",
-      "outcome": "CLI local e testes integrados. Operação live, limites e execução sustentada pertencem a SCES-04."
+      "outcome": "CLI local, ensaios sintéticos e leitura autorizada de quatro páginas do piloto verificadas. Publicação, limites e execução sustentada pertencem a SCES-04."
     }
   ]
 }

@@ -5,7 +5,8 @@ The private v1 manifest has folder_id and pages. Each page records page_token
 from the request, next_page_token from the response, and normalized files.
 Use null for the initial request token and the final response token. Store
 only successful, complete connector responses. This command does not invoke
-the connector and the transcript does not constitute an atomic listing.
+the connector and the transcript does not constitute an atomic listing. Use
+a private get_file_metadata response when the listing omits candidate parents.
 """
 
 import argparse
@@ -25,8 +26,21 @@ def page_token(value):
     return value
 
 
+def matches_envelope_metadata(row, ciphertext_bytes):
+    length = row.get("size")
+    correct_length = (
+        (type(length) is int and length == ciphertext_bytes)
+        or (type(length) is str and length == str(ciphertext_bytes))
+    )
+    return correct_length and row.get("shared") is False
+
+
+def contains_parent(parents, parent_id):
+    return isinstance(parents, list) and parent_id in parents
+
+
 def select_readback(manifest, *, parent_id, opaque_name, ciphertext_bytes, max_pages,
-                    expected_attempt_id=None):
+                    expected_attempt_id=None, candidate_metadata=None):
     ref(parent_id)
     sha(opaque_name)
     size(ciphertext_bytes, MAX_CIPHER)
@@ -34,6 +48,8 @@ def select_readback(manifest, *, parent_id, opaque_name, ciphertext_bytes, max_p
         raise ValueError("max-pages must be positive")
     if expected_attempt_id is not None:
         ref(expected_attempt_id)
+    if candidate_metadata is not None and not isinstance(candidate_metadata, dict):
+        raise ValueError("candidate metadata must be a normalized object")
 
     fields(manifest, "schema_version folder_id pages")
     if ref(manifest["folder_id"]) != parent_id:
@@ -83,19 +99,27 @@ def select_readback(manifest, *, parent_id, opaque_name, ciphertext_bytes, max_p
         if len(matches) > 1:
             raise ValueError("ambiguous listing: previous attempt ID required")
         if not matches:
+            if candidate_metadata is not None:
+                raise ValueError("candidate metadata supplied without a matching listing entry")
             return None
         selected = next(iter(matches))
 
     row = matches[selected]
-    length = row.get("size")
-    correct_length = (
-        type(length) is int and length == ciphertext_bytes or
-        type(length) is str and length == str(ciphertext_bytes)
-    )
     parents = row.get("parent_ids")
-    if (not correct_length or row.get("shared") is not False or not isinstance(parents, list)
-            or parent_id not in parents):
+    if not matches_envelope_metadata(row, ciphertext_bytes) or (
+        parents is not None and not contains_parent(parents, parent_id)
+    ):
         raise ValueError("candidate metadata does not match the size, privacy or folder pin")
+    if candidate_metadata is None:
+        if not contains_parent(parents, parent_id):
+            raise ValueError("candidate metadata must establish the folder pin")
+    elif (
+        candidate_metadata.get("id") != selected
+        or candidate_metadata.get("title") != opaque_name
+        or not matches_envelope_metadata(candidate_metadata, ciphertext_bytes)
+        or not contains_parent(candidate_metadata.get("parent_ids"), parent_id)
+    ):
+        raise ValueError("candidate metadata lookup does not match the ID, title, size, privacy or folder pin")
     return selected
 
 
@@ -108,16 +132,24 @@ def cli():
     parser.add_argument("--ciphertext-bytes", type=int, required=True)
     parser.add_argument("--max-pages", type=int, required=True)
     parser.add_argument("--expected-attempt-id", help="ID retained from a previous upload attempt")
+    parser.add_argument("--candidate-metadata", type=Path,
+                        help="optional normalized get_file_metadata response in a private directory")
     parser.add_argument("--private-result", type=Path,
                         help="optional immutable readback selection in an existing owner-only directory")
     args = parser.parse_args()
     try:
         state_directory(args.page_manifest.absolute().parent)
+        metadata = None
+        if args.candidate_metadata is not None:
+            state_directory(args.candidate_metadata.absolute().parent)
+            metadata = read_json(args.candidate_metadata)
+            if not isinstance(metadata, dict):
+                raise ValueError("candidate metadata must be a normalized object")
         selected = select_readback(
             read_json(args.page_manifest),
             parent_id=args.parent_id, opaque_name=args.opaque_name,
             ciphertext_bytes=args.ciphertext_bytes, max_pages=args.max_pages,
-            expected_attempt_id=args.expected_attempt_id,
+            expected_attempt_id=args.expected_attempt_id, candidate_metadata=metadata,
         )
         if selected is None:
             report = {"status": "absent"}

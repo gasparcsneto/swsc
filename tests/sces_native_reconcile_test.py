@@ -93,6 +93,30 @@ class SCESNativeReconcileTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected folder"):
             select(wrong_folder)
 
+    def test_lookup_recovers_folder_pin_omitted_by_connector_listing(self):
+        listing = manifest(
+            page(row("OlderID", parent_ids=None), following="next"),
+            page(row("SelectedID", parent_ids=None), token="next"),
+        )
+        options = {"expected_attempt_id": "SelectedID"}
+        with self.assertRaisesRegex(ValueError, "must establish the folder pin"):
+            select(listing, **options)
+        metadata = row("SelectedID", size=LENGTH)
+        self.assertEqual(select(listing, candidate_metadata=metadata, **options), "SelectedID")
+        self.assertEqual(select(manifest(page(row("SelectedID"))), **options), "SelectedID")
+        for update in (
+            {"id": "OlderID"}, {"title": "Unexpected"}, {"size": str(LENGTH + 1)},
+            {"shared": True}, {"parent_ids": ["AnotherFolder"]}, {"parent_ids": None},
+        ):
+            with self.subTest(update=update):
+                with self.assertRaisesRegex(ValueError, "candidate metadata lookup"):
+                    select(listing, candidate_metadata={**metadata, **update}, **options)
+        wrong_listing_pin = manifest(page(row("SelectedID", size=LENGTH + 1, parent_ids=None)))
+        with self.assertRaisesRegex(ValueError, "candidate metadata does not match"):
+            select(wrong_listing_pin, candidate_metadata=metadata, **options)
+        with self.assertRaisesRegex(ValueError, "without a matching listing entry"):
+            select(manifest(page()), candidate_metadata=metadata)
+
     def test_incomplete_chain_cannot_select_candidate_or_report_absence(self):
         for page_rows in ((), (row(),)):
             with self.subTest(page_rows=page_rows):
@@ -185,6 +209,31 @@ class SCESNativeReconcileTests(unittest.TestCase):
             self.assertNotEqual(oversized.returncode, 0)
             self.assertIn("bounded regular file", oversized.stderr)
             self.assertEqual(oversized.stdout, "")
+
+    def test_cli_reads_candidate_metadata_only_from_private_directory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            source, metadata, selection = (home / name for name in ("pages.json", "metadata.json", "out.json"))
+            source.write_text(json.dumps(manifest(page(row(parent_ids=None)))))
+            metadata.write_text("null")
+            options = ("--candidate-metadata", str(metadata), "--private-result", str(selection))
+            invalid = self.cli(source, *options)
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertEqual(invalid.stdout, "")
+            self.assertFalse(selection.exists())
+            metadata.write_text(json.dumps(row()))
+            complete = self.cli(source, *options)
+            self.assertEqual(complete.returncode, 0, complete.stderr)
+            self.assertEqual(json.loads(complete.stdout), {"status": "readback_required"})
+            self.assertEqual(json.loads(selection.read_text())["remote_ref"], "SyntheticRemoteID")
+            visible = home / "visible"
+            visible.mkdir()
+            visible.chmod(0o755)
+            misplaced = visible / "metadata.json"
+            misplaced.write_text(metadata.read_text())
+            private_required = self.cli(source, "--candidate-metadata", str(misplaced))
+            self.assertNotEqual(private_required.returncode, 0)
+            self.assertEqual(private_required.stdout, "")
 
 
 if __name__ == "__main__":

@@ -33,16 +33,17 @@ Rust não invoca ferramentas do agente. O operador usa `tools/sces_receipts.py` 
 
 ## Reconciliação local de listagem paginada
 
-O agente pode validar a listagem antes do readback com `tools/sces_native_reconcile.py`. Restrinja as chamadas oficiais de `list_folder_page` à pasta autorizada e use um escritor por pasta e chave. Grave em diretório privado um JSON v1 com `schema_version`, `folder_id` e `pages`. Cada página registra o token que foi enviado em `page_token`, a continuação retornada em `next_page_token` e o array normalizado `files`. Use `null` na primeira requisição e no final da cadeia. Os itens usam `title` do conector. Um candidato precisa também de `id`, `size`, `parent_ids` e `shared`. Registre só respostas bem-sucedidas e preserve páginas vazias intermediárias. Suspenda a operação se uma resposta indicar listagem incompleta ou se o limite de páginas da janela for alcançado antes da resposta final.
+O agente pode validar a listagem antes do readback com `tools/sces_native_reconcile.py`. Restrinja as chamadas oficiais de `list_folder_page` à pasta autorizada e use um escritor por pasta e chave. Grave em diretório privado um JSON v1 com `schema_version`, `folder_id` e `pages`. Cada página registra o token que foi enviado em `page_token`, a continuação retornada em `next_page_token` e o array normalizado `files`. Use `null` na primeira requisição e no final da cadeia. Os itens usam `title` do conector. A consulta é restrita à pasta autorizada, mas pode omitir `parent_ids` nos itens. Consulte `get_file_metadata` pelo ID exato do candidato e passe a resposta normalizada em `--candidate-metadata` para conferir pasta, nome, tamanho e privacidade. Sem essa resposta, o candidato precisa dos mesmos campos na listagem. Registre só respostas bem-sucedidas e preserve páginas vazias intermediárias. Suspenda a operação se uma resposta indicar listagem incompleta ou se o limite de páginas da janela for alcançado antes da resposta final.
 
 ```sh
 python3 tools/sces_native_reconcile.py --page-manifest "$pages" \
   --parent-id "$test_folder_id" --opaque-name "$opaque_name" \
   --ciphertext-bytes "$ciphertext_bytes" --max-pages "$page_budget" \
+  --candidate-metadata "$metadata_for_exact_id" \
   --private-result "$private_selection"
 ```
 
-Passe `--expected-attempt-id` quando houver ID de uma tentativa anterior. Use um caminho de seleção único por decisão. Leia o resultado privado somente se o estado da execução atual for `readback_required`, que identifica um candidato a recuperar por ID. Confira os metadados atuais por ID e siga o readback cifrado, SHA-256, AEAD e recibo do fluxo de publicação. Havendo homônimos, somente um ID anterior exato pode ser selecionado. `absent` descreve a listagem percorrida. A decisão de upload continua sujeita ao escritor exclusivo, à reserva persistente e aos limites operacionais. A leitura paginada pode mudar durante o percurso, portanto a ferramenta rejeita inconsistências detectadas e a automação de produção ainda depende de teste no plugin. Transcrições e resultados ficam fora do GitHub e dos logs públicos.
+Passe `--expected-attempt-id` quando houver ID de uma tentativa anterior. Use um caminho de seleção único por decisão. Leia o resultado privado somente se o estado da execução atual for `readback_required`, que identifica um candidato a recuperar por ID. Use os metadados atuais da verificação por ID e siga o readback cifrado, SHA-256, AEAD e recibo do fluxo de publicação. Havendo homônimos, somente um ID anterior exato pode ser selecionado. `absent` descreve a listagem percorrida. A decisão de upload continua sujeita ao escritor exclusivo, à reserva persistente e aos limites operacionais. A leitura paginada pode mudar durante o percurso, portanto a ferramenta rejeita inconsistências detectadas e a automação de produção ainda depende de teste no plugin. Transcrições e resultados ficam fora do GitHub e dos logs públicos.
 
 ## Restauração fria e limites
 
