@@ -1,0 +1,78 @@
+{
+  "anchors": {
+    "mesh16-seed29": {
+      "decode_and_sha_ns_per_raw_byte": 2.8085121203165873,
+      "encode_ns_per_raw_byte": 2.3151842253986286,
+      "ratio_to_ndjson_zstd": 0.34496858896710336
+    },
+    "mesh8-seed29": {
+      "decode_and_sha_ns_per_raw_byte": 3.0942241689234673,
+      "encode_ns_per_raw_byte": 2.225950611359768,
+      "ratio_to_ndjson_zstd": 0.3102901859273006
+    }
+  },
+  "baseline_results_bytes_if_all_retained": {
+    "central": 47918292516,
+    "high": 232443086948,
+    "low": 19200623297
+  },
+  "baseline_selected_result_bytes_candidate_only": {
+    "central": 3194552834,
+    "high": 15496205797,
+    "low": 1280041553
+  },
+  "cargo_archives_bytes": 2047147,
+  "estimated_sequential_hours_excluding_generation_and_durable_io": {
+    "central": 6.946384833226419,
+    "high": 34.475298829336786,
+    "low": 2.8164062681140547
+  },
+  "index_fixture_bytes": 23482368,
+  "local_free_bytes": 1818411008,
+  "material_input_archives_sensitivity_bytes": {
+    "central": 1225000000,
+    "high": 1430000000,
+    "low": 1020000000
+  },
+  "method": "Apply observed 8x8/16x16 regular baseline ratios to preflight bands. Use equal 1/15 byte-fraction only to approximate the paired stratified selection. This sensitivity does not extrapolate HSF or technical short-control timing.",
+  "notes": "Index and receipt bytes correspond to the closed synthetic fixture only. Temporary HSF footprint and v2 guard are distinct from permanent retained bytes. Auxiliary and contingency terms are unknown and excluded from every subtotal.",
+  "observed_build_binary_bytes": 1483736,
+  "observed_installed_toolchain_tree_apparent_bytes": 545418894,
+  "one_observed_hsf_staging_bytes": 1326510080,
+  "partial_permanent_bytes_candidate": {
+    "central": 4815164878,
+    "high": 18021446641,
+    "low": 2694895197
+  },
+  "population": {
+    "candidate_raw_selection": 640,
+    "jobs": 9600,
+    "offers": 1732052880,
+    "seeds": 30,
+    "strata": 160
+  },
+  "remaining_unpriced_terms": [
+    "obligatory raw directed controls and auxiliary hypotheses",
+    "contingency for D records",
+    "canonical material input metadata and catalog",
+    "native build closure and target replicas",
+    "durable transfers, recovery, retention, and extra audits",
+    "simultaneous and orphan staging",
+    "final scientific and independent review objects",
+    "candidate B reconstructed before promotion"
+  ],
+  "run_manifests_raw_bytes_sensitivity": {
+    "central": 275385600,
+    "high": 768288000,
+    "low": 275280000
+  },
+  "schema_version": 1,
+  "scientific_e_objects_raw_bytes_sensitivity": {
+    "central": 85497600,
+    "high": 292224000,
+    "low": 84844800
+  },
+  "scope": "provisional_technical_sensitivity_no_durable_target",
+  "synthetic_receipt_payload_bytes": 7715593,
+  "v2_example_free_space_guard_bytes": 4294967296
+}
