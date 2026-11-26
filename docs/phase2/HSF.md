@@ -1,6 +1,6 @@
 # HSF abstrato no simulador
 
-O perfil HSF de P2-4 usa o motor de rotas e scratchpads do P2-3. A API Rust `engine::run_hsf` recebe topologia, objetos de memória, ofertas e política tipada. O perfil anterior permanece acessível por `engine::run_memory`. O CLI continua validando o cenário e publicando manifestos. A execução HSF via CLI e o carregamento de tráfego e controles pelo JSON pertencem à integração posterior.
+O perfil HSF de P2-4 usa o motor de rotas e scratchpads do P2-3. A API Rust `engine::run_hsf` recebe topologia, objetos de memória, ofertas e política tipada. O perfil anterior permanece acessível por `engine::run_memory`. A API coletora conserva os limites do perfil 2.4. Para traços maiores, o comando `hsf-stream` usa entrada versionada e a mesma sequência de fases. [Fluxo HSF](HSF-STREAMING.md)
 
 ## Identidade e política
 

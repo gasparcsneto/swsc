@@ -4,7 +4,7 @@ use std::process::ExitCode;
 
 use swsc::{publish_manifest, read_scenario, Result};
 
-const USAGE: &str = "Usage:\n  swsc validate --scenario PATH\n  swsc publish --scenario PATH --output PATH --commit SHA40\n  swsc stream --scenario PATH --trace PATH --trace-sha256 SHA64 --output PATH --commit SHA40";
+const USAGE: &str = "Usage:\n  swsc validate --scenario PATH\n  swsc publish --scenario PATH --output PATH --commit SHA40\n  swsc stream --scenario PATH --trace PATH --trace-sha256 SHA64 --output PATH --commit SHA40\n  swsc hsf-stream --scenario PATH --policy PATH --trace PATH --trace-sha256 SHA64 --output PATH --commit SHA40";
 
 fn main() -> ExitCode {
     if let Err(error) = run() {
@@ -22,6 +22,7 @@ fn run() -> Result<()> {
         Some("validate") => Command::Validate,
         Some("publish") => Command::Publish,
         Some("stream") => Command::Stream,
+        Some("hsf-stream") => Command::HsfStream,
         Some("--help" | "-h") if args.next().is_none() => {
             println!("{USAGE}");
             return Ok(());
@@ -33,13 +34,15 @@ fn run() -> Result<()> {
     let mut commit = None;
     let mut trace = None;
     let mut trace_hash = None;
+    let mut policy = None;
     while let Some(flag) = args.next() {
         let destination = match flag.to_str() {
             Some("--scenario") => &mut scenario,
             Some("--output") if command != Command::Validate => &mut output,
             Some("--commit") if command != Command::Validate => &mut commit,
-            Some("--trace") if command == Command::Stream => &mut trace,
-            Some("--trace-sha256") if command == Command::Stream => &mut trace_hash,
+            Some("--trace") if command.streams() => &mut trace,
+            Some("--trace-sha256") if command.streams() => &mut trace_hash,
+            Some("--policy") if command == Command::HsfStream => &mut policy,
             _ => {
                 return Err(format!(
                     "unknown option {}\n{USAGE}",
@@ -78,6 +81,18 @@ fn run() -> Result<()> {
     let trace = required(trace, "--trace")?;
     let trace_hash = required(trace_hash, "--trace-sha256")?;
     let trace_hash = trace_hash.to_str().ok_or("trace-sha256: expected UTF-8")?;
+    if command == Command::HsfStream {
+        let policy = required(policy, "--policy")?;
+        return swsc::hsf_stream::publish_hsf_run(
+            &scenario,
+            Path::new(&policy),
+            Path::new(&trace),
+            trace_hash,
+            output,
+            commit,
+        )
+        .map(|_| ());
+    }
     swsc::stream::publish_run(&scenario, Path::new(&trace), trace_hash, output, commit).map(|_| ())
 }
 
@@ -86,6 +101,13 @@ enum Command {
     Validate,
     Publish,
     Stream,
+    HsfStream,
+}
+
+impl Command {
+    fn streams(&self) -> bool {
+        matches!(self, Self::Stream | Self::HsfStream)
+    }
 }
 
 fn required(value: Option<OsString>, flag: &str) -> Result<OsString> {

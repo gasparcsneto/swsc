@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::routing::{
     RouteBuilder, RoutePlanner, RoutingMode, UnroutedOffer, MAX_ROUTED_HOPS, MAX_ROUTED_OFFERS,
@@ -16,7 +16,8 @@ use super::{validate, Counts, EngineConfig, EngineResult, PacketState, Refusal};
 pub const RESPONSE_ID_BASE: u64 = 1 << 63;
 const MAX_SYMBOLIC_SEGMENTS: usize = 1 << 20;
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct MemoryObject {
     pub id: u64,
     pub owner: u64,
@@ -24,14 +25,32 @@ pub struct MemoryObject {
     pub initial_value: u64,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "snake_case", tag = "type")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case", tag = "type", from = "MemoryCommandFields")]
 pub enum MemoryCommand {
     Read,
     Write { value: u64 },
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+// Struct variants make the reader reject payload fields on a read command.
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case", tag = "type", deny_unknown_fields)]
+enum MemoryCommandFields {
+    Read {},
+    Write { value: u64 },
+}
+
+impl From<MemoryCommandFields> for MemoryCommand {
+    fn from(fields: MemoryCommandFields) -> Self {
+        match fields {
+            MemoryCommandFields::Read {} => Self::Read,
+            MemoryCommandFields::Write { value } => Self::Write { value },
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct MemoryOperation {
     pub object: u64,
     pub offset: u64,
@@ -244,26 +263,7 @@ impl Memory {
         offers: &[MemoryOffer],
         response_slots: Option<u64>,
     ) -> Result<(Vec<UnroutedOffer>, Self)> {
-        let mut scratchpads = BTreeMap::new();
-        for &object in objects {
-            if object.owner >= tile_count as u64 || object.size_bytes == 0 {
-                return Err(format!(
-                    "memory object {}: invalid owner or size",
-                    object.id
-                ));
-            }
-            let segments = vec![ValueSegment {
-                start: 0,
-                end: object.size_bytes,
-                value: object.initial_value,
-            }];
-            if scratchpads
-                .insert(object.id, Scratchpad { object, segments })
-                .is_some()
-            {
-                return Err(format!("memory object {}: duplicate id", object.id));
-            }
-        }
+        let mut memory = Self::from_objects(objects, tile_count, response_slots)?;
         let mut total_hops = 0_usize;
         let mut requests = Vec::new();
         let mut reply_offers = Vec::new();
@@ -297,18 +297,61 @@ impl Memory {
             reply_offers.push(reply);
             operations.push(offer.operation);
         }
-        let memory = Self {
+        memory.operations = operations;
+        memory.reply_offers = reply_offers;
+        memory.knowledge = vec![Knowledge::Unknown; offers.len()];
+        Ok((requests, memory))
+    }
+
+    pub(super) fn prepare_streaming(
+        objects: &[MemoryObject],
+        config: &EngineConfig,
+        response_slots: Option<u64>,
+    ) -> Result<Self> {
+        let tile_count = validate::validate(config, &[])?.len();
+        validate_response_slots(config, tile_count, response_slots)?;
+        Self::from_objects(objects, tile_count, response_slots)
+    }
+
+    fn from_objects(
+        objects: &[MemoryObject],
+        tile_count: usize,
+        response_slots: Option<u64>,
+    ) -> Result<Self> {
+        if objects.len() > MAX_ROUTED_OFFERS {
+            return Err("memory: object count exceeds routed profile limit".into());
+        }
+        let mut scratchpads = BTreeMap::new();
+        for &object in objects {
+            if object.owner >= tile_count as u64 || object.size_bytes == 0 {
+                return Err(format!(
+                    "memory object {}: invalid owner or size",
+                    object.id
+                ));
+            }
+            let segments = vec![ValueSegment {
+                start: 0,
+                end: object.size_bytes,
+                value: object.initial_value,
+            }];
+            if scratchpads
+                .insert(object.id, Scratchpad { object, segments })
+                .is_some()
+            {
+                return Err(format!("memory object {}: duplicate id", object.id));
+            }
+        }
+        Ok(Self {
             objects: scratchpads,
-            operations,
+            operations: Vec::new(),
             hsf: None,
-            reply_offers,
+            reply_offers: Vec::new(),
             response_slots: response_slots.unwrap_or(0) as usize,
             commits: Vec::new(),
-            knowledge: vec![Knowledge::Unknown; offers.len()],
+            knowledge: Vec::new(),
             live_segments: objects.len(),
             captured_segments: 0,
-        };
-        Ok((requests, memory))
+        })
     }
 
     pub(super) fn validate_operation(
@@ -316,7 +359,14 @@ impl Memory {
         id: usize,
         destination: u64,
     ) -> std::result::Result<(), Refusal> {
-        let operation = self.operations[id];
+        self.validate_operation_for(self.operations[id], destination)
+    }
+
+    pub(super) fn validate_operation_for(
+        &self,
+        operation: MemoryOperation,
+        destination: u64,
+    ) -> std::result::Result<(), Refusal> {
         let object = self
             .objects
             .get(&operation.object)
@@ -335,7 +385,21 @@ impl Memory {
     }
 
     pub(super) fn commit(&mut self, request: usize, tile: u64, cycle: u64) -> Result<()> {
-        let operation = self.operations[request];
+        self.commits
+            .try_reserve(1)
+            .map_err(|error| format!("memory commit allocation: {error}"))?;
+        let commit = self.commit_operation(request, tile, cycle, self.operations[request])?;
+        self.commits.push(commit);
+        Ok(())
+    }
+
+    pub(super) fn commit_operation(
+        &mut self,
+        request: usize,
+        tile: u64,
+        cycle: u64,
+        operation: MemoryOperation,
+    ) -> Result<Commit> {
         let range_end = operation
             .offset
             .checked_add(operation.size)
@@ -344,9 +408,6 @@ impl Memory {
             .objects
             .get_mut(&operation.object)
             .ok_or("memory commit object missing")?;
-        self.commits
-            .try_reserve(1)
-            .map_err(|error| format!("memory commit allocation: {error}"))?;
         let effect = match operation.command {
             MemoryCommand::Read => {
                 let captured = scratchpad.read(operation.offset, range_end)?;
@@ -373,14 +434,13 @@ impl Memory {
                 MemoryEffect::Write { value }
             }
         };
-        self.commits.push(Commit {
+        Ok(Commit {
             request_id: request as u64,
             cycle,
             tile,
             operation,
             effect,
-        });
-        Ok(())
+        })
     }
 
     pub(super) fn confirm(&mut self, request: usize, cycle: u64) {
@@ -461,7 +521,7 @@ fn count_terminal(state: PacketState, count: &mut Counts) -> Result<()> {
     }
 }
 
-fn check_totals(total: Counts, requests: Counts, responses: Counts) -> Result<()> {
+pub(super) fn check_totals(total: Counts, requests: Counts, responses: Counts) -> Result<()> {
     for (total, requests, responses) in [
         (total.offered, requests.offered, responses.offered),
         (total.admitted, requests.admitted, responses.admitted),

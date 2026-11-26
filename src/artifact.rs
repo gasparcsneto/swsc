@@ -53,12 +53,28 @@ pub(crate) fn write_atomic_with<T>(
     output: &Path,
     write: impl FnOnce(&mut File) -> Result<T>,
 ) -> Result<T> {
+    atomic_with(output, false, write)
+}
+
+pub(crate) fn write_private_atomic_with<T>(
+    output: &Path,
+    write: impl FnOnce(&mut File) -> Result<T>,
+) -> Result<T> {
+    atomic_with(output, true, write)
+}
+
+fn atomic_with<T>(
+    output: &Path,
+    private: bool,
+    write: impl FnOnce(&mut File) -> Result<T>,
+) -> Result<T> {
     let contextual = |error: io::Error| format!("{}: {error}", output.display());
     let directory = output
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty())
         .unwrap_or_else(|| Path::new("."));
-    let (mut temporary, mut file) = Temporary::create(directory, output).map_err(contextual)?;
+    let (mut temporary, mut file) =
+        Temporary::create(directory, output, private).map_err(contextual)?;
     let value = write(&mut file)?;
     file.sync_all().map_err(contextual)?;
     drop(file);
@@ -73,13 +89,27 @@ struct Temporary {
 }
 
 impl Temporary {
-    fn create(directory: &Path, output: &Path) -> io::Result<(Self, File)> {
+    fn create(directory: &Path, output: &Path, private: bool) -> io::Result<(Self, File)> {
+        let mut options = OpenOptions::new();
+        options.write(true).create_new(true);
+        if private {
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::OpenOptionsExt;
+                options.mode(0o600);
+            }
+            #[cfg(not(unix))]
+            return Err(io::Error::new(
+                io::ErrorKind::Unsupported,
+                "private HSF output staging requires Unix file permissions",
+            ));
+        }
         for attempt in 0..128_u32 {
             let path = directory.join(format!(".swsc-{}-{attempt}.tmp", std::process::id()));
             if path.file_name() == output.file_name() {
                 continue;
             }
-            match OpenOptions::new().write(true).create_new(true).open(&path) {
+            match options.open(&path) {
                 Ok(file) => {
                     return Ok((
                         Self {

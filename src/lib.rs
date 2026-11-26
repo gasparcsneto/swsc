@@ -2,6 +2,7 @@
 
 mod artifact;
 pub mod engine;
+pub mod hsf_stream;
 pub mod routing;
 mod scenario;
 pub mod stream;
