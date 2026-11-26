@@ -1,0 +1,7 @@
+# Parecer técnico do preflight
+
+Revisão consultiva por IA separada da autoria do executor e do validador. O NoC Engineer contou os regimes normativos em Rust. O Physical Design Engineer verificou os arquivos comprimidos e produziu projeções por célula. O Verification Engineer implementou o validador estrutural HSF v2 e executou casos válidos e mutações. O Security Engineer testou retomada e preservação com o binário real. O Chief Architect Executivo integrou o executor, conferiu as medições e decidiu o gate.
+
+O revisor RISC-V Engineer e Rust OS Engineer identificou lacunas de vinculação de cenário e de orçamento na restauração. O executor passou a rederivar o manifesto do cenário com o binário fixado, confrontar horizonte e controles, verificar o tamanho do CAS antes de restaurar e reler os metadados após a operação. Regressões cobrem adulteração do cenário mesmo com seu hash interno atualizado e tamanho declarado divergente. O revisor conferiu as correções e os efeitos da frequência de lotes sobre a revalidação de resultados anteriores.
+
+Parecer favorável à integração do preflight e do executor. A campanha 2.6 permanece bloqueada por capacidade e retenção durável. A faixa inferior de sensibilidade supera o tamanho do volume disponível. Os gates locais reproduzíveis permanecem aplicáveis sob B-CI01. [Relatório](../reports/phase2-preflight.md) · [Testes](../tests/campaign_v2_test.py)

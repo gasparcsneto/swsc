@@ -1,0 +1,1212 @@
+{
+  "campaign_main": {
+    "bands": {
+      "level1_bytes": {
+        "central": 146257614097,
+        "high": 673809426081,
+        "low": 61879570053
+      },
+      "raw_bytes": {
+        "central": 2316188174614,
+        "high": 10528337229149,
+        "low": 978865636288
+      },
+      "simulator_seconds": {
+        "central": 12912,
+        "high": 67159,
+        "low": 5211
+      }
+    },
+    "bands_by_cell": [
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 508183672,
+            "high": 1016914460,
+            "low": 230341596
+          },
+          "raw_bytes": {
+            "central": 7977158124,
+            "high": 16024342453,
+            "low": 3488826794
+          },
+          "simulator_seconds": {
+            "central": 86,
+            "high": 172,
+            "low": 17
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 1,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 4225760,
+        "routing": "xy",
+        "side": 8
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 579000758,
+            "high": 1158001516,
+            "low": 124533168
+          },
+          "raw_bytes": {
+            "central": 9001510735,
+            "high": 18073020561,
+            "low": 1994009963
+          },
+          "simulator_seconds": {
+            "central": 78,
+            "high": 156,
+            "low": 12
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 1,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 4225760,
+        "routing": "up_down",
+        "side": 8
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 2417990303,
+            "high": 5081949250,
+            "low": 1151113835
+          },
+          "raw_bytes": {
+            "central": 37350828424,
+            "high": 80080378792,
+            "low": 17435134832
+          },
+          "simulator_seconds": {
+            "central": 273,
+            "high": 859,
+            "low": 87
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 5,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 21117900,
+        "routing": "xy",
+        "side": 8
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 1857402195,
+            "high": 5787020606,
+            "low": 622344620
+          },
+          "raw_bytes": {
+            "central": 29460117740,
+            "high": 90318484935,
+            "low": 9964906433
+          },
+          "simulator_seconds": {
+            "central": 218,
+            "high": 779,
+            "low": 62
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 5,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 21117900,
+        "routing": "up_down",
+        "side": 8
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 4735843532,
+            "high": 10164143959,
+            "low": 2302283269
+          },
+          "raw_bytes": {
+            "central": 72668380169,
+            "high": 160164625486,
+            "low": 34871111786
+          },
+          "simulator_seconds": {
+            "central": 452,
+            "high": 1718,
+            "low": 175
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 10,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 42236820,
+        "routing": "xy",
+        "side": 8
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 3108310304,
+            "high": 11574320726,
+            "low": 1244719299
+          },
+          "raw_bytes": {
+            "central": 49698946859,
+            "high": 180641332276,
+            "low": 19930294174
+          },
+          "simulator_seconds": {
+            "central": 342,
+            "high": 1558,
+            "low": 124
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 10,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 42236820,
+        "routing": "up_down",
+        "side": 8
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 11516019006,
+            "high": 25405433863,
+            "low": 5754592375
+          },
+          "raw_bytes": {
+            "central": 175196485988,
+            "high": 400333940211,
+            "low": 87160879243
+          },
+          "simulator_seconds": {
+            "central": 879,
+            "high": 4293,
+            "low": 439
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 25,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 105571580,
+        "routing": "xy",
+        "side": 8
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 6222389996,
+            "high": 28930192340,
+            "low": 3111194998
+          },
+          "raw_bytes": {
+            "central": 100506541318,
+            "high": 451515783187,
+            "low": 49816076254
+          },
+          "simulator_seconds": {
+            "central": 624,
+            "high": 3895,
+            "low": 311
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 25,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 105571580,
+        "routing": "up_down",
+        "side": 8
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 3332391099,
+            "high": 6664782198,
+            "low": 806499923
+          },
+          "raw_bytes": {
+            "central": 52309848178,
+            "high": 104619696357,
+            "low": 12285338589
+          },
+          "simulator_seconds": {
+            "central": 343,
+            "high": 687,
+            "low": 67
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 1,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 16896480,
+        "routing": "xy",
+        "side": 16
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 3796770886,
+            "high": 7593541773,
+            "low": 347898541
+          },
+          "raw_bytes": {
+            "central": 59026993398,
+            "high": 118053986796,
+            "low": 6106739216
+          },
+          "simulator_seconds": {
+            "central": 312,
+            "high": 624,
+            "low": 29
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 1,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 16896480,
+        "routing": "up_down",
+        "side": 16
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 11587744669,
+            "high": 33321268186,
+            "low": 4032179816
+          },
+          "raw_bytes": {
+            "central": 179111920987,
+            "high": 523056996696,
+            "low": 61421821413
+          },
+          "simulator_seconds": {
+            "central": 1074,
+            "high": 3435,
+            "low": 339
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 5,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 84475700,
+        "routing": "xy",
+        "side": 16
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 7953293843,
+            "high": 37964697776,
+            "low": 1739354756
+          },
+          "raw_bytes": {
+            "central": 131502916454,
+            "high": 590223121761,
+            "low": 30531274562
+          },
+          "simulator_seconds": {
+            "central": 669,
+            "high": 3116,
+            "low": 146
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 5,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 84475700,
+        "routing": "up_down",
+        "side": 16
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 19833948338,
+            "high": 66675362332,
+            "low": 8068331875
+          },
+          "raw_bytes": {
+            "central": 304619531041,
+            "high": 1046629275340,
+            "low": 122904151636
+          },
+          "simulator_seconds": {
+            "central": 1762,
+            "high": 6873,
+            "low": 679
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 10,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 169034620,
+        "routing": "xy",
+        "side": 16
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 11080807553,
+            "high": 75966795919,
+            "low": 3480423012
+          },
+          "raw_bytes": {
+            "central": 188032105538,
+            "high": 1181027693196,
+            "low": 61092626564
+          },
+          "simulator_seconds": {
+            "central": 937,
+            "high": 6235,
+            "low": 293
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 10,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 169034620,
+        "routing": "up_down",
+        "side": 16
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 40330302064,
+            "high": 166641478355,
+            "low": 20165151031
+          },
+          "raw_bytes": {
+            "central": 614347753304,
+            "high": 2615836549399,
+            "low": 307173876651
+          },
+          "simulator_seconds": {
+            "central": 3394,
+            "high": 17176,
+            "low": 1697
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 25,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 422467580,
+        "routing": "xy",
+        "side": 16
+      },
+      {
+        "bands": {
+          "level1_bytes": {
+            "central": 17397215879,
+            "high": 189863522822,
+            "low": 8698607939
+          },
+          "raw_bytes": {
+            "central": 305377136357,
+            "high": 2951738001703,
+            "low": 152688568178
+          },
+          "simulator_seconds": {
+            "central": 1469,
+            "high": 15583,
+            "low": 734
+          }
+        },
+        "conditions": {
+          "fault_maps": 5,
+          "packet_sizes": 2,
+          "seeds": 30,
+          "traffic_patterns": 2
+        },
+        "jobs": 600,
+        "load_numerator_per_100": 25,
+        "offer_basis": "exact_seed_ledger",
+        "offers": 422467580,
+        "routing": "up_down",
+        "side": 16
+      }
+    ],
+    "jobs": 9600,
+    "offer_basis": "exact_seed_ledger",
+    "offers": 1732052880,
+    "sequential_timing": {
+      "compression_seconds": {
+        "central": 3117,
+        "high": 18063,
+        "low": 960
+      },
+      "decompression_seconds": {
+        "central": 1314,
+        "high": 11167,
+        "low": 457
+      },
+      "subtotal_sequential_seconds": {
+        "central": 17343,
+        "high": 96389,
+        "low": 6628
+      }
+    }
+  },
+  "caps": {
+    "largest_observed_baseline_stage_raw_bytes": 1170101777,
+    "largest_observed_hsf_stage_raw_bytes": 1324289520,
+    "stored_low_exceeds_current_available": true,
+    "stored_low_exceeds_total_overlay": true
+  },
+  "data": {
+    "baseline_16x16": {
+      "up_down": {
+        "artifact_counts": {
+          "admitted": 109616,
+          "delivered": 109616,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 703522,
+          "pending_admission": 0,
+          "refused": 593906
+        },
+        "level1_bytes": 36682334,
+        "max_simulator_rss_kib": 8576,
+        "offers": 703522,
+        "raw_bytes": 621708059,
+        "raw_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+        "simulator_seconds": 4.159810907,
+        "simulator_wall_ns": [
+          4463434529,
+          3856187285
+        ]
+      },
+      "xy": {
+        "artifact_counts": {
+          "admitted": 267342,
+          "delivered": 267342,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 703522,
+          "pending_admission": 0,
+          "refused": 436180
+        },
+        "level1_bytes": 77458297,
+        "max_simulator_rss_kib": 8576,
+        "offers": 703522,
+        "raw_bytes": 1170101777,
+        "raw_sha256": "3a07199576ad3d79a7cb5151017891a06f21efbb8ded78db8edf92eaa0ee91f2",
+        "simulator_seconds": 9.27199706,
+        "simulator_wall_ns": [
+          9073472497,
+          9470521623
+        ]
+      }
+    },
+    "codec_16x16_xy": [
+      {
+        "group": "baseline",
+        "levels": [
+          {
+            "archive_sha256": "af1ecca507971b9ac0a6bc9b194e5750f2c756e57c20f377ead81957dc0aebbb",
+            "compressed_bytes": 77458297,
+            "compressed_over_original": 0.06619791416657254,
+            "level": 1,
+            "original_over_compressed": 15.106216148800689,
+            "trials": [
+              {
+                "archive_sha256": "af1ecca507971b9ac0a6bc9b194e5750f2c756e57c20f377ead81957dc0aebbb",
+                "compressed_bytes": 77458297,
+                "compression": {
+                  "peak_rss_kib_linux": 11904,
+                  "system_seconds": 0.659338,
+                  "user_seconds": 1.545721,
+                  "wall_ns": 1638697276
+                },
+                "decompression": {
+                  "peak_rss_kib_linux": 11904,
+                  "system_seconds": 0.09810999999999999,
+                  "user_seconds": 0.5563859999999999,
+                  "wall_ns": 608156079
+                },
+                "restored_sha256": "3a07199576ad3d79a7cb5151017891a06f21efbb8ded78db8edf92eaa0ee91f2"
+              },
+              {
+                "archive_sha256": "af1ecca507971b9ac0a6bc9b194e5750f2c756e57c20f377ead81957dc0aebbb",
+                "compressed_bytes": 77458297,
+                "compression": {
+                  "peak_rss_kib_linux": 11904,
+                  "system_seconds": 0.41758399999999996,
+                  "user_seconds": 1.586335,
+                  "wall_ns": 1682696100
+                },
+                "decompression": {
+                  "peak_rss_kib_linux": 11904,
+                  "system_seconds": 0.077835,
+                  "user_seconds": 0.577221,
+                  "wall_ns": 621498820
+                },
+                "restored_sha256": "3a07199576ad3d79a7cb5151017891a06f21efbb8ded78db8edf92eaa0ee91f2"
+              }
+            ]
+          }
+        ],
+        "name": "exploratory-16xy-high-baseline",
+        "original_bytes": 1170101777,
+        "original_sha256": "3a07199576ad3d79a7cb5151017891a06f21efbb8ded78db8edf92eaa0ee91f2",
+        "source_filename": "baseline-1.jsonl"
+      },
+      {
+        "group": "hsf",
+        "levels": [
+          {
+            "archive_sha256": "28446bd7ca788f397af023cdcbbc7839488541daf3c1078b880d1c9a1610ee44",
+            "compressed_bytes": 87925779,
+            "compressed_over_original": 0.06639468006965728,
+            "level": 1,
+            "original_over_compressed": 15.06144767850166,
+            "trials": [
+              {
+                "archive_sha256": "28446bd7ca788f397af023cdcbbc7839488541daf3c1078b880d1c9a1610ee44",
+                "compressed_bytes": 87925779,
+                "compression": {
+                  "peak_rss_kib_linux": 11904,
+                  "system_seconds": 0.804148,
+                  "user_seconds": 1.7608739999999998,
+                  "wall_ns": 1847511002
+                },
+                "decompression": {
+                  "peak_rss_kib_linux": 11904,
+                  "system_seconds": 0.084827,
+                  "user_seconds": 0.734557,
+                  "wall_ns": 773983530
+                },
+                "restored_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3"
+              },
+              {
+                "archive_sha256": "28446bd7ca788f397af023cdcbbc7839488541daf3c1078b880d1c9a1610ee44",
+                "compressed_bytes": 87925779,
+                "compression": {
+                  "peak_rss_kib_linux": 11904,
+                  "system_seconds": 0.6680159999999999,
+                  "user_seconds": 1.6697639999999998,
+                  "wall_ns": 1785946548
+                },
+                "decompression": {
+                  "peak_rss_kib_linux": 11904,
+                  "system_seconds": 0.106372,
+                  "user_seconds": 0.683533,
+                  "wall_ns": 753767201
+                },
+                "restored_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3"
+              }
+            ]
+          }
+        ],
+        "name": "exploratory-16xy-high-hsf",
+        "original_bytes": 1324289520,
+        "original_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3",
+        "source_filename": "hsf-1.jsonl"
+      }
+    ],
+    "codec_l1_nanoseconds_per_raw_byte": {
+      "compression": {
+        "central": 1.34591120799056,
+        "high": 1.7156167987041504,
+        "low": 0.981208001848112
+      },
+      "decompression": {
+        "central": 0.5671706283929641,
+        "high": 1.0606213407998233,
+        "low": 0.4670664089534196
+      }
+    },
+    "four_job_simulator_rss_at_observed_baseline_pilot_peak_kib": 34304,
+    "hashes": {
+      "cap06": "516fe6e4ff5e387f932072c8b6e629efa996f5afeea2bba4e10ab59b4ff6e4a8",
+      "exact_counts": "4fc091cbf95df0b317817b02d5df5c242ae34fec91424cbd726ca03139b30853",
+      "extra_zstd": "d315c22e8e39dc966da732b4afa046971646384181e3f5bbda456bbca10c4dec",
+      "zstd": "5daf68cf44c91035d4d6b9ca4b936432b955b05a53918cdb54e7ca6faa2eb413"
+    },
+    "hsf_supplementary": {
+      "16x16_exploratory": {
+        "artifact_counts": {
+          "admitted": 267342,
+          "delivered": 267342,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 703522,
+          "pending_admission": 0,
+          "refused": 436180
+        },
+        "level1_bytes": 87925779,
+        "max_simulator_rss_kib": 16256,
+        "offers": 703522,
+        "raw_bytes": 1324289520,
+        "raw_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3",
+        "simulator_seconds": 15.170252895,
+        "simulator_wall_ns": [
+          15759687922,
+          14580817868
+        ]
+      },
+      "8x8_high": {
+        "artifact_counts": {
+          "admitted": 135309,
+          "delivered": 135309,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 40174
+        },
+        "level1_bytes": 26230060,
+        "max_simulator_rss_kib": 8576,
+        "offers": 175483,
+        "raw_bytes": 384978141,
+        "raw_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60",
+        "simulator_seconds": 3.56218142,
+        "simulator_wall_ns": [
+          3638663859,
+          3485698981
+        ]
+      }
+    },
+    "p25_verified_8x8": [
+      {
+        "archive_sha256": "233f2c27955c1726bf54a97676f690577c6e6e1a77cd8127b619272167bee72b",
+        "artifact_counts": {
+          "admitted": 6937,
+          "delivered": 6937,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 0
+        },
+        "level1_bytes": 1017720,
+        "match_after_decode": true,
+        "name": "M0-xy-load01-seed00",
+        "offers": 6937,
+        "raw_bytes": 16074325,
+        "raw_sha256": "f5f78d92a3d5c801faf0848c5356e48257a9ac05edd7917263b70588d7d53eaf",
+        "simulator_seconds": 0.190219269,
+        "source_comparison": "/workspace/p25-confirm-xy-load01/M0-xy-load01-seed00.compare.json",
+        "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      {
+        "archive_sha256": "6f2ae9c8b6089554cb274736377b6074985a892d4b74389678d33c90d2b05c34",
+        "artifact_counts": {
+          "admitted": 6634,
+          "delivered": 6634,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 303
+        },
+        "level1_bytes": 970267,
+        "match_after_decode": true,
+        "name": "M1-xy-load01-seed00",
+        "offers": 6937,
+        "raw_bytes": 15339063,
+        "raw_sha256": "d94d6748f7d98f3a7f66786a242c99a3f2047dea30b944f66875ea3e7d0e3e66",
+        "simulator_seconds": 0.181059368,
+        "source_comparison": "/workspace/p25-confirm-xy-load01/M1-xy-load01-seed00.compare.json",
+        "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      {
+        "archive_sha256": "5f8078a22195044b1d59e8a0aeabd747ddde8d6eba9643c6ba2ee2290180a23a",
+        "artifact_counts": {
+          "admitted": 6238,
+          "delivered": 6238,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 699
+        },
+        "level1_bytes": 902873,
+        "match_after_decode": true,
+        "name": "M2-xy-load01-seed00",
+        "offers": 6937,
+        "raw_bytes": 14282443,
+        "raw_sha256": "e7da82dcfbd9fc048ab275aba1dd6f2e89ec0f5a7d72e5ac18b35a6aa6501ac4",
+        "simulator_seconds": 0.155381779,
+        "source_comparison": "/workspace/p25-confirm-xy-load01/M2-xy-load01-seed00.compare.json",
+        "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      {
+        "archive_sha256": "a40020c5e06afae0b21cbc05cb25fdbd818dba2e549a918409478586ffe09a21",
+        "artifact_counts": {
+          "admitted": 5132,
+          "delivered": 5132,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 1805
+        },
+        "level1_bytes": 789668,
+        "match_after_decode": true,
+        "name": "M3-xy-load01-seed00",
+        "offers": 6937,
+        "raw_bytes": 12085738,
+        "raw_sha256": "825faa68920c0ecfe576244d97d0190b7f972176850f4690cc92b48b56002bfb",
+        "simulator_seconds": 0.088494089,
+        "source_comparison": "/workspace/p25-confirm-xy-load01/M3-xy-load01-seed00.compare.json",
+        "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      {
+        "archive_sha256": "5e227f5121961d787177096474bf5992189b7e65e902f5c659111ef8ad2edb91",
+        "artifact_counts": {
+          "admitted": 3363,
+          "delivered": 3363,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 3574
+        },
+        "level1_bytes": 490639,
+        "match_after_decode": true,
+        "name": "M4-xy-load01-seed00",
+        "offers": 6937,
+        "raw_bytes": 7694873,
+        "raw_sha256": "83bb8afd0687d998290041291b25852ff49ed28900cbc7e69c27a001001bfd63",
+        "simulator_seconds": 0.08991649,
+        "source_comparison": "/workspace/p25-confirm-xy-load01/M4-xy-load01-seed00.compare.json",
+        "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      {
+        "archive_sha256": "74d305c429bcf0eeeb45a9a5407ce261dd4ccf67d68ffba4d956db55782d9575",
+        "artifact_counts": {
+          "admitted": 135309,
+          "delivered": 135309,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 40174
+        },
+        "level1_bytes": 22077128,
+        "match_after_decode": true,
+        "name": "M0-xy-load25-seed29",
+        "offers": 175483,
+        "raw_bytes": 333072279,
+        "raw_sha256": "978ca2c662450361f3fff20ee52e7a45033a4a5a43ff485ecd050bf644e9c8fb",
+        "simulator_seconds": 2.39727145,
+        "source_comparison": "/workspace/p25-confirm-xy-load25/M0-xy-load25-seed29.compare.json",
+        "trace_sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      {
+        "archive_sha256": "fd4a1fd81187f3364f5fe934a6e54bbef95df0c49576e809ce8fd5de3b5e9804",
+        "artifact_counts": {
+          "admitted": 133151,
+          "delivered": 133151,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 42332
+        },
+        "level1_bytes": 21675688,
+        "match_after_decode": true,
+        "name": "M1-xy-load25-seed29",
+        "offers": 175483,
+        "raw_bytes": 326004329,
+        "raw_sha256": "763d2bc495d457c8312aecd5b7851a1e19235f7cec8893b7d2517a304a6edfe1",
+        "simulator_seconds": 1.526003165,
+        "source_comparison": "/workspace/p25-confirm-xy-load25/M1-xy-load25-seed29.compare.json",
+        "trace_sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      {
+        "archive_sha256": "d1904d47278ccbbbccd301c4020795a7df478dac765990443f057d3eaac53cae",
+        "artifact_counts": {
+          "admitted": 128277,
+          "delivered": 128277,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 47206
+        },
+        "level1_bytes": 20741867,
+        "match_after_decode": true,
+        "name": "M2-xy-load25-seed29",
+        "offers": 175483,
+        "raw_bytes": 311986887,
+        "raw_sha256": "555f828d4a10eeab242d13f52ad1eb8befaf7a363aa39f6094d61d24245208a5",
+        "simulator_seconds": 1.297015563,
+        "source_comparison": "/workspace/p25-confirm-xy-load25/M2-xy-load25-seed29.compare.json",
+        "trace_sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      {
+        "archive_sha256": "4ec9646d1310d7e0047ca539c00f8c511a2f046e3621d15809d7410ecf7a2ccb",
+        "artifact_counts": {
+          "admitted": 115717,
+          "delivered": 115717,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 59766
+        },
+        "level1_bytes": 18747665,
+        "match_after_decode": true,
+        "name": "M3-xy-load25-seed29",
+        "offers": 175483,
+        "raw_bytes": 283085826,
+        "raw_sha256": "3067b5d26396ffc71a18f66829d99dddbf9d5ff1b7b21ecf62e7fd3ee5f8b3ef",
+        "simulator_seconds": 1.182818639,
+        "source_comparison": "/workspace/p25-confirm-xy-load25/M3-xy-load25-seed29.compare.json",
+        "trace_sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      {
+        "archive_sha256": "6333c2d5ac4ca88bd0a7510575bc965ad662c2409af61b21cbdfe315c054e3d1",
+        "artifact_counts": {
+          "admitted": 86091,
+          "delivered": 86091,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 89392
+        },
+        "level1_bytes": 12468333,
+        "match_after_decode": true,
+        "name": "M4-xy-load25-seed29",
+        "offers": 175483,
+        "raw_bytes": 201924603,
+        "raw_sha256": "ae703ef5008cc53cab851f5d3673816266ba7744df5cea8537e66a046f9cfebd",
+        "simulator_seconds": 0.904393873,
+        "source_comparison": "/workspace/p25-confirm-xy-load25/M4-xy-load25-seed29.compare.json",
+        "trace_sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      {
+        "archive_sha256": "538b40bbe18499ed6fde873ef66e288fa10f01339866bddf705dc6bad3ed392f",
+        "artifact_counts": {
+          "admitted": 6937,
+          "delivered": 6937,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 0
+        },
+        "level1_bytes": 1036141,
+        "match_after_decode": true,
+        "name": "M0-up_down-load01-seed00",
+        "offers": 6937,
+        "raw_bytes": 16065177,
+        "raw_sha256": "43529c2b9f39fd5d83eb0a155e24727a036bba0344c89aa3cdc575140e934f9f",
+        "simulator_seconds": 0.164255921,
+        "source_comparison": "/workspace/p25-confirm-up_down-load01/M0-up_down-load01-seed00.compare.json",
+        "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      {
+        "archive_sha256": "6416bfcaa1c83f58caafa17eb9aa9d0cb92333d72b125716c23a0d096a01f590",
+        "artifact_counts": {
+          "admitted": 6937,
+          "delivered": 6937,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 0
+        },
+        "level1_bytes": 1053324,
+        "match_after_decode": true,
+        "name": "M1-up_down-load01-seed00",
+        "offers": 6937,
+        "raw_bytes": 16245263,
+        "raw_sha256": "cfbc7dce88a296f40a53c976f7243ec58ca37be1a1781bffb90dec9a9a4b5591",
+        "simulator_seconds": 0.163932951,
+        "source_comparison": "/workspace/p25-confirm-up_down-load01/M1-up_down-load01-seed00.compare.json",
+        "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      {
+        "archive_sha256": "8d5fdc8e9598c9c335092c2c0ea852fb95cb4cc9babba4c243b7dda48102e1bb",
+        "artifact_counts": {
+          "admitted": 6937,
+          "delivered": 6937,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 0
+        },
+        "level1_bytes": 1018119,
+        "match_after_decode": true,
+        "name": "M2-up_down-load01-seed00",
+        "offers": 6937,
+        "raw_bytes": 16126566,
+        "raw_sha256": "39e81a5fbdd6d4670003da11eee65f2ff3ec72ed01bdd9be550e5ed9ca62aaa5",
+        "simulator_seconds": 0.102688044,
+        "source_comparison": "/workspace/p25-confirm-up_down-load01/M2-up_down-load01-seed00.compare.json",
+        "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      {
+        "archive_sha256": "9bc9369eb891e793ffb831ef7845bf91b4bcb10eb71f0f858e5880543181f34f",
+        "artifact_counts": {
+          "admitted": 6937,
+          "delivered": 6937,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 0
+        },
+        "level1_bytes": 1148135,
+        "match_after_decode": true,
+        "name": "M3-up_down-load01-seed00",
+        "offers": 6937,
+        "raw_bytes": 17754692,
+        "raw_sha256": "e1745188b3c26b05645e63e2e27ec44c18d614004e1bce81715ded70fe5dcd73",
+        "simulator_seconds": 0.108408966,
+        "source_comparison": "/workspace/p25-confirm-up_down-load01/M3-up_down-load01-seed00.compare.json",
+        "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      {
+        "archive_sha256": "68c94a80940e863f56b51523f70ee0d337cd539beb135d3df2508b70c6ac80e3",
+        "artifact_counts": {
+          "admitted": 3363,
+          "delivered": 3363,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 3574
+        },
+        "level1_bytes": 496714,
+        "match_after_decode": true,
+        "name": "M4-up_down-load01-seed00",
+        "offers": 6937,
+        "raw_bytes": 7692621,
+        "raw_sha256": "e5255c417a2a734cec8c90b3cacb090e48c06bb0edb361f853a8cd59b122f944",
+        "simulator_seconds": 0.100397279,
+        "source_comparison": "/workspace/p25-confirm-up_down-load01/M4-up_down-load01-seed00.compare.json",
+        "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      {
+        "archive_sha256": "c6ef441976263cc2374d372527cf80460abb10ade6a62c6503e9fa812d1d7b5c",
+        "artifact_counts": {
+          "admitted": 74292,
+          "delivered": 74292,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 101191
+        },
+        "level1_bytes": 13095985,
+        "match_after_decode": true,
+        "name": "M0-up_down-load25-seed29",
+        "offers": 175483,
+        "raw_bytes": 204243404,
+        "raw_sha256": "a18ef1c68c080b5b18172994fcfc1a9b300f64697e33b7ab0d851f5cb5fa673a",
+        "simulator_seconds": 1.763402819,
+        "source_comparison": "/workspace/p25-confirm-up_down-load25/M0-up_down-load25-seed29.compare.json",
+        "trace_sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      {
+        "archive_sha256": "6e330f5927989daf94ec796aa39404e6b0f59a5f0f16cadd71cc1b940363ce92",
+        "artifact_counts": {
+          "admitted": 38528,
+          "delivered": 38528,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 136955
+        },
+        "level1_bytes": 8602750,
+        "match_after_decode": true,
+        "name": "M1-up_down-load25-seed29",
+        "offers": 175483,
+        "raw_bytes": 141712796,
+        "raw_sha256": "09e43a7a1ca24ded10ac18c0dd4b4dca9202ba58c9ae19cac8b15e4e20cdde40",
+        "simulator_seconds": 0.786972523,
+        "source_comparison": "/workspace/p25-confirm-up_down-load25/M1-up_down-load25-seed29.compare.json",
+        "trace_sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      {
+        "archive_sha256": "9da7f6ae77a34dcb2c3094bcdcc2f83e52debc5a2cce483dada4e389b7d72b3a",
+        "artifact_counts": {
+          "admitted": 39026,
+          "delivered": 39026,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 136457
+        },
+        "level1_bytes": 8142758,
+        "match_after_decode": true,
+        "name": "M2-up_down-load25-seed29",
+        "offers": 175483,
+        "raw_bytes": 136352993,
+        "raw_sha256": "42ef6e3e80f41d1c01edd4858735bf38f642a4e3a60ff857ac90b0a49c12f908",
+        "simulator_seconds": 0.844429698,
+        "source_comparison": "/workspace/p25-confirm-up_down-load25/M2-up_down-load25-seed29.compare.json",
+        "trace_sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      {
+        "archive_sha256": "3012d724081411815d37140fcec7705de9c7425e042ddacbf335564477f5e7af",
+        "artifact_counts": {
+          "admitted": 41521,
+          "delivered": 41521,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 133962
+        },
+        "level1_bytes": 9349204,
+        "match_after_decode": true,
+        "name": "M3-up_down-load25-seed29",
+        "offers": 175483,
+        "raw_bytes": 151144990,
+        "raw_sha256": "d0d6914a782fbb9460dd269a0d2c89f2e08e132f644076e326550eb2d9ab1601",
+        "simulator_seconds": 1.057487018,
+        "source_comparison": "/workspace/p25-confirm-up_down-load25/M3-up_down-load25-seed29.compare.json",
+        "trace_sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      {
+        "archive_sha256": "75e51f26fc92cfa343e12e554df1f18c1a074863d142f0cd21bc46cc21da4d78",
+        "artifact_counts": {
+          "admitted": 86089,
+          "delivered": 86089,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 89394
+        },
+        "level1_bytes": 12524152,
+        "match_after_decode": true,
+        "name": "M4-up_down-load25-seed29",
+        "offers": 175483,
+        "raw_bytes": 201864820,
+        "raw_sha256": "8a2d302e04dd8c3449035339d81d689b437d5bb040c2e24f991ab96d3fa01824",
+        "simulator_seconds": 0.731375335,
+        "source_comparison": "/workspace/p25-confirm-up_down-load25/M4-up_down-load25-seed29.compare.json",
+        "trace_sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      }
+    ],
+    "simulator_rss_source_cap06_kib": 8576
+  },
+  "environment": {
+    "cgroup": {
+      "cpu.max": "400000 100000",
+      "memory.current": "4533047296",
+      "memory.max": "17179869184"
+    },
+    "overlay_available_bytes": 7500324864,
+    "overlay_shared": [
+      "/workspace",
+      "/tmp"
+    ],
+    "overlay_total_bytes": 33770192896,
+    "provider_evidence": "https://help.openai.com/en/articles/20001545-using-codex-cloud",
+    "published_vm_recovery": "Saved VM state is recoverable by default for up to seven days after last turn start or task resume. This is a recovery window, not a guarantee of active runtime or a durable archive.",
+    "vm_availability": "The current VM has no confirmed runtime or persistence guarantee for this campaign."
+  },
+  "method": {
+    "anchors": "Five observed 8\u00d78 maps per routing \u00d7 endpoint load, all 32-byte uniform. For 16\u00d716 high load each mode is calibrated to its M0 observation. Low-load bytes use the analytical relative hop/event count of the intact mesh, while low-load time uses the maximum of 1 and the high-load per-offer timing scale.",
+    "bands": "Sensitivity envelope, not confidence intervals or guaranteed bounds. For each map and mode, low=0.5\u00d7min(endpoint coefficients), high=2\u00d7max(endpoint coefficients). Factors are explicit unmanaged stress assumptions for unmeasured packet sizes, hotspot, seeds, intermediate queues and host variation. Factors are not fitted.",
+    "compression": "L1 input-file Zstd 1.5.7 for storage samples; archived P2-5 raw SHA verified by streaming decode. Production stdin streaming, hashing, fsync and manifests need a separate end-to-end cost check.",
+    "decision": "Do not authorize full retention on this overlay from these estimates. Require an external durable, authorized, demonstrated zero-cost destination or a protocol/retention decision signed before generation. VM recovery alone is not an archival strategy.",
+    "point": "Log-load interpolation of per-offer coefficients per map and route; equal workload multiplicity across maps. Apply inferred 16\u00d716 scales to the 8\u00d78 map effects.",
+    "population": "Main protocol factorial only. Sensitivity, H-P1, H-S2 and differential repetitions excluded.",
+    "runtime": "Sequential simulator time plus L1 compression and one decode from per-byte rates. Excludes generation, storage audit/hash, summaries, retry, scheduling, fsync and retention jobs. Runtime under concurrent I/O is unknown; CPU quota does not imply 4\u00d7 speedup.",
+    "transient": "Process RSS peaks observed in a few pilots; no resource upper bound. Account for Python/stager, filesystem cache and buffers independently. Keep one writer until real integrated staging headroom is measured. Keep originals when validation fails.",
+    "unit": "bytes; host seconds; counts. No device timing or physical resource inference."
+  },
+  "schema_version": 1,
+  "status": "feasibility_estimate_not_campaign_execution"
+}

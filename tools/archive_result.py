@@ -210,6 +210,16 @@ def _verify(entry, expected_sha, binary, writer=None):
     return manifest
 
 
+def metadata(entry):
+    """Read the validated small manifest before reserving restoration space."""
+    entry = Path(entry)
+    _directory_info(entry)
+    manifest = _read_manifest(entry)
+    if manifest["raw"]["sha256"] != entry.name:
+        raise ValueError("archive directory name disagrees with raw SHA-256")
+    return manifest
+
+
 def verify(entry):
     """Return the validated manifest after checking compressed and decoded bytes."""
     entry = Path(entry)
