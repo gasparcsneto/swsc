@@ -232,7 +232,7 @@
       "id": "P2-2",
       "priority": 14,
       "kind": "implementation",
-      "status": "in_progress",
+      "status": "accepted",
       "role": "NoC Engineer",
       "depends_on": [
         "P2-1"
@@ -240,15 +240,18 @@
       "blockers": [],
       "acceptance": "Verificar XY, up*/down*, Manhattan, desvio, partição e as 16 máscaras 2×2, com tabela de alcance e grafo de dependências.",
       "branch": "phase2/2.2-noc",
-      "pr": null,
+      "pr": 9,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "base_sha": "c86424f4330742c1e84384dba357a9eb37c88b29"
+      "base_sha": "102ebe4f39b247cc5e2d27ed9d108c7fb683c364",
+      "head_sha": "fac913aa9c3cfa20608726df318faa976fe3f2cb",
+      "merge_sha": "b5e5623b3d0546d880fe99f137eb8394faa4dbdb",
+      "evidence": "evidence/phase2-2.2.md"
     },
     {
       "id": "P2-3",
       "priority": 15,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "in_progress",
       "role": "Memory Engineer",
       "depends_on": [
         "P2-2"
@@ -257,7 +260,8 @@
       "acceptance": "Passar V07, ordem de commit, acesso fora de faixa, concorrência e confirmação ausente após commit.",
       "branch": "phase2/2.3-memory",
       "pr": null,
-      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md"
+      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
+      "base_sha": "b5e5623b3d0546d880fe99f137eb8394faa4dbdb"
     },
     {
       "id": "P2-4",
@@ -298,7 +302,9 @@
       "depends_on": [
         "P2-5"
       ],
-      "blockers": [],
+      "blockers": [
+        "B-P2-6-CAP"
+      ],
       "acceptance": "Congelar entradas e hashes antes da coleta. Publicar dados brutos, resultados nulos e negativos, censura, desvios e análise pareada. Validar o contrato de resultados.",
       "branch": "phase2/2.6-experiments",
       "pr": null,

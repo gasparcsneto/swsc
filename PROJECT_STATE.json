@@ -4,7 +4,7 @@
   "repository": "gasparcsneto/swsc",
   "phase": {
     "current": 2,
-    "status": "increment_2_2_in_progress",
+    "status": "increment_2_3_in_progress",
     "authorization": "granted",
     "implementation_started": true
   },
@@ -71,8 +71,8 @@
     }
   },
   "next_action": {
-    "task": "P2-2",
-    "action": "Validar e integrar rotas XY/up-down, mapas estáticos e análise de dependências após concluir o gate de merge."
+    "task": "P2-3",
+    "action": "Implementar scratchpad com commit por proprietário e resposta best effort independente. Verificar H-M1, V07, perdas de confirmação e contabilidade por classe."
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -103,5 +103,13 @@
     "merge_sha": "c86424f4330742c1e84384dba357a9eb37c88b29",
     "status": "accepted",
     "evidence": "evidence/phase2-2.1.md"
+  },
+  "phase2_increment_2_2": {
+    "number": 9,
+    "url": "https://github.com/gasparcsneto/swsc/pull/9",
+    "head_sha": "fac913aa9c3cfa20608726df318faa976fe3f2cb",
+    "merge_sha": "b5e5623b3d0546d880fe99f137eb8394faa4dbdb",
+    "status": "accepted",
+    "evidence": "evidence/phase2-2.2.md"
   }
 }
