@@ -14,6 +14,7 @@ O baseline da Fase 2.4 limitava a coleta em memória a 65.536 ofertas e mantinha
 ## Próximos gates
 
 - A verificação 2.5 foi integrada após a comparação dos 20 traços integrais, casos dirigidos, auditoria de recursos e testes negativos. [Evidência](../../evidence/phase2-2.5.md)
-- P2-CAP-HSF valida a extensão em fluxo e H-S2 de alta carga com o perfil de segurança. P2-STORAGE mede as alternativas em dados reais e registra o ADR de retenção e integridade. P2-PREFLIGHT confere contagens, multiplicidades e orçamento completo de RAM, disco, tempo e retomada para as 30 sementes e 9.600 execuções principais. O gate de 2.6 exige evidência das três etapas. [Impedimento](../../BLOCKERS.md) · [Fila](../../TASK_QUEUE.json)
+- P2-CAP-HSF demonstrou o perfil de segurança em fluxo com H-S2 de alta carga. A saída HSF v2 mantém commits, respostas, confirmações e contabilidade separada. [Evidência](../../evidence/phase2-hsf-cap.md)
+- P2-STORAGE mede as alternativas em dados reais e registra o ADR de retenção e integridade. P2-PREFLIGHT confere contagens, multiplicidades e orçamento completo de RAM, disco, tempo e retomada para as 30 sementes e 9.600 execuções principais. O gate de 2.6 exige evidência das três etapas. [Impedimento](../../BLOCKERS.md) · [Fila](../../TASK_QUEUE.json)
 
 Use os recursos disponíveis sob Zero Additional Cost e preserve mapas, cargas, sementes, denominadores e critérios de aceitação. Métricas computacionais registradas se aplicam ao ambiente de validação do simulador. [Política](../../GOVERNANCE.md#zero-additional-cost)

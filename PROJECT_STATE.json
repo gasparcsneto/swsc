@@ -4,7 +4,7 @@
   "repository": "gasparcsneto/swsc",
   "phase": {
     "current": 2,
-    "status": "hsf_capacity_ready",
+    "status": "storage_study_ready",
     "authorization": "granted",
     "implementation_started": true
   },
@@ -21,7 +21,7 @@
   },
   "swsc_baseline": {
     "branch": "main",
-    "sha": "bc694950c51e1ac4ae8fef5dab6fa9e649baade2"
+    "sha": "2401599b580ca11b4932c717c7aa318a0ca29cf0"
   },
   "phase1_pr": {
     "number": 2,
@@ -72,9 +72,9 @@
     }
   },
   "next_action": {
-    "task": "P2-CAP-HSF",
-    "action": "Estender a entrada e saída em fluxo ao HSF, preservando segurança, efeitos e confirmações. Validar H-S2 8×8 0,25 semente 29 com 175.483 ofertas.",
-    "minimum_base_sha": "bc694950c51e1ac4ae8fef5dab6fa9e649baade2"
+    "task": "P2-STORAGE",
+    "action": "Medir arquivos CAP-06, registrar ADR de armazenamento e implementar apenas a alternativa sem perdas justificada, antes do preflight integral.",
+    "minimum_base_sha": "2401599b580ca11b4932c717c7aa318a0ca29cf0"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -195,7 +195,7 @@
     "evidence": "evidence/cap-06.md",
     "reproduction": "benchmarks/cap06/README.md",
     "remaining_blocker": "B-P2-6-CAP",
-    "remaining_scope": "Fluxo validado para o perfil baseline unidirecional. H-S2 em alta carga ainda depende de suporte HSF em fluxo e de validação de equivalência no perfil de segurança. A capacidade da campanha integral precisa de preflight com 30 sementes e 9.600 execuções principais."
+    "remaining_scope": "Capacidade inicial HSF confirmada. Valide armazenamento, lote retomável com saída v2 e orçamento integral das 30 sementes e 9.600 execuções principais."
   },
   "phase2_increment_2_5": {
     "number": 24,
@@ -221,5 +221,18 @@
     ],
     "financial_policy": "zero_additional_cost",
     "decision": "D-GOV-016"
+  },
+  "phase2_hsf_capacity": {
+    "number": 26,
+    "url": "https://github.com/gasparcsneto/swsc/pull/26",
+    "base_sha": "f85b3caf5ba64ec52f47706197290b2037733771",
+    "head_sha": "d6139de8c555893491305730a35f7d9fe6e49429",
+    "executable_sha": "e1b33e333691e0c06fbe736e64b64512124dbeed",
+    "merge_sha": "2401599b580ca11b4932c717c7aa318a0ca29cf0",
+    "status": "accepted",
+    "evidence": "evidence/phase2-hsf-cap.md",
+    "review": "reviews/phase2-hsf-cap.md",
+    "mandatory_offers": 175483,
+    "experimental_upper_offers": 703522
   }
 }

@@ -465,7 +465,7 @@
       "id": "P2-CAP-HSF",
       "priority": 25,
       "kind": "implementation",
-      "status": "ready",
+      "status": "accepted",
       "role": "Security Engineer",
       "depends_on": [
         "P2-CAP",
@@ -473,17 +473,23 @@
       ],
       "blockers": [],
       "branch": "phase2/cap-hsf-preflight",
-      "pr": null,
+      "pr": 26,
       "issue": 15,
       "minimum_base_sha": "bc694950c51e1ac4ae8fef5dab6fa9e649baade2",
       "acceptance": "Estender streaming ao HSF com identidades confiáveis, política, época, replay, reset, auditoria, efeitos, respostas, confirmações e conservação. Demonstrar equivalência com o coletor onde ambos executam e rodar H-S2 8×8, carga 0,25, semente 29 e 175.483 ofertas. Medir RAM, armazenamento e tempo. Avaliar capacidade superior com traços do protocolo. Preservar formatos históricos e gates de segurança.",
-      "source": "docs/phase2/CAPACITY.md"
+      "source": "docs/phase2/CAPACITY.md",
+      "base_sha": "f85b3caf5ba64ec52f47706197290b2037733771",
+      "head_sha": "d6139de8c555893491305730a35f7d9fe6e49429",
+      "executable_sha": "e1b33e333691e0c06fbe736e64b64512124dbeed",
+      "merge_sha": "2401599b580ca11b4932c717c7aa318a0ca29cf0",
+      "evidence": "evidence/phase2-hsf-cap.md",
+      "review": "reviews/phase2-hsf-cap.md"
     },
     {
       "id": "P2-STORAGE",
       "priority": 26,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "ready",
       "role": "Physical Design Engineer",
       "depends_on": [
         "P2-CAP-HSF"
@@ -491,7 +497,8 @@
       "blockers": [],
       "pr": null,
       "branch": "phase2/p2-storage",
-      "acceptance": "Comparar em traços CAP-06 tamanho, compressão/descompressão, RSS, tempo e integridade. Publicar ADR para Zstandard, binário e delta, deduplicação, CAS, staging, retomada e retenção ou reconstrução. Só integrar otimizações com benefício mensurado e preservação de todos os dados obrigatórios."
+      "acceptance": "Comparar em traços CAP-06 tamanho, compressão/descompressão, RSS, tempo e integridade. Publicar ADR para Zstandard, binário e delta, deduplicação, CAS, staging, retomada e retenção ou reconstrução. Só integrar otimizações com benefício mensurado e preservação de todos os dados obrigatórios.",
+      "minimum_base_sha": "2401599b580ca11b4932c717c7aa318a0ca29cf0"
     },
     {
       "id": "P2-PREFLIGHT",
