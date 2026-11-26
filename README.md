@@ -1,0 +1,2 @@
+# swsc
+Full stack
