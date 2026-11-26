@@ -655,14 +655,99 @@
       "outcome": "Revisão técnica por IA separada da autoria das ferramentas e medições. Gate 2.6 bloqueado."
     },
     {
-      "id": "REGEN-ADOPTION",
+      "id": "P2-CODEC",
       "priority": 36,
+      "kind": "implementation",
+      "title": "Codec científico de eventos",
+      "status": "ready",
+      "role": "NoC Engineer",
+      "depends_on": [
+        "REGEN-04"
+      ],
+      "blockers": [],
+      "branch": "phase2/evidence-codec",
+      "pr": null,
+      "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
+      "acceptance": "Codec reversível e diversidade de traços. Verificar bytes, tempo, RAM, staging e rejeições contra NDJSON com e sem Zstandard."
+    },
+    {
+      "id": "P2-INDEX",
+      "priority": 37,
+      "kind": "implementation",
+      "title": "Índice incremental verificável",
+      "status": "ready",
+      "role": "Security Engineer",
+      "depends_on": [
+        "REGEN-03"
+      ],
+      "blockers": [],
+      "branch": "phase2/evidence-index",
+      "pr": null,
+      "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
+      "acceptance": "Verificar vínculo ao plano C07 e aos recibos, retomada não quadrática, adulteração, recuperação e auditoria integral em 9.600 IDs sintéticos."
+    },
+    {
+      "id": "P2-STAT",
+      "priority": 38,
+      "kind": "implementation",
+      "title": "Estatística científica em fluxo",
+      "status": "ready",
+      "role": "Verification Engineer",
+      "depends_on": [
+        "REGEN-04"
+      ],
+      "blockers": [],
+      "branch": "phase2/scientific-statistics",
+      "pr": null,
+      "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
+      "acceptance": "Derivar objetos científicos com contagens e distribuições exatas. Comparar pareamento, IC e processamento incremental com oráculo cru separado."
+    },
+    {
+      "id": "P2-BUILD",
+      "priority": 39,
+      "kind": "implementation",
+      "title": "Build científico reprodutível",
+      "status": "ready",
+      "role": "Technical Coordinator",
+      "depends_on": [
+        "REGEN-03"
+      ],
+      "blockers": [],
+      "branch": "phase2/scientific-build",
+      "pr": null,
+      "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
+      "acceptance": "Verificar fechamento offline, identidade binária entre raízes de build e caches, distinção de equivalências e recuperação das dependências."
+    },
+    {
+      "id": "P2-DURABLE",
+      "priority": 40,
+      "kind": "verification",
+      "title": "Armazenamento durável sem custo adicional",
+      "status": "ready",
+      "role": "Physical Design Engineer",
+      "depends_on": [
+        "REGEN-06"
+      ],
+      "blockers": [],
+      "branch": "phase2/zero-cost-durability",
+      "pr": null,
+      "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
+      "acceptance": "Verificar alternativas autorizadas, capacidade real, privacidade, custo e recuperação. Registrar ausência de solução comprovada quando aplicável."
+    },
+    {
+      "id": "REGEN-ADOPTION",
+      "priority": 41,
       "kind": "verification",
       "title": "Demonstrar retenção e liberar gate científico",
       "status": "blocked",
       "role": "Chief Architect Executivo e Technical Coordinator",
       "depends_on": [
-        "REGEN-07"
+        "REGEN-07",
+        "P2-CODEC",
+        "P2-INDEX",
+        "P2-STAT",
+        "P2-BUILD",
+        "P2-DURABLE"
       ],
       "blockers": [
         "B-REGEN-DURABLE",
@@ -670,12 +755,34 @@
       ],
       "branch": "phase2/regen-adoption",
       "pr": null,
-      "acceptance": "Demonstrar destino durável recuperável a custo adicional zero; aprovar a política por SHA, fechar orçamento integral e C07 e verificar os nove critérios antes da coleta.",
+      "acceptance": "Preparar revisão científica com evidências dos cinco incrementos e manter amostra de 640 e classes A/D/E. A adoção exige destino recuperável e aceite formal por SHA.",
       "evidence": "evidence/phase2-regen.md"
     },
     {
+      "id": "P2-PREFLIGHT-V3",
+      "priority": 42,
+      "kind": "verification",
+      "title": "Orçamento integral e auditoria de lote",
+      "status": "blocked",
+      "role": "Physical Design Engineer e Verification Engineer",
+      "depends_on": [
+        "P2-CODEC",
+        "P2-INDEX",
+        "P2-STAT",
+        "P2-BUILD",
+        "P2-DURABLE",
+        "REGEN-ADOPTION"
+      ],
+      "blockers": [
+        "B-REGEN-DURABLE"
+      ],
+      "branch": "phase2/scientific-preflight-v3",
+      "pr": null,
+      "acceptance": "Medir custeio end-to-end, interromper e restaurar lote representativo em destino durável e verificar os dez critérios, incluindo C07 antes da coleta."
+    },
+    {
       "id": "P2-6",
-      "priority": 37,
+      "priority": 43,
       "kind": "implementation",
       "status": "blocked",
       "role": "Chief Architect Executivo",
@@ -685,7 +792,8 @@
         "P2-STORAGE",
         "P2-PREFLIGHT",
         "REGEN-07",
-        "REGEN-ADOPTION"
+        "REGEN-ADOPTION",
+        "P2-PREFLIGHT-V3"
       ],
       "blockers": [
         "B-P2-6-CAP"

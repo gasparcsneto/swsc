@@ -21,7 +21,7 @@
   },
   "swsc_baseline": {
     "branch": "main",
-    "sha": "f1312bcd9d1cd1df4302b4609589493c61537463"
+    "sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d"
   },
   "phase1_pr": {
     "number": 2,
@@ -72,14 +72,16 @@
     }
   },
   "next_action": {
-    "task": "REGEN-ADOPTION",
-    "eligibility": "blocked",
-    "blockers": [
-      "B-REGEN-DURABLE",
-      "B-REGEN-POLICY"
+    "task": "P2-CODEC",
+    "eligibility": "ready",
+    "parallel_eligible": [
+      "P2-INDEX",
+      "P2-STAT",
+      "P2-BUILD",
+      "P2-DURABLE"
     ],
-    "action": "Confirmar acervo já disponível e durável a custo adicional zero, testar restauração e retomar orçamento completo. Registrar eventual aceite formal por SHA e fechar C07 antes de iniciar 2.6.",
-    "minimum_base_sha": "f1312bcd9d1cd1df4302b4609589493c61537463"
+    "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
+    "action": "Preparar pilotos independentes. Serializar medições concorrentes de CPU/disco e manter B-P2-6-CAP aberto."
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -223,10 +225,13 @@
       "P2-STORAGE",
       "P2-PREFLIGHT",
       "P2-REGEN",
+      "P2-EFF",
+      "REGEN-ADOPTION",
+      "P2-PREFLIGHT-V3",
       "P2-6"
     ],
     "financial_policy": "zero_additional_cost",
-    "decision": "D-GOV-021"
+    "decision": "D-GOV-022"
   },
   "phase2_hsf_capacity": {
     "number": 26,
@@ -330,5 +335,19 @@
     "budget": "reports/phase2-regen-budget.md",
     "review": "reviews/phase2-regen-gate.md",
     "manifests": "benchmarks/regen/validation-results.json"
+  },
+  "phase2_eff": {
+    "status": "authorized_technical_increment",
+    "start_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
+    "financial_policy": "zero_additional_cost",
+    "task_ids": [
+      "P2-CODEC",
+      "P2-INDEX",
+      "P2-STAT",
+      "P2-BUILD",
+      "P2-DURABLE"
+    ],
+    "phase26_gate": "blocked",
+    "policy": "full_retention_in_force"
   }
 }

@@ -54,3 +54,7 @@ A execução do P2-CAP usa os recursos já disponíveis e ferramentas locais sem
 ## Reconstrução de evidências científicas
 
 P2-REGEN autoriza desenvolvimento e validação sob Zero Additional Cost. A retenção integral vigente aplica-se até aceite formal do protocolo revisado e demonstração de reconstrução, acesso aos insumos, retenção durável e auditoria. O merge técnico e a igualdade de hashes são evidências do gate. A decisão de retenção e a liberação de B-P2-6-CAP têm critérios próprios. [Fila](TASK_QUEUE.json) · [Impedimentos](BLOCKERS.md)
+
+## Eficiência de evidências científicas
+
+P2-EFF permite validar codec, índice, estatística, build e capacidade em incrementos separados sob Zero Additional Cost. A adoção de retenção híbrida e a campanha exigem o aceite formal aplicável, capacidade durável comprovada e todos os critérios científicos. A retenção integral permanece vigente. Faça ensaios de I/O pesado de forma serial e mantenha os insumos, resultados adversos e históricos. [Fila](TASK_QUEUE.json) · [Impedimentos](BLOCKERS.md)
