@@ -2,10 +2,11 @@ use std::collections::{BTreeMap, VecDeque};
 
 use super::hsf::{refusal, Identity, Origin};
 use super::memory::{response_id, Memory, MemoryOutput};
+use super::offers::{OfferView, Offers};
 use super::validate::Topology;
 use super::{
     cycle_after, link_timing, Control, ControlAction, ControlEvent, Counts, DropReason,
-    EngineConfig, EngineResult, Event, EventKind, InputPort, Offer, PacketState, Phase, Refusal,
+    EngineConfig, EngineResult, Event, EventKind, InputPort, PacketState, Phase, Refusal,
 };
 use crate::Result;
 
@@ -67,7 +68,7 @@ struct Arrival {
 pub(super) struct Simulation<'a> {
     config: &'a EngineConfig,
     memory: Option<Memory>,
-    offers: &'a [Offer],
+    offers: Offers<'a>,
     topology: Topology,
     tiles: Vec<Tile>,
     offers_by_cycle: Vec<Packet>,
@@ -87,7 +88,7 @@ pub(super) struct Simulation<'a> {
 impl<'a> Simulation<'a> {
     pub(super) fn new(
         config: &'a EngineConfig,
-        offers: &'a [Offer],
+        offers: Offers<'a>,
         topology: Topology,
         control_agenda: Vec<(usize, Control)>,
         memory: Option<Memory>,
@@ -97,7 +98,8 @@ impl<'a> Simulation<'a> {
             .try_reserve_exact(offers.len())
             .map_err(|error| error.to_string())?;
         offers_by_cycle.extend(0..offers.len());
-        offers_by_cycle.sort_unstable_by_key(|&id| (offers[id].cycle, offers[id].source, id));
+        offers_by_cycle
+            .sort_unstable_by_key(|&id| (offers.request(id).cycle, offers.request(id).source, id));
         let mut states = Vec::new();
         let packet_slots = if memory.is_some() {
             offers
@@ -174,7 +176,7 @@ impl<'a> Simulation<'a> {
         let offer = self
             .offers_by_cycle
             .get(self.offer_index)
-            .map(|&id| self.offers[id].cycle);
+            .map(|&id| self.offers.request(id).cycle);
         let arrival = self
             .arrivals
             .first_key_value()
@@ -241,7 +243,7 @@ impl<'a> Simulation<'a> {
         if self.stamps.is_empty() {
             return None;
         }
-        let offer = &self.offers[id];
+        let offer = self.offers.request(id);
         let source = &self.tiles[offer.source as usize];
         let destination = &self.tiles[offer.destination as usize];
         if source.closed || destination.closed {
@@ -275,7 +277,7 @@ impl<'a> Simulation<'a> {
 
     fn stale(&self, request: Packet) -> Option<DropReason> {
         let stamp = self.stamps.get(request).copied().flatten()?;
-        let offer = &self.offers[request];
+        let offer = self.offers.request(request);
         let source = &self.tiles[offer.source as usize];
         let destination = &self.tiles[offer.destination as usize];
         if stamp.source_generation != source.generation
@@ -462,7 +464,7 @@ impl<'a> Simulation<'a> {
             .ok_or("response packet index overflow")?;
         let port = InputPort::ResponseInjection;
         let slots = memory.response_slots;
-        let no_route = reply.route.is_empty();
+        let no_route = self.offers.planned(reply).route.is_empty();
         let ready_cycle = cycle_after(cycle, 1, "response eligibility")?;
         increment(&mut self.counts.offered, "responses offered")?;
         self.record(cycle, Phase::Destination, packet, EventKind::Offered)?;
@@ -497,14 +499,16 @@ impl<'a> Simulation<'a> {
         )
     }
 
-    fn offer(&self, packet: Packet) -> &Offer {
+    fn offer(&self, packet: Packet) -> OfferView<'a> {
         if let Some(request) = packet.checked_sub(self.offers.len()) {
-            self.memory
+            let reply = self
+                .memory
                 .as_ref()
                 .and_then(|memory| memory.reply_offers[request].as_ref())
-                .expect("only queued responses with a routing plan can enter transport")
+                .expect("only queued responses with a routing plan can enter transport");
+            self.offers.planned(reply)
         } else {
-            &self.offers[packet]
+            self.offers.request(packet)
         }
     }
 
@@ -553,7 +557,7 @@ impl<'a> Simulation<'a> {
             }
         }
         while let Some(&id) = self.offers_by_cycle.get(self.offer_index) {
-            let offer = &self.offers[id];
+            let offer = self.offers.request(id);
             if offer.cycle != cycle {
                 break;
             }
@@ -599,14 +603,15 @@ impl<'a> Simulation<'a> {
             return self.refuse(cycle, id, refusal(reason));
         }
         if let Some(memory) = &self.memory {
-            if let Err(reason) = memory.validate_operation(id, self.offers[id].destination) {
+            if let Err(reason) = memory.validate_operation(id, self.offers.request(id).destination)
+            {
                 return self.refuse(cycle, id, reason);
             }
         }
         if !self.authorize(id) {
             return self.refuse(cycle, id, Refusal::PolicyDenied);
         }
-        let offer = &self.offers[id];
+        let offer = self.offers.request(id);
         if offer.route.is_empty() {
             return self.refuse(cycle, id, Refusal::NoRoute);
         }
