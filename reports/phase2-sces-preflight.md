@@ -1,0 +1,71 @@
+# SCES-04/06 · Preflight de capacidade e transporte
+
+A campanha de referência mantém **9.600 execuções, 30 sementes, 160 estratos e 1.732.052.880 ofertas**. O SCES avalia a preservação integral em objetos cifrados de até 10 MiB. A cota residual e os limites do conector de produção continuam por medir. Os 5 TB informados são capacidade nominal. B-REGEN-DURABLE, B-P2-6-CAP, B-REGEN-POLICY e C07 permanecem com seus gates vigentes. [Preflight P2-EFF](phase2-eff-preflight.md) · [Preflight do conector](phase2-native-drive-preflight.md) · [Impedimentos](../BLOCKERS.md)
+
+## Volume e objetos
+
+A base histórica estima 61,88 / 146,26 / 673,81 GB de saídas integrais em Zstd L1. Com entradas, manifestos científicos, E, ferramentas e índice, o subtotal parcial é **63,84 / 148,42 / 676,88 GB** ou **1,28% / 2,97% / 13,54%** dos 5 TB nominais. Os subtotais usam GB decimais. O orçamento ainda precisa incluir objetos SCES, contingência D, controles dirigidos adicionais, cópias, órfãos e folga efetiva. O encaixe físico depende dessas parcelas e da quota utilizável. [Orçamento anterior](phase2-drive-preflight.md) · [Envelope histórico](../benchmarks/preflight/measured-envelope.json) · [P2-EFF](../benchmarks/eff_preflight/projected-envelope.json)
+
+O limite de 10 MiB aplica-se ao objeto cifrado completo. O protótipo Rust lê entradas em blocos de até 9 MiB e comprime cada bloco. Há três contas distintas. A primeira é um piso aritmético se o volume histórico parcial ocupar objetos completos de 10 MiB. A segunda usa o Zstd histórico já produzido como entrada do encapsulamento, contando apenas resultados primários. A terceira aplica a divisão diretamente ao NDJSON bruto e conta partes de entrada, sem usar o tamanho compactado como divisor. A política de armazenamento vigente permanece aplicável. Encapsular um Zstd histórico deve conservar o arquivo e seu manifesto verificáveis byte a byte. [Política de armazenamento](../docs/phase2/STORAGE.md) · [REGEN](phase2-regen-budget.md)
+
+| Base de cálculo, antes das fronteiras das execuções | Baixo | Central | Alto |
+| --- | ---: | ---: | ---: |
+| Subtotal parcial histórico ÷ 10 MiB de objeto | 6.089 | 14.155 | 64.553 |
+| Zstd dos resultados primários ÷ 9 MiB de entrada | 6.557 | 15.499 | 71.400 |
+| NDJSON bruto dos resultados primários ÷ 9 MiB de entrada | 103.725 | 245.433 | 1.115.623 |
+| Subtotal parcial ÷ 10 MiB, mais 9.600 manifestos SCES | 15.689 | 23.755 | 74.153 |
+| Zstd dos resultados ÷ 9 MiB, mais 9.600 manifestos SCES | 16.157 | 25.099 | 81.000 |
+| NDJSON bruto ÷ 9 MiB, mais 9.600 manifestos SCES | 113.325 | 255.033 | 1.125.223 |
+
+Em cada linha, arredonda-se a divisão para cima. Dividir as 9.600 entradas separadamente acrescenta até 9.599 partes à conta agregada dos primários. Os 9.600 manifestos SCES são uma premissa de um por execução e complementam a trilha científica. Cada operação precisa conservar as associações entre execução, semente, estrato, versão, artefato e recibo mesmo quando reutiliza uma parte. Os números assumem zero economia por deduplicação. Medir ganho com um inventário de partes autenticadas e sua presença no destino. Fronteiras, ordem, criptografia, compressão independente, política de vinculação e reprocessamentos influenciam o reaproveitamento. Confirmar no teste que diferenças de origem e contexto preservam identidade, autenticidade e disponibilidade. Um bloco reaproveitado ainda pode exigir leitura para verificação. Numa unidade compartilhada Workspace sujeita ao limite de 500.000 itens, a banda alta de NDJSON excederia o teto mesmo antes de diretórios e órfãos. O tipo de conta e os limites aplicáveis ao destino do SWSC seguem sem confirmação. [Índice e auditoria](../docs/phase2/EFF_INDEX.md) · [Limite de unidade compartilhada](https://support.google.com/a/users/answer/7338880)
+
+## Custo de transporte e auditoria
+
+No percurso do conector, publicar e verificar implica um upload, uma consulta do binário e uma materialização por objeto. A recuperação posterior em sessão independente acrescenta uma consulta e uma materialização. O manifesto cifrado de commit também precisa ser publicado, verificado e recuperado. Resultam **cinco operações do aplicativo por objeto** no cenário simples. A conta exclui metadados, paginação, espera, repetição, listagem e a coordenação do catálogo. Operações do aplicativo e requisições internas do fornecedor têm métricas distintas. [Bancada nativa anterior](phase2-native-drive-preflight.md)
+
+| Cenário completo, com os 9.600 manifestos | Operações centrais no aplicativo | Horas centrais se o ciclo serial por objeto durar 16,492 s | Horas centrais a 20,844 s |
+| --- | ---: | ---: | ---: |
+| Piso de volume histórico, objetos de 10 MiB | 118.775 | 108,82 | 137,54 |
+| Resultados Zstd históricos como entradas de 9 MiB | 125.495 | 114,98 | 145,32 |
+| Resultados NDJSON brutos como entradas de 9 MiB | 1.275.165 | 1.168,33 | 1.476,64 |
+
+Esses tempos são cenários aritméticos seriais. Os custos por objeto vêm de duas observações nativas anteriores, somando upload e duas vezes consulta mais materialização. Para 1 MiB são 8,404 + 2 × (2,473 + 1,571) = 16,492 s. Para 10 MiB são 10,088 + 2 × (2,728 + 2,650) = 20,844 s. As observações são pontuais. Faltam distribuição de latência, limites e vazão sustentada. Em particular, muitos blocos brutos comprimem para objetos menores, e os tempos desses objetos no conector seguem desconhecidos. Para estimar o prazo, medir latências por faixa de tamanho, validar reutilização e contar retentativas, períodos de quota e operações concorrentes. Os totais em horas excluem a criação dos resultados, processamento local e períodos sem execução. [Tempos nativos](phase2-native-drive-preflight.md)
+
+A recuperação remota de uma execução deve verificar o manifesto e cada parte a partir da fonte durável, autenticar, descomprimir e conferir SHA-256 do artefato inteiro. O custo computacional de auditoria ainda inclui o REGEN como reconstrução independente quando aplicável. A faixa histórica de **17,35 / 42,73 / 201,44 h** representa reconstrução auditada do núcleo nas hipóteses anteriores. Ela permanece separada dos downloads. O orçamento completo precisa somar C07, controles e contingência sem descontar cobertura científica. [Orçamento REGEN](phase2-regen-budget.md)
+
+## Evidência do SCES
+
+### Bancada local
+
+O writer Rust empacotou, publicou, restaurou por fluxo e verificou quatro fixtures sintéticas em processos separados da mesma VM. Todas passaram comparação byte a byte e conservaram o SHA-256 da origem. A bancada usa arquivos esparsos com faixas determinísticas repetidas. O resultado exercita fronteiras, ordem e reutilização de partes em conteúdo altamente compressível. Os tempos em segundos são de parede por etapa, e a restauração inclui o `cmp`. [Recibo local](../benchmarks/sces/local-results.json)
+
+| Entrada lógica | Partes / partes distintas | Zstd lógico antes da cifra | Empacotar / publicar / restaurar / verificar |
+| --- | ---: | ---: | ---: |
+| 100 MiB | 12 / 12 | 792.361 bytes | 0,658 / 0,282 / 0,274 / 0,191 s |
+| 250 MiB | 28 / 12 | 1.849.321 bytes | 0,686 / 0,475 / 0,765 / 0,533 s |
+| 500 MiB | 56 / 12 | 3.698.601 bytes | 1,316 / 1,096 / 1,496 / 1,033 s |
+| 1 GiB | 114 / 12 | 7.529.449 bytes | 2,651 / 1,996 / 2,891 / 2,287 s |
+
+O RSS máximo relatado para processos filhos foi 10.732 KiB e a alocação do CAS compartilhado após os quatro casos somou 1.159.168 bytes. A maior parte comprimida tinha 66.048 bytes. A saída restaurada foi consumida por pipe, e o material esparso ocupa menos disco que seu tamanho lógico. A bancada demonstra o writer e a restauração local. Para dimensionar a campanha, faltam casos representativos com cifra, armazenamento de saída completo e transporte.
+
+### Bancada remota
+
+A fixture pública sintética de 11 MiB gerou dois objetos cifrados e um índice publicado ao fim. O SHA-256 e a comparação byte a byte da recuperação conferiram com a origem. A restauração local levou 0,540 s, depois da materialização, em um CAS novo e sessão POSIX isolada. A VM e a conversa Codex continuaram as mesmas. A recuperação em outro ambiente Codex permanece pendente. [Recibo remoto sanitizado](../benchmarks/sces/remote-pilot.json)
+
+| Unidade remota | Bytes cifrados | Upload | Metadados, consulta e materialização iniciais |
+| --- | ---: | ---: | ---: |
+| Primeiro objeto | 9.437.682 | 13,133 s | 5,909 s |
+| Segundo objeto | 2.097.314 | 8,974 s | 4,366 s |
+| Índice de commit | 607 | 7,987 s | 2,964 s |
+
+O piloto confirmou **11.535.603 bytes cifrados** e materializou **23.071.206 bytes** nas duas leituras registradas. Houve 15 operações na sequência canônica de publicação, nove na releitura fria e uma listagem de conciliação da retomada do segundo objeto. A publicação canônica usou upload, listagem, metadados, consulta e materialização para cada unidade. A releitura fria usou metadados, consulta e materialização. Isso encontrou oito operações por unidade antes de conciliações. Aplicar oito ao piso central de 23.755 unidades dá 190.040 operações condicionais, acima da conta mínima de cinco operações. O conector não forneceu regra de conversão dessas operações em consumo de quota.
+
+A primeira tentativa de retomada consultou o campo bruto `name` em vez de `title` do conector e criou uma cópia adicional de 9.437.682 bytes. O ID exato anteriormente retornado foi reconfirmado, a cópia adicional foi preservada e o total enviado ficou em **20.973.285 bytes cifrados**. O segundo objeto foi reutilizado após pausa entre upload e confirmação. A evidência de retomada cobre a conciliação de um objeto concluído. A retomada de bytes em trânsito e a eliminação de ambiguidades sob concorrência permanecem pendentes.
+
+A árvore de recuperação somou 23.071.312 bytes lógicos. Com um conjunto de materializações de 11.535.603 bytes, o piso de staging observado é **34.606.915 bytes lógicos**, antes da origem, de leituras simultâneas ou de outros temporários. O teste não aferiu o pico de disco da campanha, cota residual, limite diário, taxa sustentada nem recuperação em VM distinta.
+
+O conector anterior comprovou leitura e escrita de 1 e 10 MiB. A tentativa de materializar 100 MiB recebeu o teto de 32 MiB desse percurso. O novo teto de 10 MiB define a unidade versionada do formato SCES e preserva cada artefato científico completo após a recuperação. Um êxito pontual com blocos dentro desse teto qualifica as operações observadas. A escala exige contabilizar cota residual, duração, bytes cifrados, limites de objetos, chamadas e reuso em uma sessão independente. [Preflight do conector nativo](phase2-native-drive-preflight.md)
+
+O overlay local tinha 1.606.828.032 bytes livres na inspeção inicial e o maior staging REGEN observado foi 1.326.510.080 bytes. A diferença de 280.317.952 bytes antecede novas entradas, buffers, falhas, arquivos de verificação e contingência D. O maior bruto HSF observado, de 1.324.289.520 bytes, equivale a 141 partes de entrada de 9 MiB antes de deduplicação. O auxiliar de recuperação recebe as materializações cifradas em disco e grava as partes Zstd abertas em um armazenamento local antes de produzir o resultado inteiro. O pico precisa incluir essas cópias coexistentes, catálogo e temporários. Medir RAM e ocupação inclusive após interrupção. Preservar a margem de 4 GiB do exemplo RESUME v2 no seu escopo. O espaço remoto não altera a necessidade local de simular, validar e recuperar o arquivo inteiro. [Staging REGEN](../benchmarks/regen/validation-results.json) · [Retomada](../docs/phase2/RESUME.md)
+
+O aceite de durabilidade exige cota efetiva, autenticação, integridade, retenção e prova de recuperação autorizada em sessão independente, sem depender de originais ou cache. Medir retomada e operações repetidas sem sacrificar a publicação original. Até concluir o orçamento end-to-end, C07, a política de retenção e os demais gates científicos, **a campanha 2.6 permanece bloqueada**. [Gate C01–C08](../docs/phase1/PHASE2_GATE.md)

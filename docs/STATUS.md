@@ -8,4 +8,4 @@ Os cinco incrementos técnicos de P2-EFF estão integrados. O P2-PREFLIGHT-V3 te
 
 P2-DURABLE-DRIVE passou no piloto local com Rclone e mantém Google Drive como candidato de 5 TB nominais. OAuth, cota efetiva, recuperação remota e liberação de 2.6 seguem pendentes. [Runbook](phase2/DRIVE.md) · [Preflight](../reports/phase2-drive-preflight.md)
 
-O conector nativo do Google Drive está autenticado no Codex. A ida e volta de arquivos de 1 e 10 MiB passou, com estrutura SWSC vazia. O teto do executor, a cota real e a restauração independente mantêm a campanha bloqueada. [Evidência](../evidence/phase2-native-drive.md)
+SCES v1 reconstruiu controles locais até 1 GiB e um piloto sintético de 11 MiB publicado no Google Drive com envelopes de até 10 MiB. A recuperação fria usou a mesma VM. Cota efetiva, custódia, ambiente separado e orçamento integral continuam pendentes. [Evidência](../evidence/phase2-sces.md) · [Preflight](../reports/phase2-sces-preflight.md)

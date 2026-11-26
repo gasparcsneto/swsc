@@ -1,0 +1,193 @@
+{
+  "archive_directory_allocated_bytes": 1159168,
+  "binary_sha256": "7b066059247a0c5d28be3c515977c43883001141c39f10bc11d0bc8c384a8295",
+  "cases": [
+    {
+      "allocated_store_bytes": 843776,
+      "allocated_store_growth_bytes": 843776,
+      "cmp_exact": true,
+      "distinct_stored_segments": 12,
+      "filesystem_free_bytes": 1444847616,
+      "logical_stored_bytes": 792361,
+      "manifest_bytes": 2748,
+      "manifest_sha256": "8f8a95e500b65087bf6b747475607f0a4d43b6aec15a8585e3ccfe4a485f724c",
+      "max_stored_segment_bytes": 66048,
+      "mib": 100,
+      "pack": {
+        "child_system_seconds": 0.37129399999999996,
+        "child_user_seconds": 0.187084,
+        "peak_rss_kib_linux": 10548,
+        "status": 0,
+        "wall_ns": 658074804
+      },
+      "publish": {
+        "child_system_seconds": 0.176587,
+        "child_user_seconds": 0.164509,
+        "peak_rss_kib_linux": 10556,
+        "status": 0,
+        "wall_ns": 281803987
+      },
+      "raw_bytes": 104857600,
+      "raw_sha256": "acaef1cb5ceb442f2d18fafd9cf0234e1798cf7f8b0b7dcc66a5c25267ba97c5",
+      "restore_cmp": {
+        "child_system_seconds": 0.177638,
+        "child_user_seconds": 0.153994,
+        "peak_rss_kib_linux": 10548,
+        "status": 0,
+        "wall_ns": 274493546
+      },
+      "segments": 12,
+      "source_allocated_bytes": 790528,
+      "source_sha256_preserved": true,
+      "unique_stored_bytes": 792361,
+      "verify": {
+        "child_system_seconds": 0.054008,
+        "child_user_seconds": 0.17485799999999999,
+        "peak_rss_kib_linux": 10544,
+        "status": 0,
+        "wall_ns": 190827166
+      }
+    },
+    {
+      "allocated_store_bytes": 929792,
+      "allocated_store_growth_bytes": 86016,
+      "cmp_exact": true,
+      "distinct_stored_segments": 12,
+      "filesystem_free_bytes": 1442922496,
+      "logical_stored_bytes": 1849321,
+      "manifest_bytes": 6220,
+      "manifest_sha256": "f7e50c3cc4f4b90e6ec7f38fd92897a970330cc8a82bb4151e616cf325f203d9",
+      "max_stored_segment_bytes": 66048,
+      "mib": 250,
+      "pack": {
+        "child_system_seconds": 0.44673799999999997,
+        "child_user_seconds": 0.385972,
+        "peak_rss_kib_linux": 10580,
+        "status": 0,
+        "wall_ns": 685563492
+      },
+      "publish": {
+        "child_system_seconds": 0.172851,
+        "child_user_seconds": 0.388216,
+        "peak_rss_kib_linux": 10668,
+        "status": 0,
+        "wall_ns": 475471734
+      },
+      "raw_bytes": 262144000,
+      "raw_sha256": "3ece0d51666140a66c37d70202e2b47f32cb1a0dcad69162f545e43ac2af58e7",
+      "restore_cmp": {
+        "child_system_seconds": 0.487421,
+        "child_user_seconds": 0.44790399999999997,
+        "peak_rss_kib_linux": 10668,
+        "status": 0,
+        "wall_ns": 765079210
+      },
+      "segments": 28,
+      "source_allocated_bytes": 1839104,
+      "source_sha256_preserved": true,
+      "unique_stored_bytes": 792553,
+      "verify": {
+        "child_system_seconds": 0.19711299999999998,
+        "child_user_seconds": 0.4532,
+        "peak_rss_kib_linux": 10552,
+        "status": 0,
+        "wall_ns": 533011615
+      }
+    },
+    {
+      "allocated_store_bytes": 1032192,
+      "allocated_store_growth_bytes": 102400,
+      "cmp_exact": true,
+      "distinct_stored_segments": 12,
+      "filesystem_free_bytes": 1439145984,
+      "logical_stored_bytes": 3698601,
+      "manifest_bytes": 12296,
+      "manifest_sha256": "7ab7d2731569be3272635eb27e253cb8268ba23186195e0cf16a3cedc6568b09",
+      "max_stored_segment_bytes": 66048,
+      "mib": 500,
+      "pack": {
+        "child_system_seconds": 0.710919,
+        "child_user_seconds": 0.861143,
+        "peak_rss_kib_linux": 10580,
+        "status": 0,
+        "wall_ns": 1316173203
+      },
+      "publish": {
+        "child_system_seconds": 0.540438,
+        "child_user_seconds": 0.767941,
+        "peak_rss_kib_linux": 10600,
+        "status": 0,
+        "wall_ns": 1096317213
+      },
+      "raw_bytes": 524288000,
+      "raw_sha256": "8037f1b6bb503edc899c775155d72b2ace2698b22d44954647b6d0876e0ab499",
+      "restore_cmp": {
+        "child_system_seconds": 0.970703,
+        "child_user_seconds": 0.8407589999999999,
+        "peak_rss_kib_linux": 10608,
+        "status": 0,
+        "wall_ns": 1495509768
+      },
+      "segments": 56,
+      "source_allocated_bytes": 3674112,
+      "source_sha256_preserved": true,
+      "unique_stored_bytes": 792489,
+      "verify": {
+        "child_system_seconds": 0.47887199999999996,
+        "child_user_seconds": 0.763474,
+        "peak_rss_kib_linux": 10540,
+        "status": 0,
+        "wall_ns": 1033451334
+      }
+    },
+    {
+      "allocated_store_bytes": 1159168,
+      "allocated_store_growth_bytes": 126976,
+      "cmp_exact": true,
+      "distinct_stored_segments": 12,
+      "filesystem_free_bytes": 1431539712,
+      "logical_stored_bytes": 7529449,
+      "manifest_bytes": 24897,
+      "manifest_sha256": "796533251e5d8c459dce6e13dbea030ea67f4d65b9d4b1bbf9b2fa9169973ac5",
+      "max_stored_segment_bytes": 66048,
+      "mib": 1024,
+      "pack": {
+        "child_system_seconds": 1.448252,
+        "child_user_seconds": 1.730378,
+        "peak_rss_kib_linux": 10600,
+        "status": 0,
+        "wall_ns": 2650821419
+      },
+      "publish": {
+        "child_system_seconds": 0.8250919999999999,
+        "child_user_seconds": 1.57069,
+        "peak_rss_kib_linux": 10672,
+        "status": 0,
+        "wall_ns": 1996202621
+      },
+      "raw_bytes": 1073741824,
+      "raw_sha256": "cfbb15b1191be73b59119855a5b4f95e16661ead1a73098de862b24b1c99a905",
+      "restore_cmp": {
+        "child_system_seconds": 1.6682389999999998,
+        "child_user_seconds": 1.785774,
+        "peak_rss_kib_linux": 10732,
+        "status": 0,
+        "wall_ns": 2890853851
+      },
+      "segments": 114,
+      "source_allocated_bytes": 7475200,
+      "source_sha256_preserved": true,
+      "unique_stored_bytes": 792553,
+      "verify": {
+        "child_system_seconds": 1.205124,
+        "child_user_seconds": 1.6128939999999998,
+        "peak_rss_kib_linux": 10668,
+        "status": 0,
+        "wall_ns": 2287488915
+      }
+    }
+  ],
+  "environment": "same_vm_separate_processes",
+  "fixture": "sparse_zeros_with_deterministic_stripes",
+  "schema_version": 1
+}

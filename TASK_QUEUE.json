@@ -778,21 +778,18 @@
       ],
       "blockers": [],
       "branch": "phase2/drive-durable-adapter",
-      "pr": 46,
+      "pr": null,
       "acceptance": "Provar compressão e cifra, índice publicado no fim, SHA-256, cotas conservadoras e retomada em bancada local reproduzível.",
       "evidence": "evidence/phase2-drive.md",
       "review": "reviews/phase2-drive.md",
-      "outcome": "Adaptador e sonda local aceitos. A operação autenticada e a durabilidade continuam pendentes.",
-      "base_sha": "adfaacc3676589c18d3ce8d336d5fb30c789b732",
-      "head_sha": "fe20d991e8fe387550273945923316d577d988c1",
-      "merge_sha": "ed357ad6ffb88bc69134da0b9bb7156989bba88a"
+      "outcome": "Adaptador e sonda local aceitos. A operação autenticada e a durabilidade continuam pendentes."
     },
     {
       "id": "P2-DRIVE-AUTH",
-      "priority": 52,
+      "priority": 42,
       "kind": "owner_authorization",
       "title": "Configurar Drive privado com OAuth de escopo mínimo",
-      "status": "blocked",
+      "status": "awaiting_human",
       "role": "Proprietário e Technical Coordinator",
       "depends_on": [
         "P2-DURABLE-DRIVE"
@@ -802,146 +799,28 @@
       ],
       "pr": null,
       "acceptance": "Validar conta, Standard Tier, pasta exclusiva criada pelo mesmo aplicativo, novo consentimento drive.file, chave externa ao Git e consulta autenticada de quota.",
-      "evidence": "docs/phase2/DRIVE.md",
-      "outcome": "Rclone permanece como alternativa condicionada a escolha técnica posterior. O conector nativo já respondeu sem nova configuração OAuth."
-    },
-    {
-      "id": "P2-NATIVE-DISCOVERY",
-      "priority": 42,
-      "kind": "verification",
-      "title": "Descobrir e autenticar o conector nativo do Drive",
-      "role": "Technical Coordinator",
-      "status": "accepted",
-      "depends_on": [
-        "P2-DURABLE"
-      ],
-      "blockers": [],
-      "acceptance": "Confirmar as superfícies expostas, perfil, pasta autorizada e metadados por ID.",
-      "outcome": "Conector autenticado e metadados disponíveis. Sem ação de cota, retomada ou API Rust exposta.",
-      "pr": 48,
-      "head_sha": "e4caca5a29eb3a1c20f46da8b8c1a181feb70c23",
-      "base_sha": "3d4bdcb13adef26ee9ba612b6285d4fb062da405",
-      "merge_sha": "0528e0b4e28e2cc164a27af0347679e1a67f41a5",
-      "branch": "phase2/native-drive-qualification",
-      "evidence": "evidence/phase2-native-drive.md",
-      "review": "reviews/phase2-native-drive.md"
-    },
-    {
-      "id": "P2-NATIVE-PILOT",
-      "priority": 43,
-      "kind": "verification",
-      "title": "Validar os tamanhos materializáveis entre Supervisor e Codex",
-      "role": "Verification Engineer",
-      "status": "accepted",
-      "depends_on": [
-        "P2-NATIVE-DISCOVERY"
-      ],
-      "blockers": [],
-      "acceptance": "Registrar tamanhos e hashes locais e ida e volta exata de fixtures que passaram no materializador.",
-      "outcome": "Referências de 1 e 10 MiB recuperadas e fixtures próprias de 1 e 10 MiB passaram por cmp. Referência de 100 MiB sem bytes locais.",
-      "pr": 48,
-      "head_sha": "e4caca5a29eb3a1c20f46da8b8c1a181feb70c23",
-      "base_sha": "3d4bdcb13adef26ee9ba612b6285d4fb062da405",
-      "merge_sha": "0528e0b4e28e2cc164a27af0347679e1a67f41a5",
-      "branch": "phase2/native-drive-qualification",
-      "evidence": "evidence/phase2-native-drive.md",
-      "review": "reviews/phase2-native-drive.md"
-    },
-    {
-      "id": "P2-NATIVE-FOLDERS",
-      "priority": 44,
-      "kind": "documentation",
-      "title": "Preparar a hierarquia privada do SWSC",
-      "role": "Technical Coordinator",
-      "status": "accepted",
-      "depends_on": [
-        "P2-NATIVE-PILOT"
-      ],
-      "blockers": [],
-      "acceptance": "Criar SWSC e doze subpastas, verificar shared=false e listas vazias.",
-      "outcome": "Hierarquia vazia preparada. Publicação científica permanece bloqueada.",
-      "pr": 48,
-      "head_sha": "e4caca5a29eb3a1c20f46da8b8c1a181feb70c23",
-      "base_sha": "3d4bdcb13adef26ee9ba612b6285d4fb062da405",
-      "merge_sha": "0528e0b4e28e2cc164a27af0347679e1a67f41a5",
-      "branch": "phase2/native-drive-qualification",
-      "evidence": "evidence/phase2-native-drive.md",
-      "review": "reviews/phase2-native-drive.md"
-    },
-    {
-      "id": "P2-NATIVE-SCALE",
-      "priority": 45,
-      "kind": "verification",
-      "title": "Qualificar materialização, limites e retomada do Modo A",
-      "role": "Verification Engineer",
-      "status": "blocked",
-      "depends_on": [
-        "P2-NATIVE-PILOT"
-      ],
-      "blockers": [
-        "B-NATIVE-MATERIALIZE"
-      ],
-      "pr": null,
-      "acceptance": "Materializar o objeto integral de 100 MiB, verificar SHA-256, medir tamanhos crescentes até o primeiro limite aceito e provar retomada e recuperação em sessão independente.",
-      "evidence": "evidence/phase2-native-drive.md"
-    },
-    {
-      "id": "P2-NATIVE-BRIDGE",
-      "priority": 46,
-      "kind": "verification",
-      "title": "Qualificar, se disponível, a referência intermediada do Modo B",
-      "role": "Technical Coordinator",
-      "status": "blocked",
-      "depends_on": [
-        "P2-NATIVE-DISCOVERY"
-      ],
-      "blockers": [
-        "B-NATIVE-MATERIALIZE"
-      ],
-      "pr": null,
-      "acceptance": "Obter em sessão separada uma referência oficialmente portável, materializar o mesmo binário completo e cotejar SHA-256.",
-      "evidence": "evidence/phase2-native-drive.md"
-    },
-    {
-      "id": "P2-NATIVE-BACKEND",
-      "priority": 49,
-      "kind": "implementation",
-      "title": "Implementar o backend nativo separado do simulador",
-      "role": "Chief Architect Executivo",
-      "status": "blocked",
-      "depends_on": [
-        "P2-NATIVE-FOLDERS",
-        "P2-DRIVE-QUALIFY"
-      ],
-      "blockers": [
-        "B-NATIVE-MATERIALIZE",
-        "B-NATIVE-QUOTA"
-      ],
-      "pr": null,
-      "acceptance": "Após qualificação, integrar put/get/exists/verify/list/recover/publish/health_check com recibos, envelope e commit lógico.",
-      "evidence": "docs/phase2/NATIVE-DRIVE.md"
+      "evidence": "docs/phase2/DRIVE.md"
     },
     {
       "id": "P2-DRIVE-QUALIFY",
-      "priority": 47,
+      "priority": 43,
       "kind": "verification",
       "title": "Qualificar transferência e restauração independente",
       "status": "blocked",
       "role": "Verification Engineer",
       "depends_on": [
-        "P2-NATIVE-PILOT"
+        "P2-DRIVE-AUTH"
       ],
       "blockers": [
-        "B-NATIVE-MATERIALIZE",
-        "B-NATIVE-QUOTA"
+        "B-DRIVE-AUTH"
       ],
       "pr": null,
-      "acceptance": "Na rota escolhida, demonstrar cota, integridade de artefatos representativos, retomada, recuperação independente, privacidade, custo adicional zero e persistência.",
-      "evidence": "evidence/phase2-native-drive.md"
+      "acceptance": "Publicar sentinela sintética, retomar upload e download, conferir SHA-256 e restaurar em ambiente independente com o mesmo acesso autorizado.",
+      "evidence": "evidence/phase2-drive.md"
     },
     {
       "id": "P2-DRIVE-PREFLIGHT",
-      "priority": 48,
+      "priority": 44,
       "kind": "verification",
       "title": "Fechar orçamento de retenção integral e auditoria",
       "status": "blocked",
@@ -950,16 +829,15 @@
         "P2-DRIVE-QUALIFY"
       ],
       "blockers": [
-        "B-REGEN-DURABLE",
-        "B-NATIVE-QUOTA"
+        "B-REGEN-DURABLE"
       ],
       "pr": null,
       "acceptance": "Medir cota residual, limites aplicáveis, taxa, estágio e auditoria. Comparar retenção integral, preservação dos frames vigentes e REGEN complementar.",
-      "evidence": "reports/phase2-native-drive-preflight.md"
+      "evidence": "reports/phase2-drive-preflight.md"
     },
     {
       "id": "REGEN-ADOPTION",
-      "priority": 53,
+      "priority": 45,
       "kind": "verification",
       "title": "Demonstrar retenção e liberar gate científico",
       "status": "blocked",
@@ -989,7 +867,7 @@
     },
     {
       "id": "P2-PREFLIGHT-V3",
-      "priority": 54,
+      "priority": 46,
       "kind": "verification",
       "title": "Orçamento integral e auditoria de lote",
       "status": "blocked",
@@ -1017,7 +895,7 @@
     },
     {
       "id": "P2-6",
-      "priority": 55,
+      "priority": 47,
       "kind": "implementation",
       "status": "blocked",
       "role": "Chief Architect Executivo",
@@ -1029,7 +907,8 @@
         "REGEN-07",
         "REGEN-ADOPTION",
         "P2-PREFLIGHT-V3",
-        "P2-DRIVE-PREFLIGHT"
+        "P2-DRIVE-PREFLIGHT",
+        "SCES-06"
       ],
       "blockers": [
         "B-P2-6-CAP"
@@ -1038,9 +917,119 @@
       "branch": "phase2/2.6-experiments",
       "pr": null,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "minimum_base_sha": "0528e0b4e28e2cc164a27af0347679e1a67f41a5",
-      "blocker_evidence": "reports/phase2-native-drive-preflight.md",
-      "evidence": "reports/phase2-native-drive-preflight.md"
+      "minimum_base_sha": "adfaacc3676589c18d3ce8d336d5fb30c789b732",
+      "blocker_evidence": "reports/phase2-sces-preflight.md"
+    },
+    {
+      "id": "SCES-01",
+      "priority": 48,
+      "kind": "implementation",
+      "title": "Formato científico segmentado em Rust",
+      "status": "accepted",
+      "role": "Rust OS Engineer",
+      "depends_on": [
+        "P2-DURABLE"
+      ],
+      "blockers": [],
+      "acceptance": "Empacotar e restaurar os quatro controles com SHA-256, ordem e limites verificados.",
+      "evidence": "evidence/phase2-sces.md",
+      "outcome": "V1 comprovado com segmentos brutos de 9 MiB, Zstandard e CAS."
+    },
+    {
+      "id": "SCES-02",
+      "priority": 49,
+      "kind": "implementation",
+      "title": "Recibos transacionais e índice derivado",
+      "status": "accepted",
+      "role": "Technical Coordinator",
+      "depends_on": [
+        "SCES-01"
+      ],
+      "blockers": [],
+      "acceptance": "Reiniciar com reserva pendente, autenticar readback, reconstruir SQLite e publicar manifesto por último.",
+      "evidence": "evidence/phase2-sces.md",
+      "outcome": "Piloto com readback e reconstrução local verificados. Um escritor por área e chave."
+    },
+    {
+      "id": "SCES-05",
+      "priority": 50,
+      "kind": "implementation",
+      "title": "Autenticação e cifragem antes da transferência",
+      "status": "accepted",
+      "role": "Security Engineer",
+      "depends_on": [
+        "SCES-01"
+      ],
+      "blockers": [],
+      "acceptance": "Testar AEAD, contexto, SHA exato, conflito de saída, chave privada e teto do envelope.",
+      "evidence": "docs/phase2/SCES.md",
+      "outcome": "AES-256-GCM validado no escopo do piloto. Custódia operacional e recuperação de chaves pertencem à qualificação."
+    },
+    {
+      "id": "SCES-03",
+      "priority": 51,
+      "kind": "verification",
+      "title": "Comparação exata e percurso nativo no Drive",
+      "status": "accepted",
+      "role": "Verification Engineer",
+      "depends_on": [
+        "SCES-02",
+        "SCES-05"
+      ],
+      "blockers": [],
+      "acceptance": "Validar 100, 250, 500 e 1024 MiB localmente, copiar objetos sintéticos no Drive, retomar e recuperar em uma raiz nova.",
+      "evidence": "evidence/phase2-sces.md",
+      "outcome": "Quatro controles locais e piloto remoto concluídos. Recuperação em outra VM continua em SCES-03-QUALIFY."
+    },
+    {
+      "id": "SCES-03-QUALIFY",
+      "priority": 52,
+      "kind": "verification",
+      "title": "Recuperação e custódia em ambiente independente",
+      "status": "blocked",
+      "role": "Verification Engineer e Security Engineer",
+      "depends_on": [
+        "SCES-03"
+      ],
+      "blockers": [
+        "B-SCES-RECOVERY"
+      ],
+      "acceptance": "Recuperar em sessão Codex com VM distinta, sem CAS antigo, a partir de chave e âncoras sob custódia autorizada. Conferir acesso, hashes e margem operacional.",
+      "evidence": "evidence/phase2-sces.md",
+      "outcome": "Piloto inicial em nova sessão POSIX da mesma VM. Oferecer execução maior somente dentro de cotas oficiais."
+    },
+    {
+      "id": "SCES-04",
+      "priority": 53,
+      "kind": "verification",
+      "title": "Eficiência operacional do SCES",
+      "status": "blocked",
+      "role": "Technical Coordinator e Physical Design Engineer",
+      "depends_on": [
+        "SCES-03"
+      ],
+      "blockers": [
+        "B-SCES-QUOTA"
+      ],
+      "acceptance": "Medir cota e limites, durações, taxa sustentada, memória, staging e auditoria num lote científico representativo autorizado.",
+      "evidence": "reports/phase2-sces-preflight.md",
+      "outcome": "Latências isoladas, aproximação de chamadas e piso de staging registrados. Escala operacional pendente."
+    },
+    {
+      "id": "SCES-06",
+      "priority": 54,
+      "kind": "verification",
+      "title": "Orçamento end-to-end com retenção integral",
+      "status": "blocked",
+      "role": "Chief Architect Executivo e Physical Design Engineer",
+      "depends_on": [
+        "SCES-03-QUALIFY",
+        "SCES-04"
+      ],
+      "blockers": [],
+      "acceptance": "Demonstrar orçamento completo, alternativa Zero Additional Cost, durabilidade, recuperação, auditoria e compatibilidade com C07.",
+      "evidence": "reports/phase2-sces-preflight.md",
+      "outcome": "Preflight condicional sobre 148,42 GB e 9.600 execuções. Campanha permanece bloqueada."
     }
   ]
 }
