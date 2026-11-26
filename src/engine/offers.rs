@@ -14,7 +14,28 @@ pub(super) struct OfferView<'a> {
     pub(super) source: u64,
     pub(super) destination: u64,
     pub(super) bytes: u64,
-    pub(super) route: &'a [u64],
+    pub(super) route: RouteView<'a>,
+}
+
+pub(super) enum RouteView<'a> {
+    Explicit(&'a [u64]),
+    Compact(&'a [u8]),
+}
+
+impl RouteView<'_> {
+    pub(super) fn is_empty(&self) -> bool {
+        match self {
+            Self::Explicit(path) => path.is_empty(),
+            Self::Compact(path) => path.is_empty(),
+        }
+    }
+
+    pub(super) fn get(&self, index: usize) -> Option<u64> {
+        match self {
+            Self::Explicit(path) => path.get(index).copied(),
+            Self::Compact(path) => path.get(index).copied().map(u64::from),
+        }
+    }
 }
 
 impl<'a> Offers<'a> {
@@ -34,7 +55,7 @@ impl<'a> Offers<'a> {
                     source: offer.source,
                     destination: offer.destination,
                     bytes: offer.bytes,
-                    route: &offer.route,
+                    route: RouteView::Explicit(&offer.route),
                 }
             }
             Self::Planned(offers, _) => self.planned(&offers[id]),
@@ -50,7 +71,7 @@ impl<'a> Offers<'a> {
             source: offer.source,
             destination: offer.destination,
             bytes: offer.bytes,
-            route: routes.path(offer.source, offer.destination),
+            route: RouteView::Compact(routes.path(offer.source, offer.destination)),
         }
     }
 }

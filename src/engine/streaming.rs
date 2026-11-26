@@ -7,7 +7,7 @@ use serde::Serialize;
 use crate::routing::{RouteTable, UnroutedOffer};
 use crate::Result;
 
-use super::offers::OfferView;
+use super::offers::{OfferView, RouteView};
 use super::state::increment;
 use super::{Counts, EngineConfig, Event, PacketState};
 
@@ -97,7 +97,7 @@ impl<'a> Streaming<'a> {
             source: offer.source,
             destination: offer.destination,
             bytes: offer.bytes,
-            route: self.routes.path(offer.source, offer.destination),
+            route: RouteView::Compact(self.routes.path(offer.source, offer.destination)),
         }
     }
 

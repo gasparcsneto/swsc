@@ -17,7 +17,7 @@ pub(crate) use shared::{RouteBuilder, RouteTable};
 pub const MAX_ROUTING_TILES: usize = 256;
 /// Maximum number of offers in a routed run, including local and refused offers.
 pub const MAX_ROUTED_OFFERS: usize = 65_536;
-/// Maximum total number of link hops materialized for a routed run.
+/// Maximum sum of planned link hops across offers in a collected routed run.
 pub const MAX_ROUTED_HOPS: usize = 1_048_576;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -99,15 +99,19 @@ impl RoutePlanner {
     /// Missing routes and failed endpoints return `None`.
     pub fn route(&self, source: u64, destination: u64) -> Result<Option<Vec<u64>>> {
         let (source, destination) = self.endpoints(source, destination)?;
-        if !self.live[source] || !self.live[destination] {
-            return Ok(None);
-        }
+        Ok(self
+            .indexed_path(source, destination)
+            .map(|path| path.into_iter().map(|tile| tile as u64).collect()))
+    }
 
-        let path = match self.mode {
+    fn indexed_path(&self, source: usize, destination: usize) -> Option<Vec<usize>> {
+        if !self.live[source] || !self.live[destination] {
+            return None;
+        }
+        match self.mode {
             RoutingMode::Xy => self.xy_path(source, destination),
             RoutingMode::UpDown => self.up_down_paths(source).path(destination),
-        };
-        Ok(path.map(|path| path.into_iter().map(|tile| tile as u64).collect()))
+        }
     }
 
     /// Whether an active directed path exists, independently of routing rules.

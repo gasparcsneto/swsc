@@ -756,7 +756,7 @@ impl<'a> Simulation<'a> {
                     });
                 let candidate = candidates.find(|(_, packet)| {
                     packet.ready_cycle <= cycle
-                        && self.offer(packet.id).route.get(packet.hop + 1) == Some(&link.to)
+                        && self.offer(packet.id).route.get(packet.hop + 1) == Some(link.to)
                 });
                 let Some((input, packet)) = candidate else {
                     continue;
