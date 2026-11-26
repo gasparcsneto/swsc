@@ -223,7 +223,7 @@
       "branch": "phase2/2.1-engine",
       "pr": 7,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "base_sha": "c5681b6b4b7e86c70215afc3fecd94a624271a29",
+      "base_sha": "0a2f6d9bc88e634219bb31ecf7a10506177a98b9",
       "head_sha": "747cfc99efed7e678c0089c896c0f1d2e51aa3b5",
       "merge_sha": "c86424f4330742c1e84384dba357a9eb37c88b29",
       "evidence": "evidence/phase2-2.1.md"
