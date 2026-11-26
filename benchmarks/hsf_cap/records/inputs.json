@@ -1,0 +1,134 @@
+{
+  "cases": [
+    {
+      "baseline": {
+        "path": "hs2-load01-seed00.baseline.json",
+        "sha256": "4e22fdca0ac551fb1da3a901cf578b8a347f94d13d9f25d44dce5ac7afa4a073"
+      },
+      "map": "M0",
+      "measurement_offers": 6314,
+      "name": "hs2-load01-seed00",
+      "offers": 6937,
+      "original": {
+        "path": "hs2-load01-seed00.offers-v1.jsonl",
+        "sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      "policy": {
+        "path": "hs2-load01-seed00.policy.json",
+        "sha256": "4da0a9badb948f1b8e6de77239ed2a5066844651242409f955b591ec6e50d7d6"
+      },
+      "profile": {
+        "expected_offered": 6937,
+        "expected_warmup": 623,
+        "h_p1": false,
+        "load": 1,
+        "n": 8,
+        "packet_bytes": 32,
+        "seed": 0
+      },
+      "routing": "xy",
+      "scenario": {
+        "path": "hs2-load01-seed00.hsf.json",
+        "sha256": "84e0c6dd0eb9ab8fce9722675bbc6b71019f0de11fa916526f4943dcd3335e48"
+      },
+      "status": "pre_registered_m0_xy",
+      "warmup_offers": 623,
+      "window": {
+        "horizon": 21000,
+        "offers_end": 11000,
+        "warmup_end": 1000
+      },
+      "wire": {
+        "path": "hs2-load01-seed00.offers-v2.jsonl",
+        "sha256": "1cb5577662c73e3e4bf468247df81f10e7ccf0af6b1655e734c5b614d03756be"
+      }
+    },
+    {
+      "baseline": {
+        "path": "hs2-load25-seed29.baseline.json",
+        "sha256": "09e7a76115eaf937652c8efd06a066d873e264972eb91fd72e9a57d8076c14e1"
+      },
+      "map": "M0",
+      "measurement_offers": 159480,
+      "name": "hs2-load25-seed29",
+      "offers": 175483,
+      "original": {
+        "path": "hs2-load25-seed29.offers-v1.jsonl",
+        "sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      "policy": {
+        "path": "hs2-load25-seed29.policy.json",
+        "sha256": "4da0a9badb948f1b8e6de77239ed2a5066844651242409f955b591ec6e50d7d6"
+      },
+      "profile": {
+        "expected_offered": 175483,
+        "expected_warmup": 16003,
+        "h_p1": false,
+        "load": 25,
+        "n": 8,
+        "packet_bytes": 32,
+        "seed": 29
+      },
+      "routing": "xy",
+      "scenario": {
+        "path": "hs2-load25-seed29.hsf.json",
+        "sha256": "dad202b61b9b9d5d9bd93af95bcfcfbda6e657bba23e9a72755247fd3946c31e"
+      },
+      "status": "pre_registered_m0_xy",
+      "warmup_offers": 16003,
+      "window": {
+        "horizon": 21000,
+        "offers_end": 11000,
+        "warmup_end": 1000
+      },
+      "wire": {
+        "path": "hs2-load25-seed29.offers-v2.jsonl",
+        "sha256": "d4d24789348481a92b5892317c8140f72f4dd48c7e111399963e77b7e7bf2866"
+      }
+    },
+    {
+      "baseline": {
+        "path": "exploratory-mesh16-load25-seed29.baseline.json",
+        "sha256": "b25ea9b18434ea5ecc46a78fa7a5120e3d89bd82e783e0b52c932e627369a5be"
+      },
+      "map": "M0",
+      "measurement_offers": 639771,
+      "name": "exploratory-mesh16-load25-seed29",
+      "offers": 703522,
+      "original": {
+        "path": "exploratory-mesh16-load25-seed29.offers-v1.jsonl",
+        "sha256": "a56d2ed0dce349456a16a0b3ad9a68e8063b492509fd94ed522681122250cf29"
+      },
+      "policy": {
+        "path": "exploratory-mesh16-load25-seed29.policy.json",
+        "sha256": "eec6ed38a000ab7b78c28822c2c0ed60e8f00ea7c6006b45ae0a223d15839668"
+      },
+      "profile": {
+        "expected_offered": 703522,
+        "expected_warmup": 63751,
+        "h_p1": false,
+        "load": 25,
+        "n": 16,
+        "packet_bytes": 32,
+        "seed": 29
+      },
+      "routing": "xy",
+      "scenario": {
+        "path": "exploratory-mesh16-load25-seed29.hsf.json",
+        "sha256": "c4d8eea14c9809767b6e21c945a567f9348f9320cebafa76a32404e06c0812a4"
+      },
+      "status": "exploratory_outside_hs2",
+      "warmup_offers": 63751,
+      "window": {
+        "horizon": 21000,
+        "offers_end": 11000,
+        "warmup_end": 1000
+      },
+      "wire": {
+        "path": "exploratory-mesh16-load25-seed29.offers-v2.jsonl",
+        "sha256": "f3e494f904a1f5b45a664609f4076a9ac37f60ca2eb80ec895f607d5820cd09d"
+      }
+    }
+  ],
+  "schema_version": 1
+}
