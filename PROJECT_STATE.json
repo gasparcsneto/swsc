@@ -21,7 +21,7 @@
   },
   "swsc_baseline": {
     "branch": "main",
-    "sha": "3220710215de8695cd8f22b9b2f0fff981f5b472"
+    "sha": "f1312bcd9d1cd1df4302b4609589493c61537463"
   },
   "phase1_pr": {
     "number": 2,
@@ -72,10 +72,14 @@
     }
   },
   "next_action": {
-    "task": "REGEN-01",
-    "eligibility": "ready",
-    "action": "Classificar evidências e propor política versionada. Preservar originais e B-P2-6-CAP.",
-    "minimum_base_sha": "129a443f5a187552cb1b2405a9fa15253dab8e81"
+    "task": "REGEN-ADOPTION",
+    "eligibility": "blocked",
+    "blockers": [
+      "B-REGEN-DURABLE",
+      "B-REGEN-POLICY"
+    ],
+    "action": "Confirmar acervo já disponível e durável a custo adicional zero, testar restauração e retomar orçamento completo. Registrar eventual aceite formal por SHA e fechar C07 antes de iniciar 2.6.",
+    "minimum_base_sha": "f1312bcd9d1cd1df4302b4609589493c61537463"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -222,7 +226,7 @@
       "P2-6"
     ],
     "financial_policy": "zero_additional_cost",
-    "decision": "D-GOV-016"
+    "decision": "D-GOV-021"
   },
   "phase2_hsf_capacity": {
     "number": 26,
@@ -254,7 +258,7 @@
     "base_sha": "0f2eead06935b5d6ebed808bbf81cc027f6651f6",
     "head_sha": "aedb19c4ee0ce274c1b00ee45318a964cbc96101",
     "merge_sha": "3220710215de8695cd8f22b9b2f0fff981f5b472",
-    "status": "accepted",
+    "status": "accepted_campaign_blocked",
     "campaign_gate": "blocked",
     "blocker": "B-P2-6-CAP",
     "scope": "preflight_and_resumable_batch_validation",
@@ -276,7 +280,7 @@
     "review": "reviews/phase2-preflight.md"
   },
   "phase2_regen": {
-    "status": "authorized_technical_increment",
+    "status": "technical_pilot_accepted",
     "financial_policy": "zero_additional_cost",
     "base_sha": "129a443f5a187552cb1b2405a9fa15253dab8e81",
     "retention_policy": "full_retention_in_force",
@@ -289,6 +293,42 @@
       "REGEN-05",
       "REGEN-06",
       "REGEN-07"
-    ]
+    ],
+    "controls_verified": 6,
+    "offers_verified": 1893702,
+    "formal_hybrid_acceptance": null,
+    "durable_destination": null,
+    "c07_campaign_freeze": false,
+    "phase26_campaign_started": false,
+    "prs": {
+      "registered": {
+        "number": 32,
+        "head_sha": "5ea71a3b02da7ae17b1511df6b7ea296b0540a55",
+        "merge_sha": "e3d5030dcfca3c2bef8b0ba3169eaf2e57d5e05f",
+        "url": "https://github.com/gasparcsneto/swsc/pull/32"
+      },
+      "protocol_proposal": {
+        "number": 33,
+        "head_sha": "b855f15b96e9275d1792d3d7de1367327b9c65d6",
+        "merge_sha": "046527000eb9f6a2e17107650195a0dfc6456818",
+        "url": "https://github.com/gasparcsneto/swsc/pull/33"
+      },
+      "manifesto_and_rebuild": {
+        "number": 34,
+        "head_sha": "0ba81857062635e875f52b7fa770177723f36cfd",
+        "merge_sha": "5d9af7c819fc3d7963872a046680cd392190a161",
+        "url": "https://github.com/gasparcsneto/swsc/pull/34"
+      },
+      "validated_controls": {
+        "number": 35,
+        "head_sha": "fa922288db378220973b3d9bbfbe0f5f16be597c",
+        "merge_sha": "f1312bcd9d1cd1df4302b4609589493c61537463",
+        "url": "https://github.com/gasparcsneto/swsc/pull/35"
+      }
+    },
+    "evidence": "evidence/phase2-regen.md",
+    "budget": "reports/phase2-regen-budget.md",
+    "review": "reviews/phase2-regen-gate.md",
+    "manifests": "benchmarks/regen/validation-results.json"
   }
 }
