@@ -94,7 +94,7 @@
   },
   "ci": {
     "workflow": ".github/workflows/ci.yml",
-    "runner_status": "not_provisioned",
+    "runner_status": "not_verified",
     "verification_mode": "local_bootstrap",
     "blocker": "B-CI01",
     "investigation": "reports/ci-b-ci01.md"
