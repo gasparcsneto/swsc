@@ -20,3 +20,5 @@ O job usa somente um runner Linux x64 efêmero com label `swsc`. Antes de provis
 Enquanto o runner não estiver habilitado, o fluxo bootstrap usa as mesmas verificações na revisão exata em ambiente local e registra a indisponibilidade do CI. Se uma proteção do GitHub exigir o job remoto, o merge aguarda o resultado obrigatório. Após habilitação, a conclusão bem-sucedida da execução Actions correspondente ao PR e ao SHA também é exigida pela política. Checagens exigidas pela plataforma permanecem aplicáveis. [Política de merge](../../GOVERNANCE.md)
 
 O gate também executa `*_test.py` em `tests/` para o executor de retomada. O runner precisa de Python 3.11+ com biblioteca padrão.
+
+Os testes rápidos do gerador e do oráculo CAP-06 também são obrigatórios. As execuções grandes são reproduzidas separadamente, com o orçamento local e evidência por SHA.

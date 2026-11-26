@@ -1,0 +1,4 @@
+swsc: stream output must differ from its input scenario
+swsc: stream output must differ from its input trace
+swsc: trace sha256 mismatch: expected 0000000000000000000000000000000000000000000000000000000000000000, got 16d18a7da8b2af69c750714808497f29425d8b3eb8b36ce0b3f93c10e181e7a0
+scenario, trace and previous artifact unchanged
