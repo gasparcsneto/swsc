@@ -518,6 +518,14 @@
       "measured_by_connector": false,
       "operational_reserve_gb": null,
       "runtime_balance_verified": false
+    },
+    "native_transfer_reconciliation": {
+      "status": "local_validation_with_read_only_connector_listing",
+      "entrypoint": "tools/sces_native_reconcile.py",
+      "evidence": "evidence/phase2-sces.md",
+      "connector_execution_qualified": false,
+      "verified_listing_pages": 4,
+      "verified_listing_objects": 4
     }
   }
 }

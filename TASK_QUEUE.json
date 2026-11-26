@@ -1026,7 +1026,8 @@
       "status": "blocked",
       "role": "Technical Coordinator e Physical Design Engineer",
       "depends_on": [
-        "SCES-03"
+        "SCES-03",
+        "SCES-04-PREP"
       ],
       "blockers": [
         "B-SCES-QUOTA"
@@ -1060,6 +1061,22 @@
       "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
       "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
       "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410"
+    },
+    {
+      "id": "SCES-04-PREP",
+      "priority": 53,
+      "kind": "implementation",
+      "title": "Preparar a reconciliação paginada das transferências",
+      "status": "accepted",
+      "role": "Technical Coordinator e Verification Engineer",
+      "depends_on": [
+        "SCES-03"
+      ],
+      "blockers": [],
+      "branch": "phase2/sces-native-reconcile",
+      "acceptance": "Validar seleção segura em transcrições paginadas sintéticas, com rejeição de ambiguidade, cadeia incompleta e incompatibilidade de metadados, sem transferir nem divulgar IDs.",
+      "evidence": "evidence/phase2-sces.md",
+      "outcome": "CLI local, ensaios sintéticos e leitura autorizada de quatro páginas do piloto verificadas. Publicação, limites e execução sustentada pertencem a SCES-04."
     }
   ]
 }
