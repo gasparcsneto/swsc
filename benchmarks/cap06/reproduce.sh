@@ -65,15 +65,15 @@ for case in hp1-seed0-prefix-65536 hp1-seed0 hp1-seed0-edge-concentrated mesh8-s
   esac
   file="$output/$case"
   python3 "$here/tools/preregistered_inputs.py" "$profile" "${options[@]}" \
-    --trace "$file.input.jsonl" --scenario "$file.scenario.json" > "$file.summary.json"
+    --trace "$file.input.jsonl" --scenario "$file.scenario.json" > "$file-summary.json"
   bash "$here/tools/verify_case.sh" "$CARGO_TARGET_DIR/release/swsc" "$recorded_header" \
-    "$file.scenario.json" "$file.input.jsonl" "$file.summary.json" "$file"
+    "$file.scenario.json" "$file.input.jsonl" "$file-summary.json" "$file"
 done
 file="$output/hp1-seed0-prefix-65536"
 python3 "$here/tools/measure_run.py" "$CARGO_TARGET_DIR/release/swsc-cap-reference-export" \
   "$file.scenario.json" "$file.input.jsonl" "$file.reference.jsonl" 2>"$file.reference-time.txt"
 python3 "$here/tools/result_oracle.py" --trace "$file.input.jsonl" \
-  --trace-summary "$file.summary.json" --scenario "$file.scenario.json" \
+  --trace-summary "$file-summary.json" --scenario "$file.scenario.json" \
   --result "$file-result.jsonl" --reference "$file.reference.jsonl" \
   --reference-format stream > "$file.comparison.json"
 
