@@ -8,7 +8,7 @@ As 9.600 execuções principais contêm 1.732.052.880 ofertas, dentre elas 1.574
 
 | Componente | Escala ou evidência | Condição de uso |
 | --- | ---: | --- |
-| Recibo por resultado do núcleo | 19,66 / 78,64 / 157,29 MB se a média for 2 / 8 / 16 KiB | Sensibilidade de metadados para 9.600 recibos. Ajustar com v3 medido. Conservar manifesto, métricas, hashes, fonte do plano, identificação de entradas e versão. |
+| Recibo por resultado do núcleo | 19,66 / 78,64 / 157,29 MB se a média for 2 / 8 / 16 KiB | Sensibilidade de metadados para 9.600 recibos. Conferir com os manifestos v1 medidos abaixo. Conservar manifesto, métricas, hashes, fonte do plano, identificação de entradas e versão. |
 | Seleção pré-fixada por 160 estratos | 640 brutos e até 8.960 candidatos a reconstrução. Zstd L1 de 4,13 / 9,75 / 44,92 GB para os 640 | Duas sementes entre 30 por geometria, mapa, padrão, carga e tamanho. Ambas as rotas de cada semente ficam retidas. O cálculo aplica 1/15 do volume por estrato como proxy. A proporção real por bytes depende dos resultados selecionados. |
 | Controles diferenciais já disponíveis | 0,315 GB em 20 primários e 20 independentes compactados | Tamanho dos frames locais existentes. Inclui controles de 2.5 fora do cálculo de fração por estrato. A disponibilidade local atual não comprova uma cópia durável. |
 | Traços integrais de entrada da classe A | 960 traços lógicos compartilháveis, 173.205.288 ofertas. Ilustração de 11,09–12,47 GB brutos, a 64–72 bytes por oferta | Cinco mapas e duas rotas reutilizam cada traço de geometria, carga, semente, padrão e tamanho. A faixa usa uma premissa de largura média. A retenção integral de entrada é obrigatória na proposta e ainda precisa de orçamento medido para sua representação lossless. |
@@ -44,7 +44,7 @@ Retomar a cada oito execuções e revalidar todos os checkpoints anteriores, com
 
 ### Âncoras de reconstrução e metadados
 
-A bancada reconstrói a partir dos mesmos insumos com binário separadamente compilado e compara o arquivo integral com referências locais validadas pelos digests históricos. Quatro eram referências baseline reconstituídas de CAP-06. Duas eram brutos HSF preservados. Os tempos abaixo medem cada chamada de captura ou reconstrução, incluindo validações de entrada, manifesto e observáveis. Eles excluem a compilação anterior ao ensaio e o `cmp` separado. O RSS é o pico observado pela medição do subprocesso, sem estimar memória compartilhada ou cache de páginas.
+A bancada reconstrói a partir dos mesmos insumos com binário separadamente compilado e compara o arquivo integral com referências locais validadas pelos digests históricos. Quatro referências baseline foram reconstituídas a partir de CAP-06. As outras duas correspondem a brutos HSF preservados. Os tempos abaixo medem cada chamada de captura ou reconstrução, incluindo validações de entrada, manifesto e observáveis. Eles excluem a compilação anterior ao ensaio e o `cmp` separado. O RSS é o pico observado pela medição do subprocesso, sem estimar memória compartilhada ou cache de páginas.
 
 | Caso de controle | Ofertas | Bruto, bytes | Manifesto bruto / Zstd L1, bytes | Captura / reconstrução, s | Pico RSS de reconstrução, KiB |
 | --- | ---: | ---: | ---: | ---: | ---: |
