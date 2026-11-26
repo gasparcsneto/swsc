@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "geometry": {"width": 1, "height": 1},
+  "tiles": [{"id": 0, "kind": "compute"}],
+  "links": [],
+  "queues": {
+    "admission": 1, "injection": 1, "directional": 1, "reception": 1,
+    "service": 1, "response": null
+  },
+  "max_packet_bytes": 32,
+  "routing": "xy",
+  "faults": {"tiles": [], "links": []},
+  "timing": {
+    "duration_cycles": 10, "drain_cycles": 0, "ingress_cycles": 0,
+    "service_cycles": 0
+  },
+  "traffic": {
+    "traffic_seed": 0, "fault_seed": 0, "algorithm": "splitmix64",
+    "algorithm_version": 1, "pattern": "uniform", "load_numerator": 0,
+    "load_denominator": 100, "packet_bytes": 32, "attempt_limit": 0
+  },
+  "policy": {
+    "mode": "baseline", "initial_epoch": 0, "replay": null,
+    "contexts": [], "objects": [], "rules": [], "revocations": []
+  }
+}
