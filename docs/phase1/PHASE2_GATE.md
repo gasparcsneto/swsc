@@ -1,6 +1,6 @@
 # Revisão condicionada e autorização da Fase 2
 
-O parecer técnico preliminar é favorável à aprovação condicionada. A implementação depende de revisão humana independente e aceite explícito do proprietário. A evidência de referência é o [PR #2](https://github.com/gasparcsneto/swsc/pull/2), originalmente revisado em `d1dbfb5c36d44bf6f130d19144773e9813021c38`, e o Parecer de Autorização da Fase 2. A descrição do PR identifica o SHA completo do novo pacote submetido. A revisão humana e o aceite devem citar esse SHA. Uma alteração posterior requer registrar a revisão efetivamente aceita.
+Esta matriz registra o parecer preliminar do PR #2. A decisão posterior do proprietário autorizou a Fase 2 e dispensou o parecer humano de entrada. O merge dos incrementos segue a política vigente e os critérios técnicos abaixo. [Autorização](../../reviews/PHASE2-OWNER-ACCEPTANCE.md) · [Governança](../../GOVERNANCE.md#gate-de-merge) A evidência de referência é o [PR #2](https://github.com/gasparcsneto/swsc/pull/2), originalmente revisado em `d1dbfb5c36d44bf6f130d19144773e9813021c38`, e o Parecer de Autorização da Fase 2. A descrição do PR identifica o SHA completo do novo pacote submetido. A decisão de entrada cita o SHA aceito no PR #2. Uma alteração posterior requer registrar a revisão efetivamente aceita.
 
 ## Matriz de encerramento
 
@@ -17,11 +17,11 @@ O parecer técnico preliminar é favorável à aprovação condicionada. A imple
 | 7. Pré-registro | Conferir definições de mapas, cargas, sementes, janelas, denominadores, comparações, inferência e refutação. [Protocolo](PROTOCOL.md) | Fixar versões e hash das entradas antes da coleta. Publicar resultados brutos e desvios do protocolo. Chief Architect, Verification, Semiconductor Researcher e Physical Design Engineer, 2.6. |
 | 8. Limites e contabilidade | Conferir casos inválidos, limites, agregados, overflow, saturação, censura e invariantes. [Protocolo](PROTOCOL.md) | Exercitar limites e valores adjacentes, diagnósticos e atualização atômica dos resultados. Verification Engineer e autores dos módulos, 2.0–2.5. |
 
-As oito condições estão submetidas a revisão documental. Parecer humano, aceite do proprietário e execuções dos incrementos permanecem pendentes. O revisor deve associar a cada linha a evidência examinada, o resultado e eventuais objeções. Resolver toda objeção que impeça a implementação antes de iniciar 2.0.
+As oito condições tiveram aceite documental. A execução continua vinculada aos incrementos aplicáveis. A revisão técnica deve associar a cada linha sua evidência, o resultado e eventuais objeções impeditivas.
 
 ## Incrementos e critérios de aceitação
 
-Cada incremento terá sua própria branch, PR, conjunto de testes, relatório de execução e aceite registrado. Os nomes abaixo são planejados. Cada branch partirá de uma revisão que contenha os pré-requisitos aceitos, registrada no PR. A integração é por decisão humana.
+Cada incremento terá sua própria branch, PR, conjunto de testes, relatório de execução e aceite registrado. Os nomes abaixo são planejados. Cada branch partirá de uma revisão que contenha os pré-requisitos aceitos, registrada no PR. A integração segue o [gate de merge](../../GOVERNANCE.md#gate-de-merge).
 
 | Incremento e branch | Pré-requisito e entrega | Testes e aceite verificável |
 | --- | --- | --- |
@@ -43,10 +43,10 @@ Cada incremento terá sua própria branch, PR, conjunto de testes, relatório de
 
 Não converter ciclos em desempenho físico sem calibração. Resultados limitados sustentam afirmações apenas para o modelo e as condições descritas. Duke OS permanece em leitura. O dashboard depende de validação do contrato de resultados.
 
-## Registro de aprovação humana
+## Registro da decisão de entrada
 
 - SHA completo submetido — consultar a descrição do [PR #2](https://github.com/gasparcsneto/swsc/pull/2)
-- Parecer independente — pendente
-- Condições documentais 1–8 e objeções — pendentes
-- Aceite explícito do proprietário, data e escopo — pendentes
-- Primeiro incremento autorizado — 2.0, após o encerramento documental e aceite
+- Parecer humano independente — dispensado pelo proprietário
+- Condições documentais C01–C08 — aceitas. Evidência executável por incremento
+- Aceite explícito, data e escopo — [registro](../../reviews/PHASE2-OWNER-ACCEPTANCE.md)
+- Primeiro incremento autorizado — 2.0
