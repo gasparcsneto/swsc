@@ -7,15 +7,11 @@ use crate::Result;
 
 use super::{Control, ControlAction, EngineConfig, InputPort, Link, Offer};
 
-pub(super) type Topology = Vec<[Option<Link>; 4]>;
+pub(crate) type Topology = Vec<[Option<Link>; 4]>;
 
 pub(super) fn validate(config: &EngineConfig, offers: &[Offer]) -> Result<Topology> {
-    let width = config.width;
-    let height = config.height;
-    if !(1..=MAX_AXIS).contains(&width) || !(1..=MAX_AXIS).contains(&height) {
-        return Err("engine geometry: width and height must be within 1..=64".into());
-    }
-    let tile_count = width * height;
+    let topology = topology(config)?;
+    let tile_count = topology.len() as u64;
     if !(1..=MAX_CYCLES).contains(&config.horizon_cycles) {
         return Err("engine horizon_cycles: outside 1..=2^32".into());
     }
@@ -36,30 +32,10 @@ pub(super) fn validate(config: &EngineConfig, offers: &[Offer]) -> Result<Topolo
             return Err(format!("engine {field} slots: outside 1..=256"));
         }
     }
-    let max_links = 2 * (height * (width - 1) + width * (height - 1));
-    if config.links.len() as u64 > max_links {
-        return Err("engine links: more entries than orthogonal directed neighbors".into());
-    }
     let total_slots = tile_count * (config.injection_slots + config.reception_slots + 2)
         + config.links.len() as u64 * config.directional_slots;
     if total_slots > MAX_QUEUE_SLOTS {
         return Err("engine queue slots: aggregate exceeds 2^20".into());
-    }
-
-    let mut topology = vec![[None; 4]; tile_count as usize];
-    let mut indexes = BTreeMap::new();
-    for &link in &config.links {
-        check_tile(link.from, tile_count)?;
-        check_tile(link.to, tile_count)?;
-        let direction = InputPort::direction(width, link.from, link.to)
-            .ok_or("engine links: endpoints must be orthogonal neighbors")?;
-        if link.bytes_per_cycle == 0 || !(1..=MAX_CYCLES).contains(&link.latency_cycles) {
-            return Err("engine links: bandwidth must be positive and latency in 1..=2^32".into());
-        }
-        if indexes.insert((link.from, link.to), direction).is_some() {
-            return Err("engine links: duplicate directed link".into());
-        }
-        topology[link.from as usize][direction.index()] = Some(link);
     }
 
     if offers.len() as u64 > MAX_ATTEMPTS {
@@ -93,7 +69,11 @@ pub(super) fn validate(config: &EngineConfig, offers: &[Offer]) -> Result<Topolo
                 }
             }
             for pair in offer.route.windows(2) {
-                if !indexes.contains_key(&(pair[0], pair[1])) {
+                let exists =
+                    InputPort::direction(config.width, pair[0], pair[1]).is_some_and(|direction| {
+                        topology[pair[0] as usize][direction.index()].is_some()
+                    });
+                if !exists {
                     return Err(format!(
                         "route uses missing link {} -> {}",
                         pair[0], pair[1]
@@ -103,6 +83,37 @@ pub(super) fn validate(config: &EngineConfig, offers: &[Offer]) -> Result<Topolo
             Ok(())
         };
         offer_valid().map_err(|error| format!("engine offer {id}: {error}"))?;
+    }
+    Ok(topology)
+}
+
+pub(crate) fn topology(config: &EngineConfig) -> Result<Topology> {
+    let width = config.width;
+    let height = config.height;
+    if !(1..=MAX_AXIS).contains(&width) || !(1..=MAX_AXIS).contains(&height) {
+        return Err("engine geometry: width and height must be within 1..=64".into());
+    }
+    let tile_count = width * height;
+    let max_links = 2 * (height * (width - 1) + width * (height - 1));
+    if config.links.len() as u64 > max_links {
+        return Err("engine links: more entries than orthogonal directed neighbors".into());
+    }
+
+    let mut topology = vec![[None; 4]; tile_count as usize];
+    for &link in &config.links {
+        check_tile(link.from, tile_count)?;
+        check_tile(link.to, tile_count)?;
+        let direction = InputPort::direction(width, link.from, link.to)
+            .ok_or("engine links: endpoints must be orthogonal neighbors")?;
+        if link.bytes_per_cycle == 0 || !(1..=MAX_CYCLES).contains(&link.latency_cycles) {
+            return Err("engine links: bandwidth must be positive and latency in 1..=2^32".into());
+        }
+        if topology[link.from as usize][direction.index()]
+            .replace(link)
+            .is_some()
+        {
+            return Err("engine links: duplicate directed link".into());
+        }
     }
     Ok(topology)
 }

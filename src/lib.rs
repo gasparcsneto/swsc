@@ -2,6 +2,7 @@
 
 mod artifact;
 pub mod engine;
+pub mod routing;
 mod scenario;
 
 use serde::Serialize;

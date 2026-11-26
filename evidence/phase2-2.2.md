@@ -1,0 +1,7 @@
+# Execução de verificação da NoC 2.2
+
+Base integrada `102ebe4f39b247cc5e2d27ed9d108c7fb683c364`. Linux x86_64 com Rust 1.85.1. Rodamos `SWSC_CARGO_OFFLINE=1 bash ci/check.sh SHA` com dependências travadas, build release, formatação, Clippy estrito e smoke de manifesto. Passaram 38 testes. A contagem inclui 10 testes do CLI, 16 do motor, 11 de roteamento e 1 de diagnóstico de ciclo.
+
+V01 e V02 conferem Manhattan, ordem XY e 8/11 ciclos. V03 compara corte com desvio e partição. V04 exercita pressão e drenagem. O oráculo independente enumerou as 16 máscaras de falhas bidirecionais de 2×2 com pares locais, comparou alcançabilidade física e rotas, e verificou drenagem. No mapa intacto, 16 pares são alcançáveis por ambos. No mapa sem enlaces, restam quatro autoenvios. As máscaras incluem ligações assimétricas em casos dirigidos separados. Uma fixture injeta quatro dependências cíclicas e confere diagnóstico com cadeia fechada e testemunhas.
+
+O limite de 256 posições geométricas cobre a geometria de 16×16. Os limites por execução de 65.536 ofertas e 1.048.576 saltos materializados ainda não suportam toda a campanha predefinida. Uma execução esperada em 16×16, 11.000 ciclos de oferta a 0,25 por tile/ciclo, tem cerca de 704.000 tentativas. Antes da coleta de 2.6, validar os volumes com compartilhamento ou geração de rotas e entradas que preservem o protocolo integral. [API e limites](../docs/phase2/ROUTING.md) · [Testes](../tests/routing.rs)
