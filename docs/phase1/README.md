@@ -35,23 +35,6 @@ A matriz do Duke referencia caminhos no commit fixado. Os registros de fontes ex
 
 A recuperação documental usou operações de leitura GitHub equivalentes a `GET /repos/{owner}/{repo}/branches/{branch}`, `GET /repos/{owner}/{repo}/git/trees/{ref}?recursive=1` e `GET /repos/{owner}/{repo}/contents/{path}?ref={ref}`. O conector foi usado porque o acesso Git direto no ambiente falhou no proxy. Consultas de literatura usaram catálogos de autores, editoras, órgãos normativos e fabricantes. Não houve execução de Duke, QEMU, BookSim, simulador SWSC ou ferramentas RTL. Os resultados numéricos apresentados como valores de oráculo são previsões analíticas.
 
-## Gate para a Fase 2
+## Revisão condicionada e gate
 
-Cada uma das cinco condições abaixo é obrigatória. O gate está pendente de revisão e aceite explícito do proprietário.
-
-1. **Rastreabilidade.** Conferir as revisões fixadas, abrir os caminhos de evidência da matriz Duke–SWSC e validar as fontes que sustentam cada decisão. Marcar lacunas e separar requisitos de integração posterior.
-2. **ADRs.** Aceitar ou revisar Rust, rede, memória e confiança. Fixar o escopo da mudança topológica estática, a ordem de eventos, o efeito protegido e o tratamento de respostas e replay para a primeira entrega. Atribuir responsável a cada pendência adiada.
-3. **Especificação e experimento.** Aceitar o esquema de entrada e saída, unidades, contabilidade e casos V01–V08. Verificar que cada hipótese tem controle, estímulo, observável e critério de refutação. Aprovar critérios de alinhamento ou o modelo por ciclos alternativo para comparação independente.
-4. **Revisão independente.** Registrar parecer de pessoa distinta dos autores. Recalcular pelo menos os casos de saltos/latência, corte com desvio e revogação concorrente. Resolver objeções impeditivas e registrar decisões de adiamento.
-5. **Autorização.** Registrar decisão explícita do proprietário para implementar a Fase 2 no SWSC. Os resultados do simulador e sua comparação independente são critérios de saída da Fase 2.
-
-## Pendências por responsável
-
-| Responsáveis | Decisão ou evidência que falta |
-| --- | --- |
-| Chief Architect e Verification Engineer | Revisão independente, aceite do protocolo experimental, versões do toolchain e BookSim para as execuções futuras. |
-| NoC Engineer e Memory Engineer | Validação de dependências de filas e serviço, recursos para respostas, protocolo de reconfiguração e limite de eventual coerência. |
-| Security Engineer | Modelo de identidade de processo, mediação de todos os caminhos físicos, chaves, proteção do transporte, replay persistente, partição da autoridade e auditoria confiável. |
-| RISC-V Engineer e Rust OS Engineer | Boot ABI, seleção e licença do núcleo, perfil ISA, ambiente de testes e integração do driver em fase própria. |
-| RTL Engineer | Mapeamento de interface, formalização, CDC e síntese em fase própria. |
-| Semiconductor Researcher e Physical Design Engineer | Dados industriais e PDK, rendimento composto, parâmetros de potência/térmica e envelopes de validação. |
+A revisão complementar do PR #2 define a [matriz de encerramento, as decisões pendentes e os incrementos 2.0–2.6](PHASE2_GATE.md). Os contratos de [eventos](EVENTS.md), [dependências](DEPENDENCIES.md), [HSF](HSF.md) e [verificação e experimentos](PROTOCOL.md) detalham o escopo submetido. A [auditoria das fontes físicas](PHYSICAL_AUDIT.md) registra as verificações da revisão. A implementação depende do parecer humano independente e do aceite explícito do proprietário no SHA submetido.

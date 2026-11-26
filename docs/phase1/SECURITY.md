@@ -30,7 +30,7 @@ A proposta é semântica. ABI de driver, mapeamento de registradores, descoberta
 ## Atualização, revogação e DMA
 
 - **Época de política.** Cada pedido efetivo é aferido contra a época ativa do escopo de destino e os direitos aplicáveis. No modelo, uma atualização é um evento autorizado e precede as verificações de ingresso e de destino no mesmo ciclo. Pedidos da época anterior em trânsito são descartados no destino. O hardware precisa especificar o ponto de corte distribuído, inibir novos acessos no escopo durante a transição e confirmar os destinos afetados. Timeouts, reset e partições deixam o escopo bloqueado até restabelecer estado confiável. A latência observável vai do início da revogação até a confirmação protegida de todos os destinos afetados ou o bloqueio confirmado de destinos inacessíveis.
-- **Repetição.** Época impede reutilização de contexto revogado, mas não resolve duplicatas dentro da mesma época. O modelo pode usar identificadores protegidos por origem e época, conforme o orçamento de estado do cenário. Qualquer descarte desse estado exige invalidar a sessão anterior. O contrato físico precisará definir autenticação, janela antirrepetição, reinício e reordenação. Sequelas de uma operação já confirmada antes do corte e cópias previamente autorizadas ficam fora da garantia de revogação.
+- **Repetição.** O perfil HSF exige janela limitada por contexto e destino, revalidação no commit e proteção por gerações após reset. A época revoga a autorização e a janela retém as sequências consumidas durante a sessão. [Contrato HSF](HSF.md)
 - **DMA.** Dispositivos entram com identidade derivada de portas e contexto confiáveis. Tradução e permissões de IOMMU constituem proteção complementar, com configuração fora do alcance do kernel adversário e verificação no destino. Um protocolo físico precisa abranger invalidação de traduções armazenadas, ordenação e drenagem de escritas, interrupções delegadas e dispositivos com ATS, caso habilitado. DMA isolado é uma condição para admitir um periférico no domínio protegido.
 
 ## Escopo do modelo e critérios
@@ -42,9 +42,9 @@ Para autorizar a Fase 2, revisar de forma independente a cobertura dos pontos de
 | Vetor de verificação | Resultado esperado |
 | --- | --- |
 | Política vazia, operação fora da delegação, intervalo que cruza o limite ou pacote malformado | Nenhum acesso efetivado. Motivo observável no registro do modelo. |
-| Identidade alegada divergente da origem vinculada | Requisição recusada ou avaliada exclusivamente como origem real, segundo o formato escolhido. Nenhum privilégio herdado da alegação. |
+| Identidade alegada divergente da origem vinculada | A decisão usa apenas o contexto protegido de ingresso. Consulte o contrato HSF para os casos de proveniência. |
 | Efeito agendado no mesmo ciclo que a revogação e pacote antigo ainda em voo | Aplica-se a ordem especificada. Nenhum efeito da época antiga após o ponto de corte. |
-| Duplicata com identidade de transação protegida, quando o modelo de replay estiver habilitado | No máximo um efeito para a mesma identidade na época. Controles para nova transação distinta e reinício. |
+| Duplicata com identidade lógica protegida no perfil HSF | No máximo um efeito para a mesma identidade na época. Controles para nova transação distinta e reinício. |
 | Endpoint reiniciado, origem DMA sem delegação e negação sob saturação | Endpoint fechado até restaurar política válida. Nenhum efeito sem permissão. Contadores distinguem negação no ingresso, negação no destino, perda por falha e espera. A negação no ingresso integra a contabilidade das tentativas, antes de uma injeção. |
 
 ## Fontes primárias
