@@ -1,0 +1,79 @@
+{
+  "audit": {
+    "parts": 3,
+    "raw_bytes": 68157440,
+    "raw_sha256": "bf6c87b164e11ad3a6d3862d7157faf1f5e95b32ea66eb2038c8c3f85a4ed8d8",
+    "status": "audited",
+    "transfer": {
+      "commands": 13,
+      "download_attempts": 4,
+      "download_bytes": 4431745,
+      "upload_attempts": 0,
+      "upload_bytes": 0
+    },
+    "wall_ns": 895058623
+  },
+  "deduplicated": {
+    "raw_bytes": 68157440,
+    "raw_sha256": "bf6c87b164e11ad3a6d3862d7157faf1f5e95b32ea66eb2038c8c3f85a4ed8d8",
+    "status": "deduplicated",
+    "transfer": {
+      "commands": 13,
+      "download_attempts": 4,
+      "download_bytes": 4431745,
+      "upload_attempts": 0,
+      "upload_bytes": 0
+    },
+    "verification": "full_sha256",
+    "wall_ns": 974895798
+  },
+  "envelope_index_bytes": 491,
+  "fixture": "existing_control_prefix",
+  "interrupted_restore": {
+    "status": "budget_interrupted",
+    "wall_ns": 652984781
+  },
+  "interrupted_upload": {
+    "status": "budget_interrupted",
+    "wall_ns": 1153348323
+  },
+  "max_child_rss_kib": 90076,
+  "raw_bytes": 68157440,
+  "raw_sha256": "bf6c87b164e11ad3a6d3862d7157faf1f5e95b32ea66eb2038c8c3f85a4ed8d8",
+  "resumed_restore": {
+    "parts": 3,
+    "raw_bytes": 68157440,
+    "raw_sha256": "bf6c87b164e11ad3a6d3862d7157faf1f5e95b32ea66eb2038c8c3f85a4ed8d8",
+    "resumed_parts": 1,
+    "status": "restored",
+    "transfer": {
+      "commands": 11,
+      "download_attempts": 3,
+      "download_bytes": 2230218,
+      "upload_attempts": 0,
+      "upload_bytes": 0
+    },
+    "wall_ns": 935190597
+  },
+  "resumed_upload": {
+    "effective_free_before_bytes": 1574965248,
+    "parts": 3,
+    "raw_bytes": 68157440,
+    "raw_sha256": "bf6c87b164e11ad3a6d3862d7157faf1f5e95b32ea66eb2038c8c3f85a4ed8d8",
+    "reused_parts": 1,
+    "sealed_total_bytes": 4431745,
+    "status": "committed",
+    "transfer": {
+      "commands": 26,
+      "download_attempts": 4,
+      "download_bytes": 4431745,
+      "upload_attempts": 3,
+      "upload_bytes": 2230218
+    },
+    "wall_ns": 1703842379
+  },
+  "schema_version": 1,
+  "scope": "private_rclone_local_backend_separate_processes_same_vm",
+  "source_read_only": true,
+  "total_encrypted_bytes": 4431745
+}

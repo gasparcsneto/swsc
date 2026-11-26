@@ -58,3 +58,7 @@ P2-REGEN autoriza desenvolvimento e validação sob Zero Additional Cost. A rete
 ## Eficiência de evidências científicas
 
 P2-EFF permite validar codec, índice, estatística, build e capacidade em incrementos separados sob Zero Additional Cost. A adoção de retenção híbrida e a campanha exigem o aceite formal aplicável, capacidade durável comprovada e todos os critérios científicos. A retenção integral permanece vigente. Faça ensaios de I/O pesado de forma serial e mantenha os insumos, resultados adversos e históricos. [Fila](TASK_QUEUE.json) · [Impedimentos](BLOCKERS.md)
+
+## Candidato de armazenamento Google Drive
+
+O escopo P2-DURABLE-DRIVE valida tecnologia sem despesas. A qualificação ativa exige autorização OAuth privada, área SWSC exclusiva, um único escritor, cifra antes da transferência, cota residual e restauração em ambiente separado. Mantenha chave e token fora do GitHub e dos registros. Preserve os brutos integrais e use P2-REGEN para auditoria complementar enquanto o orçamento e C07 permanecem abertos. [Runbook](docs/phase2/DRIVE.md) · [Impedimentos](BLOCKERS.md)

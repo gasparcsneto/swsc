@@ -1,0 +1,16 @@
+# Revisão técnica por IA separada da autoria · Adaptador de armazenamento P2-DURABLE
+
+Parecer técnico separado da implementação. Conferi o código de arquivo, criptografia e transporte, os testes, o runbook e o pré-orçamento. Em Linux, `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'drive_*_test.py' -v` executou **19 testes com sucesso, sem skips**, em 3,344 s. Essa execução incluiu Rclone local em processos distintos da mesma VM. [Runbook](../docs/phase2/DRIVE.md) · [Medições locais](../benchmarks/drive/local-probe.json)
+
+## Integridade e retomada
+
+- O publicador confere o SHA-256 da fonte e a estabilidade do arquivo antes de gravar. Cada parte usa Zstandard antes de AES-256-GCM, com nonce aleatório e contexto autenticado para versão, artefato e posição. A chave fica em arquivo binário privado. Os nomes usam um subsegredo HMAC. Contagem, tamanhos e igualdade de nomes ainda são observáveis no armazenamento.
+- O leitor só considera o índice cifrado de conclusão após verificar sua autenticação e seus limites. O upload publica o índice depois de verificar as partes, a estabilidade da fonte e o SHA-256 integral. A retomada autentica as partes já escritas. Deduplicação e auditoria conferem novamente o conteúdo integral. A auditoria pode fazê-lo sem materializar o bruto.
+- A restauração verifica o espaço livre para os bytes restantes, revalida o prefixo privado e descarta apenas uma cauda incompleta da área de staging. O destino surge por vínculo exclusivo no mesmo sistema de arquivos depois de confirmar o SHA-256 integral. Os testes cobrem falta de espaço, cauda parcial e preservação de destino existente. A aferição de espaço é pontual e depende da capacidade do filesystem no momento da escrita.
+- O transporte rejeita caminhos inválidos, limite local excedido, saídas fora dos limites e ambiguidades observadas na listagem Rclone. Reutiliza ancestrais conferidos na invocação sob a premissa de área dedicada e de um único escritor. O mecanismo não implementa exclusão mútua distribuída. Objetos incompletos podem permanecer para retomada. A listagem limitada a 8 MiB pode impor um teto prático anterior ao limite do formato para artefatos individuais muito grandes. O piloto não qualificou essa escala.
+
+## Fronteira do aceite
+
+A configuração limita o destino do adaptador. O escopo real do token depende de consentimento `drive.file` e da autorização da mesma aplicação sobre a pasta privada. A sonda anônima comprova conectividade HTTPS pela via autorizada. A validação local comprova o fluxo do adaptador, incluindo retomadas por teto programado, e não prova cota residual, interrupção do protocolo Google, durabilidade remota ou execução no Raspberry Pi. O limite local contabiliza payload de operações tentadas; chamadas internas, retentativas do provedor e uso concorrente precisam de medição própria. [Evidência e procedimento](../docs/phase2/DRIVE.md) · [Preflight](../reports/phase2-drive-preflight.md)
+
+Aceite recomendado **apenas para o protótipo e a sonda local**. B-REGEN-DURABLE e B-P2-6-CAP continuam abertos. A próxima evidência é um artefato sintético com cota autenticada, retomadas verificadas e restauração íntegra em outro ambiente autorizado, sem custo adicional. C07 e os demais gates científicos permanecem aplicáveis.
