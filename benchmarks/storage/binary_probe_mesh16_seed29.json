@@ -1,0 +1,52 @@
+{
+  "codec": "SWSCB\u0001",
+  "host": "Linux x86_64",
+  "python": "3.12.14",
+  "source_bytes": 621708059,
+  "source_file": "mesh16-seed29-result.jsonl",
+  "source_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+  "variants": {
+    "raw": {
+      "byte_comparison": "cmp_success",
+      "decode": {
+        "child_system_seconds": 1.720209,
+        "child_user_seconds": 8.36223,
+        "peak_rss_kib_linux": 9216,
+        "status": 0,
+        "wall_ns": 10137692344
+      },
+      "decoded_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+      "encode": {
+        "child_system_seconds": 0.257287,
+        "child_user_seconds": 14.98966,
+        "peak_rss_kib_linux": 9088,
+        "status": 0,
+        "wall_ns": 15280429388
+      },
+      "stored_bytes": 24549587,
+      "stored_sha256": "345346d6e728d3ea1aabaaaaee5e83676f8cee3e171844c4397f76d9b2a3bcb9"
+    },
+    "zstd": {
+      "byte_comparison": "cmp_success",
+      "decode": {
+        "child_system_seconds": 1.91099,
+        "child_user_seconds": 8.240514,
+        "peak_rss_kib_linux": 9088,
+        "status": 0,
+        "wall_ns": 9961761800
+      },
+      "decoded_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+      "encode": {
+        "child_system_seconds": 0.596575,
+        "child_user_seconds": 15.373072,
+        "peak_rss_kib_linux": 31104,
+        "status": 0,
+        "wall_ns": 15675023060
+      },
+      "stored_bytes": 10251428,
+      "stored_sha256": "6a2267f8a5cb2dcdcb113576a084fb5bb2218c64bf25646f0d46a4023de096cd"
+    }
+  },
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "zstd_flags": "-q -T1 -3 -c"
+}
