@@ -54,6 +54,14 @@ class MutationChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "same arbitration snapshot"):
             analytical("C01-frozen-capacity", case, mutant, ledger(case, mutant))
 
+    def test_invalid_input_does_not_allocate_routing_or_endpoints(self):
+        names = ("V08-invalid-aggregate", "V08-invalid-queue-zero", "V08-invalid-horizon",
+                 "V08-invalid-routed-tile-limit")
+        with patch("cycle_model.transport.Planner", side_effect=AssertionError("allocated graph")):
+            for name in names:
+                with self.subTest(name=name):
+                    self.assertIn("error", candidate(self.cases[name]))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

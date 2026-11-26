@@ -97,6 +97,29 @@ class Simulation:
         if self.response_slots is not None and not 1 <= self.response_slots <= 256:
             raise ValueError("response queue slots outside 1..256")
 
+        width, height = self.config["width"], self.config["height"]
+        if not (type(width) is int and type(height) is int and 1 <= width <= 64 and 1 <= height <= 64):
+            raise ValueError("invalid mesh dimensions")
+        if self.profile != "explicit" and width * height > 256:
+            raise ValueError("automatic routing geometry exceeds 256 tiles")
+        self.horizon = self.config["horizon_cycles"]
+        self.ingress_cycles = self.config["ingress_cycles"]
+        self.service_cycles = self.config["service_cycles"]
+        self.injection_slots = self.config["injection_slots"]
+        self.directional_slots = self.config["directional_slots"]
+        self.reception_slots = self.config["reception_slots"]
+        if not 1 <= self.horizon <= 2**32:
+            raise ValueError("horizon outside 1..2^32 cycles")
+        if not (0 <= self.ingress_cycles <= 2**32 and 0 <= self.service_cycles <= 2**32):
+            raise ValueError("invalid endpoint duration")
+        if any(not 1 <= slot <= 256 for slot in (
+            self.injection_slots, self.directional_slots, self.reception_slots,
+        )):
+            raise ValueError("queue capacity outside 1..256")
+        local_slots = self.injection_slots + self.reception_slots + 2 + (self.response_slots or 0)
+        if width * height * local_slots + len(self.config["links"]) * self.directional_slots > 2**20:
+            raise ValueError("aggregate queue capacity exceeds 2^20 slots")
+
         self.inputs = INPUTS if self.response_slots is not None else INPUTS[:-1]
         mode = "explicit" if self.profile == "explicit" else case["routing"]
         self.planner = Planner(self.config, mode, case.get("failed_tiles", ()))
@@ -126,23 +149,6 @@ class Simulation:
             raise ValueError("verify_each_phase must be False, True, or 'resources'")
 
 
-        self.horizon = self.config["horizon_cycles"]
-        self.ingress_cycles = self.config["ingress_cycles"]
-        self.service_cycles = self.config["service_cycles"]
-        self.injection_slots = self.config["injection_slots"]
-        self.directional_slots = self.config["directional_slots"]
-        self.reception_slots = self.config["reception_slots"]
-        if not 1 <= self.horizon <= 2**32:
-            raise ValueError("horizon outside 1..2^32 cycles")
-        if not (0 <= self.ingress_cycles <= 2**32 and 0 <= self.service_cycles <= 2**32):
-            raise ValueError("invalid endpoint duration")
-        if any(not 1 <= slot <= 256 for slot in (
-            self.injection_slots, self.directional_slots, self.reception_slots,
-        )):
-            raise ValueError("queue capacity outside 1..256")
-        local_slots = self.injection_slots + self.reception_slots + 2 + (self.response_slots or 0)
-        if self.mesh.size * local_slots + len(self.config["links"]) * self.directional_slots > 2**20:
-            raise ValueError("aggregate queue capacity exceeds 2^20 slots")
         if mode != "explicit" and self.planner.cyclic_dependencies(self.response_slots is not None):
             raise ValueError("cyclic physical resource dependencies")
 

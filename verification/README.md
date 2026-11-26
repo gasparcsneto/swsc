@@ -12,7 +12,7 @@ python3 -m verification.dependency_audit
 python3 verification/mutation_checks.py
 ```
 
-O comparador grava a fixture, as duas saídas e a primeira divergência. Compara eventos, controles, estados e seus ciclos, hops, commits, efeitos, respostas e conhecimento. Os oráculos analíticos conferem independentemente os desempates e os casos V01–V08. Casos inválidos devem ser recusados por ambos. O arquivo guarda diagnósticos, cuja redação pode diferir. O modo dirigido também reconstrói o estado ativo a cada microfase do segundo modelo. Os mutantes deliberados alteram o comportamento executado para verificar se os oráculos detectam erros de XY, autorização por época e capacidade direcional.
+O comparador grava a fixture, as duas saídas e a primeira divergência. Compara eventos, controles, estados e seus ciclos, hops, commits, efeitos, respostas e conhecimento. Os oráculos analíticos conferem independentemente os desempates e os casos V01–V08. Casos inválidos devem ser recusados por ambos. O arquivo guarda diagnósticos, cuja redação pode diferir. Esse harness usa fixtures canônicas do projeto e os negativos enumerados. A validação da entrada pública do simulador principal continua coberta pela suíte Rust. O modo dirigido também reconstrói o estado ativo a cada microfase do segundo modelo. Os mutantes deliberados alteram o comportamento executado para verificar se os oráculos detectam erros de XY, autorização por época e capacidade direcional.
 
 ## Traços integrais
 
