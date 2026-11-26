@@ -1,0 +1,559 @@
+use std::collections::BTreeMap;
+
+use serde::Serialize;
+
+use crate::routing::{RoutePlanner, RoutingMode, MAX_ROUTED_HOPS, MAX_ROUTED_OFFERS};
+use crate::scenario::{MAX_PACKET_BYTES, MAX_QUEUE_SLOTS, MAX_SLOTS_PER_QUEUE};
+use crate::{canonical_json, Result};
+
+use super::{validate, Counts, EngineConfig, EngineResult, Offer, PacketState, Refusal};
+
+/// The high bit distinguishes generated response IDs from external requests.
+pub const RESPONSE_ID_BASE: u64 = 1 << 63;
+const MAX_SYMBOLIC_SEGMENTS: usize = 1 << 20;
+
+#[derive(Debug, Clone, Copy)]
+pub struct MemoryObject {
+    pub id: u64,
+    pub owner: u64,
+    pub size_bytes: u64,
+    pub initial_value: u64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case", tag = "type")]
+pub enum MemoryCommand {
+    Read,
+    Write { value: u64 },
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct MemoryOperation {
+    pub object: u64,
+    pub offset: u64,
+    pub size: u64,
+    pub command: MemoryCommand,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct MemoryOffer {
+    pub cycle: u64,
+    pub source: u64,
+    pub destination: u64,
+    pub bytes: u64,
+    pub operation: MemoryOperation,
+    pub response_bytes: Option<u64>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct ValueSegment {
+    pub start: u64,
+    pub end: u64,
+    pub value: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case", tag = "type")]
+pub enum MemoryEffect {
+    Read { segments: Vec<ValueSegment> },
+    Write { value: u64 },
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Commit {
+    pub request_id: u64,
+    pub cycle: u64,
+    pub tile: u64,
+    pub operation: MemoryOperation,
+    pub effect: MemoryEffect,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct Response {
+    pub id: u64,
+    pub request_id: u64,
+    pub source: u64,
+    pub destination: u64,
+    pub bytes: u64,
+    pub state: PacketState,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case", tag = "status")]
+pub enum Knowledge {
+    Unknown,
+    Confirmed { response_id: u64, cycle: u64 },
+}
+
+#[derive(Debug, Serialize)]
+pub struct MemoryResult {
+    /// The state array represents external requests. Events and counts
+    /// include generated responses.
+    pub engine: EngineResult,
+    pub commits: Vec<Commit>,
+    pub responses: Vec<Response>,
+    /// Indexed by the original request ID.
+    pub knowledge: Vec<Knowledge>,
+    pub request_counts: Counts,
+    pub response_counts: Counts,
+}
+
+impl MemoryResult {
+    pub fn canonical_json(&self) -> Result<Vec<u8>> {
+        canonical_json(self)
+    }
+
+    /// Resolve what the requester learned from an accepted response.
+    pub fn confirmed_commit(&self, request_id: u64) -> Option<&Commit> {
+        let index = usize::try_from(request_id).ok()?;
+        if !matches!(self.knowledge.get(index), Some(Knowledge::Confirmed { .. })) {
+            return None;
+        }
+        self.commits
+            .iter()
+            .find(|commit| commit.request_id == request_id)
+    }
+}
+
+/// Execute scratchpad requests and optional independently routed responses.
+pub fn run_memory(
+    config: &EngineConfig,
+    mode: RoutingMode,
+    failed_tiles: &[u64],
+    objects: &[MemoryObject],
+    offers: &[MemoryOffer],
+    response_slots: Option<u64>,
+) -> Result<MemoryResult> {
+    if offers.len() > MAX_ROUTED_OFFERS || objects.len() > MAX_ROUTED_OFFERS {
+        return Err("memory: offer or object count exceeds routed profile limit".into());
+    }
+    let topology = validate::validate(config, &[])?;
+    validate_response_slots(config, topology.len(), response_slots)?;
+    let router = RoutePlanner::new(config, mode, failed_tiles)?;
+    router.verify_dependencies_with_responses(response_slots.is_some())?;
+    for (id, offer) in offers.iter().enumerate() {
+        if offer.cycle >= config.horizon_cycles {
+            return Err(format!(
+                "memory offer {id}: cycle outside exclusive horizon"
+            ));
+        }
+    }
+    let (requests, memory) =
+        Memory::prepare(&router, topology.len(), objects, offers, response_slots)?;
+    let active_config = router.execution_config(config);
+    let topology = validate::validate(&active_config, &requests)?;
+    let (engine, memory_output) = super::state::Simulation::new(
+        &active_config,
+        &requests,
+        topology,
+        Vec::new(),
+        Some(memory),
+    )?
+    .run()?;
+    let memory_output = memory_output.ok_or("memory: missing result")?;
+    Ok(MemoryResult {
+        engine,
+        commits: memory_output.commits,
+        responses: memory_output.responses,
+        knowledge: memory_output.knowledge,
+        request_counts: memory_output.request_counts,
+        response_counts: memory_output.response_counts,
+    })
+}
+
+fn validate_response_slots(config: &EngineConfig, tiles: usize, slots: Option<u64>) -> Result<()> {
+    let Some(slots) = slots else { return Ok(()) };
+    if !(1..=MAX_SLOTS_PER_QUEUE).contains(&slots) {
+        return Err("memory response_slots: outside 1..=256".into());
+    }
+    let local = config.injection_slots + config.reception_slots + 2 + slots;
+    let total = tiles as u64 * local + config.links.len() as u64 * config.directional_slots;
+    if total > MAX_QUEUE_SLOTS {
+        return Err("memory response slots: aggregate exceeds 2^20".into());
+    }
+    Ok(())
+}
+
+struct Scratchpad {
+    object: MemoryObject,
+    segments: Vec<ValueSegment>,
+}
+
+pub(super) struct Memory {
+    objects: BTreeMap<u64, Scratchpad>,
+    operations: Vec<MemoryOperation>,
+    pub(super) reply_offers: Vec<Option<Offer>>,
+    pub(super) response_slots: usize,
+    commits: Vec<Commit>,
+    knowledge: Vec<Knowledge>,
+    live_segments: usize,
+    captured_segments: usize,
+}
+
+pub(super) struct MemoryOutput {
+    commits: Vec<Commit>,
+    responses: Vec<Response>,
+    knowledge: Vec<Knowledge>,
+    request_counts: Counts,
+    response_counts: Counts,
+}
+
+impl Memory {
+    fn prepare(
+        router: &RoutePlanner,
+        tile_count: usize,
+        objects: &[MemoryObject],
+        offers: &[MemoryOffer],
+        response_slots: Option<u64>,
+    ) -> Result<(Vec<Offer>, Self)> {
+        let mut scratchpads = BTreeMap::new();
+        for &object in objects {
+            if object.owner >= tile_count as u64 || object.size_bytes == 0 {
+                return Err(format!(
+                    "memory object {}: invalid owner or size",
+                    object.id
+                ));
+            }
+            let segments = vec![ValueSegment {
+                start: 0,
+                end: object.size_bytes,
+                value: object.initial_value,
+            }];
+            if scratchpads
+                .insert(object.id, Scratchpad { object, segments })
+                .is_some()
+            {
+                return Err(format!("memory object {}: duplicate id", object.id));
+            }
+        }
+        let mut total_hops = 0_usize;
+        let mut requests = Vec::new();
+        let mut reply_offers = Vec::new();
+        let mut operations = Vec::new();
+        for offer in offers {
+            let request = routed(
+                router,
+                offer.cycle,
+                offer.source,
+                offer.destination,
+                offer.bytes,
+                &mut total_hops,
+            )?;
+            let reply = match offer.response_bytes {
+                Some(bytes) if response_slots.is_some() => Some(routed(
+                    router,
+                    0,
+                    offer.destination,
+                    offer.source,
+                    bytes,
+                    &mut total_hops,
+                )?),
+                Some(_) => {
+                    return Err(
+                        "memory offer asks for response while responses are disabled".into(),
+                    )
+                }
+                None => None,
+            };
+            requests.push(request);
+            reply_offers.push(reply);
+            operations.push(offer.operation);
+        }
+        let memory = Self {
+            objects: scratchpads,
+            operations,
+            reply_offers,
+            response_slots: response_slots.unwrap_or(0) as usize,
+            commits: Vec::new(),
+            knowledge: vec![Knowledge::Unknown; offers.len()],
+            live_segments: objects.len(),
+            captured_segments: 0,
+        };
+        Ok((requests, memory))
+    }
+
+    pub(super) fn validate_operation(
+        &self,
+        id: usize,
+        destination: u64,
+    ) -> std::result::Result<(), Refusal> {
+        let operation = self.operations[id];
+        let object = self
+            .objects
+            .get(&operation.object)
+            .ok_or(Refusal::MemoryObject)?;
+        if destination != object.object.owner {
+            return Err(Refusal::WrongMemoryOwner);
+        }
+        let capacity = object.object.size_bytes;
+        if operation.size == 0
+            || operation.offset > capacity
+            || operation.size > capacity - operation.offset
+        {
+            return Err(Refusal::MemoryBounds);
+        }
+        Ok(())
+    }
+
+    pub(super) fn commit(&mut self, request: usize, tile: u64, cycle: u64) -> Result<()> {
+        let operation = self.operations[request];
+        let range_end = operation
+            .offset
+            .checked_add(operation.size)
+            .ok_or("memory commit range overflow")?;
+        let scratchpad = self
+            .objects
+            .get_mut(&operation.object)
+            .ok_or("memory commit object missing")?;
+        self.commits
+            .try_reserve(1)
+            .map_err(|error| format!("memory commit allocation: {error}"))?;
+        let effect = match operation.command {
+            MemoryCommand::Read => {
+                let captured = scratchpad.read(operation.offset, range_end)?;
+                let new_count = self
+                    .captured_segments
+                    .checked_add(captured.len())
+                    .ok_or("memory read segment counter overflow")?;
+                check_segments(self.live_segments, new_count)?;
+                self.captured_segments = new_count;
+                MemoryEffect::Read { segments: captured }
+            }
+            MemoryCommand::Write { value } => {
+                let replacement = scratchpad.overlay(operation.offset, range_end, value)?;
+                let unmodified = self
+                    .live_segments
+                    .checked_sub(scratchpad.segments.len())
+                    .ok_or("memory write segment counter underflow")?;
+                let next_live = unmodified
+                    .checked_add(replacement.len())
+                    .ok_or("memory write segment counter overflow")?;
+                check_segments(next_live, self.captured_segments)?;
+                self.live_segments = next_live;
+                scratchpad.segments = replacement;
+                MemoryEffect::Write { value }
+            }
+        };
+        self.commits.push(Commit {
+            request_id: request as u64,
+            cycle,
+            tile,
+            operation,
+            effect,
+        });
+        Ok(())
+    }
+
+    pub(super) fn confirm(&mut self, request: usize, cycle: u64) {
+        self.knowledge[request] = Knowledge::Confirmed {
+            response_id: response_id(request),
+            cycle,
+        };
+    }
+
+    pub(super) fn finish(
+        self,
+        request_states: &[PacketState],
+        response_states: &[Option<PacketState>],
+        totals: Counts,
+    ) -> Result<MemoryOutput> {
+        let mut responses = Vec::new();
+        responses
+            .try_reserve_exact(response_states.iter().flatten().count())
+            .map_err(|error| format!("response result allocation: {error}"))?;
+        let mut response_counts = Counts::default();
+        let mut request_counts = Counts::default();
+        for &state in request_states {
+            count_terminal(state, &mut request_counts)?;
+        }
+        for (request, &state) in response_states.iter().enumerate() {
+            if let Some(state) = state {
+                count_terminal(state, &mut response_counts)?;
+                let reply = self.reply_offers[request]
+                    .as_ref()
+                    .ok_or("response state without plan")?;
+                responses.push(Response {
+                    source: reply.source,
+                    destination: reply.destination,
+                    bytes: reply.bytes,
+                    id: response_id(request),
+                    request_id: request as u64,
+                    state,
+                });
+            }
+        }
+        check_totals(totals, request_counts, response_counts)?;
+        Ok(MemoryOutput {
+            commits: self.commits,
+            responses,
+            knowledge: self.knowledge,
+            request_counts,
+            response_counts,
+        })
+    }
+}
+
+pub(super) fn response_id(request: usize) -> u64 {
+    // The memory profile bounds external request positions to 65,536.
+    RESPONSE_ID_BASE + request as u64
+}
+
+fn count_terminal(state: PacketState, count: &mut Counts) -> Result<()> {
+    use super::state::increment;
+
+    increment(&mut count.offered, "memory class offered")?;
+    match state {
+        PacketState::Refused { .. } => increment(&mut count.refused, "memory class refused"),
+        PacketState::PendingAdmission { .. } => {
+            increment(&mut count.pending_admission, "memory class pending")
+        }
+        terminal_or_flight => {
+            increment(&mut count.admitted, "memory class admitted")?;
+            match terminal_or_flight {
+                PacketState::Delivered { .. } => {
+                    increment(&mut count.delivered, "memory class delivered")
+                }
+                PacketState::Dropped { .. } => {
+                    increment(&mut count.dropped, "memory class dropped")
+                }
+                _ => increment(&mut count.in_flight, "memory class in flight"),
+            }
+        }
+    }
+}
+
+fn check_totals(total: Counts, requests: Counts, responses: Counts) -> Result<()> {
+    for (total, requests, responses) in [
+        (total.offered, requests.offered, responses.offered),
+        (total.admitted, requests.admitted, responses.admitted),
+        (total.refused, requests.refused, responses.refused),
+        (
+            total.pending_admission,
+            requests.pending_admission,
+            responses.pending_admission,
+        ),
+        (total.delivered, requests.delivered, responses.delivered),
+        (total.dropped, requests.dropped, responses.dropped),
+        (total.in_flight, requests.in_flight, responses.in_flight),
+    ] {
+        if requests.checked_add(responses) != Some(total) {
+            return Err("accounting: memory packet class totals differ from engine totals".into());
+        }
+    }
+    Ok(())
+}
+
+fn check_segments(live: usize, captured: usize) -> Result<()> {
+    if live
+        .checked_add(captured)
+        .is_some_and(|total| total <= MAX_SYMBOLIC_SEGMENTS)
+    {
+        Ok(())
+    } else {
+        Err("memory: symbolic segment budget exceeds 2^20".into())
+    }
+}
+
+fn routed(
+    router: &RoutePlanner,
+    cycle: u64,
+    source: u64,
+    destination: u64,
+    bytes: u64,
+    total_hops: &mut usize,
+) -> Result<Offer> {
+    if !(1..=MAX_PACKET_BYTES).contains(&bytes) {
+        return Err("memory packet bytes: outside 1..=65536".into());
+    }
+    let route = router.route(source, destination)?.unwrap_or_default();
+    *total_hops = total_hops
+        .checked_add(route.len().saturating_sub(1))
+        .ok_or("memory route hop counter overflow")?;
+    if *total_hops > MAX_ROUTED_HOPS {
+        return Err(
+            "memory: aggregate request and response hops exceed routed profile limit".into(),
+        );
+    }
+    Ok(Offer {
+        cycle,
+        source,
+        destination,
+        bytes,
+        route,
+    })
+}
+
+impl Scratchpad {
+    fn read(&self, start: u64, end: u64) -> Result<Vec<ValueSegment>> {
+        let first = self
+            .segments
+            .partition_point(|segment| segment.end <= start);
+        let last = self.segments.partition_point(|segment| segment.start < end);
+        let mut captured = Vec::new();
+        captured
+            .try_reserve_exact(last - first)
+            .map_err(|error| format!("memory read allocation: {error}"))?;
+        captured.extend(
+            self.segments[first..last]
+                .iter()
+                .map(|segment| ValueSegment {
+                    start: segment.start.max(start),
+                    end: segment.end.min(end),
+                    value: segment.value,
+                }),
+        );
+        Ok(captured)
+    }
+
+    fn overlay(&self, start: u64, end: u64, value: u64) -> Result<Vec<ValueSegment>> {
+        let first = self
+            .segments
+            .partition_point(|segment| segment.end <= start);
+        let last = self.segments.partition_point(|segment| segment.start < end);
+        let mut updated = Vec::new();
+        let needed = self
+            .segments
+            .len()
+            .checked_add(2)
+            .ok_or("memory overlay segments overflow")?;
+        updated
+            .try_reserve_exact(needed)
+            .map_err(|error| format!("memory write allocation: {error}"))?;
+        updated.extend_from_slice(&self.segments[..first]);
+        let before = self.segments[first];
+        if before.start < start {
+            append(
+                &mut updated,
+                ValueSegment {
+                    end: start,
+                    ..before
+                },
+            );
+        }
+        append(&mut updated, ValueSegment { start, end, value });
+        let after = self.segments[last - 1];
+        if after.end > end {
+            append(
+                &mut updated,
+                ValueSegment {
+                    start: end,
+                    ..after
+                },
+            );
+        }
+        for &segment in &self.segments[last..] {
+            append(&mut updated, segment);
+        }
+        Ok(updated)
+    }
+}
+
+fn append(segments: &mut Vec<ValueSegment>, next: ValueSegment) {
+    if let Some(previous) = segments.last_mut() {
+        if previous.end == next.start && previous.value == next.value {
+            previous.end = next.end;
+            return;
+        }
+    }
+    segments.push(next);
+}

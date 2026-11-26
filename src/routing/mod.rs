@@ -130,9 +130,27 @@ impl RoutePlanner {
         Ok(false)
     }
 
+    pub(crate) fn execution_config(self, config: &EngineConfig) -> EngineConfig {
+        EngineConfig {
+            width: config.width,
+            height: config.height,
+            links: self.links,
+            injection_slots: config.injection_slots,
+            directional_slots: config.directional_slots,
+            reception_slots: config.reception_slots,
+            ingress_cycles: config.ingress_cycles,
+            service_cycles: config.service_cycles,
+            horizon_cycles: config.horizon_cycles,
+        }
+    }
+
     /// Check the union of resource dependencies of all generated routes.
     /// On a cycle, return a deterministic closed chain of physical resources.
     pub fn verify_dependencies(&self) -> Result<()> {
+        self.verify_dependencies_with_responses(false)
+    }
+
+    pub(crate) fn verify_dependencies_with_responses(&self, responses: bool) -> Result<()> {
         let mut dependencies = Dependencies::default();
         for source in 0..self.live.len() {
             if !self.live[source] {
@@ -149,6 +167,9 @@ impl RoutePlanner {
                 };
                 if let Some(path) = path {
                     dependencies.add_path(&path);
+                    if responses {
+                        dependencies.add_response_path(&path);
+                    }
                 }
             }
         }
@@ -294,17 +315,7 @@ pub fn run_routed(
         });
     }
 
-    let active_config = EngineConfig {
-        width: config.width,
-        height: config.height,
-        links: planner.links,
-        injection_slots: config.injection_slots,
-        directional_slots: config.directional_slots,
-        reception_slots: config.reception_slots,
-        ingress_cycles: config.ingress_cycles,
-        service_cycles: config.service_cycles,
-        horizon_cycles: config.horizon_cycles,
-    };
+    let active_config = planner.execution_config(config);
     engine::run(&active_config, &routed)
 }
 

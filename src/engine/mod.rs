@@ -1,6 +1,8 @@
 //! Deterministic packet transitions with explicitly supplied routes.
 
+mod memory;
 mod state;
+pub use memory::*;
 mod validate;
 
 pub(crate) use validate::topology;
@@ -50,15 +52,17 @@ pub enum InputPort {
     South,
     West,
     Injection,
+    ResponseInjection,
 }
 
 impl InputPort {
-    const ALL: [Self; 5] = [
+    const ALL: [Self; 6] = [
         Self::North,
         Self::East,
         Self::South,
         Self::West,
         Self::Injection,
+        Self::ResponseInjection,
     ];
 
     fn index(self) -> usize {
@@ -85,7 +89,7 @@ impl InputPort {
             Self::East => Self::West,
             Self::South => Self::North,
             Self::West => Self::East,
-            Self::Injection => Self::Injection,
+            Self::Injection | Self::ResponseInjection => self,
         }
     }
 }
@@ -105,6 +109,10 @@ pub enum Refusal {
     NoRoute,
     AdmissionFull,
     InjectionFull,
+    ResponseQueueFull,
+    MemoryBounds,
+    MemoryObject,
+    WrongMemoryOwner,
     Closed,
     StaleSession,
     StaleEpoch,
@@ -269,7 +277,9 @@ pub fn run_with_controls(
 ) -> Result<EngineResult> {
     let topology = validate::validate(config, offers)?;
     let agenda = validate::control_agenda(config, controls)?;
-    state::Simulation::new(config, offers, topology, agenda)?.run()
+    state::Simulation::new(config, offers, topology, agenda, None)?
+        .run()
+        .map(|(engine, _)| engine)
 }
 
 /// Compute serialization, link reuse and arrival using checked cycle arithmetic.
