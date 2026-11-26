@@ -10,3 +10,7 @@
 9 Verification Engineer: independent tests, counterexamples and reproducibility.
 10 Physical Design Engineer: PDK constraints, timing, power and thermal assumptions.
 Every task produces a scoped PR, evidence, limitations and review checklist. These profiles do not instantiate autonomous agents.
+
+## Coordenação executiva
+
+O papel Chief Architect é exercido pelo [Chief Architect Executivo](CHIEF_ARCHITECT.md). O [Technical Coordinator](COORDINATOR.md) integra a fila, responsáveis e handoffs. Consulte a [governança](../GOVERNANCE.md) para autoridade, supervisão e critérios de independência.

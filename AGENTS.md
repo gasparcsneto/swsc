@@ -1,2 +1,6 @@
 # Agent operating rules
 Read README, ROADMAP, REQUIREMENTS, ARCHITECTURE, THREAT_MODEL and VERIFICATION before work. Use feature branches and PRs; never modify main directly. No paid resources, fabrication, external disclosure or Rust OS changes without owner approval. Distinguish hypotheses, measured results and literature. Record versions, seeds, units, commands and raw results. Never fabricate citations or claim unrun tests passed. Independent review is required before phase gates. Roles are task profiles, not running services; see agents/ROLES.md.
+
+## Retomada operacional
+
+Antes de selecionar tarefas, leia [GOVERNANCE.md](GOVERNANCE.md), [HANDOFF.md](HANDOFF.md), [PROJECT_STATE.json](PROJECT_STATE.json) e [TASK_QUEUE.json](TASK_QUEUE.json) no GitHub. Confirme a revisão dos PRs e a situação dos gates. Consulte [BLOCKERS.md](BLOCKERS.md) para os requisitos de liberação. Registre a continuidade no PR da tarefa.
