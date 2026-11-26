@@ -1,0 +1,71 @@
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling unicode-ident v1.0.27
+   Compiling generic-array v0.14.7
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling syn v3.0.10
+   Compiling serde_json v1.0.154
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling cpufeatures v0.2.17
+   Compiling memchr v2.8.3
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.229
+   Compiling swsc v0.1.0 (/workspace/cap04-measurements/before)
+    Finished `release` profile [optimized] target(s) in 14.66s
+   Compiling swsc v0.1.0 (/workspace/cap04-measurements/before)
+    Finished `release` profile [optimized] target(s) in 7.79s
+     Running unittests src/lib.rs (target/release/deps/swsc-720a786f5afbc655)
+
+running 1 test
+mode=Xy all_pairs=false index_bytes=1048576 payload_nodes=4352 payload_capacity_bytes=34816 resident_allocations=257
+mode=Xy all_pairs=true index_bytes=1048576 payload_nodes=761856 payload_capacity_bytes=6094848 resident_allocations=65537
+mode=UpDown all_pairs=false index_bytes=1048576 payload_nodes=4352 payload_capacity_bytes=34816 resident_allocations=257
+mode=UpDown all_pairs=true index_bytes=1048576 payload_nodes=761856 payload_capacity_bytes=6094848 resident_allocations=65537
+test routing::shared::measurements::table_layout_measurement ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.26s
+
+     Running unittests src/main.rs (target/release/deps/swsc-c0569ec22ef036dd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/release/deps/cli-838b5415cd6a08aa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running tests/engine.rs (target/release/deps/engine-72e2e11ddc830d74)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests/hsf.rs (target/release/deps/hsf-267c3c5257232101)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests/memory.rs (target/release/deps/memory-bbe009a20b8b30e8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+     Running tests/routing.rs (target/release/deps/routing-ac0e4129e4b652ac)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
