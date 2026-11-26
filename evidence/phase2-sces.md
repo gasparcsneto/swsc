@@ -35,3 +35,7 @@ O SQLite foi deslocado para preservar a projeção antiga. A reconstrução prod
 - SCES-03 comprovou reconstrução local até 1 GiB e publicação/retomada no Drive com objetos até 9.437.682 bytes. O teto v1 de 10 MiB permanece. Transferência parcial em trânsito e recuperação em outro ambiente permanecem por qualificar.
 - SCES-04/06 têm medições iniciais e orçamento condicional. Faltam cota residual autenticada, limites de transferência, custódia independente da chave e do catálogo e medição de staging, auditoria e taxa sustentada em lote representativo.
 - O piloto utilizou os recursos existentes, com as operações nativas autorizadas. A retenção integral, os casos negativos e o pré-registro científico continuam exigidos. B-REGEN-DURABLE, B-P2-6-CAP e o congelamento C07 continuam abertos. [Preflight](../reports/phase2-sces-preflight.md) · [Impedimentos](../BLOCKERS.md)
+
+## Preparação local da automação
+
+A listagem paginada foi exercitada em testes sintéticos com o formato normalizado do conector. A ferramenta rejeitou cadeia incompleta, token cíclico, ID repetido, homônimos sem ID anterior, candidato de tamanho, pasta ou privacidade incompatíveis e o campo bruto `name` desacompanhado de `title`. A saída padrão do processo contém somente o estado. A seleção por ID permanece em arquivo privado, sujeita a readback e verificação de integridade. A qualificação do transporte foi preservada como tarefa separada. [Procedimento](../docs/phase2/SCES.md#reconciliação-local-de-listagem-paginada)

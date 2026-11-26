@@ -31,6 +31,19 @@ Rust não invoca ferramentas do agente. O operador usa `tools/sces_receipts.py` 
 5. `finalize` gera o índice privado somente após todos os recibos. Ele contém o rascunho congelado e a tabela de objetos distintos em ordem da primeira ocorrência, com IDs remotos, SHA-256 e comprimentos cifrados. Use `seal-index`, `reserve-final`, envio e readback autenticado e só então `confirm-final`. A publicação é lógica e acontece em etapas. Um recibo `delivered` comprova um readback anterior. A disponibilidade corrente exige nova recuperação.
 6. Preserve o ID do manifesto, os SHA-256 do envelope, do índice em claro e do bruto em catálogo privado recuperável, independente da área de objetos. Preserve também ferramentas, versões, entradas e chave. Use `status` e `rebuild` para verificar e reconstruir o SQLite derivado a partir dos planos, recibos e entregas JSON canônicos. A retomada normal atualiza um registro pendente por vez e consulta a posição faltante pelo índice. A reconstrução percorre a autoridade uma vez. O manifesto remoto faz a recuperação do artefato sem depender do SQLite original.
 
+## Reconciliação local de listagem paginada
+
+O agente pode validar a listagem antes do readback com `tools/sces_native_reconcile.py`. Restrinja as chamadas oficiais de `list_folder_page` à pasta autorizada e use um escritor por pasta e chave. Grave em diretório privado um JSON v1 com `schema_version`, `folder_id` e `pages`. Cada página registra o token que foi enviado em `page_token`, a continuação retornada em `next_page_token` e o array normalizado `files`. Use `null` na primeira requisição e no final da cadeia. Os itens usam `title` do conector. Um candidato precisa também de `id`, `size`, `parent_ids` e `shared`. Registre só respostas bem-sucedidas e preserve páginas vazias intermediárias. Suspenda a operação se uma resposta indicar listagem incompleta ou se o limite de páginas da janela for alcançado antes da resposta final.
+
+```sh
+python3 tools/sces_native_reconcile.py --page-manifest "$pages" \
+  --parent-id "$test_folder_id" --opaque-name "$opaque_name" \
+  --ciphertext-bytes "$ciphertext_bytes" --max-pages "$page_budget" \
+  --private-result "$private_selection"
+```
+
+Passe `--expected-attempt-id` quando houver ID de uma tentativa anterior. Use um caminho de seleção único por decisão. Leia o resultado privado somente se o estado da execução atual for `readback_required`, que identifica um candidato a recuperar por ID. Confira os metadados atuais por ID e siga o readback cifrado, SHA-256, AEAD e recibo do fluxo de publicação. Havendo homônimos, somente um ID anterior exato pode ser selecionado. `absent` descreve a listagem percorrida. A decisão de upload continua sujeita ao escritor exclusivo, à reserva persistente e aos limites operacionais. A leitura paginada pode mudar durante o percurso, portanto a ferramenta rejeita inconsistências detectadas e a automação de produção ainda depende de teste no plugin. Transcrições e resultados ficam fora do GitHub e dos logs públicos.
+
 ## Restauração fria e limites
 
 Materialize o índice cifrado e os objetos por ID em uma nova sessão autorizada. Conserve um mapa privado de ID para caminho local. Passe a `tools/sces_restore.py` o executável, a chave, o mapa, o índice recebido, os três SHA-256 independentes e uma raiz nova e privada. A ferramenta autentica exatamente os bytes cifrados pinados, confere a ordem dos objetos e compara os bytes restaurados com o SHA integral. Retente na mesma raiz para reutilizar objetos já autenticados. Para provar uma recuperação sem o CAS anterior, use outra raiz e outro ambiente quando disponível.
