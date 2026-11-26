@@ -21,7 +21,7 @@
   },
   "swsc_baseline": {
     "branch": "main",
-    "sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d"
+    "sha": "301f6ada8067b068004cc02a47d54a47e0498eb8"
   },
   "phase1_pr": {
     "number": 2,
@@ -72,16 +72,15 @@
     }
   },
   "next_action": {
-    "task": "P2-CODEC",
-    "eligibility": "ready",
-    "parallel_eligible": [
-      "P2-INDEX",
-      "P2-STAT",
-      "P2-BUILD",
-      "P2-DURABLE"
+    "task": "REGEN-ADOPTION",
+    "eligibility": "blocked",
+    "blockers": [
+      "B-REGEN-DURABLE",
+      "B-REGEN-POLICY"
     ],
-    "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
-    "action": "Preparar pilotos independentes. Serializar medições concorrentes de CPU/disco e manter B-P2-6-CAP aberto."
+    "action": "Demonstrar restauração em destino já disponível a custo zero, ratificar política pelo SHA da revisão científica aplicável, integrar âncora externa e fechar orçamento integral e C07.",
+    "minimum_base_sha": "301f6ada8067b068004cc02a47d54a47e0498eb8",
+    "review_sha": "11b19724942044eee8393184c2e7b341f39bfa61"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -231,7 +230,7 @@
       "P2-6"
     ],
     "financial_policy": "zero_additional_cost",
-    "decision": "D-GOV-022"
+    "decision": "D-GOV-023"
   },
   "phase2_hsf_capacity": {
     "number": 26,
@@ -337,7 +336,7 @@
     "manifests": "benchmarks/regen/validation-results.json"
   },
   "phase2_eff": {
-    "status": "authorized_technical_increment",
+    "status": "technical_pilots_accepted_campaign_blocked",
     "start_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
     "financial_policy": "zero_additional_cost",
     "task_ids": [
@@ -348,6 +347,87 @@
       "P2-DURABLE"
     ],
     "phase26_gate": "blocked",
-    "policy": "full_retention_in_force"
+    "policy": "full_retention_in_force",
+    "prs": {
+      "codec": {
+        "number": 42,
+        "head_sha": "f453f92f99dadbc4292e3fc9334cc5697afff6b8",
+        "merge_sha": "864af5c1c4b77388895668fbc7d06f7154b78b06",
+        "base_sha": "738642f45b993bd3618d19b47934f728187136d8",
+        "evidence": "reports/phase2-codec.md",
+        "review": "reviews/phase2-codec.md",
+        "review_type": "ai_technical_review_separate_from_authorship"
+      },
+      "index": {
+        "number": 40,
+        "head_sha": "c443353d8404913afd2621331d1ec95cf81b4d5c",
+        "merge_sha": "a8946b62399be77b80538de175b08d8bc6b79d93",
+        "base_sha": "d07c2db2f66de35a3d5f28b1957a8db418e6260b",
+        "evidence": "evidence/phase2-eff-index.md",
+        "review": "reviews/phase2-eff-index.md",
+        "review_type": "ai_technical_review_separate_from_authorship"
+      },
+      "stat": {
+        "number": 41,
+        "head_sha": "1e12e0260632aaff19823bc0b03c7eb78591f22d",
+        "merge_sha": "738642f45b993bd3618d19b47934f728187136d8",
+        "base_sha": "a8946b62399be77b80538de175b08d8bc6b79d93",
+        "evidence": "evidence/phase2-scientific-statistics.md",
+        "review": "reviews/phase2-scientific-statistics.md",
+        "review_type": "ai_technical_review_separate_from_authorship"
+      },
+      "build": {
+        "number": 39,
+        "head_sha": "2711b72f45b5eead727616c00c3b8c93ddd29ff0",
+        "merge_sha": "d07c2db2f66de35a3d5f28b1957a8db418e6260b",
+        "base_sha": "68a7a98dd6c0c4f03cf7dd148484c8c5ab351237",
+        "evidence": "evidence/phase2-build.md",
+        "review": "reviews/phase2-build.md",
+        "review_type": "ai_technical_review_separate_from_authorship"
+      },
+      "durable": {
+        "number": 38,
+        "head_sha": "a00d1a92d975b00e873b70584429b2d9a35fc6cd",
+        "merge_sha": "68a7a98dd6c0c4f03cf7dd148484c8c5ab351237",
+        "base_sha": "fee22e467a3879a71f29424e2991016c101f6c11",
+        "evidence": "evidence/phase2-durable.md",
+        "review": "reviews/phase2-durable.md",
+        "review_type": "ai_technical_review_separate_from_authorship"
+      },
+      "v3": {
+        "number": 43,
+        "head_sha": "2bb4aec3156b2170b8b53d118f791e59417e816a",
+        "merge_sha": "cf25a2dd989136474c9b6f4190009d5acf1fb217",
+        "base_sha": "864af5c1c4b77388895668fbc7d06f7154b78b06",
+        "evidence": "reports/phase2-eff-preflight.md",
+        "review": "reviews/phase2-eff-preflight.md",
+        "review_type": "ai_technical_review_separate_from_authorship"
+      },
+      "adoption": {
+        "number": 44,
+        "head_sha": "11b19724942044eee8393184c2e7b341f39bfa61",
+        "merge_sha": "301f6ada8067b068004cc02a47d54a47e0498eb8",
+        "base_sha": "cf25a2dd989136474c9b6f4190009d5acf1fb217",
+        "evidence": "docs/phase2/EFF-RETENTION-REVIEW.md",
+        "review": "reviews/phase2-eff-retention.md",
+        "review_type": "ai_technical_review_separate_from_authorship"
+      }
+    },
+    "registered_merge_sha": "fee22e467a3879a71f29424e2991016c101f6c11",
+    "codec_cases": 16,
+    "codec_slices": 3,
+    "index_receipts_tested": 9600,
+    "preflight_status": "local_pilot_only",
+    "durable_destination": null,
+    "retention_ratification": null,
+    "retention_candidate_sha": "11b19724942044eee8393184c2e7b341f39bfa61",
+    "c07_campaign_freeze": false,
+    "phase26_campaign_started": false,
+    "open_blockers": [
+      "B-P2-6-CAP",
+      "B-REGEN-DURABLE",
+      "B-REGEN-POLICY",
+      "B-CI01"
+    ]
   }
 }
