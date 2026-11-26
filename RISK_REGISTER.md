@@ -1,0 +1,13 @@
+# Registro de riscos
+
+| ID | Risco | Impacto | Responsável | Tratamento e condição de reavaliação |
+| --- | --- | --- | --- | --- |
+| R-G01 | Aceite reutilizado em SHA diferente ou parecer IA confundido com revisão humana | Alto | Chief Architect Executivo | Conferir proveniência, identidade, independência e SHA em cada gate. Reavaliar ao mudar head ou escopo. |
+| R-G02 | Estado, fila e GitHub divergem entre sessões | Alto | Technical Coordinator | Reconciliar head, PRs e evidências antes de executar. Reavaliar a cada retomada. |
+| R-G03 | Modelo por ciclos compartilha defeitos do motor principal | Alto | Verification Engineer | Revisar autoria, dependências e logs diferenciais conforme C06 antes de aceitar 2.5. |
+| R-G04 | Inferência além dos testes de segurança, progresso ou escala física | Alto | Security, NoC e Physical Design Engineers | Registrar hipóteses, contraexemplos, alcance e calibração. Reavaliar em cada relatório experimental. |
+| R-G05 | Experimento alterado durante coleta ou estado contábil perdido | Alto | Verification Engineer | Congelar protocolos e hashes. Exercitar censura, overflow e invariantes C07–C08. |
+| R-G06 | Evidência contém segredo ou propriedade intelectual | Alto | Technical Coordinator | Verificar conteúdo e destino antes de publicar. Ações externas requerem autorização aplicável. |
+| R-G07 | Perfil tratado como serviço ativo ou autoria acumulada apresentada como independente | Médio | Chief Architect Executivo | Registrar atribuições reais e tipo de revisão em cada tarefa. |
+
+Os riscos iniciais permanecem abertos. Registre evidência de mitigação e risco residual ao revisar.

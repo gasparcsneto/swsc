@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-26",
+  "repository": "gasparcsneto/swsc",
+  "phase": {
+    "current": 1,
+    "status": "documentary_review",
+    "next": 2,
+    "authorization": "pending",
+    "implementation_started": false
+  },
+  "governance": {
+    "branch": "governance/operational-foundation",
+    "status": "proposed"
+  },
+  "swsc_baseline": {
+    "branch": "main",
+    "sha": "5caaad86d39e8996ace37937f7f10184316593f2"
+  },
+  "phase1_pr": {
+    "number": 2,
+    "url": "https://github.com/gasparcsneto/swsc/pull/2",
+    "head_branch": "research/phase-1-architecture",
+    "head_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
+    "status": "open_draft",
+    "merged": false,
+    "review_evidence": "reviews/PR-2.md"
+  },
+  "duke_reference": {
+    "repository": "gasparcsneto/rust-os",
+    "branch": "claude/modest-pascal-vy8p8k",
+    "sha": "05fc5e2115f6b506ffa6c051740634510d1e12a4",
+    "access": "read_only",
+    "analysis_source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/DUKE.md"
+  },
+  "phase2_gate": {
+    "condition_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "independent_human_review": null,
+    "owner_acceptance": null,
+    "accepted_implementation_base": null,
+    "blocker_ids": [
+      "B01",
+      "B02",
+      "B03"
+    ]
+  },
+  "next_action": {
+    "task": "C01",
+    "action": "Obter parecer humano independente para C01–C08 no SHA do PR #2. Acompanhamento e preparação documental são permitidos."
+  },
+  "registries": [
+    "TASK_QUEUE.json",
+    "DECISIONS.md",
+    "BLOCKERS.md",
+    "HANDOFF.md",
+    "RISK_REGISTER.md"
+  ]
+}
