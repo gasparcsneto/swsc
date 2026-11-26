@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "examples": [
+    {
+      "id": "F01-response-pressure",
+      "category": "fixture coverage gap",
+      "detail": "Both engines agreed. The first stimulus had no response queue overflow. The normative full-queue oracle was retained and exercised with a faster request link and slow return.",
+      "first_observation": {
+        "classification": "pending_triage",
+        "diagnostic": "response pressure did not preserve commits and record explicit refusal",
+        "difference": null
+      },
+      "fixture": {
+        "config": {
+          "directional_slots": 4,
+          "height": 1,
+          "horizon_cycles": 160,
+          "ingress_cycles": 0,
+          "injection_slots": 4,
+          "links": [
+            {
+              "bytes_per_cycle": 1,
+              "from": 0,
+              "latency_cycles": 2,
+              "to": 1
+            },
+            {
+              "bytes_per_cycle": 1,
+              "from": 1,
+              "latency_cycles": 2,
+              "to": 0
+            }
+          ],
+          "reception_slots": 4,
+          "service_cycles": 0,
+          "width": 2
+        },
+        "objects": [
+          {
+            "id": 1,
+            "initial_value": 0,
+            "owner": 1,
+            "size_bytes": 8
+          }
+        ],
+        "offers": [
+          {
+            "bytes": 32,
+            "cycle": 0,
+            "destination": 1,
+            "operation": {
+              "command": {
+                "type": "write",
+                "value": 10
+              },
+              "object": 1,
+              "offset": 0,
+              "size": 8
+            },
+            "response_bytes": 32,
+            "source": 0
+          },
+          {
+            "bytes": 32,
+            "cycle": 1,
+            "destination": 1,
+            "operation": {
+              "command": {
+                "type": "write",
+                "value": 10
+              },
+              "object": 1,
+              "offset": 0,
+              "size": 8
+            },
+            "response_bytes": 32,
+            "source": 1
+          },
+          {
+            "bytes": 32,
+            "cycle": 2,
+            "destination": 1,
+            "operation": {
+              "command": {
+                "type": "write",
+                "value": 10
+              },
+              "object": 1,
+              "offset": 0,
+              "size": 8
+            },
+            "response_bytes": 32,
+            "source": 1
+          },
+          {
+            "bytes": 32,
+            "cycle": 3,
+            "destination": 1,
+            "operation": {
+              "command": {
+                "type": "write",
+                "value": 10
+              },
+              "object": 1,
+              "offset": 0,
+              "size": 8
+            },
+            "response_bytes": 32,
+            "source": 1
+          },
+          {
+            "bytes": 32,
+            "cycle": 4,
+            "destination": 1,
+            "operation": {
+              "command": {
+                "type": "write",
+                "value": 10
+              },
+              "object": 1,
+              "offset": 0,
+              "size": 8
+            },
+            "response_bytes": 32,
+            "source": 1
+          },
+          {
+            "bytes": 32,
+            "cycle": 5,
+            "destination": 1,
+            "operation": {
+              "command": {
+                "type": "write",
+                "value": 10
+              },
+              "object": 1,
+              "offset": 0,
+              "size": 8
+            },
+            "response_bytes": 32,
+            "source": 1
+          }
+        ],
+        "profile": "memory",
+        "response_slots": 1,
+        "routing": "xy",
+        "schema_version": 1
+      },
+      "observed_commits": [
+        {
+          "cycle": 2,
+          "effect": {
+            "type": "write",
+            "value": 10
+          },
+          "operation": {
+            "command": {
+              "type": "write",
+              "value": 10
+            },
+            "object": 1,
+            "offset": 0,
+            "size": 8
+          },
+          "request_id": 1,
+          "tile": 1
+        },
+        {
+          "cycle": 4,
+          "effect": {
+            "type": "write",
+            "value": 10
+          },
+          "operation": {
+            "command": {
+              "type": "write",
+              "value": 10
+            },
+            "object": 1,
+            "offset": 0,
+            "size": 8
+          },
+          "request_id": 2,
+          "tile": 1
+        },
+        {
+          "cycle": 6,
+          "effect": {
+            "type": "write",
+            "value": 10
+          },
+          "operation": {
+            "command": {
+              "type": "write",
+              "value": 10
+            },
+            "object": 1,
+            "offset": 0,
+            "size": 8
+          },
+          "request_id": 3,
+          "tile": 1
+        },
+        {
+          "cycle": 8,
+          "effect": {
+            "type": "write",
+            "value": 10
+          },
+          "operation": {
+            "command": {
+              "type": "write",
+              "value": 10
+            },
+            "object": 1,
+            "offset": 0,
+            "size": 8
+          },
+          "request_id": 4,
+          "tile": 1
+        },
+        {
+          "cycle": 10,
+          "effect": {
+            "type": "write",
+            "value": 10
+          },
+          "operation": {
+            "command": {
+              "type": "write",
+              "value": 10
+            },
+            "object": 1,
+            "offset": 0,
+            "size": 8
+          },
+          "request_id": 5,
+          "tile": 1
+        },
+        {
+          "cycle": 33,
+          "effect": {
+            "type": "write",
+            "value": 10
+          },
+          "operation": {
+            "command": {
+              "type": "write",
+              "value": 10
+            },
+            "object": 1,
+            "offset": 0,
+            "size": 8
+          },
+          "request_id": 0,
+          "tile": 1
+        }
+      ]
+    },
+    {
+      "id": "F02-terminal-wire-order",
+      "category": "legitimate difference between models",
+      "detail": "The primary publishes each terminal alongside events. The independent returns its ledger by ID at horizon. Compare raw event sequence without reordering it, compare terminals by ID and preserve both wire encodings.",
+      "first_observation": {
+        "case": {
+          "load_numerator": 1,
+          "measurement_offers": 6314,
+          "name": "M0-xy-load01-seed00",
+          "offers": 6937,
+          "scenario_sha256": "4e22fdca0ac551fb1da3a901cf578b8a347f94d13d9f25d44dce5ac7afa4a073",
+          "seed": 0,
+          "trace": "load01-seed00.offers.jsonl",
+          "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+        },
+        "classification": "pending_triage",
+        "event_count": 37,
+        "first_difference": {
+          "independent": {
+            "cycle": 14,
+            "kind": {
+              "from": 50,
+              "to": 49,
+              "type": "arrived"
+            },
+            "packet": 2,
+            "phase": "arrival",
+            "sequence": 37
+          },
+          "missing_in": "primary",
+          "path": [
+            "event"
+          ],
+          "primary": null
+        },
+        "independent": {
+          "event": {
+            "cycle": 14,
+            "kind": {
+              "from": 50,
+              "to": 49,
+              "type": "arrived"
+            },
+            "packet": 2,
+            "phase": "arrival",
+            "sequence": 37
+          },
+          "record": "event"
+        },
+        "primary": {
+          "packet": 3,
+          "record": "terminal",
+          "state": {
+            "cycle": 13,
+            "state": "delivered",
+            "tile": 9
+          }
+        },
+        "terminal_count": 0
+      }
+    },
+    {
+      "id": "F03-routed-geometry",
+      "category": "independent simulator error",
+      "detail": "Automatic routing geometry of 272 tiles was accepted in the first Python version. Enforce the published bound of 256 for automatic routing and maintain the 4096 explicit bound.",
+      "first_observation": {
+        "classification": "pending_triage",
+        "diagnostic": "unexpected error status for V08-invalid-routed-tile-limit",
+        "difference": {
+          "independent": [],
+          "missing_in": "primary",
+          "path": [
+            "controls"
+          ],
+          "primary": null
+        }
+      }
+    },
+    {
+      "id": "F04-route-query-verification",
+      "category": "primary adapter error",
+      "detail": "RoutePlanner only validates topology. The reference adapter now calls run_routed with an empty trace to validate queues before publishing route probes.",
+      "first_observation": {
+        "classification": "pending_triage",
+        "diagnostic": "unexpected error status for V08-invalid-query-queue-zero",
+        "difference": {
+          "independent": null,
+          "missing_in": "independent",
+          "path": [
+            "acyclic"
+          ],
+          "primary": true
+        }
+      }
+    }
+  ]
+}

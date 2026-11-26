@@ -27,3 +27,9 @@ sha256sum "$temp_dir/first.json"
 
 python3 -m unittest discover -s tests -p '*_test.py'
 python3 -m unittest discover -s benchmarks/cap06/tools -p 'test_*.py'
+
+cargo build "${cargo_flags[@]}" --release --example phase2_differential
+reference="${CARGO_TARGET_DIR:-target}/release/examples/phase2_differential"
+python3 verification/differential.py --adapter "$reference" --out "$temp_dir/directed"
+python3 -m verification.dependency_audit
+python3 verification/mutation_checks.py
