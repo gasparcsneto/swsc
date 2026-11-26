@@ -1,0 +1,3 @@
+simulation_ms=677.162 events=1336857 counts=Counts { offered: 65536, admitted: 34451, refused: 31085, pending_admission: 0, delivered: 34451, dropped: 0, in_flight: 0 }
+encoding_ms=2917.052 canonical_bytes=164243279 sha256=ad7a9fcdefcabd01162378590b930bd20ad115940449726029346a6fb1103032
+{"elapsed_s": 3.732137, "exit_code": 0, "peak_rss_kib": 2444020, "system_s": 0.9325869999999999, "user_s": 2.790771}

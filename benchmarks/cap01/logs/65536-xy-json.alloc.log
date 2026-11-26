@@ -1,0 +1,4 @@
+simulation_ms=570.812 events=2424832 counts=Counts { offered: 65536, admitted: 65536, refused: 0, pending_admission: 0, delivered: 65536, dropped: 0, in_flight: 0 }
+encoding_ms=4681.651 canonical_bytes=298524559 sha256=2458313f70ac28c5cb156041a6d8818e298e4294d88dc7b4d80145b8f4ec113e
+alloc_intercept malloc=30640701 calloc=1 realloc=471637 free_nonnull=30640704 requested_bytes=5332350879
+{"elapsed_s": 5.511594, "exit_code": 0, "peak_rss_kib": 4388916, "system_s": 1.134645, "user_s": 4.368529}
