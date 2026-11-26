@@ -15,5 +15,6 @@
 | D-GOV-011 | Vigente | Aceite técnico do 2.2 no head `fac913aa9c3cfa20608726df318faa976fe3f2cb`, integrado em `b5e5623b3d0546d880fe99f137eb8394faa4dbdb`. A campanha 2.6 depende da validação de capacidade dos cenários completos. [Evidência](evidence/phase2-2.2.md) |
 | D-GOV-012 | Vigente | 2.3 aceito e integrado em `cae58ef9d107ea76d2072e9dc82a576f7a1232d5`. P2-CAP antecede 2.5 porque entradas integrais da comparação excedem o limite corrente. [Memória](evidence/phase2-2.3.md) · [Volume](evidence/phase2-volume-preflight.md) |
 | D-GOV-013 | Vigente | Aceite técnico do 2.4 no head `f47522398be8699bc92b317b7d6ace5e4b1a5536`, integrado em `a6ed4211f7773c281cc7800bda9770df62140ca1`. HSF exercitado por fixtures da API. P2-CAP está elegível e precede a comparação integral. [Evidência](evidence/phase2-2.4.md) |
+| D-GOV-014 | Vigente | Reconciliação da Issue #15 por transcrição da decisão explícita para o gate de entrada da Fase 2. Adotar Zero Additional Cost e programar CAP-01–CAP-06. [Proveniência](reviews/ISSUE-15-PROVENANCE.md) |
 
 Para novas decisões, acrescente ID, data, autor, estado, alternativas relevantes, evidência, impacto e condição de reconsideração. Preserve histórico de decisões substituídas.

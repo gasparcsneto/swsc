@@ -7,3 +7,5 @@ B01 foi encerrado por dispensa expressa do requisito. A consulta no GitHub retor
 O aceite de C01–C08 é documental. Seus testes, evidências, revisão técnica e critérios de aceitação continuam previstos em cada incremento. O incremento 2.0 foi iniciado em `phase2/2.0-infra`. [Impedimentos](../BLOCKERS.md)
 
 A autorização registrada no PR #4 tratou a entrada da Fase 2 e a dispensa do parecer humano nesse gate. A autorização de merges ordinários foi concedida separadamente em D-GOV-008 e exige a revisão técnica, os testes e a verificação do SHA conforme a [política de merge](../GOVERNANCE.md#gate-de-merge).
+
+A reconciliação posterior separa o registro de conversa da revisão do GitHub e transcreve a declaração que fundamenta a dispensa de entrada. [Issue #15 e proveniência](ISSUE-15-PROVENANCE.md)

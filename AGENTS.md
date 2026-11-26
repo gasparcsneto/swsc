@@ -13,3 +13,7 @@ O proprietário autorizou a Fase 2 e dispensou o parecer humano de entrada. Cons
 ## Desenvolvimento autônomo
 
 Em fase autorizada, os agentes podem desenvolver, testar, revisar, corrigir, integrar PRs elegíveis e reverter mudanças comprovadamente defeituosas por PR. Use o SHA exato, a evidência de verificação e o [gate de merge](GOVERNANCE.md#gate-de-merge). Proteções do GitHub permanecem aplicáveis. A dispensa do parecer humano de entrada da Fase 2 é uma decisão separada.
+
+## Zero Additional Cost
+
+P2-CAP usa somente o ambiente e as ferramentas já disponíveis. Registre qualquer limite que exija orçamento, instalação faturável ou mudança de protocolo. [Governança](GOVERNANCE.md#zero-additional-cost)
