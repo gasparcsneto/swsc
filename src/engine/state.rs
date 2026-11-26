@@ -1,0 +1,687 @@
+use std::collections::{BTreeMap, VecDeque};
+
+use super::validate::Topology;
+use super::{
+    cycle_after, link_timing, Control, ControlAction, ControlEvent, Counts, DropReason,
+    EngineConfig, EngineResult, Event, EventKind, InputPort, Offer, PacketState, Phase, Refusal,
+};
+use crate::Result;
+
+type Packet = usize;
+
+#[derive(Debug, Clone, Copy)]
+struct Queued {
+    id: Packet,
+    hop: usize,
+    ready_cycle: u64,
+}
+
+#[derive(Debug, Clone, Copy)]
+struct Busy {
+    packet: Packet,
+    due: u64,
+}
+
+#[derive(Default)]
+struct Tile {
+    inputs: [VecDeque<Queued>; 5],
+    reception: VecDeque<Packet>,
+    admission: Option<Busy>,
+    service: Option<Busy>,
+    reserved: [usize; 4],
+    busy_until: [u64; 4],
+    link_cursor: [Option<InputPort>; 4],
+    eject_cursor: Option<InputPort>,
+    closed: bool,
+    generation: u64,
+}
+
+#[derive(Clone, Copy)]
+struct Stamp {
+    source_generation: u64,
+    destination_generation: u64,
+    epoch: u64,
+}
+
+struct Grant {
+    from: usize,
+    to: usize,
+    out: InputPort,
+    input: InputPort,
+    packet: Queued,
+    reuse_cycle: u64,
+    arrival_cycle: u64,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+struct Arrival {
+    cycle: u64,
+    target: usize,
+    origin: usize,
+    id: Packet,
+}
+
+pub(super) struct Simulation<'a> {
+    config: &'a EngineConfig,
+    offers: &'a [Offer],
+    topology: Topology,
+    tiles: Vec<Tile>,
+    offers_by_cycle: Vec<Packet>,
+    offer_index: usize,
+    arrivals: BTreeMap<Arrival, Queued>,
+    states: Vec<Option<PacketState>>,
+    events: Vec<Event>,
+    counts: Counts,
+    control_agenda: Vec<(usize, Control)>,
+    control_index: usize,
+    control_events: Vec<ControlEvent>,
+    stamps: Vec<Option<Stamp>>,
+    epoch: u64,
+    last_progress: Option<u64>,
+}
+
+impl<'a> Simulation<'a> {
+    pub(super) fn new(
+        config: &'a EngineConfig,
+        offers: &'a [Offer],
+        topology: Topology,
+        control_agenda: Vec<(usize, Control)>,
+    ) -> Result<Self> {
+        let mut offers_by_cycle = Vec::new();
+        offers_by_cycle
+            .try_reserve_exact(offers.len())
+            .map_err(|error| error.to_string())?;
+        offers_by_cycle.extend(0..offers.len());
+        offers_by_cycle.sort_unstable_by_key(|&id| (offers[id].cycle, offers[id].source, id));
+        let mut states = Vec::new();
+        states
+            .try_reserve_exact(offers.len())
+            .map_err(|error| error.to_string())?;
+        states.resize(offers.len(), None);
+        let mut stamps = Vec::new();
+        if !control_agenda.is_empty() {
+            stamps
+                .try_reserve_exact(offers.len())
+                .map_err(|error| error.to_string())?;
+            stamps.resize(offers.len(), None);
+        }
+        Ok(Self {
+            config,
+            offers,
+            tiles: (0..topology.len()).map(|_| Tile::default()).collect(),
+            topology,
+            offers_by_cycle,
+            offer_index: 0,
+            arrivals: BTreeMap::new(),
+            states,
+            events: Vec::new(),
+            counts: Counts::default(),
+            control_agenda,
+            control_index: 0,
+            control_events: Vec::new(),
+            stamps,
+            epoch: 0,
+            last_progress: None,
+        })
+    }
+
+    pub(super) fn run(mut self) -> Result<EngineResult> {
+        let mut wake = self.next_timed_cycle(None);
+        while let Some(cycle) = wake.filter(|&cycle| cycle < self.config.horizon_cycles) {
+            let before = self.sequence()?;
+            self.controls(cycle)?;
+            self.arrive(cycle)?;
+            self.destination(cycle)?;
+            self.ingress(cycle)?;
+            self.arbitrate(cycle)?;
+            let progressed = self.sequence()? != before;
+            if progressed {
+                self.last_progress = Some(cycle);
+            }
+            let retry = progressed
+                .then(|| cycle_after(cycle, 1, "progress retry"))
+                .transpose()?;
+            wake = self
+                .next_timed_cycle(Some(cycle))
+                .into_iter()
+                .chain(retry)
+                .min();
+        }
+        self.finish()
+    }
+
+    fn next_timed_cycle(&self, after: Option<u64>) -> Option<u64> {
+        let offer = self
+            .offers_by_cycle
+            .get(self.offer_index)
+            .map(|&id| self.offers[id].cycle);
+        let arrival = self
+            .arrivals
+            .first_key_value()
+            .map(|(event, _)| event.cycle);
+        let control = self
+            .control_agenda
+            .get(self.control_index)
+            .map(|(_, control)| control.cycle);
+        let timers = self.tiles.iter().flat_map(|tile| {
+            tile.admission
+                .map(|busy| busy.due)
+                .into_iter()
+                .chain(tile.service.map(|busy| busy.due))
+                .chain(tile.busy_until)
+        });
+        offer
+            .into_iter()
+            .chain(arrival)
+            .chain(control)
+            .chain(timers)
+            .filter(|&time| after.is_none_or(|cycle| time > cycle))
+            .min()
+    }
+
+    fn controls(&mut self, cycle: u64) -> Result<()> {
+        while let Some(&(id, control)) = self.control_agenda.get(self.control_index) {
+            if control.cycle != cycle {
+                break;
+            }
+            let sequence = self.sequence()?;
+            self.control_events
+                .try_reserve(1)
+                .map_err(|error| format!("control trace allocation: {error}"))?;
+            match control.action {
+                ControlAction::Reset { tile } => {
+                    let endpoint = &mut self.tiles[tile as usize];
+                    let generation = endpoint
+                        .generation
+                        .checked_add(1)
+                        .ok_or("control generation overflow")?;
+                    endpoint.closed = true;
+                    endpoint.generation = generation;
+                }
+                ControlAction::Restore { tile } => self.tiles[tile as usize].closed = false,
+                ControlAction::Revoke { epoch } => self.epoch = epoch,
+            }
+            self.control_index = self
+                .control_index
+                .checked_add(1)
+                .ok_or("control agenda index overflow")?;
+            self.control_events.push(ControlEvent {
+                control,
+                id: id as u64,
+                sequence,
+            });
+        }
+        Ok(())
+    }
+
+    fn stamp(&mut self, id: Packet) -> Option<Refusal> {
+        if self.control_agenda.is_empty() {
+            return None;
+        }
+        let offer = &self.offers[id];
+        let source = &self.tiles[offer.source as usize];
+        let destination = &self.tiles[offer.destination as usize];
+        if source.closed || destination.closed {
+            return Some(Refusal::Closed);
+        }
+        self.stamps[id] = Some(Stamp {
+            source_generation: source.generation,
+            destination_generation: destination.generation,
+            epoch: self.epoch,
+        });
+        None
+    }
+
+    fn stale(&self, id: Packet) -> Option<DropReason> {
+        let stamp = self.stamps.get(id).copied().flatten()?;
+        let offer = &self.offers[id];
+        let source = &self.tiles[offer.source as usize];
+        let destination = &self.tiles[offer.destination as usize];
+        if stamp.source_generation != source.generation
+            || stamp.destination_generation != destination.generation
+        {
+            Some(DropReason::StaleSession)
+        } else if source.closed || destination.closed {
+            Some(DropReason::Closed)
+        } else if stamp.epoch != self.epoch {
+            Some(DropReason::StaleEpoch)
+        } else {
+            None
+        }
+    }
+
+    fn arrive(&mut self, cycle: u64) -> Result<()> {
+        while let Some((&event, _)) = self.arrivals.first_key_value() {
+            if event.cycle != cycle {
+                break;
+            }
+            let port =
+                InputPort::direction(self.config.width, event.target as u64, event.origin as u64)
+                    .ok_or("arrival: invalid route direction")?;
+            let ready_cycle = cycle_after(cycle, 1, "arrival eligibility")?;
+            let tile = &mut self.tiles[event.target];
+            let input = port.index();
+            let reserved = tile.reserved[input]
+                .checked_sub(1)
+                .ok_or("arrival: missing reservation")?;
+            let (_, mut packet) = self.arrivals.pop_first().ok_or("arrival: missing event")?;
+            packet.ready_cycle = ready_cycle;
+            tile.reserved[input] = reserved;
+            tile.inputs[input].push_back(packet);
+            self.states[event.id] = Some(PacketState::Queued {
+                tile: event.target as u64,
+                port,
+            });
+            self.record(
+                cycle,
+                Phase::Arrival,
+                event.id,
+                EventKind::Arrived {
+                    from: event.origin as u64,
+                    to: event.target as u64,
+                },
+            )?;
+        }
+        Ok(())
+    }
+
+    fn destination(&mut self, cycle: u64) -> Result<()> {
+        for position in 0..self.tiles.len() {
+            if let Some(service) = self.tiles[position]
+                .service
+                .filter(|state| state.due == cycle)
+            {
+                self.complete(cycle, position, service.packet)?;
+            }
+            self.eject(cycle, position)?;
+            let tile = &mut self.tiles[position];
+            if tile.service.is_some() {
+                continue;
+            }
+            let Some(&packet) = tile.reception.front() else {
+                continue;
+            };
+            let completion_cycle =
+                cycle_after(cycle, self.config.service_cycles, "destination service")?;
+            tile.reception.pop_front();
+            tile.service = Some(Busy {
+                packet,
+                due: completion_cycle,
+            });
+            self.states[packet] = Some(PacketState::InService {
+                tile: position as u64,
+                due_cycle: completion_cycle,
+            });
+            self.record(
+                cycle,
+                Phase::Destination,
+                packet,
+                EventKind::ServiceStarted {
+                    tile: position as u64,
+                    completion_cycle,
+                },
+            )?;
+            if completion_cycle == cycle {
+                self.complete(cycle, position, packet)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn complete(&mut self, cycle: u64, position: usize, packet: Packet) -> Result<()> {
+        self.tiles[position].service = None;
+        if let Some(reason) = self.stale(packet) {
+            let tile = position as u64;
+            self.states[packet] = Some(PacketState::Dropped {
+                tile,
+                cycle,
+                reason,
+            });
+            increment(&mut self.counts.dropped, "dropped")?;
+            return self.record(
+                cycle,
+                Phase::Destination,
+                packet,
+                EventKind::Dropped { tile, reason },
+            );
+        }
+        self.states[packet] = Some(PacketState::Delivered {
+            tile: position as u64,
+            cycle,
+        });
+        increment(&mut self.counts.delivered, "delivered")?;
+        self.record(
+            cycle,
+            Phase::Destination,
+            packet,
+            EventKind::Delivered {
+                tile: position as u64,
+            },
+        )
+    }
+
+    fn eject(&mut self, cycle: u64, position: usize) -> Result<()> {
+        let tile = &mut self.tiles[position];
+        if tile.reception.len() as u64 >= self.config.reception_slots {
+            return Ok(());
+        }
+        let winner = selections(tile.eject_cursor).find(|&port| {
+            tile.inputs[port.index()].front().is_some_and(|packet| {
+                let offer = &self.offers[packet.id];
+                offer.destination == position as u64
+                    && (port != InputPort::Injection || packet.ready_cycle <= cycle)
+            })
+        });
+        let Some(port) = winner else { return Ok(()) };
+        let packet = tile.inputs[port.index()]
+            .pop_front()
+            .ok_or("ejection: missing head")?
+            .id;
+        tile.eject_cursor = Some(port);
+        tile.reception.push_back(packet);
+        self.states[packet] = Some(PacketState::Reception {
+            tile: position as u64,
+        });
+        self.record(
+            cycle,
+            Phase::Destination,
+            packet,
+            EventKind::Ejected {
+                tile: position as u64,
+            },
+        )
+    }
+
+    fn ingress(&mut self, cycle: u64) -> Result<()> {
+        for position in 0..self.tiles.len() {
+            if let Some(pending) = self.tiles[position]
+                .admission
+                .filter(|state| state.due == cycle)
+            {
+                self.tiles[position].admission = None;
+                self.admit(cycle, position, pending.packet)?;
+            }
+        }
+        while let Some(&id) = self.offers_by_cycle.get(self.offer_index) {
+            let offer = &self.offers[id];
+            if offer.cycle != cycle {
+                break;
+            }
+            let position = offer.source as usize;
+            self.offer_index = self
+                .offer_index
+                .checked_add(1)
+                .ok_or("ingress: offer index overflow")?;
+            increment(&mut self.counts.offered, "offered")?;
+            self.record(cycle, Phase::Ingress, id, EventKind::Offered)?;
+            if let Some(reason) = self.stamp(id) {
+                self.refuse(cycle, id, reason)?;
+            } else if self.config.ingress_cycles == 0 {
+                self.admit(cycle, position, id)?;
+            } else if self.tiles[position].admission.is_some() {
+                self.refuse(cycle, id, Refusal::AdmissionFull)?;
+            } else {
+                let due_cycle =
+                    cycle_after(cycle, self.config.ingress_cycles, "ingress validation")?;
+                self.tiles[position].admission = Some(Busy {
+                    packet: id,
+                    due: due_cycle,
+                });
+                self.states[id] = Some(PacketState::PendingAdmission {
+                    tile: position as u64,
+                    due_cycle,
+                });
+                self.record(
+                    cycle,
+                    Phase::Ingress,
+                    id,
+                    EventKind::PendingAdmission {
+                        tile: position as u64,
+                    },
+                )?;
+            }
+        }
+        Ok(())
+    }
+
+    fn admit(&mut self, cycle: u64, position: usize, id: Packet) -> Result<()> {
+        if let Some(reason) = self.stale(id) {
+            return self.refuse(
+                cycle,
+                id,
+                match reason {
+                    DropReason::Closed => Refusal::Closed,
+                    DropReason::StaleSession => Refusal::StaleSession,
+                    DropReason::StaleEpoch => Refusal::StaleEpoch,
+                },
+            );
+        }
+        let offer = &self.offers[id];
+        if offer.route.is_empty() {
+            return self.refuse(cycle, id, Refusal::NoRoute);
+        }
+        let port = InputPort::Injection;
+        let queue = &mut self.tiles[position].inputs[port.index()];
+        if queue.len() as u64 >= self.config.injection_slots {
+            return self.refuse(cycle, id, Refusal::InjectionFull);
+        }
+        let ready_cycle = if offer.source == offer.destination {
+            cycle_after(cycle, 1, "local delivery eligibility")?
+        } else {
+            cycle
+        };
+        queue.push_back(Queued {
+            id,
+            hop: 0,
+            ready_cycle,
+        });
+        self.states[id] = Some(PacketState::Queued {
+            tile: position as u64,
+            port,
+        });
+        increment(&mut self.counts.admitted, "admitted")?;
+        self.record(
+            cycle,
+            Phase::Ingress,
+            id,
+            EventKind::Admitted {
+                tile: position as u64,
+            },
+        )
+    }
+
+    fn refuse(&mut self, cycle: u64, id: Packet, reason: Refusal) -> Result<()> {
+        self.states[id] = Some(PacketState::Refused { cycle, reason });
+        increment(&mut self.counts.refused, "refused")?;
+        self.record(cycle, Phase::Ingress, id, EventKind::Refused { reason })
+    }
+
+    fn arbitrate(&mut self, cycle: u64) -> Result<()> {
+        let mut grants = Vec::new();
+        // Read capacities and queue heads before applying any phase-4 grants.
+        for (position, tile) in self.tiles.iter().enumerate() {
+            let mut used_inputs = [false; 5];
+            for out in InputPort::ALL[..4].iter().copied() {
+                let output = out.index();
+                let Some(link) = self.topology[position][output] else {
+                    continue;
+                };
+                let remote = &self.tiles[link.to as usize];
+                let remote_port = out.opposite().index();
+                if tile.busy_until[output] > cycle
+                    || (remote.inputs[remote_port].len() + remote.reserved[remote_port]) as u64
+                        >= self.config.directional_slots
+                {
+                    continue;
+                }
+                let mut candidates = selections(tile.link_cursor[output])
+                    .filter(|port| !used_inputs[port.index()])
+                    .filter_map(|port| {
+                        tile.inputs[port.index()]
+                            .front()
+                            .map(|&packet| (port, packet))
+                    });
+                let candidate = candidates.find(|(_, packet)| {
+                    packet.ready_cycle <= cycle
+                        && self.offers[packet.id].route.get(packet.hop + 1) == Some(&link.to)
+                });
+                let Some((input, packet)) = candidate else {
+                    continue;
+                };
+                let (reuse_cycle, arrival_cycle) = link_timing(
+                    cycle,
+                    self.offers[packet.id].bytes,
+                    link.bytes_per_cycle,
+                    link.latency_cycles,
+                )?;
+                used_inputs[input.index()] = true;
+                grants.push(Grant {
+                    from: position,
+                    to: link.to as usize,
+                    out,
+                    input,
+                    packet,
+                    reuse_cycle,
+                    arrival_cycle,
+                });
+            }
+        }
+        for grant in grants {
+            self.apply_grant(cycle, grant)?;
+        }
+        Ok(())
+    }
+
+    fn apply_grant(&mut self, cycle: u64, grant: Grant) -> Result<()> {
+        let remote_port = grant.out.opposite().index();
+        let next_reservation = self.tiles[grant.to].reserved[remote_port]
+            .checked_add(1)
+            .ok_or("arbitration: reservation overflow")?;
+        let next_hop = grant
+            .packet
+            .hop
+            .checked_add(1)
+            .ok_or("arbitration: route index overflow")?;
+        let key = Arrival {
+            cycle: grant.arrival_cycle,
+            target: grant.to,
+            origin: grant.from,
+            id: grant.packet.id,
+        };
+        if self.arrivals.contains_key(&key) {
+            return Err("arbitration: duplicate arrival key".into());
+        }
+        self.arrivals.insert(
+            key,
+            Queued {
+                hop: next_hop,
+                ..grant.packet
+            },
+        );
+        self.tiles[grant.to].reserved[remote_port] = next_reservation;
+        let from = &mut self.tiles[grant.from];
+        from.inputs[grant.input.index()]
+            .pop_front()
+            .ok_or("arbitration: missing head")?;
+        from.busy_until[grant.out.index()] = grant.reuse_cycle;
+        from.link_cursor[grant.out.index()] = Some(grant.input);
+        let packet = grant.packet.id;
+        let from = grant.from as u64;
+        let to = grant.to as u64;
+        let arrival_cycle = grant.arrival_cycle;
+        self.states[packet] = Some(PacketState::InTransit {
+            from,
+            to,
+            arrival_cycle,
+        });
+        self.record(
+            cycle,
+            Phase::Arbitration,
+            packet,
+            EventKind::Granted {
+                from,
+                to,
+                arrival_cycle,
+            },
+        )
+    }
+
+    fn record(&mut self, cycle: u64, phase: Phase, packet: Packet, kind: EventKind) -> Result<()> {
+        let sequence = self.sequence()?;
+        self.events
+            .try_reserve(1)
+            .map_err(|error| format!("event trace allocation: {error}"))?;
+        self.events.push(Event {
+            cycle,
+            phase,
+            packet: packet as u64,
+            sequence,
+            kind,
+        });
+        Ok(())
+    }
+
+    fn sequence(&self) -> Result<u64> {
+        let sequence = self
+            .events
+            .len()
+            .checked_add(self.control_events.len())
+            .ok_or("event sequence overflow")?;
+        u64::try_from(sequence).map_err(|_| "event sequence overflow".into())
+    }
+
+    fn finish(mut self) -> Result<EngineResult> {
+        let mut packets = Vec::new();
+        packets
+            .try_reserve_exact(self.states.len())
+            .map_err(|error| error.to_string())?;
+        for state in self.states {
+            let state = state.ok_or("accounting: offer was never processed")?;
+            match state {
+                PacketState::PendingAdmission { .. } => {
+                    increment(&mut self.counts.pending_admission, "pending admission")?
+                }
+                PacketState::Delivered { .. }
+                | PacketState::Refused { .. }
+                | PacketState::Dropped { .. } => {}
+                _ => increment(&mut self.counts.in_flight, "in flight")?,
+            }
+            packets.push(state);
+        }
+        let counts = self.counts;
+        if counts
+            .admitted
+            .checked_add(counts.refused)
+            .and_then(|sum| sum.checked_add(counts.pending_admission))
+            != Some(counts.offered)
+            || counts
+                .delivered
+                .checked_add(counts.dropped)
+                .and_then(|sum| sum.checked_add(counts.in_flight))
+                != Some(counts.admitted)
+        {
+            return Err("accounting: packet conservation violated".into());
+        }
+        Ok(EngineResult {
+            events: self.events,
+            controls: self.control_events,
+            packets,
+            counts,
+            last_progress_cycle: self.last_progress,
+            horizon_cycles: self.config.horizon_cycles,
+        })
+    }
+}
+
+fn selections(cursor: Option<InputPort>) -> impl Iterator<Item = InputPort> {
+    let start = cursor.map_or(0, |port| port.index() + 1);
+    (0..InputPort::ALL.len())
+        .map(move |offset| InputPort::ALL[(start + offset) % InputPort::ALL.len()])
+}
+
+fn increment(value: &mut u64, field: &str) -> Result<()> {
+    *value = value
+        .checked_add(1)
+        .ok_or_else(|| format!("accounting {field}: overflow"))?;
+    Ok(())
+}
