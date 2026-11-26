@@ -22,13 +22,7 @@ struct Manifest<'a, T> {
 /// Publish a versioned reproduction manifest in a single same-directory rename.
 /// All fallible validation, serialization and writing precede the rename.
 pub fn publish_manifest(scenario: &ValidatedScenario, commit: &str, output: &Path) -> Result<()> {
-    if commit.len() != 40
-        || !commit
-            .bytes()
-            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
-    {
-        return Err("commit: expected a lowercase 40-digit hexadecimal Git SHA".into());
-    }
+    validate_commit(commit)?;
     let scenario_bytes = scenario.canonical_json()?;
     let manifest = Manifest {
         schema_version: SCHEMA_VERSION,
@@ -39,21 +33,38 @@ pub fn publish_manifest(scenario: &ValidatedScenario, commit: &str, output: &Pat
         budgets: scenario.budgets(),
     };
     let contents = canonical_json(&manifest)?;
-    write_atomic(output, &contents).map_err(|error| format!("{}: {error}", output.display()))
+    write_atomic_with(output, |file| {
+        file.write_all(&contents).map_err(|error| error.to_string())
+    })
 }
 
-fn write_atomic(output: &Path, contents: &[u8]) -> io::Result<()> {
+pub(crate) fn validate_commit(commit: &str) -> Result<()> {
+    if commit.len() != 40
+        || !commit
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+    {
+        return Err("commit: expected a lowercase 40-digit hexadecimal Git SHA".into());
+    }
+    Ok(())
+}
+
+pub(crate) fn write_atomic_with<T>(
+    output: &Path,
+    write: impl FnOnce(&mut File) -> Result<T>,
+) -> Result<T> {
+    let contextual = |error: io::Error| format!("{}: {error}", output.display());
     let directory = output
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty())
         .unwrap_or_else(|| Path::new("."));
-    let (mut temporary, mut file) = Temporary::create(directory, output)?;
-    file.write_all(contents)?;
-    file.sync_all()?;
+    let (mut temporary, mut file) = Temporary::create(directory, output).map_err(contextual)?;
+    let value = write(&mut file)?;
+    file.sync_all().map_err(contextual)?;
     drop(file);
-    fs::rename(&temporary.path, output)?;
+    fs::rename(&temporary.path, output).map_err(contextual)?;
     temporary.published = true;
-    Ok(())
+    Ok(value)
 }
 
 struct Temporary {

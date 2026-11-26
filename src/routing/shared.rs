@@ -67,6 +67,10 @@ impl RouteTable {
         source * self.tiles + destination
     }
 
+    pub(crate) fn is_planned(&self, source: u64, destination: u64) -> bool {
+        self.paths[self.index(source as usize, destination as usize)].is_some()
+    }
+
     /// Read a route for an ordered pair already interned during preparation.
     pub(crate) fn path(&self, source: u64, destination: u64) -> &[u64] {
         self.paths[self.index(source as usize, destination as usize)]

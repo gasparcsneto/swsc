@@ -4,6 +4,7 @@ mod artifact;
 pub mod engine;
 pub mod routing;
 mod scenario;
+pub mod stream;
 
 use serde::Serialize;
 use std::fs::File;

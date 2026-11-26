@@ -4,7 +4,7 @@ use std::process::ExitCode;
 
 use swsc::{publish_manifest, read_scenario, Result};
 
-const USAGE: &str = "Usage:\n  swsc validate --scenario PATH\n  swsc publish --scenario PATH --output PATH --commit SHA40";
+const USAGE: &str = "Usage:\n  swsc validate --scenario PATH\n  swsc publish --scenario PATH --output PATH --commit SHA40\n  swsc stream --scenario PATH --trace PATH --trace-sha256 SHA64 --output PATH --commit SHA40";
 
 fn main() -> ExitCode {
     if let Err(error) = run() {
@@ -18,9 +18,10 @@ fn main() -> ExitCode {
 fn run() -> Result<()> {
     let mut args = std::env::args_os().skip(1);
     let command = args.next();
-    let publish = match command.as_deref().and_then(|word| word.to_str()) {
-        Some("validate") => false,
-        Some("publish") => true,
+    let command = match command.as_deref().and_then(|word| word.to_str()) {
+        Some("validate") => Command::Validate,
+        Some("publish") => Command::Publish,
+        Some("stream") => Command::Stream,
         Some("--help" | "-h") if args.next().is_none() => {
             println!("{USAGE}");
             return Ok(());
@@ -30,11 +31,15 @@ fn run() -> Result<()> {
     let mut scenario = None;
     let mut output = None;
     let mut commit = None;
+    let mut trace = None;
+    let mut trace_hash = None;
     while let Some(flag) = args.next() {
         let destination = match flag.to_str() {
             Some("--scenario") => &mut scenario,
-            Some("--output") if publish => &mut output,
-            Some("--commit") if publish => &mut commit,
+            Some("--output") if command != Command::Validate => &mut output,
+            Some("--commit") if command != Command::Validate => &mut commit,
+            Some("--trace") if command == Command::Stream => &mut trace,
+            Some("--trace-sha256") if command == Command::Stream => &mut trace_hash,
             _ => {
                 return Err(format!(
                     "unknown option {}\n{USAGE}",
@@ -52,13 +57,35 @@ fn run() -> Result<()> {
 
     let scenario_path = PathBuf::from(required(scenario, "--scenario")?);
     let scenario = read_scenario(&scenario_path)?;
-    if publish {
-        let output = required(output, "--output")?;
-        let commit = required(commit, "--commit")?;
-        let commit = commit.to_str().ok_or("commit: expected UTF-8")?;
-        publish_manifest(&scenario, commit, Path::new(&output))?;
+    if command == Command::Validate {
+        return Ok(());
     }
-    Ok(())
+    let output = required(output, "--output")?;
+    let commit = required(commit, "--commit")?;
+    let commit = commit.to_str().ok_or("commit: expected UTF-8")?;
+    let output = Path::new(&output);
+    if command == Command::Publish {
+        return publish_manifest(&scenario, commit, output);
+    }
+    if output == scenario_path
+        || std::fs::canonicalize(output)
+            .ok()
+            .zip(std::fs::canonicalize(&scenario_path).ok())
+            .is_some_and(|(output, scenario)| output == scenario)
+    {
+        return Err("stream output must differ from its input scenario".into());
+    }
+    let trace = required(trace, "--trace")?;
+    let trace_hash = required(trace_hash, "--trace-sha256")?;
+    let trace_hash = trace_hash.to_str().ok_or("trace-sha256: expected UTF-8")?;
+    swsc::stream::publish_run(&scenario, Path::new(&trace), trace_hash, output, commit).map(|_| ())
+}
+
+#[derive(PartialEq, Eq)]
+enum Command {
+    Validate,
+    Publish,
+    Stream,
 }
 
 fn required(value: Option<OsString>, flag: &str) -> Result<OsString> {
