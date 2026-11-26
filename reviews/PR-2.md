@@ -15,7 +15,7 @@ Consulta em 2026-11-26. [PR #2](https://github.com/gasparcsneto/swsc/pull/2) int
 
 ## Consulta técnica por IA
 
-O perfil Verification Engineer analisou o gate e o handoff em leitura. Participou da autoria de documentos do PR #2. A contribuição foi consultiva. Apontou a necessidade de explicitar a perda de resposta em H-M1, o orçamento agregado de estado e a execução reproduzível da campanha. Inclua os achados no parecer humano e confira os registros de evidência antes do gate.
+O perfil Verification Engineer analisou o gate e o handoff em leitura. Participou da autoria de documentos do PR #2. A contribuição foi consultiva. Apontou a necessidade de explicitar a perda de resposta em H-M1, o orçamento agregado de estado e a execução reproduzível da campanha. Acompanhe esses pontos na verificação técnica dos incrementos correspondentes. Em 2.3, explicite o estímulo de perda de resposta de H-M1 na fixture e preserve a distinção entre commit e confirmação.
 
 ## Registro a preencher
 
