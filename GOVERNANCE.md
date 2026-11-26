@@ -50,3 +50,7 @@ Despesas, fabricação, divulgação de propriedade intelectual, e mudanças no 
 ## Zero Additional Cost
 
 A execução do P2-CAP usa os recursos já disponíveis e ferramentas locais sem custo adicional. Runner contratado, upgrade de assinatura, cotas faturáveis, fabricação, implantação, propriedade intelectual externa e alterações no Duke ficam fora desse escopo. Dimensione disco e memória antes dos casos completos. Se a capacidade local não comportar um caso, registre o limite e preserve o pré-registro. Mudanças de protocolo seguem ADR científico anterior à coleta. [Issue #15](https://github.com/gasparcsneto/swsc/issues/15)
+
+## Reconstrução de evidências científicas
+
+P2-REGEN autoriza desenvolvimento e validação sob Zero Additional Cost. A retenção integral vigente aplica-se até aceite formal do protocolo revisado e demonstração de reconstrução, acesso aos insumos, retenção durável e auditoria. O merge técnico e a igualdade de hashes são evidências do gate. A decisão de retenção e a liberação de B-P2-6-CAP têm critérios próprios. [Fila](TASK_QUEUE.json) · [Impedimentos](BLOCKERS.md)

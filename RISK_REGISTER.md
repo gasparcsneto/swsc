@@ -11,5 +11,6 @@
 | R-G07 | Perfil tratado como serviço ativo ou autoria acumulada apresentada como independente | Médio | Chief Architect Executivo | Registrar atribuições reais e tipo de revisão em cada tarefa. |
 | R-G08 | Capacidade de manter os traços obrigatórios, staging e retomada | Alto | Physical Design Engineer e Technical Coordinator | Preflight confirmou insuficiência do ambiente observado frente à faixa projetada. Exigir retenção durável e orçamento medido a custo adicional zero antes da coleta. [Preflight](reports/phase2-preflight.md) |
 | R-G09 | Usuário da saída HSF precisa conservar confirmações e snapshots de leitura maiores que registros de transporte | Alto | Security Engineer e Verification Engineer | Validar formato v2 e expansão por leitura no executor de campanha. Incluir arquivo transacional, política vinculada e spool privado na verificação. [Contrato](docs/phase2/HSF-STREAMING.md) |
+| R-G10 | Insumos ou versão indisponível inviabilizam reconstrução e auditabilidade | Alto | Technical Coordinator e Verification Engineer | Exercer recuperação em ambiente separado, conferir fecho de fonte/dependências e manter retenção integral até decisão formal. [Fila](TASK_QUEUE.json) |
 
 Os riscos iniciais permanecem abertos. Registre evidência de mitigação e risco residual ao revisar.

@@ -72,13 +72,10 @@
     }
   },
   "next_action": {
-    "task": "P2-6",
-    "eligibility": "blocked",
-    "blockers": [
-      "B-P2-6-CAP"
-    ],
-    "action": "Reavaliar somente com retenção durável sem custo demonstrada e orçamento completo. Fixar plano, entradas e hashes C07 antes da coleta.",
-    "minimum_base_sha": "3220710215de8695cd8f22b9b2f0fff981f5b472"
+    "task": "REGEN-01",
+    "eligibility": "ready",
+    "action": "Classificar evidências e propor política versionada. Preservar originais e B-P2-6-CAP.",
+    "minimum_base_sha": "129a443f5a187552cb1b2405a9fa15253dab8e81"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -221,6 +218,7 @@
       "P2-CAP-HSF",
       "P2-STORAGE",
       "P2-PREFLIGHT",
+      "P2-REGEN",
       "P2-6"
     ],
     "financial_policy": "zero_additional_cost",
@@ -276,5 +274,21 @@
     "report": "reports/phase2-preflight.md",
     "evidence": "evidence/phase2-preflight.md",
     "review": "reviews/phase2-preflight.md"
+  },
+  "phase2_regen": {
+    "status": "authorized_technical_increment",
+    "financial_policy": "zero_additional_cost",
+    "base_sha": "129a443f5a187552cb1b2405a9fa15253dab8e81",
+    "retention_policy": "full_retention_in_force",
+    "phase26_gate": "blocked",
+    "tasks": [
+      "REGEN-01",
+      "REGEN-02",
+      "REGEN-03",
+      "REGEN-04",
+      "REGEN-05",
+      "REGEN-06",
+      "REGEN-07"
+    ]
   }
 }
