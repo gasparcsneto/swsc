@@ -27,120 +27,136 @@
     {
       "id": "C01",
       "priority": 2,
-      "kind": "human_review",
-      "status": "awaiting_human",
+      "kind": "documentary_condition",
+      "status": "accepted",
       "role": "Chief Architect Executivo",
       "depends_on": [],
       "blockers": [],
       "acceptance": "Conferir fases 0–5, desempates, reservas, coincidência de controle com commit e oráculos V02 de 8 e 11 ciclos.",
-      "authority": "revisor humano independente",
+      "authority": "proprietário (aceite documental e dispensa do parecer humano para a Fase 2)",
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/EVENTS.md",
       "reviewed_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
-      "execution_in": "2.1 e 2.5"
+      "execution_in": "2.1 e 2.5",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md",
+      "acceptance_context": "Aceite documental. A verificação executável continua obrigatória no incremento indicado."
     },
     {
       "id": "C02",
       "priority": 3,
-      "kind": "human_review",
-      "status": "awaiting_human",
+      "kind": "documentary_condition",
+      "status": "accepted",
       "role": "NoC Engineer",
       "depends_on": [],
       "blockers": [],
       "acceptance": "Conferir o grafo de canais, buffers, endpoints e respostas, o caso negativo e as hipóteses de segurança, deadlock e vivacidade.",
-      "authority": "revisor humano independente",
+      "authority": "proprietário (aceite documental e dispensa do parecer humano para a Fase 2)",
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/DEPENDENCIES.md",
       "reviewed_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
-      "execution_in": "2.2–2.5"
+      "execution_in": "2.2–2.5",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md",
+      "acceptance_context": "Aceite documental. A verificação executável continua obrigatória no incremento indicado."
     },
     {
       "id": "C03",
       "priority": 4,
-      "kind": "human_review",
-      "status": "awaiting_human",
+      "kind": "documentary_condition",
+      "status": "accepted",
       "role": "Security Engineer",
       "depends_on": [],
       "blockers": [],
       "acceptance": "Conferir que replay é obrigatório, com chave lógica, época, geração, janela limitada e fechamento após reset.",
-      "authority": "revisor humano independente",
+      "authority": "proprietário (aceite documental e dispensa do parecer humano para a Fase 2)",
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/HSF.md",
       "reviewed_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
-      "execution_in": "2.4"
+      "execution_in": "2.4",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md",
+      "acceptance_context": "Aceite documental. A verificação executável continua obrigatória no incremento indicado."
     },
     {
       "id": "C04",
       "priority": 5,
-      "kind": "human_review",
-      "status": "awaiting_human",
+      "kind": "documentary_condition",
+      "status": "accepted",
       "role": "Memory Engineer",
       "depends_on": [],
       "blockers": [],
       "acceptance": "Conferir os três observáveis e a preservação de commit se a resposta não for entregue. Esclarecer o estímulo de perda de resposta no caso H-M1.",
-      "authority": "revisor humano independente",
+      "authority": "proprietário (aceite documental e dispensa do parecer humano para a Fase 2)",
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/HSF.md",
       "reviewed_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
-      "execution_in": "2.3 e 2.4"
+      "execution_in": "2.3 e 2.4",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md",
+      "acceptance_context": "Aceite documental. A verificação executável continua obrigatória no incremento indicado."
     },
     {
       "id": "C05",
       "priority": 6,
-      "kind": "human_review",
-      "status": "awaiting_human",
+      "kind": "documentary_condition",
+      "status": "accepted",
       "role": "Rust OS Engineer",
       "depends_on": [],
       "blockers": [],
       "acceptance": "Confirmar que identidade e delegação vêm só do contexto de ingresso. Revisar casos de alegação divergente, vínculo ausente e DMA.",
-      "authority": "revisor humano independente",
+      "authority": "proprietário (aceite documental e dispensa do parecer humano para a Fase 2)",
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/HSF.md",
       "reviewed_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
-      "execution_in": "2.4"
+      "execution_in": "2.4",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md",
+      "acceptance_context": "Aceite documental. A verificação executável continua obrigatória no incremento indicado."
     },
     {
       "id": "C06",
       "priority": 7,
-      "kind": "human_review",
-      "status": "awaiting_human",
+      "kind": "documentary_condition",
+      "status": "accepted",
       "role": "Verification Engineer",
       "depends_on": [],
       "blockers": [],
       "acceptance": "Confirmar modelo por ciclos separado, sem compartilhar motor, roteamento ou arbitragem, e igualdade de observáveis por ID e ciclo.",
-      "authority": "revisor humano independente",
+      "authority": "proprietário (aceite documental e dispensa do parecer humano para a Fase 2)",
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PROTOCOL.md",
       "reviewed_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
-      "execution_in": "2.5"
+      "execution_in": "2.5",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md",
+      "acceptance_context": "Aceite documental. A verificação executável continua obrigatória no incremento indicado."
     },
     {
       "id": "C07",
       "priority": 8,
-      "kind": "human_review",
-      "status": "awaiting_human",
+      "kind": "documentary_condition",
+      "status": "accepted",
       "role": "Semiconductor Researcher",
       "depends_on": [],
       "blockers": [],
       "acceptance": "Conferir mapas, cargas, sementes, denominadores, falsificadores, IC pareado e congelamento pré-coleta.",
-      "authority": "revisor humano independente",
+      "authority": "proprietário (aceite documental e dispensa do parecer humano para a Fase 2)",
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PROTOCOL.md",
       "reviewed_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
-      "execution_in": "2.6"
+      "execution_in": "2.6",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md",
+      "acceptance_context": "Aceite documental. A verificação executável continua obrigatória no incremento indicado."
     },
     {
       "id": "C08",
       "priority": 9,
-      "kind": "human_review",
-      "status": "awaiting_human",
+      "kind": "documentary_condition",
+      "status": "accepted",
       "role": "Verification Engineer",
       "depends_on": [],
       "blockers": [],
       "acceptance": "Conferir casos de overflow, limites adjacentes, saturação, censura, conservação e preservação de resultado anterior.",
-      "authority": "revisor humano independente",
+      "authority": "proprietário (aceite documental e dispensa do parecer humano para a Fase 2)",
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PROTOCOL.md",
       "reviewed_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
-      "execution_in": "2.0–2.5"
+      "execution_in": "2.0–2.5",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md",
+      "acceptance_context": "Aceite documental. A verificação executável continua obrigatória no incremento indicado."
     },
     {
       "id": "P2-GATE",
       "priority": 10,
       "kind": "owner_authorization",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Chief Architect Executivo",
       "depends_on": [
         "C01",
@@ -152,42 +168,38 @@
         "C07",
         "C08"
       ],
-      "blockers": [
-        "B01"
-      ],
-      "acceptance": "Registrar parecer humano, fechamento C01–C08, resolução de objeções e aceite explícito do proprietário no mesmo SHA.",
+      "blockers": [],
+      "acceptance": "Registrar aceite explícito e dispensa do parecer humano pelo proprietário para o SHA submetido, mantendo as verificações executáveis de C01–C08 nos incrementos aplicáveis.",
       "authority": "proprietário",
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "owner_acceptance_record": "reviews/PHASE2-OWNER-ACCEPTANCE.md"
+      "owner_acceptance_record": "reviews/PHASE2-OWNER-ACCEPTANCE.md",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md"
     },
     {
       "id": "P2-BASE",
       "priority": 11,
       "kind": "base_selection",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Technical Coordinator",
       "depends_on": [
         "P2-GATE"
       ],
-      "blockers": [
-        "B03"
-      ],
-      "acceptance": "Registrar SHA da base aceita que contém os contratos aprovados e como foi verificada sua correspondência com a revisão autorizada."
+      "blockers": [],
+      "acceptance": "Fixar o SHA da base integrada e verificar por caminho e blob a identidade dos 13 documentos com a revisão aceita.",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md",
+      "base_sha": "ed10c892407d699840622884c7a60a32ad896d5d"
     },
     {
       "id": "P2-0",
       "priority": 12,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "in_progress",
       "role": "Technical Coordinator",
       "depends_on": [
         "P2-GATE",
         "P2-BASE"
       ],
-      "blockers": [
-        "B01",
-        "B03"
-      ],
+      "blockers": [],
       "acceptance": "Fixar toolchain e lockfile, validar esquema, tetos e orçamento agregado. Passar testes de configuração válida e inválida, resultado determinístico e preservação da saída anterior.",
       "branch": "phase2/2.0-infra",
       "pr": null,

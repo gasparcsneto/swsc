@@ -4,9 +4,10 @@
 | --- | --- | --- |
 | D-GOV-001 | Integrada no PR #3 | GitHub mantém a memória operacional. O estado integrado está em main e revisões abertas ficam em suas branches. Aprovações citam SHA completo para impedir reaproveitamento indevido. |
 | D-GOV-002 | Delegação vigente | Chief Architect Executivo decide escolhas ordinárias dentro do escopo autorizado. Technical Coordinator mantém fila, rastreabilidade e handoff. O proprietário mantém o gate de fase. |
-| D-GOV-003 | Gate pendente | O parecer favorável condicionado do PR #2 permite revisão documental. Fechar C01–C08 com parecer humano, resolver objeções e registrar a base antes de 2.0. |
+| D-GOV-003 | Substituída por D-GOV-007 | O gate inicialmente exigia parecer humano e aceite explícito. A autorização posterior do proprietário definiu a dispensa para a Fase 2. |
 | D-GOV-004 | Restrição vigente | Duke somente leitura. Linha de base `claude/modest-pascal-vy8p8k` e `05fc5e2115f6b506ffa6c051740634510d1e12a4`. |
 | D-GOV-005 | Integrada no PR #3 | Cada incremento 2.0–2.6 terá branch, PR, testes, critérios de aceitação e evidência próprios. O sucessor depende de aceite registrado do predecessor. |
-| D-GOV-006 | Aceite registrado | Em 2026-11-26, o proprietário aceitou a revisão `b1052961d4538c2cd575441279139bef8e757a4a` para o escopo da Fase 2 do SWSC. O parecer humano e a base aceita seguem pendentes. [Registro do aceite](reviews/PHASE2-OWNER-ACCEPTANCE.md) |
+| D-GOV-006 | Aceite registrado | Em 2026-11-26, o proprietário aceitou a revisão `b1052961d4538c2cd575441279139bef8e757a4a` para o escopo da Fase 2 do SWSC. A dispensa do parecer e a base foram registradas em D-GOV-007. [Registro do aceite](reviews/PHASE2-OWNER-ACCEPTANCE.md) |
+| D-GOV-007 | Vigente | O proprietário autorizou a Fase 2 e dispensou o parecer humano para seu ingresso. A base de implementação é `ed10c892407d699840622884c7a60a32ad896d5d`. Os critérios técnicos e a verificação executável dos incrementos permanecem aplicáveis. [Registro do aceite](reviews/PHASE2-OWNER-ACCEPTANCE.md) |
 
 Para novas decisões, acrescente ID, data, autor, estado, alternativas relevantes, evidência, impacto e condição de reconsideração. Preserve histórico de decisões substituídas.

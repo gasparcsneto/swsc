@@ -3,11 +3,10 @@
   "observed_on": "2026-11-26",
   "repository": "gasparcsneto/swsc",
   "phase": {
-    "current": 1,
-    "status": "documentary_review",
-    "next": 2,
-    "authorization": "pending",
-    "implementation_started": false
+    "current": 2,
+    "status": "increment_2_0_in_progress",
+    "authorization": "granted",
+    "implementation_started": true
   },
   "governance": {
     "branch": "governance/operational-foundation",
@@ -51,25 +50,24 @@
     "owner_acceptance": {
       "date": "2026-11-26",
       "reviewed_sha": "b1052961d4538c2cd575441279139bef8e757a4a",
-      "scope": "Implementação e validação do simulador Rust no SWSC, conforme o PR #2 e sujeitas aos demais requisitos de entrada.",
+      "scope": "Fase 2 no SWSC: decisões técnicas, código, operações ordinárias no GitHub e coordenação de agentes.",
       "source": "Conversa com o proprietário",
       "record": "reviews/PHASE2-OWNER-ACCEPTANCE.md"
     },
-    "accepted_implementation_base": null,
-    "blocker_ids": [
-      "B01",
-      "B03"
-    ],
-    "candidate_implementation_base": {
+    "accepted_implementation_base": {
       "branch": "main",
       "sha": "ed10c892407d699840622884c7a60a32ad896d5d",
-      "phase1_document_blobs_verified": 13,
-      "status": "candidate_pending_gate"
+      "phase1_document_blobs_verified": 13
+    },
+    "blocker_ids": [],
+    "human_review_requirement": {
+      "status": "waived_by_owner_for_phase_2",
+      "evidence": "reviews/PHASE2-OWNER-ACCEPTANCE.md"
     }
   },
   "next_action": {
-    "task": "C01",
-    "action": "Obter parecer humano independente para C01–C08 no SHA do PR #2 e resolver objeções impeditivas. O aceite do proprietário foi registrado. Após o parecer, fixar a base aceita para 2.0."
+    "task": "P2-0",
+    "action": "Implementar e verificar o incremento 2.0 na branch phase2/2.0-infra, com infraestrutura científica e ambiente reproduzível. Registrar resultados em PR próprio."
   },
   "registries": [
     "TASK_QUEUE.json",

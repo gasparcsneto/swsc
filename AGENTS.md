@@ -4,3 +4,8 @@ Read README, ROADMAP, REQUIREMENTS, ARCHITECTURE, THREAT_MODEL and VERIFICATION 
 ## Retomada operacional
 
 Antes de selecionar tarefas, leia [GOVERNANCE.md](GOVERNANCE.md), [HANDOFF.md](HANDOFF.md), [PROJECT_STATE.json](PROJECT_STATE.json) e [TASK_QUEUE.json](TASK_QUEUE.json) no GitHub. Confirme a revisão dos PRs e a situação dos gates. Consulte [BLOCKERS.md](BLOCKERS.md) para os requisitos de liberação. Registre a continuidade no PR da tarefa.
+
+
+## Autorização vigente da Fase 2
+
+O proprietário autorizou a Fase 2 e dispensou o parecer humano de entrada. Consulte a [decisão registrada](reviews/PHASE2-OWNER-ACCEPTANCE.md). A equipe ainda deve executar os testes, documentar limitações e distinguir revisão técnica por IA de parecer humano.
