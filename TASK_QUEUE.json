@@ -489,22 +489,28 @@
       "id": "P2-STORAGE",
       "priority": 26,
       "kind": "implementation",
-      "status": "ready",
+      "status": "accepted",
       "role": "Physical Design Engineer",
       "depends_on": [
         "P2-CAP-HSF"
       ],
       "blockers": [],
-      "pr": null,
+      "pr": 28,
       "branch": "phase2/p2-storage",
       "acceptance": "Comparar em traços CAP-06 tamanho, compressão/descompressão, RSS, tempo e integridade. Publicar ADR para Zstandard, binário e delta, deduplicação, CAS, staging, retomada e retenção ou reconstrução. Só integrar otimizações com benefício mensurado e preservação de todos os dados obrigatórios.",
-      "minimum_base_sha": "2401599b580ca11b4932c717c7aa318a0ca29cf0"
+      "minimum_base_sha": "2401599b580ca11b4932c717c7aa318a0ca29cf0",
+      "base_sha": "8e39f626626f8d9678451b575cadb97eb53c0a8b",
+      "head_sha": "ced526cb5952baa3c5890c896864ef927f9ee2f4",
+      "merge_sha": "c61114ecd50819e067a4e388ebad8188fc57811f",
+      "evidence": "evidence/phase2-storage.md",
+      "review": "reviews/phase2-storage.md",
+      "decision": "docs/phase2/STORAGE.md"
     },
     {
       "id": "P2-PREFLIGHT",
       "priority": 27,
       "kind": "verification",
-      "status": "blocked",
+      "status": "ready",
       "role": "Technical Coordinator",
       "depends_on": [
         "P2-5",
@@ -514,7 +520,8 @@
       "blockers": [],
       "pr": null,
       "branch": "phase2/campaign-preflight",
-      "acceptance": "Verificar as 30 sementes, 9.600 execuções principais e volumes auxiliares. Medir viabilidade e incerteza de tempo, memória, disco e limites de sessão. Implementar lotes retomáveis com hashes, integridade e mesmo horizonte por execução. Liberar B-P2-6-CAP somente com orçamento verificável no envelope disponível sob Zero Additional Cost."
+      "acceptance": "Verificar as 30 sementes, 9.600 execuções principais e volumes auxiliares. Medir viabilidade e incerteza de tempo, memória, disco e limites de sessão. Implementar lotes retomáveis com hashes, integridade e mesmo horizonte por execução. Liberar B-P2-6-CAP somente com orçamento verificável no envelope disponível sob Zero Additional Cost.",
+      "minimum_base_sha": "c61114ecd50819e067a4e388ebad8188fc57811f"
     },
     {
       "id": "P2-6",

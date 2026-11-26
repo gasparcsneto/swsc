@@ -4,7 +4,7 @@
   "repository": "gasparcsneto/swsc",
   "phase": {
     "current": 2,
-    "status": "storage_study_ready",
+    "status": "campaign_preflight_ready",
     "authorization": "granted",
     "implementation_started": true
   },
@@ -21,7 +21,7 @@
   },
   "swsc_baseline": {
     "branch": "main",
-    "sha": "2401599b580ca11b4932c717c7aa318a0ca29cf0"
+    "sha": "c61114ecd50819e067a4e388ebad8188fc57811f"
   },
   "phase1_pr": {
     "number": 2,
@@ -72,9 +72,9 @@
     }
   },
   "next_action": {
-    "task": "P2-STORAGE",
-    "action": "Medir arquivos CAP-06, registrar ADR de armazenamento e implementar apenas a alternativa sem perdas justificada, antes do preflight integral.",
-    "minimum_base_sha": "2401599b580ca11b4932c717c7aa318a0ca29cf0"
+    "task": "P2-PREFLIGHT",
+    "action": "Validar a execução em lotes e calcular capacidade de armazenamento, tempo, memória e retenção da campanha integral.",
+    "minimum_base_sha": "c61114ecd50819e067a4e388ebad8188fc57811f"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -195,7 +195,7 @@
     "evidence": "evidence/cap-06.md",
     "reproduction": "benchmarks/cap06/README.md",
     "remaining_blocker": "B-P2-6-CAP",
-    "remaining_scope": "Capacidade inicial HSF confirmada. Valide armazenamento, lote retomável com saída v2 e orçamento integral das 30 sementes e 9.600 execuções principais."
+    "remaining_scope": "Orçamento agregado, retenção durável e execução em lotes com validação HSF v2 antes de 2.6."
   },
   "phase2_increment_2_5": {
     "number": 24,
@@ -234,5 +234,16 @@
     "review": "reviews/phase2-hsf-cap.md",
     "mandatory_offers": 175483,
     "experimental_upper_offers": 703522
+  },
+  "phase2_storage": {
+    "number": 28,
+    "url": "https://github.com/gasparcsneto/swsc/pull/28",
+    "base_sha": "8e39f626626f8d9678451b575cadb97eb53c0a8b",
+    "head_sha": "ced526cb5952baa3c5890c896864ef927f9ee2f4",
+    "merge_sha": "c61114ecd50819e067a4e388ebad8188fc57811f",
+    "status": "accepted",
+    "decision": "docs/phase2/STORAGE.md",
+    "evidence": "evidence/phase2-storage.md",
+    "review": "reviews/phase2-storage.md"
   }
 }
