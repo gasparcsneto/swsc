@@ -3,6 +3,7 @@
 mod hsf;
 pub use hsf::*;
 mod memory;
+mod offers;
 mod state;
 pub use memory::*;
 mod validate;
@@ -11,7 +12,10 @@ pub(crate) use validate::topology;
 
 use serde::Serialize;
 
+use crate::routing::{RouteTable, UnroutedOffer};
 use crate::Result;
+
+use offers::Offers;
 
 pub use crate::scenario::{MAX_ATTEMPTS, MAX_CYCLES};
 
@@ -284,9 +288,26 @@ pub fn run_with_controls(
 ) -> Result<EngineResult> {
     let topology = validate::validate(config, offers)?;
     let agenda = validate::control_agenda(config, controls, 0)?;
-    state::Simulation::new(config, offers, topology, agenda, None)?
+    state::Simulation::new(config, Offers::Explicit(offers), topology, agenda, None)?
         .run()
         .map(|(engine, _)| engine)
+}
+
+pub(crate) fn run_planned(
+    config: &EngineConfig,
+    offers: &[UnroutedOffer],
+    routes: &RouteTable,
+) -> Result<EngineResult> {
+    let topology = validate::validate_planned(config, offers)?;
+    state::Simulation::new(
+        config,
+        Offers::Planned(offers, routes),
+        topology,
+        Vec::new(),
+        None,
+    )?
+    .run()
+    .map(|(engine, _)| engine)
 }
 
 /// Compute serialization, link reuse and arrival using checked cycle arithmetic.

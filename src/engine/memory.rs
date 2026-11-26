@@ -2,12 +2,15 @@ use std::collections::BTreeMap;
 
 use serde::Serialize;
 
-use crate::routing::{RoutePlanner, RoutingMode, MAX_ROUTED_HOPS, MAX_ROUTED_OFFERS};
+use crate::routing::{
+    RouteBuilder, RoutePlanner, RoutingMode, UnroutedOffer, MAX_ROUTED_HOPS, MAX_ROUTED_OFFERS,
+};
 use crate::scenario::{MAX_PACKET_BYTES, MAX_QUEUE_SLOTS, MAX_SLOTS_PER_QUEUE};
 use crate::{canonical_json, Result};
 
 use super::hsf::{HsfConfig, HsfState};
-use super::{validate, Counts, EngineConfig, EngineResult, Offer, PacketState, Refusal};
+use super::offers::Offers;
+use super::{validate, Counts, EngineConfig, EngineResult, PacketState, Refusal};
 
 /// The high bit distinguishes generated response IDs from external requests.
 pub const RESPONSE_ID_BASE: u64 = 1 << 63;
@@ -159,10 +162,12 @@ pub(super) fn run_memory_profile(
             ));
         }
     }
+    let mut routes = router.route_builder()?;
     let (requests, mut memory) =
-        Memory::prepare(&router, topology.len(), objects, offers, response_slots)?;
+        Memory::prepare(&mut routes, topology.len(), objects, offers, response_slots)?;
+    let routes = routes.finish();
     let active_config = router.execution_config(config);
-    let topology = validate::validate(&active_config, &requests)?;
+    let topology = validate::validate_planned(&active_config, &requests)?;
     let (agenda, epoch) = match hsf {
         Some((settings, state)) => {
             memory.hsf = Some(state);
@@ -173,10 +178,15 @@ pub(super) fn run_memory_profile(
         }
         None => (Vec::new(), 0),
     };
-    let (engine, memory_output) =
-        super::state::Simulation::new(config, &requests, topology, agenda, Some(memory))?
-            .with_epoch(epoch)
-            .run()?;
+    let (engine, memory_output) = super::state::Simulation::new(
+        config,
+        Offers::Planned(&requests, &routes),
+        topology,
+        agenda,
+        Some(memory),
+    )?
+    .with_epoch(epoch)
+    .run()?;
     let memory_output = memory_output.ok_or("memory: missing result")?;
     Ok(MemoryResult {
         engine,
@@ -210,7 +220,7 @@ pub(super) struct Memory {
     objects: BTreeMap<u64, Scratchpad>,
     pub(super) operations: Vec<MemoryOperation>,
     pub(super) hsf: Option<HsfState>,
-    pub(super) reply_offers: Vec<Option<Offer>>,
+    pub(super) reply_offers: Vec<Option<UnroutedOffer>>,
     pub(super) response_slots: usize,
     commits: Vec<Commit>,
     knowledge: Vec<Knowledge>,
@@ -228,12 +238,12 @@ pub(super) struct MemoryOutput {
 
 impl Memory {
     fn prepare(
-        router: &RoutePlanner,
+        routes: &mut RouteBuilder<'_>,
         tile_count: usize,
         objects: &[MemoryObject],
         offers: &[MemoryOffer],
         response_slots: Option<u64>,
-    ) -> Result<(Vec<Offer>, Self)> {
+    ) -> Result<(Vec<UnroutedOffer>, Self)> {
         let mut scratchpads = BTreeMap::new();
         for &object in objects {
             if object.owner >= tile_count as u64 || object.size_bytes == 0 {
@@ -260,7 +270,7 @@ impl Memory {
         let mut operations = Vec::new();
         for offer in offers {
             let request = routed(
-                router,
+                routes,
                 offer.cycle,
                 offer.source,
                 offer.destination,
@@ -269,7 +279,7 @@ impl Memory {
             )?;
             let reply = match offer.response_bytes {
                 Some(bytes) if response_slots.is_some() => Some(routed(
-                    router,
+                    routes,
                     0,
                     offer.destination,
                     offer.source,
@@ -484,31 +494,30 @@ fn check_segments(live: usize, captured: usize) -> Result<()> {
 }
 
 fn routed(
-    router: &RoutePlanner,
+    routes: &mut RouteBuilder<'_>,
     cycle: u64,
     source: u64,
     destination: u64,
     bytes: u64,
     total_hops: &mut usize,
-) -> Result<Offer> {
+) -> Result<UnroutedOffer> {
     if !(1..=MAX_PACKET_BYTES).contains(&bytes) {
         return Err("memory packet bytes: outside 1..=65536".into());
     }
-    let route = router.route(source, destination)?.unwrap_or_default();
+    let hops = routes.plan(source, destination)?;
     *total_hops = total_hops
-        .checked_add(route.len().saturating_sub(1))
+        .checked_add(hops)
         .ok_or("memory route hop counter overflow")?;
     if *total_hops > MAX_ROUTED_HOPS {
         return Err(
             "memory: aggregate request and response hops exceed routed profile limit".into(),
         );
     }
-    Ok(Offer {
+    Ok(UnroutedOffer {
         cycle,
         source,
         destination,
         bytes,
-        route,
     })
 }
 

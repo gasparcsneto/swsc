@@ -415,3 +415,35 @@ fn input_budget_rejects_one_offer_past_declared_limit() {
     let failure = run_routed(&mesh(1, 1), RoutingMode::Xy, &[], &oversized).unwrap_err();
     assert!(failure.contains("offers"), "{failure}");
 }
+
+#[test]
+fn shared_routes_preserve_explicit_trace_ids_and_canonical_bytes() {
+    use swsc::engine::{run, Offer};
+
+    let mut config = mesh(3, 2);
+    config.links.retain(|link| (link.from, link.to) != (1, 0));
+    let stimuli = [
+        offer(3, 0, 1, 8),
+        offer(0, 1, 0, 8),
+        offer(0, 0, 1, 8),
+        offer(1, 2, 2, 8),
+        offer(0, 0, 1, 16),
+    ];
+    let explicit: Vec<_> = stimuli
+        .iter()
+        .zip([vec![0, 1], vec![], vec![0, 1], vec![2], vec![0, 1]])
+        .map(|(offer, route)| Offer {
+            cycle: offer.cycle,
+            source: offer.source,
+            destination: offer.destination,
+            bytes: offer.bytes,
+            route,
+        })
+        .collect();
+    let explicit = run(&config, &explicit).unwrap();
+    let shared = run_routed(&config, RoutingMode::Xy, &[], &stimuli).unwrap();
+    assert_eq!(
+        shared.canonical_json().unwrap(),
+        explicit.canonical_json().unwrap()
+    );
+}

@@ -1,0 +1,2 @@
+simulation_ms=461.361 events=1336857 counts=Counts { offered: 65536, admitted: 34451, refused: 31085, pending_admission: 0, delivered: 34451, dropped: 0, in_flight: 0 }
+{"elapsed_s": 0.466922, "exit_code": 0, "peak_rss_kib": 93772, "system_s": 0.052163, "user_s": 0.414078}

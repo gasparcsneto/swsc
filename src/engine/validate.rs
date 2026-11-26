@@ -1,5 +1,6 @@
 use std::collections::{BTreeMap, BTreeSet};
 
+use crate::routing::UnroutedOffer;
 use crate::scenario::{
     MAX_ATTEMPTS, MAX_AXIS, MAX_CYCLES, MAX_PACKET_BYTES, MAX_QUEUE_SLOTS, MAX_SLOTS_PER_QUEUE,
 };
@@ -10,47 +11,18 @@ use super::{Control, ControlAction, EngineConfig, InputPort, Link, Offer};
 pub(crate) type Topology = Vec<[Option<Link>; 4]>;
 
 pub(super) fn validate(config: &EngineConfig, offers: &[Offer]) -> Result<Topology> {
-    let topology = topology(config)?;
+    let topology = config_topology(config, offers.len())?;
     let tile_count = topology.len() as u64;
-    if !(1..=MAX_CYCLES).contains(&config.horizon_cycles) {
-        return Err("engine horizon_cycles: outside 1..=2^32".into());
-    }
-    for (field, cycles) in [
-        ("ingress_cycles", config.ingress_cycles),
-        ("service_cycles", config.service_cycles),
-    ] {
-        if cycles > MAX_CYCLES {
-            return Err(format!("engine {field}: exceeds 2^32"));
-        }
-    }
-    for (field, slots) in [
-        ("injection", config.injection_slots),
-        ("directional", config.directional_slots),
-        ("reception", config.reception_slots),
-    ] {
-        if !(1..=MAX_SLOTS_PER_QUEUE).contains(&slots) {
-            return Err(format!("engine {field} slots: outside 1..=256"));
-        }
-    }
-    let total_slots = tile_count * (config.injection_slots + config.reception_slots + 2)
-        + config.links.len() as u64 * config.directional_slots;
-    if total_slots > MAX_QUEUE_SLOTS {
-        return Err("engine queue slots: aggregate exceeds 2^20".into());
-    }
-
-    if offers.len() as u64 > MAX_ATTEMPTS {
-        return Err("engine offers: attempt count exceeds 2^24".into());
-    }
     for (id, offer) in offers.iter().enumerate() {
         let offer_valid = || -> Result<()> {
-            check_tile(offer.source, tile_count)?;
-            check_tile(offer.destination, tile_count)?;
-            if offer.cycle >= config.horizon_cycles {
-                return Err("cycle outside exclusive horizon".into());
-            }
-            if !(1..=MAX_PACKET_BYTES).contains(&offer.bytes) {
-                return Err("bytes outside 1..=65536".into());
-            }
+            validate_header(
+                config,
+                tile_count,
+                offer.cycle,
+                offer.source,
+                offer.destination,
+                offer.bytes,
+            )?;
             if offer.route.is_empty() {
                 return Ok(());
             }
@@ -83,6 +55,80 @@ pub(super) fn validate(config: &EngineConfig, offers: &[Offer]) -> Result<Topolo
             Ok(())
         };
         offer_valid().map_err(|error| format!("engine offer {id}: {error}"))?;
+    }
+    Ok(topology)
+}
+
+pub(super) fn validate_planned(
+    config: &EngineConfig,
+    offers: &[UnroutedOffer],
+) -> Result<Topology> {
+    let topology = config_topology(config, offers.len())?;
+    let tile_count = topology.len() as u64;
+    for (id, offer) in offers.iter().enumerate() {
+        validate_header(
+            config,
+            tile_count,
+            offer.cycle,
+            offer.source,
+            offer.destination,
+            offer.bytes,
+        )
+        .map_err(|error| format!("engine offer {id}: {error}"))?;
+    }
+    Ok(topology)
+}
+
+fn validate_header(
+    config: &EngineConfig,
+    tile_count: u64,
+    cycle: u64,
+    source: u64,
+    destination: u64,
+    bytes: u64,
+) -> Result<()> {
+    check_tile(source, tile_count)?;
+    check_tile(destination, tile_count)?;
+    if cycle >= config.horizon_cycles {
+        return Err("cycle outside exclusive horizon".into());
+    }
+    if !(1..=MAX_PACKET_BYTES).contains(&bytes) {
+        return Err("bytes outside 1..=65536".into());
+    }
+    Ok(())
+}
+
+fn config_topology(config: &EngineConfig, offers: usize) -> Result<Topology> {
+    let topology = topology(config)?;
+    let tile_count = topology.len() as u64;
+    if !(1..=MAX_CYCLES).contains(&config.horizon_cycles) {
+        return Err("engine horizon_cycles: outside 1..=2^32".into());
+    }
+    for (field, cycles) in [
+        ("ingress_cycles", config.ingress_cycles),
+        ("service_cycles", config.service_cycles),
+    ] {
+        if cycles > MAX_CYCLES {
+            return Err(format!("engine {field}: exceeds 2^32"));
+        }
+    }
+    for (field, slots) in [
+        ("injection", config.injection_slots),
+        ("directional", config.directional_slots),
+        ("reception", config.reception_slots),
+    ] {
+        if !(1..=MAX_SLOTS_PER_QUEUE).contains(&slots) {
+            return Err(format!("engine {field} slots: outside 1..=256"));
+        }
+    }
+    let total_slots = tile_count * (config.injection_slots + config.reception_slots + 2)
+        + config.links.len() as u64 * config.directional_slots;
+    if total_slots > MAX_QUEUE_SLOTS {
+        return Err("engine queue slots: aggregate exceeds 2^20".into());
+    }
+
+    if offers as u64 > MAX_ATTEMPTS {
+        return Err("engine offers: attempt count exceeds 2^24".into());
     }
     Ok(topology)
 }

@@ -1,15 +1,17 @@
 //! Static XY and up*/down* routing for the deterministic NoC engine.
 
 mod dependencies;
+mod shared;
 
 use std::collections::VecDeque;
 
 use crate::{
-    engine::{self, EngineConfig, EngineResult, Link, Offer},
+    engine::{self, EngineConfig, EngineResult, Link},
     Result,
 };
 
 use dependencies::Dependencies;
+pub(crate) use shared::{RouteBuilder, RouteTable};
 
 /// Maximum geometry size for exhaustive dependency verification.
 pub const MAX_ROUTING_TILES: usize = 256;
@@ -128,6 +130,10 @@ impl RoutePlanner {
             }
         }
         Ok(false)
+    }
+
+    pub(crate) fn route_builder(&self) -> Result<RouteBuilder<'_>> {
+        RouteBuilder::new(self)
     }
 
     pub(crate) fn execution_config(self, config: &EngineConfig) -> EngineConfig {
@@ -295,28 +301,20 @@ pub fn run_routed(
     let planner = RoutePlanner::new(config, mode, failed_tiles)?;
     planner.verify_dependencies()?;
 
+    let mut routes = planner.route_builder()?;
     let mut hops = 0;
-    let mut routed = Vec::with_capacity(offers.len());
     for (id, offer) in offers.iter().enumerate() {
-        let route = planner
-            .route(offer.source, offer.destination)
-            .map_err(|error| format!("routing offer {id}: {error}"))?
-            .unwrap_or_default();
-        hops += route.len().saturating_sub(1);
+        hops += routes
+            .plan(offer.source, offer.destination)
+            .map_err(|error| format!("routing offer {id}: {error}"))?;
         if hops > MAX_ROUTED_HOPS {
             return Err(format!("routed hops: exceeds {MAX_ROUTED_HOPS}"));
         }
-        routed.push(Offer {
-            cycle: offer.cycle,
-            source: offer.source,
-            destination: offer.destination,
-            bytes: offer.bytes,
-            route,
-        });
     }
 
+    let routes = routes.finish();
     let active_config = planner.execution_config(config);
-    engine::run(&active_config, &routed)
+    engine::run_planned(&active_config, offers, &routes)
 }
 
 fn tile_index(id: u64, tile_count: usize) -> Result<usize> {
