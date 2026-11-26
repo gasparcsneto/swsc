@@ -289,15 +289,21 @@
       "id": "P2-CAP",
       "priority": 17,
       "kind": "implementation",
-      "status": "in_progress",
+      "status": "accepted",
       "role": "NoC Engineer",
       "depends_on": [
-        "P2-4"
+        "P2-4",
+        "CAP-01",
+        "CAP-02",
+        "CAP-03",
+        "CAP-04",
+        "CAP-05",
+        "CAP-06"
       ],
       "blockers": [],
-      "acceptance": "Demonstrar com entradas integrais pré-registradas admissão de volume, preservação dos IDs, ordem, hashes, contabilidade e censura. Medir memória, disco e tempo, e verificar execução retomável sem truncamento. Resolver B-P2-6-CAP somente com evidência reproduzível.",
-      "branch": "phase2/capacity-preflight",
-      "pr": null,
+      "acceptance": "Demonstrar nos volumes iniciais admissão, IDs, ordem, integridade, contabilidade, censura, equivalência pareada onde executável, medições e retomada. Preservar os critérios do protocolo para a campanha integral.",
+      "branch": "phase2/cap-06-validacao",
+      "pr": 22,
       "source": "evidence/phase2-volume-preflight.md",
       "base_sha": "a6ed4211f7773c281cc7800bda9770df62140ca1",
       "design": "docs/phase2/CAPACITY.md",
@@ -309,13 +315,19 @@
         "CAP-04",
         "CAP-05",
         "CAP-06"
-      ]
+      ],
+      "head_sha": "d9a25b08f3d76345a89a1ab46cf4ce790b2db74f",
+      "merge_sha": "c927c96d17e1b9a2857c7ad87a0dcb879e5426fa",
+      "validation_base_sha": "6a88d4e87c21c3598a87ee0ff8197aef7ed6fc12",
+      "acceptance_scope": "Validação inicial do perfil baseline unidirecional, com os quatro volumes solicitados e a fixture pareada de regressão HSF.",
+      "evidence": "evidence/cap-06.md",
+      "remaining_blocker": "B-P2-6-CAP"
     },
     {
       "id": "CAP-01",
       "priority": 18,
       "kind": "implementation",
-      "status": "in_progress",
+      "status": "accepted",
       "role": "Physical Design Engineer",
       "depends_on": [
         "P2-4"
@@ -324,13 +336,17 @@
       "acceptance": "Medir baseline exato em RSS, alocações, tempo e complexidade. Registrar comandos, entradas, hashes e limites.",
       "branch": "phase2/cap-01-perfil",
       "issue": 15,
-      "pr": null
+      "pr": 17,
+      "base_sha": "61f9faaf417dcd4c85fc6ca395da6ac83ab40939",
+      "head_sha": "6eb29d4b320de453bcc52a30c703aa11a270fa71",
+      "merge_sha": "d8178793d674e6cc98ff899b4c9103577aa7b8f9",
+      "evidence": "benchmarks/cap01/RESULTS.md"
     },
     {
       "id": "CAP-02",
       "priority": 19,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "accepted",
       "role": "NoC Engineer",
       "depends_on": [
         "CAP-01"
@@ -339,13 +355,17 @@
       "acceptance": "Compartilhar rotas congeladas por par e verificar equivalência de rotas, falhas, contabilidade e redução de alocações.",
       "branch": "phase2/cap-02-rotas",
       "issue": 15,
-      "pr": null
+      "pr": 18,
+      "base_sha": "d8178793d674e6cc98ff899b4c9103577aa7b8f9",
+      "head_sha": "27dbe4c9949d4f5d7f5cf2052e07b7ed89313443",
+      "merge_sha": "32941eeecad8dd6f87d11632b70771c91f0dd6dd",
+      "evidence": "evidence/cap-02.md"
     },
     {
       "id": "CAP-03",
       "priority": 20,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Rust OS Engineer",
       "depends_on": [
         "CAP-02"
@@ -354,13 +374,17 @@
       "acceptance": "Ler e publicar progressivamente com integridade e ordem verificadas. Preservar todo o estado temporal.",
       "branch": "phase2/cap-03-fluxo",
       "issue": 15,
-      "pr": null
+      "pr": 19,
+      "base_sha": "32941eeecad8dd6f87d11632b70771c91f0dd6dd",
+      "head_sha": "5e6ef21c7419d069d9db9badb4d89747147fd043",
+      "merge_sha": "b76d446b8ec57a0ccb79d1626a3aafb1e13fe9d7",
+      "evidence": "evidence/cap-03.md"
     },
     {
       "id": "CAP-04",
       "priority": 21,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Memory Engineer",
       "depends_on": [
         "CAP-03"
@@ -369,13 +393,17 @@
       "acceptance": "Documentar e testar as otimizações aplicadas, limites, contadores e regressões de memória e segurança.",
       "branch": "phase2/cap-04-memoria",
       "issue": 15,
-      "pr": null
+      "pr": 20,
+      "base_sha": "b76d446b8ec57a0ccb79d1626a3aafb1e13fe9d7",
+      "head_sha": "7cc3216577f02bb0f730094691a900b7a2bfcbb2",
+      "merge_sha": "28d20f7253aa869e31f3b237c13cdd332ba4373f",
+      "evidence": "evidence/cap-04.md"
     },
     {
       "id": "CAP-05",
       "priority": 22,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Technical Coordinator",
       "depends_on": [
         "CAP-04"
@@ -384,49 +412,75 @@
       "acceptance": "Retomar campanha por execuções íntegras e verificáveis, com revisão, configuração, semente e hashes.",
       "branch": "phase2/cap-05-retomada",
       "issue": 15,
-      "pr": null
+      "pr": 21,
+      "base_sha": "28d20f7253aa869e31f3b237c13cdd332ba4373f",
+      "head_sha": "e829e80ec833caf0ec3899156005badf0a05724c",
+      "merge_sha": "6a88d4e87c21c3598a87ee0ff8197aef7ed6fc12",
+      "evidence": "evidence/cap-05.md"
     },
     {
       "id": "CAP-06",
       "priority": 23,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "accepted",
       "role": "Verification Engineer",
       "depends_on": [
         "CAP-05"
       ],
       "blockers": [],
-      "acceptance": "Executar os quatro volumes, comparar resultados quando o baseline comportar e fechar o impedimento só com evidência de capacidade.",
+      "acceptance": "Executar os quatro volumes iniciais, comparar os resultados quando o baseline comportar e registrar o escopo e as limitações da validação. O encerramento do preflight integral permanece na tarefa P2-CAP-HSF.",
       "branch": "phase2/cap-06-validacao",
       "issue": 15,
-      "pr": null
+      "pr": 22,
+      "base_sha": "6a88d4e87c21c3598a87ee0ff8197aef7ed6fc12",
+      "head_sha": "d9a25b08f3d76345a89a1ab46cf4ce790b2db74f",
+      "merge_sha": "c927c96d17e1b9a2857c7ad87a0dcb879e5426fa",
+      "evidence": "evidence/cap-06.md"
     },
     {
       "id": "P2-5",
       "priority": 24,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "ready",
       "role": "Verification Engineer",
       "depends_on": [
         "P2-4",
         "P2-CAP"
       ],
-      "blockers": [
-        "B-P2-6-CAP"
-      ],
-      "acceptance": "Publicar o modelo independente por ciclos, logs de comparação e reprodução. Resolver divergências nos casos obrigatórios com traços por ID/ciclo.",
+      "blockers": [],
+      "acceptance": "Publicar modelo por ciclos sem reutilizar motor de eventos, roteamento ou arbitragem do principal. Cobrir V01–V08 e casos adicionais, registrar dependências e ensaios integrais aplicáveis, reproduzir comparações e classificar diferenças por cenário com traços normalizados por ID/ciclo.",
       "branch": "phase2/2.5-verification",
       "pr": null,
-      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md"
+      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
+      "minimum_base_sha": "c927c96d17e1b9a2857c7ad87a0dcb879e5426fa",
+      "eligibility_evidence": "evidence/cap-06.md"
+    },
+    {
+      "id": "P2-CAP-HSF",
+      "priority": 25,
+      "kind": "implementation",
+      "status": "ready",
+      "role": "Security Engineer",
+      "depends_on": [
+        "P2-CAP"
+      ],
+      "blockers": [],
+      "branch": "phase2/cap-hsf-preflight",
+      "pr": null,
+      "issue": 15,
+      "minimum_base_sha": "c927c96d17e1b9a2857c7ad87a0dcb879e5426fa",
+      "acceptance": "Validar perfil HSF em fluxo com identidade de ingresso, política, memória, respostas, replay, épocas e reset. Comparar o coletor e o fluxo nos casos cabíveis. Demonstrar execução íntegra de H-S2 no caso obrigatório de alta carga 8×8, carga 0,25, semente 29, e medir RSS, disco, tempo e retomada. Conferir previamente as contagens de todas as cargas e sementes. Antes da coleta, comparar o orçamento da campanha inteira ao envelope local e registrar a liberação de B-P2-6-CAP somente com evidência. Preservar mapas, denominadores e critérios de refutação.",
+      "source": "docs/phase2/CAPACITY.md"
     },
     {
       "id": "P2-6",
-      "priority": 25,
+      "priority": 26,
       "kind": "implementation",
       "status": "blocked",
       "role": "Chief Architect Executivo",
       "depends_on": [
-        "P2-5"
+        "P2-5",
+        "P2-CAP-HSF"
       ],
       "blockers": [
         "B-P2-6-CAP"
