@@ -11,5 +11,6 @@
 | D-GOV-007 | Vigente | O proprietário autorizou a Fase 2 e dispensou o parecer humano para seu ingresso. A base de implementação é `ed10c892407d699840622884c7a60a32ad896d5d`. Os critérios técnicos e a verificação executável dos incrementos permanecem aplicáveis. [Registro do aceite](reviews/PHASE2-OWNER-ACCEPTANCE.md) |
 | D-GOV-008 | Vigente | O proprietário delega desenvolvimento, merge e reversão por PR em fases autorizadas. A dispensa humana do PR #4 limita-se à entrada da Fase 2. O [gate de merge](GOVERNANCE.md#gate-de-merge) preserva testes, revisão, evidência e restrições do GitHub. |
 | D-GOV-009 | Vigente | 2.0 tecnicamente aceito após reexecução e verificação do SHA do PR #5 e dos blobs integrados. Base conferida em `c5681b6b4b7e86c70215afc3fecd94a624271a29`. [Evidência](evidence/2026-11-26-autonomy.md) |
+| D-GOV-010 | Vigente | Aceite técnico e integração de 2.1. Head `747cfc99efed7e678c0089c896c0f1d2e51aa3b5`, commit integrado `c86424f4330742c1e84384dba357a9eb37c88b29`. O 2.2 é elegível. [Evidência](evidence/phase2-2.1.md) |
 
 Para novas decisões, acrescente ID, data, autor, estado, alternativas relevantes, evidência, impacto e condição de reconsideração. Preserve histórico de decisões substituídas.

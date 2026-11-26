@@ -213,7 +213,7 @@
       "id": "P2-1",
       "priority": 13,
       "kind": "implementation",
-      "status": "ready",
+      "status": "accepted",
       "role": "Chief Architect Executivo",
       "depends_on": [
         "P2-0"
@@ -221,15 +221,18 @@
       "blockers": [],
       "acceptance": "Publicar traços de simultaneidade, empate, overflow, fila cheia e contabilidade por ID, com oráculos reproduzíveis.",
       "branch": "phase2/2.1-engine",
-      "pr": null,
+      "pr": 7,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "base_sha": "c5681b6b4b7e86c70215afc3fecd94a624271a29"
+      "base_sha": "c5681b6b4b7e86c70215afc3fecd94a624271a29",
+      "head_sha": "747cfc99efed7e678c0089c896c0f1d2e51aa3b5",
+      "merge_sha": "c86424f4330742c1e84384dba357a9eb37c88b29",
+      "evidence": "evidence/phase2-2.1.md"
     },
     {
       "id": "P2-2",
       "priority": 14,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "in_progress",
       "role": "NoC Engineer",
       "depends_on": [
         "P2-1"
@@ -238,7 +241,8 @@
       "acceptance": "Verificar XY, up*/down*, Manhattan, desvio, partição e as 16 máscaras 2×2, com tabela de alcance e grafo de dependências.",
       "branch": "phase2/2.2-noc",
       "pr": null,
-      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md"
+      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
+      "base_sha": "c86424f4330742c1e84384dba357a9eb37c88b29"
     },
     {
       "id": "P2-3",
