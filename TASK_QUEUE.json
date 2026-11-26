@@ -441,7 +441,7 @@
       "id": "P2-5",
       "priority": 24,
       "kind": "implementation",
-      "status": "ready",
+      "status": "accepted",
       "role": "Verification Engineer",
       "depends_on": [
         "P2-4",
@@ -450,10 +450,16 @@
       "blockers": [],
       "acceptance": "Publicar modelo por ciclos sem reutilizar motor de eventos, roteamento ou arbitragem do principal. Cobrir V01–V08 e casos adicionais, registrar dependências e ensaios integrais aplicáveis, reproduzir comparações e classificar diferenças por cenário com traços normalizados por ID/ciclo.",
       "branch": "phase2/2.5-verification",
-      "pr": null,
+      "pr": 24,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
       "minimum_base_sha": "c927c96d17e1b9a2857c7ad87a0dcb879e5426fa",
-      "eligibility_evidence": "evidence/cap-06.md"
+      "eligibility_evidence": "evidence/cap-06.md",
+      "base_sha": "0c60678206c0be469a940bc5c0469e5f1d28362e",
+      "head_sha": "d18c85a8d0214752fc95fdad8fb1656b31d56e48",
+      "merge_sha": "bc694950c51e1ac4ae8fef5dab6fa9e649baade2",
+      "executable_sha": "c034331455373186f498d147df316f73fa1b20d8",
+      "evidence": "evidence/phase2-2.5.md",
+      "review": "reviews/phase2-2.5.md"
     },
     {
       "id": "P2-CAP-HSF",
@@ -462,25 +468,58 @@
       "status": "ready",
       "role": "Security Engineer",
       "depends_on": [
-        "P2-CAP"
+        "P2-CAP",
+        "P2-5"
       ],
       "blockers": [],
       "branch": "phase2/cap-hsf-preflight",
       "pr": null,
       "issue": 15,
-      "minimum_base_sha": "c927c96d17e1b9a2857c7ad87a0dcb879e5426fa",
-      "acceptance": "Validar perfil HSF em fluxo com identidade de ingresso, política, memória, respostas, replay, épocas e reset. Comparar o coletor e o fluxo nos casos cabíveis. Demonstrar execução íntegra de H-S2 no caso obrigatório de alta carga 8×8, carga 0,25, semente 29, e medir RSS, disco, tempo e retomada. Conferir previamente as contagens de todas as cargas e sementes. Antes da coleta, comparar o orçamento da campanha inteira ao envelope local e registrar a liberação de B-P2-6-CAP somente com evidência. Preservar mapas, denominadores e critérios de refutação.",
+      "minimum_base_sha": "bc694950c51e1ac4ae8fef5dab6fa9e649baade2",
+      "acceptance": "Estender streaming ao HSF com identidades confiáveis, política, época, replay, reset, auditoria, efeitos, respostas, confirmações e conservação. Demonstrar equivalência com o coletor onde ambos executam e rodar H-S2 8×8, carga 0,25, semente 29 e 175.483 ofertas. Medir RAM, armazenamento e tempo. Avaliar capacidade superior com traços do protocolo. Preservar formatos históricos e gates de segurança.",
       "source": "docs/phase2/CAPACITY.md"
     },
     {
-      "id": "P2-6",
+      "id": "P2-STORAGE",
       "priority": 26,
+      "kind": "implementation",
+      "status": "blocked",
+      "role": "Physical Design Engineer",
+      "depends_on": [
+        "P2-CAP-HSF"
+      ],
+      "blockers": [],
+      "pr": null,
+      "branch": "phase2/p2-storage",
+      "acceptance": "Comparar em traços CAP-06 tamanho, compressão/descompressão, RSS, tempo e integridade. Publicar ADR para Zstandard, binário e delta, deduplicação, CAS, staging, retomada e retenção ou reconstrução. Só integrar otimizações com benefício mensurado e preservação de todos os dados obrigatórios."
+    },
+    {
+      "id": "P2-PREFLIGHT",
+      "priority": 27,
+      "kind": "verification",
+      "status": "blocked",
+      "role": "Technical Coordinator",
+      "depends_on": [
+        "P2-5",
+        "P2-CAP-HSF",
+        "P2-STORAGE"
+      ],
+      "blockers": [],
+      "pr": null,
+      "branch": "phase2/campaign-preflight",
+      "acceptance": "Verificar as 30 sementes, 9.600 execuções principais e volumes auxiliares. Medir viabilidade e incerteza de tempo, memória, disco e limites de sessão. Implementar lotes retomáveis com hashes, integridade e mesmo horizonte por execução. Liberar B-P2-6-CAP somente com orçamento verificável no envelope disponível sob Zero Additional Cost."
+    },
+    {
+      "id": "P2-6",
+      "priority": 28,
       "kind": "implementation",
       "status": "blocked",
       "role": "Chief Architect Executivo",
       "depends_on": [
         "P2-5",
-        "P2-CAP-HSF"
+        "P2-CAP-HSF",
+        "P2-STORAGE",
+        "P2-PREFLIGHT"
       ],
       "blockers": [
         "B-P2-6-CAP"

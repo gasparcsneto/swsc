@@ -9,5 +9,6 @@
 | R-G05 | Experimento alterado durante coleta ou estado contábil perdido | Alto | Verification Engineer | Congelar protocolos e hashes. Exercitar censura, overflow e invariantes C07–C08. |
 | R-G06 | Evidência contém segredo ou propriedade intelectual | Alto | Technical Coordinator | Verificar conteúdo e destino antes de publicar. Ações externas requerem autorização aplicável. |
 | R-G07 | Perfil tratado como serviço ativo ou autoria acumulada apresentada como independente | Médio | Chief Architect Executivo | Registrar atribuições reais e tipo de revisão em cada tarefa. |
+| R-G08 | Saídas obrigatórias, staging e retomada esgotam o disco disponível | Alto | Physical Design Engineer e Technical Coordinator | Medir compressão sem perdas e envelope por caso real, validar lotes e manter o gate de campanha até comprovar sequência recuperável sob Zero Additional Cost. [Capacidade](docs/phase2/CAPACITY.md) |
 
 Os riscos iniciais permanecem abertos. Registre evidência de mitigação e risco residual ao revisar.
