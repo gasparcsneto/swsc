@@ -1,6 +1,7 @@
 //! Scenario validation and reproducible manifest publication for SWSC 2.0.
 
 mod artifact;
+pub mod engine;
 mod scenario;
 
 use serde::Serialize;
