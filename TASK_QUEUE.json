@@ -510,7 +510,7 @@
       "id": "P2-PREFLIGHT",
       "priority": 27,
       "kind": "verification",
-      "status": "ready",
+      "status": "accepted",
       "role": "Technical Coordinator",
       "depends_on": [
         "P2-5",
@@ -518,10 +518,18 @@
         "P2-STORAGE"
       ],
       "blockers": [],
-      "pr": null,
+      "pr": 30,
       "branch": "phase2/campaign-preflight",
       "acceptance": "Verificar as 30 sementes, 9.600 execuções principais e volumes auxiliares. Medir viabilidade e incerteza de tempo, memória, disco e limites de sessão. Implementar lotes retomáveis com hashes, integridade e mesmo horizonte por execução. Liberar B-P2-6-CAP somente com orçamento verificável no envelope disponível sob Zero Additional Cost.",
-      "minimum_base_sha": "c61114ecd50819e067a4e388ebad8188fc57811f"
+      "minimum_base_sha": "c61114ecd50819e067a4e388ebad8188fc57811f",
+      "base_sha": "0f2eead06935b5d6ebed808bbf81cc027f6651f6",
+      "head_sha": "aedb19c4ee0ce274c1b00ee45318a964cbc96101",
+      "merge_sha": "3220710215de8695cd8f22b9b2f0fff981f5b472",
+      "outcome": "campaign_capacity_unproven",
+      "campaign_gate": "blocked",
+      "result": "reports/phase2-preflight.md",
+      "evidence": "evidence/phase2-preflight.md",
+      "review": "reviews/phase2-preflight.md"
     },
     {
       "id": "P2-6",
@@ -541,7 +549,9 @@
       "acceptance": "Congelar entradas e hashes antes da coleta. Publicar dados brutos, resultados nulos e negativos, censura, desvios e análise pareada. Validar o contrato de resultados.",
       "branch": "phase2/2.6-experiments",
       "pr": null,
-      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md"
+      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
+      "minimum_base_sha": "3220710215de8695cd8f22b9b2f0fff981f5b472",
+      "blocker_evidence": "reports/phase2-preflight.md"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "repository": "gasparcsneto/swsc",
   "phase": {
     "current": 2,
-    "status": "campaign_preflight_ready",
+    "status": "campaign_capacity_blocked",
     "authorization": "granted",
     "implementation_started": true
   },
@@ -21,7 +21,7 @@
   },
   "swsc_baseline": {
     "branch": "main",
-    "sha": "c61114ecd50819e067a4e388ebad8188fc57811f"
+    "sha": "3220710215de8695cd8f22b9b2f0fff981f5b472"
   },
   "phase1_pr": {
     "number": 2,
@@ -72,9 +72,13 @@
     }
   },
   "next_action": {
-    "task": "P2-PREFLIGHT",
-    "action": "Validar a execução em lotes e calcular capacidade de armazenamento, tempo, memória e retenção da campanha integral.",
-    "minimum_base_sha": "c61114ecd50819e067a4e388ebad8188fc57811f"
+    "task": "P2-6",
+    "eligibility": "blocked",
+    "blockers": [
+      "B-P2-6-CAP"
+    ],
+    "action": "Reavaliar somente com retenção durável sem custo demonstrada e orçamento completo. Fixar plano, entradas e hashes C07 antes da coleta.",
+    "minimum_base_sha": "3220710215de8695cd8f22b9b2f0fff981f5b472"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -195,7 +199,7 @@
     "evidence": "evidence/cap-06.md",
     "reproduction": "benchmarks/cap06/README.md",
     "remaining_blocker": "B-P2-6-CAP",
-    "remaining_scope": "Orçamento agregado, retenção durável e execução em lotes com validação HSF v2 antes de 2.6."
+    "remaining_scope": "Retenção durável sem custo para o volume integral, envelope end-to-end com retomada e plano C07 completo."
   },
   "phase2_increment_2_5": {
     "number": 24,
@@ -245,5 +249,32 @@
     "decision": "docs/phase2/STORAGE.md",
     "evidence": "evidence/phase2-storage.md",
     "review": "reviews/phase2-storage.md"
+  },
+  "phase2_preflight": {
+    "number": 30,
+    "url": "https://github.com/gasparcsneto/swsc/pull/30",
+    "base_sha": "0f2eead06935b5d6ebed808bbf81cc027f6651f6",
+    "head_sha": "aedb19c4ee0ce274c1b00ee45318a964cbc96101",
+    "merge_sha": "3220710215de8695cd8f22b9b2f0fff981f5b472",
+    "status": "accepted",
+    "campaign_gate": "blocked",
+    "blocker": "B-P2-6-CAP",
+    "scope": "preflight_and_resumable_batch_validation",
+    "planned_runs": 9600,
+    "seeds": 30,
+    "offered": 1732052880,
+    "measurement_cohort": 1574661920,
+    "storage_bytes_sensitivity": {
+      "low": 61879570053,
+      "central": 146257614097,
+      "high": 673809426081
+    },
+    "observed_overlay_bytes": {
+      "total": 33770192896,
+      "available": 7500324864
+    },
+    "report": "reports/phase2-preflight.md",
+    "evidence": "evidence/phase2-preflight.md",
+    "review": "reviews/phase2-preflight.md"
   }
 }
