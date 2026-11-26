@@ -75,7 +75,7 @@ python3 "$here/tools/measure_run.py" "$CARGO_TARGET_DIR/release/swsc-cap-referen
 python3 "$here/tools/result_oracle.py" --trace "$file.input.jsonl" \
   --trace-summary "$file-summary.json" --scenario "$file.scenario.json" \
   --result "$file-result.jsonl" --reference "$file.reference.jsonl" \
-  --reference-format stream > "$file.comparison.json"
+  --reference-format stream > "$file-comparison.json"
 
 binary="$CARGO_TARGET_DIR/release/swsc"
 trace_hash="$(sha256sum "$file.input.jsonl" | cut -d ' ' -f 1)"
