@@ -1,0 +1,3 @@
+route_dependencies_ms=160.378 route_lookups_ms=12.098 planned_hops=1048576
+alloc_intercept malloc=133757 calloc=1 realloc=444766 free_nonnull=133760 requested_bytes=50956651
+{"elapsed_s": 0.175936, "exit_code": 0, "peak_rss_kib": 7680, "system_s": 0.0, "user_s": 0.17513399999999998}

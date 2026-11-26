@@ -1,0 +1,2 @@
+route_dependencies_ms=147.990 route_lookups_ms=273.247 planned_hops=1048576
+{"elapsed_s": 0.423127, "exit_code": 0, "peak_rss_kib": 7680, "system_s": 0.004131, "user_s": 0.418295}

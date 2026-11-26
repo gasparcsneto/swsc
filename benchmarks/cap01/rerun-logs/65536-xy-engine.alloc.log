@@ -1,0 +1,3 @@
+simulation_ms=817.523 events=2424832 counts=Counts { offered: 65536, admitted: 65536, refused: 0, pending_admission: 0, delivered: 65536, dropped: 0, in_flight: 0 }
+alloc_intercept malloc=494123 calloc=1 realloc=471615 free_nonnull=494126 requested_bytes=925446837
+{"elapsed_s": 0.824943, "exit_code": 0, "peak_rss_kib": 180904, "system_s": 0.302989, "user_s": 0.519152}
