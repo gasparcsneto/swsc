@@ -1,0 +1,2 @@
+# Research plan
+Collect primary papers, specifications and patents on WSI/SoW, RISC-V, NoC, distributed memory, hardware security and yield. Record DOI/URL, date, claim, evidence and limitations. Check licensing and prior art; novelty is unverified. Hypotheses: fault-aware routing improves delivered throughput under specified faults; distributed enforcement reduces unauthorized transactions at measurable overhead. Compare identical traffic seeds and loads; report uncertainty and negative results. Do not infer physical performance from abstract simulation.

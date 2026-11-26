@@ -1,0 +1,2 @@
+# Agent operating rules
+Read README, ROADMAP, REQUIREMENTS, ARCHITECTURE, THREAT_MODEL and VERIFICATION before work. Use feature branches and PRs; never modify main directly. No paid resources, fabrication, external disclosure or Rust OS changes without owner approval. Distinguish hypotheses, measured results and literature. Record versions, seeds, units, commands and raw results. Never fabricate citations or claim unrun tests passed. Independent review is required before phase gates. Roles are task profiles, not running services; see agents/ROLES.md.
