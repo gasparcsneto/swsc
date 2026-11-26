@@ -1,0 +1,5 @@
+# CAP-05 · Retomada entre execuções
+
+Linux x86-64, Python 3.12.14, Rust 1.85.1. Cinco testes de campanha passaram. Cobrem checkpoint íntegro, interrupção e retomada, mudança ou remoção de casos no plano, adulteração de entradas e resultados e registros incompletos. O Security Engineer revisou separadamente o vínculo do plano, bitmaps de cobertura e granularidade. A revisão foi técnica por IA.
+
+A coordenação executou a integração com o binário release do CAP-04 no head `7cc3216577f02bb0f730094691a900b7a2bfcbb2`. Um plano com duas cópias do mesmo prefixo técnico de três ofertas H-P1 tinha a segunda entrada inicialmente ausente. Produziu `one completed` e saiu 1 sem publicar `two`. Após restaurar o arquivo com o SHA já previsto, produziu `one verified`, `two completed`. O `cmp` dos resultados retornou 0 e o SHA-256 foi `61c09c7c3bc894b24c8a8c6b84f64f37179a887f90710c5bcdc182c319d8e8ad`. Nova execução verificou os dois diretórios sem rerodar o motor. Esta é fixture de integração e não uma coorte de pesquisa. [Formato do plano e comandos](../docs/phase2/RESUME.md)

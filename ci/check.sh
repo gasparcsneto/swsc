@@ -24,3 +24,5 @@ for output in first second; do
 done
 cmp "$temp_dir/first.json" "$temp_dir/second.json"
 sha256sum "$temp_dir/first.json"
+
+python3 -m unittest discover -s tests -p '*_test.py'
