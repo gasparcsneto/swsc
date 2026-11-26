@@ -79,7 +79,7 @@
       "B-SCES-RECOVERY",
       "B-SCES-QUOTA"
     ],
-    "action": "Confirmar custódia autorizada da chave e das âncoras, executar recuperação em VM distinta e obter cota efetiva e limites para medir um lote representativo.",
+    "action": "A capacidade preliminar foi atendida por declaração direta do proprietário. Confirmar custódia autorizada e recuperar em VM distinta, validar o intercâmbio ChatGPT/Codex, definir reserva operacional, verificar o saldo durante a execução e medir no conector os limites de um lote representativo.",
     "fallback_task": "P2-DRIVE-AUTH",
     "minimum_base_sha": "9637723c77261ca80c4ed00f573c8edc79b20410",
     "runbook": "docs/phase2/SCES.md"
@@ -505,6 +505,19 @@
       "rust_tests": 82,
       "python_tests": 114,
       "gate_evidence": "evidence/phase2-sces-gate.md"
+    },
+    "owner_reported_storage": {
+      "source": "direct_owner_statement",
+      "reported_on": "2026-11-26",
+      "service": "Google One",
+      "total_gb": 5000,
+      "used_gb": 0.07,
+      "free_gb_approx": 4999.93,
+      "unit": "decimal_GB",
+      "preliminary_capacity_requirement": "satisfied",
+      "measured_by_connector": false,
+      "operational_reserve_gb": null,
+      "runtime_balance_verified": false
     }
   }
 }
