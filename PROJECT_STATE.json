@@ -21,7 +21,7 @@
   },
   "swsc_baseline": {
     "branch": "main",
-    "sha": "adfaacc3676589c18d3ce8d336d5fb30c789b732"
+    "sha": "ed357ad6ffb88bc69134da0b9bb7156989bba88a"
   },
   "phase1_pr": {
     "number": 2,
@@ -78,7 +78,7 @@
       "B-DRIVE-AUTH"
     ],
     "action": "Configurar OAuth drive.file na pasta privada e provisionar a chave fora do Git. Depois medir a quota e qualificar sentinela e recuperação independente sem gasto.",
-    "minimum_base_sha": "adfaacc3676589c18d3ce8d336d5fb30c789b732",
+    "minimum_base_sha": "ed357ad6ffb88bc69134da0b9bb7156989bba88a",
     "runbook": "docs/phase2/DRIVE.md"
   },
   "registries": [
@@ -453,6 +453,12 @@
       "B-REGEN-DURABLE",
       "B-P2-6-CAP",
       "B-REGEN-POLICY"
-    ]
+    ],
+    "adapter_pr": {
+      "number": 46,
+      "head_sha": "fe20d991e8fe387550273945923316d577d988c1",
+      "base_sha": "adfaacc3676589c18d3ce8d336d5fb30c789b732",
+      "merge_sha": "ed357ad6ffb88bc69134da0b9bb7156989bba88a"
+    }
   }
 }

@@ -778,11 +778,14 @@
       ],
       "blockers": [],
       "branch": "phase2/drive-durable-adapter",
-      "pr": null,
+      "pr": 46,
       "acceptance": "Provar compressão e cifra, índice publicado no fim, SHA-256, cotas conservadoras e retomada em bancada local reproduzível.",
       "evidence": "evidence/phase2-drive.md",
       "review": "reviews/phase2-drive.md",
-      "outcome": "Adaptador e sonda local aceitos. A operação autenticada e a durabilidade continuam pendentes."
+      "outcome": "Adaptador e sonda local aceitos. A operação autenticada e a durabilidade continuam pendentes.",
+      "base_sha": "adfaacc3676589c18d3ce8d336d5fb30c789b732",
+      "head_sha": "fe20d991e8fe387550273945923316d577d988c1",
+      "merge_sha": "ed357ad6ffb88bc69134da0b9bb7156989bba88a"
     },
     {
       "id": "P2-DRIVE-AUTH",
@@ -916,7 +919,7 @@
       "branch": "phase2/2.6-experiments",
       "pr": null,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "minimum_base_sha": "adfaacc3676589c18d3ce8d336d5fb30c789b732",
+      "minimum_base_sha": "ed357ad6ffb88bc69134da0b9bb7156989bba88a",
       "blocker_evidence": "reports/phase2-drive-preflight.md"
     }
   ]
