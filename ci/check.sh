@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+commit="${1:-$(git rev-parse HEAD)}"
+case "${SWSC_CARGO_OFFLINE:-0}" in
+  0) cargo_flags=(--locked) ;;
+  1) cargo_flags=(--locked --offline) ;;
+  *) echo 'SWSC_CARGO_OFFLINE must be 0 or 1' >&2; exit 2 ;;
+esac
+
+rustc --version --verbose
+cargo fmt --all -- --check
+cargo clippy "${cargo_flags[@]}" --all-targets -- -D warnings
+cargo test "${cargo_flags[@]}" --all-targets
+cargo build "${cargo_flags[@]}" --release
+
+temp_dir="$(mktemp -d)"
+trap 'rm -rf -- "$temp_dir"' EXIT
+scenario=tests/fixtures/minimal.json
+cargo run "${cargo_flags[@]}" --release -- validate --scenario "$scenario"
+for output in first second; do
+  cargo run "${cargo_flags[@]}" --release -- publish --scenario "$scenario" \
+    --output "$temp_dir/$output.json" --commit "$commit"
+done
+cmp "$temp_dir/first.json" "$temp_dir/second.json"
+sha256sum "$temp_dir/first.json"

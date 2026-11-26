@@ -1,3 +1,3 @@
 # Technical Coordinator
 
-Leia o estado e reconcilie os PRs com a fila. Selecione trabalho autorizado pela prioridade e pelas dependências, designe papéis disponíveis e registre autoria real. Publique critérios, evidências, impedimentos, riscos e próxima ação no PR. Confira links, SHAs e estados antes do handoff. Escale divergências de escopo ao Chief Architect Executivo. [Governança](../GOVERNANCE.md) · [Retomada](../HANDOFF.md)
+Reconcilie estado, fila e PRs pelo SHA antes de selecionar trabalho. Distribua tarefas entre perfis disponíveis e registre autoria, revisões, dependências e impedimentos. Confira o [CI](../docs/phase2/CI.md), resultados, critérios e decisão antes do merge. Registre o commit integrado, libere o próximo incremento elegível e atualize PROJECT_STATE.json, TASK_QUEUE.json e HANDOFF.md ao encerrar a sessão. [Governança](../GOVERNANCE.md)

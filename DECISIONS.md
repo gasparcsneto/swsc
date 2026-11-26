@@ -9,5 +9,7 @@
 | D-GOV-005 | Integrada no PR #3 | Cada incremento 2.0–2.6 terá branch, PR, testes, critérios de aceitação e evidência próprios. O sucessor depende de aceite registrado do predecessor. |
 | D-GOV-006 | Aceite registrado | Em 2026-11-26, o proprietário aceitou a revisão `b1052961d4538c2cd575441279139bef8e757a4a` para o escopo da Fase 2 do SWSC. A dispensa do parecer e a base foram registradas em D-GOV-007. [Registro do aceite](reviews/PHASE2-OWNER-ACCEPTANCE.md) |
 | D-GOV-007 | Vigente | O proprietário autorizou a Fase 2 e dispensou o parecer humano para seu ingresso. A base de implementação é `ed10c892407d699840622884c7a60a32ad896d5d`. Os critérios técnicos e a verificação executável dos incrementos permanecem aplicáveis. [Registro do aceite](reviews/PHASE2-OWNER-ACCEPTANCE.md) |
+| D-GOV-008 | Vigente | O proprietário delega desenvolvimento, merge e reversão por PR em fases autorizadas. A dispensa humana do PR #4 limita-se à entrada da Fase 2. O [gate de merge](GOVERNANCE.md#gate-de-merge) preserva testes, revisão, evidência e restrições do GitHub. |
+| D-GOV-009 | Vigente | 2.0 tecnicamente aceito após reexecução e verificação do SHA do PR #5 e dos blobs integrados. Base conferida em `c5681b6b4b7e86c70215afc3fecd94a624271a29`. [Evidência](evidence/2026-11-26-autonomy.md) |
 
 Para novas decisões, acrescente ID, data, autor, estado, alternativas relevantes, evidência, impacto e condição de reconsideração. Preserve histórico de decisões substituídas.

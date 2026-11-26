@@ -37,4 +37,4 @@ A recuperação documental usou operações de leitura GitHub equivalentes a `GE
 
 ## Revisão condicionada e gate
 
-A revisão complementar do PR #2 define a [matriz de encerramento, as decisões pendentes e os incrementos 2.0–2.6](PHASE2_GATE.md). Os contratos de [eventos](EVENTS.md), [dependências](DEPENDENCIES.md), [HSF](HSF.md) e [verificação e experimentos](PROTOCOL.md) detalham o escopo submetido. A [auditoria das fontes físicas](PHYSICAL_AUDIT.md) registra as verificações da revisão. A implementação depende do parecer humano independente e do aceite explícito do proprietário no SHA submetido.
+A revisão complementar do PR #2 define a [matriz de encerramento, as decisões pendentes e os incrementos 2.0–2.6](PHASE2_GATE.md). Os contratos de [eventos](EVENTS.md), [dependências](DEPENDENCIES.md), [HSF](HSF.md) e [verificação e experimentos](PROTOCOL.md) detalham o escopo submetido. A [auditoria das fontes físicas](PHYSICAL_AUDIT.md) registra as verificações da revisão. O proprietário registrou o aceite do SHA submetido e dispensou o parecer humano de entrada. Os incrementos seguem o gate de merge vigente. [Autorização](../../reviews/PHASE2-OWNER-ACCEPTANCE.md)
