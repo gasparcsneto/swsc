@@ -4,7 +4,7 @@
   "repository": "gasparcsneto/swsc",
   "phase": {
     "current": 2,
-    "status": "independent_verification_ready",
+    "status": "hsf_capacity_ready",
     "authorization": "granted",
     "implementation_started": true
   },
@@ -21,7 +21,7 @@
   },
   "swsc_baseline": {
     "branch": "main",
-    "sha": "c927c96d17e1b9a2857c7ad87a0dcb879e5426fa"
+    "sha": "bc694950c51e1ac4ae8fef5dab6fa9e649baade2"
   },
   "phase1_pr": {
     "number": 2,
@@ -72,9 +72,9 @@
     }
   },
   "next_action": {
-    "task": "P2-5",
-    "action": "Implementar e verificar o modelo independente por ciclos na branch phase2/2.5-verification. Preservar o gate de cobertura V01–V08, equivalência, independência e reprodução.",
-    "minimum_base_sha": "c927c96d17e1b9a2857c7ad87a0dcb879e5426fa"
+    "task": "P2-CAP-HSF",
+    "action": "Estender a entrada e saída em fluxo ao HSF, preservando segurança, efeitos e confirmações. Validar H-S2 8×8 0,25 semente 29 com 175.483 ofertas.",
+    "minimum_base_sha": "bc694950c51e1ac4ae8fef5dab6fa9e649baade2"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -94,9 +94,10 @@
   },
   "ci": {
     "workflow": ".github/workflows/ci.yml",
-    "runner_status": "not_provisioned",
+    "runner_status": "not_verified",
     "verification_mode": "local_bootstrap",
-    "blocker": "B-CI01"
+    "blocker": "B-CI01",
+    "investigation": "reports/ci-b-ci01.md"
   },
   "phase2_increment_2_1": {
     "number": 7,
@@ -195,5 +196,30 @@
     "reproduction": "benchmarks/cap06/README.md",
     "remaining_blocker": "B-P2-6-CAP",
     "remaining_scope": "Fluxo validado para o perfil baseline unidirecional. H-S2 em alta carga ainda depende de suporte HSF em fluxo e de validação de equivalência no perfil de segurança. A capacidade da campanha integral precisa de preflight com 30 sementes e 9.600 execuções principais."
+  },
+  "phase2_increment_2_5": {
+    "number": 24,
+    "url": "https://github.com/gasparcsneto/swsc/pull/24",
+    "base_sha": "0c60678206c0be469a940bc5c0469e5f1d28362e",
+    "head_sha": "d18c85a8d0214752fc95fdad8fb1656b31d56e48",
+    "executable_sha": "c034331455373186f498d147df316f73fa1b20d8",
+    "merge_sha": "bc694950c51e1ac4ae8fef5dab6fa9e649baade2",
+    "status": "accepted",
+    "evidence": "evidence/phase2-2.5.md",
+    "review": "reviews/phase2-2.5.md",
+    "directed_equal": 147,
+    "directed_both_rejected": 30,
+    "full_traces_equal": 20
+  },
+  "phase2_completion": {
+    "sequence": [
+      "P2-5",
+      "P2-CAP-HSF",
+      "P2-STORAGE",
+      "P2-PREFLIGHT",
+      "P2-6"
+    ],
+    "financial_policy": "zero_additional_cost",
+    "decision": "D-GOV-016"
   }
 }

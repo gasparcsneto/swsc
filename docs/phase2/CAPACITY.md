@@ -13,7 +13,7 @@ O baseline da Fase 2.4 limitava a coleta em memória a 65.536 ofertas e mantinha
 
 ## Próximos gates
 
-- O incremento 2.5 está elegível para implementar o modelo independente por ciclos e executar as comparações exigidas. O aceite requer V01–V08, casos adicionais e contraprovas, revisão das dependências e igualdade nos casos exatos, com diferenças classificadas e reprodução publicada. [Gate de Fase 2](../phase1/PHASE2_GATE.md)
-- Para liberar a campanha 2.6, a tarefa P2-CAP-HSF precisa demonstrar equivalência entre coletor e fluxo para os observáveis de memória, política, replay, revogação, reset, respostas e conhecimento do solicitante. O preflight inclui H-S2 em alta carga, o orçamento de RAM, espaço, tempo e retomada para as 30 sementes e 9.600 execuções principais, além de hashes, multiplicidades e dos critérios do protocolo. A campanha permanece bloqueada até o aceite de 2.5 e do preflight. [Impedimento](../../BLOCKERS.md) · [Fila](../../TASK_QUEUE.json)
+- A verificação 2.5 foi integrada após a comparação dos 20 traços integrais, casos dirigidos, auditoria de recursos e testes negativos. [Evidência](../../evidence/phase2-2.5.md)
+- P2-CAP-HSF valida a extensão em fluxo e H-S2 de alta carga com o perfil de segurança. P2-STORAGE mede as alternativas em dados reais e registra o ADR de retenção e integridade. P2-PREFLIGHT confere contagens, multiplicidades e orçamento completo de RAM, disco, tempo e retomada para as 30 sementes e 9.600 execuções principais. O gate de 2.6 exige evidência das três etapas. [Impedimento](../../BLOCKERS.md) · [Fila](../../TASK_QUEUE.json)
 
 Use os recursos disponíveis sob Zero Additional Cost e preserve mapas, cargas, sementes, denominadores e critérios de aceitação. Métricas computacionais registradas se aplicam ao ambiente de validação do simulador. [Política](../../GOVERNANCE.md#zero-additional-cost)
