@@ -1,0 +1,7 @@
+# Parecer técnico P2-CAP-HSF
+
+Revisão consultiva por IA no executável `e1b33e333691e0c06fbe736e64b64512124dbeed`. O NoC Engineer integrou o calendário e registros ativos. O Security e Memory Engineer reutilizou as transições de autorização e scratchpad. O Verification Engineer implementou I/O e os testes de mutação da entrada. O Physical Design Engineer preparou o driver e as entradas H-S2. O Chief Architect Executivo integrou o CLI, o comparador da API coletora e a evidência de execução.
+
+A revisão separada pelo perfil RISC-V Engineer e Rust OS Engineer conferiu estado de dependências, duas passagens de hash no mesmo descritor, limites, spools privados, proteção contra aliases e identidade de ingresso. A revisão identificou dois pontos corrigidos. Validação e provisionamento de política agora antecedem o planejamento e o spool. Staging e saída HSF usam abertura privada com permissão `0600` em Unix, enquanto o publicador baseline mantém sua política de arquivo. O revisor conferiu as correções e registrou o limite de armazenamento dos descritores sem nome. O benchmark recalculou os hashes dos artefatos e comparou cada registro do perfil de carga baixa ao coletor. [Código](../src/hsf_stream.rs) · [Evidência](../evidence/phase2-hsf-cap.md)
+
+Os custos de memória, armazenamento e tempo se aplicam ao executável e ambiente medidos. O perfil de coleta integral ainda depende do gate de armazenamento e da verificação do executor para o esquema v2.

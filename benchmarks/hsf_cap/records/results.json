@@ -1,0 +1,502 @@
+{
+  "cases": [
+    {
+      "baseline": {
+        "bytes": 16074325,
+        "cohort": {
+          "censored": 0,
+          "delivered": 6314,
+          "latency_cycles": {
+            "p50": 19,
+            "p95": 39,
+            "p99": 47
+          },
+          "offers": 6314
+        },
+        "commit_records": 0,
+        "counts": {
+          "admitted": 6937,
+          "delivered": 6937,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 0
+        },
+        "event_records": 108153,
+        "last_progress_cycle": 11038,
+        "measurement": {
+          "cycles": 10000,
+          "deliveries": 6315,
+          "served_payload_bytes": 101040
+        },
+        "measurements": [
+          {
+            "child_system_seconds": 0.028123,
+            "child_user_seconds": 0.10539899999999999,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 139421354
+          },
+          {
+            "child_system_seconds": 0.044576,
+            "child_user_seconds": 0.090333,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 140142666
+          }
+        ],
+        "peak_active_packets": 27,
+        "refusal_reasons": {},
+        "sha256": "ebe4bcdf452482be9a61c16212719ce943f1b91d06418a6ba7fa14c6cd37b71e",
+        "terminal_records": 6937
+      },
+      "binary_sha256": "34ece4322b82ae7fb3af908fd1ea8afd40d7120317c7a98e11df153ab9d416b9",
+      "host": [
+        "Linux 6.18.57 x86_64 GNU/Linux",
+        "Python 3.12.14",
+        "cpu.max: 400000 100000",
+        "memory.max: 17179869184",
+        "memory.current: 4467429376",
+        "Filesystem     1024-blocks     Used Available Capacity Mounted on",
+        "overlay           32978704 25107868   6176732      81% /workspace"
+      ],
+      "hsf": {
+        "bytes": 18397907,
+        "cohort": {
+          "censored": 0,
+          "delivered": 6314,
+          "latency_cycles": {
+            "p50": 22,
+            "p95": 42,
+            "p99": 50
+          },
+          "offers": 6314
+        },
+        "commit_records": 6937,
+        "counts": {
+          "admitted": 6937,
+          "delivered": 6937,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 6937,
+          "pending_admission": 0,
+          "refused": 0
+        },
+        "event_records": 115090,
+        "last_progress_cycle": 11041,
+        "measurement": {
+          "cycles": 10000,
+          "deliveries": 6316,
+          "served_payload_bytes": 101056
+        },
+        "measurements": [
+          {
+            "child_system_seconds": 0.024175,
+            "child_user_seconds": 0.138217,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 170026045
+          },
+          {
+            "child_system_seconds": 0.035559,
+            "child_user_seconds": 0.172128,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 224534227
+          }
+        ],
+        "peak_active_packets": 29,
+        "refusal_reasons": {},
+        "sha256": "83b291ed8d7feb81db3ca7cfe7ef4577f5891eb210fa4edf63a5b7584699dc1d",
+        "terminal_records": 6937
+      },
+      "input": {
+        "baseline": {
+          "path": "hs2-load01-seed00.baseline.json",
+          "sha256": "4e22fdca0ac551fb1da3a901cf578b8a347f94d13d9f25d44dce5ac7afa4a073"
+        },
+        "map": "M0",
+        "measurement_offers": 6314,
+        "name": "hs2-load01-seed00",
+        "offers": 6937,
+        "original": {
+          "path": "hs2-load01-seed00.offers-v1.jsonl",
+          "sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+        },
+        "policy": {
+          "path": "hs2-load01-seed00.policy.json",
+          "sha256": "4da0a9badb948f1b8e6de77239ed2a5066844651242409f955b591ec6e50d7d6"
+        },
+        "profile": {
+          "expected_offered": 6937,
+          "expected_warmup": 623,
+          "h_p1": false,
+          "load": 1,
+          "n": 8,
+          "packet_bytes": 32,
+          "seed": 0
+        },
+        "routing": "xy",
+        "scenario": {
+          "path": "hs2-load01-seed00.hsf.json",
+          "sha256": "84e0c6dd0eb9ab8fce9722675bbc6b71019f0de11fa916526f4943dcd3335e48"
+        },
+        "status": "pre_registered_m0_xy",
+        "warmup_offers": 623,
+        "window": {
+          "horizon": 21000,
+          "offers_end": 11000,
+          "warmup_end": 1000
+        },
+        "wire": {
+          "path": "hs2-load01-seed00.offers-v2.jsonl",
+          "sha256": "1cb5577662c73e3e4bf468247df81f10e7ccf0af6b1655e734c5b614d03756be"
+        }
+      },
+      "spools_logical_bound_bytes": 1797251
+    },
+    {
+      "baseline": {
+        "bytes": 333072279,
+        "cohort": {
+          "censored": 0,
+          "delivered": 122769,
+          "latency_cycles": {
+            "p50": 39,
+            "p95": 108,
+            "p99": 150
+          },
+          "offers": 159480
+        },
+        "commit_records": 0,
+        "counts": {
+          "admitted": 135309,
+          "delivered": 135309,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 40174
+        },
+        "event_records": 2177141,
+        "last_progress_cycle": 11085,
+        "measurement": {
+          "cycles": 10000,
+          "deliveries": 122747,
+          "served_payload_bytes": 1963952
+        },
+        "measurements": [
+          {
+            "child_system_seconds": 0.9059649999999999,
+            "child_user_seconds": 1.197242,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 2207424085
+          },
+          {
+            "child_system_seconds": 0.9381109999999999,
+            "child_user_seconds": 1.3712550000000001,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 2407501768
+          }
+        ],
+        "peak_active_packets": 636,
+        "refusal_reasons": {
+          "injection_full": 40174
+        },
+        "sha256": "3a23f11d58340e368c5ec665d730c4df3a94c00f504ff6513bb8045ae8820aff",
+        "terminal_records": 175483
+      },
+      "binary_sha256": "34ece4322b82ae7fb3af908fd1ea8afd40d7120317c7a98e11df153ab9d416b9",
+      "host": [
+        "Linux 6.18.57 x86_64 GNU/Linux",
+        "Python 3.12.14",
+        "cpu.max: 400000 100000",
+        "memory.max: 17179869184",
+        "memory.current: 4503441408",
+        "Filesystem     1024-blocks     Used Available Capacity Mounted on",
+        "overlay           32978704 25141588   6143012      81% /workspace"
+      ],
+      "hsf": {
+        "bytes": 384978141,
+        "cohort": {
+          "censored": 0,
+          "delivered": 122769,
+          "latency_cycles": {
+            "p50": 42,
+            "p95": 112,
+            "p99": 153
+          },
+          "offers": 159480
+        },
+        "commit_records": 135309,
+        "counts": {
+          "admitted": 135309,
+          "delivered": 135309,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 40174
+        },
+        "event_records": 2352624,
+        "last_progress_cycle": 11088,
+        "measurement": {
+          "cycles": 10000,
+          "deliveries": 122761,
+          "served_payload_bytes": 1964176
+        },
+        "measurements": [
+          {
+            "child_system_seconds": 1.526621,
+            "child_user_seconds": 1.9949919999999999,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 3638663859
+          },
+          {
+            "child_system_seconds": 1.406647,
+            "child_user_seconds": 1.962412,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 3485698981
+          }
+        ],
+        "peak_active_packets": 686,
+        "refusal_reasons": {
+          "injection_full": 40174
+        },
+        "sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60",
+        "terminal_records": 175483
+      },
+      "input": {
+        "baseline": {
+          "path": "hs2-load25-seed29.baseline.json",
+          "sha256": "09e7a76115eaf937652c8efd06a066d873e264972eb91fd72e9a57d8076c14e1"
+        },
+        "map": "M0",
+        "measurement_offers": 159480,
+        "name": "hs2-load25-seed29",
+        "offers": 175483,
+        "original": {
+          "path": "hs2-load25-seed29.offers-v1.jsonl",
+          "sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+        },
+        "policy": {
+          "path": "hs2-load25-seed29.policy.json",
+          "sha256": "4da0a9badb948f1b8e6de77239ed2a5066844651242409f955b591ec6e50d7d6"
+        },
+        "profile": {
+          "expected_offered": 175483,
+          "expected_warmup": 16003,
+          "h_p1": false,
+          "load": 25,
+          "n": 8,
+          "packet_bytes": 32,
+          "seed": 29
+        },
+        "routing": "xy",
+        "scenario": {
+          "path": "hs2-load25-seed29.hsf.json",
+          "sha256": "dad202b61b9b9d5d9bd93af95bcfcfbda6e657bba23e9a72755247fd3946c31e"
+        },
+        "status": "pre_registered_m0_xy",
+        "warmup_offers": 16003,
+        "window": {
+          "horizon": 21000,
+          "offers_end": 11000,
+          "warmup_end": 1000
+        },
+        "wire": {
+          "path": "hs2-load25-seed29.offers-v2.jsonl",
+          "sha256": "d4d24789348481a92b5892317c8140f72f4dd48c7e111399963e77b7e7bf2866"
+        }
+      },
+      "spools_logical_bound_bytes": 45993908
+    },
+    {
+      "baseline": {
+        "bytes": 1170101777,
+        "cohort": {
+          "censored": 0,
+          "delivered": 240975,
+          "latency_cycles": {
+            "p50": 67,
+            "p95": 343,
+            "p99": 1034
+          },
+          "offers": 639771
+        },
+        "commit_records": 0,
+        "counts": {
+          "admitted": 267342,
+          "delivered": 267342,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 703522,
+          "pending_admission": 0,
+          "refused": 436180
+        },
+        "event_records": 7445884,
+        "last_progress_cycle": 11156,
+        "measurement": {
+          "cycles": 10000,
+          "deliveries": 240977,
+          "served_payload_bytes": 3855632
+        },
+        "measurements": [
+          {
+            "child_system_seconds": 2.98984,
+            "child_user_seconds": 5.756862,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 9073472497
+          },
+          {
+            "child_system_seconds": 3.34867,
+            "child_user_seconds": 5.785281,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 9470521623
+          }
+        ],
+        "peak_active_packets": 2813,
+        "refusal_reasons": {
+          "injection_full": 436180
+        },
+        "sha256": "3a07199576ad3d79a7cb5151017891a06f21efbb8ded78db8edf92eaa0ee91f2",
+        "terminal_records": 703522
+      },
+      "binary_sha256": "34ece4322b82ae7fb3af908fd1ea8afd40d7120317c7a98e11df153ab9d416b9",
+      "host": [
+        "Linux 6.18.57 x86_64 GNU/Linux",
+        "Python 3.12.14",
+        "cpu.max: 400000 100000",
+        "memory.max: 17179869184",
+        "memory.current: 5205680128",
+        "Filesystem     1024-blocks     Used Available Capacity Mounted on",
+        "overlay           32978704 25842864   5441736      83% /workspace"
+      ],
+      "hsf": {
+        "bytes": 1324289520,
+        "cohort": {
+          "censored": 0,
+          "delivered": 240975,
+          "latency_cycles": {
+            "p50": 70,
+            "p95": 346,
+            "p99": 1038
+          },
+          "offers": 639771
+        },
+        "commit_records": 267342,
+        "counts": {
+          "admitted": 267342,
+          "delivered": 267342,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 703522,
+          "pending_admission": 0,
+          "refused": 436180
+        },
+        "event_records": 8149406,
+        "last_progress_cycle": 11159,
+        "measurement": {
+          "cycles": 10000,
+          "deliveries": 240987,
+          "served_payload_bytes": 3855792
+        },
+        "measurements": [
+          {
+            "child_system_seconds": 5.518566,
+            "child_user_seconds": 9.817117,
+            "peak_rss_kib_linux": 16252,
+            "status": 0,
+            "wall_ns": 15759687922
+          },
+          {
+            "child_system_seconds": 5.082976,
+            "child_user_seconds": 9.09273,
+            "peak_rss_kib_linux": 16256,
+            "status": 0,
+            "wall_ns": 14580817868
+          }
+        ],
+        "peak_active_packets": 2924,
+        "refusal_reasons": {
+          "injection_full": 436180
+        },
+        "sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3",
+        "terminal_records": 703522
+      },
+      "input": {
+        "baseline": {
+          "path": "exploratory-mesh16-load25-seed29.baseline.json",
+          "sha256": "b25ea9b18434ea5ecc46a78fa7a5120e3d89bd82e783e0b52c932e627369a5be"
+        },
+        "map": "M0",
+        "measurement_offers": 639771,
+        "name": "exploratory-mesh16-load25-seed29",
+        "offers": 703522,
+        "original": {
+          "path": "exploratory-mesh16-load25-seed29.offers-v1.jsonl",
+          "sha256": "a56d2ed0dce349456a16a0b3ad9a68e8063b492509fd94ed522681122250cf29"
+        },
+        "policy": {
+          "path": "exploratory-mesh16-load25-seed29.policy.json",
+          "sha256": "eec6ed38a000ab7b78c28822c2c0ed60e8f00ea7c6006b45ae0a223d15839668"
+        },
+        "profile": {
+          "expected_offered": 703522,
+          "expected_warmup": 63751,
+          "h_p1": false,
+          "load": 25,
+          "n": 16,
+          "packet_bytes": 32,
+          "seed": 29
+        },
+        "routing": "xy",
+        "scenario": {
+          "path": "exploratory-mesh16-load25-seed29.hsf.json",
+          "sha256": "c4d8eea14c9809767b6e21c945a567f9348f9320cebafa76a32404e06c0812a4"
+        },
+        "status": "exploratory_outside_hs2",
+        "warmup_offers": 63751,
+        "window": {
+          "horizon": 21000,
+          "offers_end": 11000,
+          "warmup_end": 1000
+        },
+        "wire": {
+          "path": "exploratory-mesh16-load25-seed29.offers-v2.jsonl",
+          "sha256": "f3e494f904a1f5b45a664609f4076a9ac37f60ca2eb80ec895f607d5820cd09d"
+        }
+      },
+      "spools_logical_bound_bytes": 187105105
+    }
+  ],
+  "executed_commit": "e1b33e333691e0c06fbe736e64b64512124dbeed",
+  "low_load_collector_parity": {
+    "collector_output_bytes": 14930525,
+    "collector_output_sha256": "b5ee4198d07a1eb73e1bb866e87a697dfa0074532defa6d8f0c323a3a1b6c543",
+    "collector_process": {
+      "child_system_seconds": 0.252597,
+      "child_user_seconds": 0.569189,
+      "peak_rss_kib_linux": 225076,
+      "status": 0,
+      "wall_ns": 829663165
+    },
+    "commits": 6937,
+    "events": 115090,
+    "offers": 6937,
+    "profile": "hs2-load01-seed00",
+    "schema_version": 1,
+    "source_trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c",
+    "streamed_output_bytes": 18397907,
+    "streamed_output_sha256": "83b291ed8d7feb81db3ca7cfe7ef4577f5891eb210fa4edf63a5b7584699dc1d",
+    "wire_trace_sha256": "1cb5577662c73e3e4bf468247df81f10e7ccf0af6b1655e734c5b614d03756be"
+  },
+  "schema_version": 1
+}

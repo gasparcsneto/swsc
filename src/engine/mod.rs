@@ -11,7 +11,8 @@ mod validate;
 
 pub(crate) use validate::topology;
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
+use std::fs::File;
 
 use crate::routing::{RouteTable, UnroutedOffer};
 use crate::Result;
@@ -138,15 +139,16 @@ pub enum DropReason {
     ReplayTooOld,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "snake_case", tag = "type")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", tag = "type", deny_unknown_fields)]
 pub enum ControlAction {
     Reset { tile: u64 },
     Restore { tile: u64 },
     Revoke { epoch: u64 },
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Control {
     pub cycle: u64,
     pub action: ControlAction,
@@ -309,6 +311,75 @@ pub(crate) fn run_planned(
     )?
     .run()
     .map(|(engine, _)| engine)
+}
+
+/// Trusted input prepared and route-validated by the HSF trace reader.
+#[derive(Clone, Copy)]
+pub(crate) struct HsfStreamOffer {
+    pub(crate) offer: UnroutedOffer,
+    pub(crate) operation: MemoryOperation,
+    pub(crate) origin: HsfStreamOrigin,
+    pub(crate) response_bytes: Option<u64>,
+}
+
+#[derive(Clone, Copy)]
+pub(crate) enum HsfStreamOrigin {
+    Ingress(u64),
+    Replay(usize),
+}
+
+pub(crate) struct HsfPrepared {
+    memory: memory::Memory,
+    security: hsf::HsfState,
+    agenda: Vec<(usize, Control)>,
+    epoch: u64,
+    response_slots: Option<u64>,
+}
+
+pub(crate) fn prepare_hsf_stream(
+    config: &EngineConfig,
+    objects: &[MemoryObject],
+    settings: &HsfConfig,
+) -> Result<HsfPrepared> {
+    if config
+        .width
+        .checked_mul(config.height)
+        .is_none_or(|tiles| tiles > crate::routing::MAX_ROUTING_TILES as u64)
+    {
+        return Err("HSF stream routing geometry exceeds 256 tiles".into());
+    }
+    let memory = memory::Memory::prepare_streaming(objects, config, settings.response_slots)?;
+    let security = hsf::HsfState::new(config.width * config.height, objects, settings)?;
+    let epoch = settings.initial_epoch;
+    let agenda = validate::control_agenda(config, &settings.controls, epoch)?;
+    Ok(HsfPrepared {
+        memory,
+        security,
+        agenda,
+        epoch,
+        response_slots: settings.response_slots,
+    })
+}
+
+pub(crate) struct HsfStreamingInput<'a> {
+    pub(crate) prepared: HsfPrepared,
+    pub(crate) stamps: &'a mut File,
+}
+
+pub(crate) fn run_hsf_stream<'a>(
+    config: &'a EngineConfig,
+    routes: &'a RouteTable,
+    source: &'a mut dyn Iterator<Item = Result<HsfStreamOffer>>,
+    sink: &'a mut dyn StreamSink,
+    mut hsf: HsfStreamingInput<'a>,
+) -> Result<StreamSummary> {
+    let topology = validate::validate(config, &[])?;
+    let epoch = hsf.prepared.epoch;
+    let agenda = std::mem::take(&mut hsf.prepared.agenda);
+    let stream = streaming::Streaming::new_hsf(config, routes, source, sink, hsf)?;
+    state::Simulation::new(config, Offers::Explicit(&[]), topology, agenda, None)?
+        .with_epoch(epoch)
+        .run_streaming(stream)
 }
 
 /// Compute serialization, link reuse and arrival using checked cycle arithmetic.

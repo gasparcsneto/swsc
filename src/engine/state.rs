@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, VecDeque};
 use super::hsf::{refusal, Identity, Origin};
 use super::memory::{response_id, Memory, MemoryOutput};
 use super::offers::{OfferView, Offers};
-use super::streaming::{StreamSummary, Streaming};
+use super::streaming::{request_of_response, StreamSummary, Streaming};
 use super::validate::Topology;
 use super::{
     cycle_after, link_timing, Control, ControlAction, ControlEvent, Counts, DropReason,
@@ -41,11 +41,11 @@ struct Tile {
 }
 
 #[derive(Clone, Copy)]
-struct Stamp {
-    source_generation: u64,
-    destination_generation: u64,
-    epoch: u64,
-    identity: Option<Identity>,
+pub(super) struct Stamp {
+    pub(super) source_generation: u64,
+    pub(super) destination_generation: u64,
+    pub(super) epoch: u64,
+    pub(super) identity: Option<Identity>,
 }
 
 struct Grant {
@@ -234,9 +234,6 @@ impl<'a> Simulation<'a> {
                 break;
             }
             let sequence = self.take_sequence()?;
-            self.control_events
-                .try_reserve(1)
-                .map_err(|error| format!("control trace allocation: {error}"))?;
             match control.action {
                 ControlAction::Reset { tile } => {
                     let endpoint = &mut self.tiles[tile as usize];
@@ -249,6 +246,9 @@ impl<'a> Simulation<'a> {
                     if let Some(hsf) = self.memory.as_mut().and_then(|memory| memory.hsf.as_mut()) {
                         hsf.reset(tile);
                     }
+                    if let Some(stream) = &mut self.stream {
+                        stream.reset(tile);
+                    }
                 }
                 ControlAction::Restore { tile } => self.tiles[tile as usize].closed = false,
                 ControlAction::Revoke { epoch } => self.epoch = epoch,
@@ -257,56 +257,72 @@ impl<'a> Simulation<'a> {
                 .control_index
                 .checked_add(1)
                 .ok_or("control agenda index overflow")?;
-            self.control_events.push(ControlEvent {
+            let event = ControlEvent {
                 control,
                 id: id as u64,
                 sequence,
-            });
+            };
+            if let Some(stream) = &mut self.stream {
+                stream.control(event)?;
+            } else {
+                self.control_events
+                    .try_reserve(1)
+                    .map_err(|error| format!("control trace allocation: {error}"))?;
+                self.control_events.push(event);
+            }
         }
         Ok(())
     }
 
-    fn stamp(&mut self, id: Packet) -> Option<Refusal> {
-        if self.stamps.is_empty() {
-            return None;
+    fn stamp(&mut self, id: Packet) -> Result<Option<Refusal>> {
+        if self.stamps.is_empty() && !self.stream.as_ref().is_some_and(Streaming::is_protected) {
+            return Ok(None);
         }
-        let offer = self.offers.request(id);
+        let offer = self.offer(id);
         let source = &self.tiles[offer.source as usize];
         let destination = &self.tiles[offer.destination as usize];
-        if source.closed || destination.closed {
-            return Some(Refusal::Closed);
-        }
-        let identity =
-            if let Some(hsf) = self.memory.as_mut().and_then(|memory| memory.hsf.as_mut()) {
-                match hsf.origins[id] {
-                    Origin::Context(context) => match hsf.issue(context, offer.destination) {
-                        Some(identity) => Some(identity),
-                        None => return Some(Refusal::PolicyDenied),
-                    },
-                    Origin::Replay(original) => {
-                        self.stamps[id] = self.stamps[original];
-                        return self.stamps[id]
-                            .is_none()
-                            .then_some(Refusal::ReplayUnavailable);
-                    }
-                }
-            } else {
-                None
-            };
-        self.stamps[id] = Some(Stamp {
+        let mut stamp = Stamp {
             source_generation: source.generation,
             destination_generation: destination.generation,
             epoch: self.epoch,
-            identity,
-        });
-        None
+            identity: None,
+        };
+        let closed = source.closed || destination.closed;
+        if let Some(stream) = &mut self.stream {
+            return stream.stamp(id, stamp, closed);
+        }
+        if closed {
+            return Ok(Some(Refusal::Closed));
+        }
+
+        if let Some(hsf) = self.memory.as_mut().and_then(|memory| memory.hsf.as_mut()) {
+            match hsf.origins[id] {
+                Origin::Context(context) => match hsf.issue(context, offer.destination) {
+                    Some(identity) => stamp.identity = Some(identity),
+                    None => return Ok(Some(Refusal::PolicyDenied)),
+                },
+                Origin::Replay(original) => {
+                    self.stamps[id] = self.stamps[original];
+                    return Ok(self.stamps[id]
+                        .is_none()
+                        .then_some(Refusal::ReplayUnavailable));
+                }
+            }
+        }
+        self.stamps[id] = Some(stamp);
+        Ok(None)
     }
 
     fn stale(&self, request: Packet) -> Option<DropReason> {
-        let stamp = self.stamps.get(request).copied().flatten()?;
-        let offer = self.offers.request(request);
-        let source = &self.tiles[offer.source as usize];
-        let destination = &self.tiles[offer.destination as usize];
+        let (stamp, source, destination) = if let Some(stream) = &self.stream {
+            stream.stamp_and_endpoints(request)?
+        } else {
+            let stamp = self.stamps.get(request).copied().flatten()?;
+            let offer = self.offers.request(request);
+            (stamp, offer.source, offer.destination)
+        };
+        let source = &self.tiles[source as usize];
+        let destination = &self.tiles[destination as usize];
         if stamp.source_generation != source.generation
             || stamp.destination_generation != destination.generation
         {
@@ -325,6 +341,9 @@ impl<'a> Simulation<'a> {
     }
 
     fn authorize(&self, request: Packet) -> bool {
+        if let Some(stream) = &self.stream {
+            return stream.authorize(request, self.epoch);
+        }
         let Some(memory) = &self.memory else {
             return true;
         };
@@ -344,6 +363,9 @@ impl<'a> Simulation<'a> {
         }
         if response {
             return None;
+        }
+        if let Some(stream) = &self.stream {
+            return stream.replay_reason(request);
         }
         let hsf = self.memory.as_ref()?.hsf.as_ref()?;
         hsf.check_replay(self.identity(request)?)
@@ -434,13 +456,20 @@ impl<'a> Simulation<'a> {
     }
 
     fn complete(&mut self, cycle: u64, position: usize, packet: Packet) -> Result<()> {
-        let response = if self.memory.is_some() {
+        let response = if self.stream.is_some() {
+            request_of_response(packet)
+        } else if self.memory.is_some() {
             packet.checked_sub(self.offers.len())
         } else {
             None
         };
         let request = response.unwrap_or(packet);
-        if let Some(reason) = self.denied_at_destination(request, response.is_some()) {
+        let decision_id = if self.stream.is_some() {
+            packet
+        } else {
+            request
+        };
+        if let Some(reason) = self.denied_at_destination(decision_id, response.is_some()) {
             self.tiles[position].service = None;
             let tile = position as u64;
             self.set_state(
@@ -470,6 +499,12 @@ impl<'a> Simulation<'a> {
                 }
             }
         }
+        let prepared_reply = self
+            .stream
+            .as_mut()
+            .map(|stream| stream.complete(packet, position as u64, cycle))
+            .transpose()?
+            .flatten();
         self.tiles[position].service = None;
         self.set_state(
             packet,
@@ -487,7 +522,11 @@ impl<'a> Simulation<'a> {
                 tile: position as u64,
             },
         )?;
-        if packet < self.offers.len() {
+        if let Some(reply) = prepared_reply {
+            let stream = self.stream.as_mut().ok_or("missing HSF response stream")?;
+            let (reply, slots, no_route) = stream.prepare_response(packet, reply)?;
+            self.enqueue_response(cycle, position, reply, slots, no_route)?;
+        } else if packet < self.offers.len() {
             self.respond(cycle, position, packet)?;
         }
         Ok(())
@@ -505,9 +544,20 @@ impl<'a> Simulation<'a> {
             .len()
             .checked_add(request)
             .ok_or("response packet index overflow")?;
-        let port = InputPort::ResponseInjection;
         let slots = memory.response_slots;
         let no_route = self.offers.planned(reply).route.is_empty();
+        self.enqueue_response(cycle, position, packet, slots, no_route)
+    }
+
+    fn enqueue_response(
+        &mut self,
+        cycle: u64,
+        position: usize,
+        packet: Packet,
+        slots: usize,
+        no_route: bool,
+    ) -> Result<()> {
+        let port = InputPort::ResponseInjection;
         let ready_cycle = cycle_after(cycle, 1, "response eligibility")?;
         increment(&mut self.counts.offered, "responses offered")?;
         self.record(cycle, Phase::Destination, packet, EventKind::Offered)?;
@@ -611,7 +661,7 @@ impl<'a> Simulation<'a> {
         while let Some((id, position)) = self.next_offer_at(cycle)? {
             increment(&mut self.counts.offered, "offered")?;
             self.record(cycle, Phase::Ingress, id, EventKind::Offered)?;
-            if let Some(reason) = self.stamp(id) {
+            if let Some(reason) = self.stamp(id)? {
                 self.refuse(cycle, id, reason)?;
             } else if self.config.ingress_cycles == 0 {
                 self.admit(cycle, position, id)?;
@@ -669,6 +719,11 @@ impl<'a> Simulation<'a> {
         if let Some(memory) = &self.memory {
             if let Err(reason) = memory.validate_operation(id, self.offers.request(id).destination)
             {
+                return self.refuse(cycle, id, reason);
+            }
+        }
+        if let Some(stream) = &self.stream {
+            if let Err(reason) = stream.validate_operation(id) {
                 return self.refuse(cycle, id, reason);
             }
         }
@@ -854,13 +909,16 @@ impl<'a> Simulation<'a> {
     fn record(&mut self, cycle: u64, phase: Phase, packet: Packet, kind: EventKind) -> Result<()> {
         let sequence = self.take_sequence()?;
         if let Some(stream) = &mut self.stream {
-            return stream.record(Event {
-                cycle,
-                phase,
-                packet: packet as u64,
-                sequence,
-                kind,
-            });
+            return stream.record(
+                packet,
+                Event {
+                    cycle,
+                    phase,
+                    packet: packet as u64,
+                    sequence,
+                    kind,
+                },
+            );
         }
         self.events
             .try_reserve(1)

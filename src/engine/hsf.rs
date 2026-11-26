@@ -2,6 +2,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use serde::Deserialize;
+
 use crate::routing::{RoutingMode, MAX_ROUTED_OFFERS, MAX_ROUTING_TILES};
 use crate::scenario::{MAX_CONTEXTS_PER_DESTINATION, MAX_REPLAY_BITS, MAX_REPLAY_WINDOW};
 use crate::Result;
@@ -14,7 +16,8 @@ use super::{
 /// Maximum rule count accepted by the execution fixture API.
 pub const MAX_HSF_RULES: usize = 1 << 16;
 
-#[derive(Debug)]
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct HsfConfig {
     pub initial_epoch: u64,
     pub contexts_per_destination: u64,
@@ -25,7 +28,8 @@ pub struct HsfConfig {
     pub response_slots: Option<u64>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct HsfContext {
     pub id: u64,
     pub source: u64,
@@ -34,13 +38,15 @@ pub struct HsfContext {
     pub destinations: Vec<u64>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum HsfOperation {
     Read,
     Write,
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct HsfRule {
     pub domain: u64,
     pub object: u64,
@@ -96,11 +102,7 @@ pub fn run_hsf(
                 ingress,
                 mut request,
             } => {
-                request.source = state
-                    .contexts
-                    .get(&ingress)
-                    .ok_or("hsf: unknown trusted ingress in fixture")?
-                    .source;
+                request.source = state.source_for(ingress)?;
                 (request, Origin::Context(ingress))
             }
             HsfOffer::Replay { original, cycle } => {
@@ -144,6 +146,18 @@ pub(super) struct Identity {
     sequence: u64,
 }
 
+impl Identity {
+    /// Words in private scratch storage, independent of host layout.
+    pub(super) fn words(self) -> [u64; 4] {
+        [
+            self.context,
+            self.destination,
+            self.provisioned_generation,
+            self.sequence,
+        ]
+    }
+}
+
 #[derive(Clone, Copy)]
 struct Context {
     source: u64,
@@ -166,7 +180,7 @@ struct Session {
 }
 
 impl HsfState {
-    fn new(tiles: u64, objects: &[MemoryObject], config: &HsfConfig) -> Result<Self> {
+    pub(super) fn new(tiles: u64, objects: &[MemoryObject], config: &HsfConfig) -> Result<Self> {
         if config.rules.len() > MAX_HSF_RULES {
             return Err("hsf: rule count exceeds 2^16".into());
         }
@@ -261,6 +275,34 @@ impl HsfState {
             sessions,
             rules,
             origins: Vec::new(),
+        })
+    }
+
+    pub(super) fn source_for(&self, context: u64) -> Result<u64> {
+        self.contexts
+            .get(&context)
+            .map(|binding| binding.source)
+            .ok_or_else(|| "hsf: unknown trusted ingress in fixture".into())
+    }
+
+    /// Reconstitute protected metadata from the internal scratch file. Stale
+    /// endpoint generations and epochs are intentionally checked at use.
+    pub(super) fn identity_from_words(&self, words: [u64; 4]) -> Result<Identity> {
+        let [context, destination, provisioned_generation, sequence] = words;
+        if self
+            .contexts
+            .get(&context)
+            .is_none_or(|binding| binding.generation != provisioned_generation)
+            || !self.sessions.contains_key(&(context, destination))
+            || sequence == u64::MAX
+        {
+            return Err("hsf: invalid protected identity in replay store".into());
+        }
+        Ok(Identity {
+            context,
+            destination,
+            provisioned_generation,
+            sequence,
         })
     }
 

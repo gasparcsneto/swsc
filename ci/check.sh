@@ -33,3 +33,6 @@ reference="${CARGO_TARGET_DIR:-target}/release/examples/phase2_differential"
 python3 verification/differential.py --adapter "$reference" --out "$temp_dir/directed"
 python3 -m verification.dependency_audit
 python3 verification/mutation_checks.py
+python3 benchmarks/hsf_cap/parity.py --adapter "$reference" \
+  --binary "${CARGO_TARGET_DIR:-target}/release/swsc" --revision "$commit" \
+  --out "$temp_dir/hsf-parity"
