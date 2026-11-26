@@ -659,80 +659,110 @@
       "priority": 36,
       "kind": "implementation",
       "title": "Codec científico de eventos",
-      "status": "ready",
+      "status": "accepted",
       "role": "NoC Engineer",
       "depends_on": [
         "REGEN-04"
       ],
       "blockers": [],
       "branch": "phase2/evidence-codec",
-      "pr": null,
+      "pr": 42,
       "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
-      "acceptance": "Codec reversível e diversidade de traços. Verificar bytes, tempo, RAM, staging e rejeições contra NDJSON com e sem Zstandard."
+      "acceptance": "Codec reversível e diversidade de traços. Verificar bytes, tempo, RAM, staging e rejeições contra NDJSON com e sem Zstandard.",
+      "head_sha": "f453f92f99dadbc4292e3fc9334cc5697afff6b8",
+      "merge_sha": "864af5c1c4b77388895668fbc7d06f7154b78b06",
+      "base_sha": "738642f45b993bd3618d19b47934f728187136d8",
+      "evidence": "reports/phase2-codec.md",
+      "review": "reviews/phase2-codec.md",
+      "outcome": "Piloto reversível validado em 16 controles e três recortes. Formato experimental, escritor e política vigentes preservados."
     },
     {
       "id": "P2-INDEX",
       "priority": 37,
       "kind": "implementation",
       "title": "Índice incremental verificável",
-      "status": "ready",
+      "status": "accepted",
       "role": "Security Engineer",
       "depends_on": [
         "REGEN-03"
       ],
       "blockers": [],
       "branch": "phase2/evidence-index",
-      "pr": null,
+      "pr": 40,
       "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
-      "acceptance": "Verificar vínculo ao plano C07 e aos recibos, retomada não quadrática, adulteração, recuperação e auditoria integral em 9.600 IDs sintéticos."
+      "acceptance": "Verificar vínculo ao plano C07 e aos recibos, retomada não quadrática, adulteração, recuperação e auditoria integral em 9.600 IDs sintéticos.",
+      "head_sha": "c443353d8404913afd2621331d1ec95cf81b4d5c",
+      "merge_sha": "a8946b62399be77b80538de175b08d8bc6b79d93",
+      "base_sha": "d07c2db2f66de35a3d5f28b1957a8db418e6260b",
+      "evidence": "evidence/phase2-eff-index.md",
+      "review": "reviews/phase2-eff-index.md",
+      "outcome": "Append e recuperação validados em 9.600 recibos e lote local. Adaptador de produção e âncora durável continuam pendentes."
     },
     {
       "id": "P2-STAT",
       "priority": 38,
       "kind": "implementation",
       "title": "Estatística científica em fluxo",
-      "status": "ready",
+      "status": "accepted",
       "role": "Verification Engineer",
       "depends_on": [
         "REGEN-04"
       ],
       "blockers": [],
       "branch": "phase2/scientific-statistics",
-      "pr": null,
+      "pr": 41,
       "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
-      "acceptance": "Derivar objetos científicos com contagens e distribuições exatas. Comparar pareamento, IC e processamento incremental com oráculo cru separado."
+      "acceptance": "Derivar objetos científicos com contagens e distribuições exatas. Comparar pareamento, IC e processamento incremental com oráculo cru separado.",
+      "head_sha": "1e12e0260632aaff19823bc0b03c7eb78591f22d",
+      "merge_sha": "738642f45b993bd3618d19b47934f728187136d8",
+      "base_sha": "a8946b62399be77b80538de175b08d8bc6b79d93",
+      "evidence": "evidence/phase2-scientific-statistics.md",
+      "review": "reviews/phase2-scientific-statistics.md",
+      "outcome": "Objetos e inferência exata validados. Orquestração C07 e avaliação integral continuam pendentes."
     },
     {
       "id": "P2-BUILD",
       "priority": 39,
       "kind": "implementation",
       "title": "Build científico reprodutível",
-      "status": "ready",
+      "status": "accepted",
       "role": "Technical Coordinator",
       "depends_on": [
         "REGEN-03"
       ],
       "blockers": [],
       "branch": "phase2/scientific-build",
-      "pr": null,
+      "pr": 39,
       "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
-      "acceptance": "Verificar fechamento offline, identidade binária entre raízes de build e caches, distinção de equivalências e recuperação das dependências."
+      "acceptance": "Verificar fechamento offline, identidade binária entre raízes de build e caches, distinção de equivalências e recuperação das dependências.",
+      "head_sha": "2711b72f45b5eead727616c00c3b8c93ddd29ff0",
+      "merge_sha": "d07c2db2f66de35a3d5f28b1957a8db418e6260b",
+      "base_sha": "68a7a98dd6c0c4f03cf7dd148484c8c5ab351237",
+      "evidence": "evidence/phase2-build.md",
+      "review": "reviews/phase2-build.md",
+      "outcome": "Binários idênticos em duas raízes no mesmo host. Recuperação do ambiente nativo fora da VM continua pendente."
     },
     {
       "id": "P2-DURABLE",
       "priority": 40,
       "kind": "verification",
       "title": "Armazenamento durável sem custo adicional",
-      "status": "ready",
+      "status": "accepted",
       "role": "Physical Design Engineer",
       "depends_on": [
         "REGEN-06"
       ],
       "blockers": [],
       "branch": "phase2/zero-cost-durability",
-      "pr": null,
+      "pr": 38,
       "minimum_base_sha": "9521bde0b95cb977766ee38d4fd1dd631606b60d",
-      "acceptance": "Verificar alternativas autorizadas, capacidade real, privacidade, custo e recuperação. Registrar ausência de solução comprovada quando aplicável."
+      "acceptance": "Verificar alternativas autorizadas, capacidade real, privacidade, custo e recuperação. Registrar ausência de solução comprovada quando aplicável.",
+      "head_sha": "a00d1a92d975b00e873b70584429b2d9a35fc6cd",
+      "merge_sha": "68a7a98dd6c0c4f03cf7dd148484c8c5ab351237",
+      "base_sha": "fee22e467a3879a71f29424e2991016c101f6c11",
+      "evidence": "evidence/phase2-durable.md",
+      "review": "reviews/phase2-durable.md",
+      "outcome": "Estudo de capacidade e restauração local aceito. Nenhum destino qualificado. B-REGEN-DURABLE aberto."
     },
     {
       "id": "REGEN-ADOPTION",
@@ -754,9 +784,14 @@
         "B-REGEN-POLICY"
       ],
       "branch": "phase2/regen-adoption",
-      "pr": null,
+      "pr": 44,
       "acceptance": "Preparar revisão científica com evidências dos cinco incrementos e manter amostra de 640 e classes A/D/E. A adoção exige destino recuperável e aceite formal por SHA.",
-      "evidence": "evidence/phase2-regen.md"
+      "evidence": "docs/phase2/EFF-RETENTION-REVIEW.md",
+      "head_sha": "11b19724942044eee8393184c2e7b341f39bfa61",
+      "merge_sha": "301f6ada8067b068004cc02a47d54a47e0498eb8",
+      "base_sha": "cf25a2dd989136474c9b6f4190009d5acf1fb217",
+      "review": "reviews/phase2-eff-retention.md",
+      "outcome": "ADR e seleção candidata revisados tecnicamente. Persistência durável, ratificação científica pelo SHA e C07 continuam pendentes."
     },
     {
       "id": "P2-PREFLIGHT-V3",
@@ -777,8 +812,14 @@
         "B-REGEN-DURABLE"
       ],
       "branch": "phase2/scientific-preflight-v3",
-      "pr": null,
-      "acceptance": "Medir custeio end-to-end, interromper e restaurar lote representativo em destino durável e verificar os dez critérios, incluindo C07 antes da coleta."
+      "pr": 43,
+      "acceptance": "Medir custeio end-to-end, interromper e restaurar lote representativo em destino durável e verificar os dez critérios, incluindo C07 antes da coleta.",
+      "head_sha": "2bb4aec3156b2170b8b53d118f791e59417e816a",
+      "merge_sha": "cf25a2dd989136474c9b6f4190009d5acf1fb217",
+      "base_sha": "864af5c1c4b77388895668fbc7d06f7154b78b06",
+      "evidence": "reports/phase2-eff-preflight.md",
+      "review": "reviews/phase2-eff-preflight.md",
+      "outcome": "Piloto local e envelope parcial integrados. Orçamento integral, acervo durável, análise de produção e C07 continuam pendentes."
     },
     {
       "id": "P2-6",
@@ -802,8 +843,8 @@
       "branch": "phase2/2.6-experiments",
       "pr": null,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "minimum_base_sha": "f1312bcd9d1cd1df4302b4609589493c61537463",
-      "blocker_evidence": "evidence/phase2-regen.md"
+      "minimum_base_sha": "301f6ada8067b068004cc02a47d54a47e0498eb8",
+      "blocker_evidence": "reports/phase2-eff-preflight.md"
     }
   ]
 }
