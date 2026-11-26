@@ -532,8 +532,113 @@
       "review": "reviews/phase2-preflight.md"
     },
     {
+      "id": "REGEN-01",
+      "priority": 29,
+      "kind": "documentation",
+      "status": "ready",
+      "role": "Chief Architect Executivo",
+      "depends_on": [
+        "P2-PREFLIGHT"
+      ],
+      "blockers": [],
+      "branch": "phase2/regen-01-classificacao",
+      "acceptance": "Classificar A–E e publicar ADR/proposta versionada sem alterar política vigente.",
+      "title": "Classificação e ADR científico",
+      "pr": null
+    },
+    {
+      "id": "REGEN-02",
+      "priority": 30,
+      "kind": "implementation",
+      "status": "blocked",
+      "role": "Verification Engineer",
+      "depends_on": [
+        "REGEN-01"
+      ],
+      "blockers": [],
+      "branch": "phase2/regen-02-manifesto",
+      "acceptance": "Fixar identidade, configuração, insumos, origem, toolchain e hashes exatos, métricas e auditoria por execução.",
+      "title": "Manifesto científico versionado",
+      "pr": null
+    },
+    {
+      "id": "REGEN-03",
+      "priority": 31,
+      "kind": "implementation",
+      "status": "blocked",
+      "role": "Security Engineer",
+      "depends_on": [
+        "REGEN-02"
+      ],
+      "blockers": [],
+      "branch": "phase2/regen-03-reconstrucao",
+      "acceptance": "Verificar manifesto autenticado e insumos, executar binário fixado ou reconstruí-lo em ambiente controlado, publicar somente em igualdade.",
+      "title": "Reconstrução determinística",
+      "pr": null
+    },
+    {
+      "id": "REGEN-04",
+      "priority": 32,
+      "kind": "verification",
+      "status": "blocked",
+      "role": "Verification Engineer",
+      "depends_on": [
+        "REGEN-03"
+      ],
+      "blockers": [],
+      "branch": "phase2/regen-04-validacao",
+      "acceptance": "Executar os quatro controles CAP-06 e dois HSF, preservar originais e testar rejeições, interrupção e retomada.",
+      "title": "Validação de seis cenários e falhas",
+      "pr": null
+    },
+    {
+      "id": "REGEN-05",
+      "priority": 33,
+      "kind": "documentation",
+      "status": "blocked",
+      "role": "Technical Coordinator",
+      "depends_on": [
+        "REGEN-04"
+      ],
+      "blockers": [],
+      "branch": "phase2/regen-05-retencao",
+      "acceptance": "Especificar seleção prévia, retenção íntegra obrigatória e decisão formal. Preservar adversos, divergências e dados atuais.",
+      "title": "Desenho de retenção híbrida",
+      "pr": null
+    },
+    {
+      "id": "REGEN-06",
+      "priority": 34,
+      "kind": "verification",
+      "status": "blocked",
+      "role": "Physical Design Engineer",
+      "depends_on": [
+        "REGEN-05"
+      ],
+      "blockers": [],
+      "branch": "phase2/regen-06-orcamento",
+      "acceptance": "Medir reconstrução e staging. Projetar lotes, reauditoria e retenção, separar capacidade durável e C07.",
+      "title": "Orçamento e viabilidade",
+      "pr": null
+    },
+    {
+      "id": "REGEN-07",
+      "priority": 35,
+      "kind": "verification",
+      "status": "blocked",
+      "role": "Chief Architect Executivo",
+      "depends_on": [
+        "REGEN-06"
+      ],
+      "blockers": [],
+      "branch": "phase2/regen-07-revisao",
+      "acceptance": "Conferir evidências, aceitação da política, C01–C08, C07, custo e capacidade. Manter 2.6 bloqueada se algum critério estiver pendente.",
+      "title": "Revisão separada e gate",
+      "pr": null
+    },
+    {
       "id": "P2-6",
-      "priority": 28,
+      "priority": 37,
       "kind": "implementation",
       "status": "blocked",
       "role": "Chief Architect Executivo",
@@ -541,7 +646,8 @@
         "P2-5",
         "P2-CAP-HSF",
         "P2-STORAGE",
-        "P2-PREFLIGHT"
+        "P2-PREFLIGHT",
+        "REGEN-07"
       ],
       "blockers": [
         "B-P2-6-CAP"
