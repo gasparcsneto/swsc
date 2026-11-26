@@ -1,0 +1,1507 @@
+{
+  "cases": [
+    {
+      "binary_sha256": "fb99ae5b42a514b013aa4d21707504c5982686296de44efd71fe3c446852417d",
+      "byte_comparison": "identical",
+      "capture": {
+        "child_system_seconds": 0.109813,
+        "child_user_seconds": 7.570741,
+        "peak_rss_kib_linux": 29276,
+        "status": 0,
+        "wall_ns": 7705370655
+      },
+      "classification": "technical_prefix_only",
+      "filesystem_free_after_bytes": 5352148992,
+      "filesystem_free_before_bytes": 5485744128,
+      "host": {
+        "isa": "x86_64",
+        "os": "Linux",
+        "python": "3.12.14"
+      },
+      "id": "hp1-seed0-prefix-65536",
+      "input_bytes": 4451076,
+      "manifest_bytes": 80030,
+      "manifest_path": "benchmarks/regen/manifests/hp1-seed0-prefix-65536.manifest.json",
+      "manifest_sha256": "083e0f5c46d88e4578a99e07b9629d9d050ffd6cc184bb8a6408efe297f90391",
+      "observations": {
+        "bytes": 134516852,
+        "cohort": {
+          "confirmations": null,
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 23974,
+              "delivered": 23974,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 59144,
+              "pending_admission": 0,
+              "refused": 35170
+            },
+            "delivered_payload_bytes": 383584,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 59144,
+              "numerator": 383584
+            },
+            "delivery_per_admission": {
+              "denominator": 23974,
+              "numerator": 23974
+            },
+            "delivery_per_offer": {
+              "denominator": 59144,
+              "numerator": 23974
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 61,
+              "p95": 514,
+              "p99": 1840,
+              "samples": 23974
+            },
+            "refusal_reasons": {
+              "injection_full": 35170
+            }
+          },
+          "responses": null
+        },
+        "commit_sha256": null,
+        "confirmation_sha256": null,
+        "counts": {
+          "admitted": 27806,
+          "delivered": 27806,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 65536,
+          "pending_admission": 0,
+          "refused": 37730
+        },
+        "effect_sha256": null,
+        "event_count": 876772,
+        "global": {
+          "confirmations": null,
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 27806,
+              "delivered": 27806,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 65536,
+              "pending_admission": 0,
+              "refused": 37730
+            },
+            "delivered_payload_bytes": 444896,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 65536,
+              "numerator": 444896
+            },
+            "delivery_per_admission": {
+              "denominator": 27806,
+              "numerator": 27806
+            },
+            "delivery_per_offer": {
+              "denominator": 65536,
+              "numerator": 27806
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 63,
+              "p95": 769,
+              "p99": 10299,
+              "samples": 27806
+            },
+            "refusal_reasons": {
+              "injection_full": 37730
+            }
+          },
+          "responses": null
+        },
+        "header_bytes": 16,
+        "horizon_cycles": 21000,
+        "last_progress_cycle": 10765,
+        "measurement": [
+          1000,
+          11000
+        ],
+        "response_sha256": null,
+        "result_schema_version": 1,
+        "sequenced_sha256": "1af9ce9c07519f8517b7251efb9ee911150bf15adba1316bb453897f372476be",
+        "sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d",
+        "terminal_count": 65536,
+        "terminal_sha256": "4c43cc0d005f297e162d8e49eaec7db676cf5956187c7c320dff8a8dac1dbeb4",
+        "throughput": {
+          "request_payload_bytes_per_cycle": {
+            "denominator": 10000,
+            "numerator": 397280
+          },
+          "requests_per_cycle": {
+            "denominator": 10000,
+            "numerator": 24830
+          },
+          "response_payload_bytes_per_cycle": null,
+          "responses_per_cycle": null
+        },
+        "trace_sha256": "16d18a7da8b2af69c750714808497f29425d8b3eb8b36ce0b3f93c10e181e7a0"
+      },
+      "offers": 65536,
+      "original_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d",
+      "profile": "baseline",
+      "rebuild": {
+        "child_system_seconds": 0.285595,
+        "child_user_seconds": 8.558868,
+        "peak_rss_kib_linux": 29344,
+        "status": 0,
+        "wall_ns": 8903687123
+      },
+      "report_bytes": 586,
+      "report_sha256": "1043185edfb1238ca4b75b5e83a3ef62a0981b4fea7a742eb2dc74dac3bf5a28",
+      "schema_version": 1,
+      "source_attestation_sha256": "11004a548e10d6378ffef01f1e4a2f451a47d504e93391a0d3360880e9d1e868",
+      "source_commit": "7cc3216577f02bb0f730094691a900b7a2bfcbb2",
+      "stage_sampled_allocated_bytes": null,
+      "toolchain": {
+        "build_args": [
+          "build",
+          "--offline",
+          "--locked",
+          "--release",
+          "--bin",
+          "swsc"
+        ],
+        "cargo_version": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+        "rustc_vv": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7",
+        "toolchain": "1.85.1"
+      },
+      "wire_commit": "dcb5d2f6934bca134f24075912d053443360edba"
+    },
+    {
+      "binary_sha256": "fb99ae5b42a514b013aa4d21707504c5982686296de44efd71fe3c446852417d",
+      "byte_comparison": "identical",
+      "capture": {
+        "child_system_seconds": 0.245201,
+        "child_user_seconds": 8.215834,
+        "peak_rss_kib_linux": 29216,
+        "status": 0,
+        "wall_ns": 8496636269
+      },
+      "classification": "preregistered_input",
+      "filesystem_free_after_bytes": 5208489984,
+      "filesystem_free_before_bytes": 5352136704,
+      "host": {
+        "isa": "x86_64",
+        "os": "Linux",
+        "python": "3.12.14"
+      },
+      "id": "hp1-seed0",
+      "input_bytes": 4765812,
+      "manifest_bytes": 79989,
+      "manifest_path": "benchmarks/regen/manifests/hp1-seed0.manifest.json",
+      "manifest_sha256": "bee06cf186e0899767bc8e37c55d0dfcd7307e345ed3390249c182a120b33721",
+      "observations": {
+        "bytes": 143511625,
+        "cohort": {
+          "confirmations": null,
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 25827,
+              "delivered": 25827,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 63764,
+              "pending_admission": 0,
+              "refused": 37937
+            },
+            "delivered_payload_bytes": 413232,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 63764,
+              "numerator": 413232
+            },
+            "delivery_per_admission": {
+              "denominator": 25827,
+              "numerator": 25827
+            },
+            "delivery_per_offer": {
+              "denominator": 63764,
+              "numerator": 25827
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 61,
+              "p95": 512,
+              "p99": 1885,
+              "samples": 25827
+            },
+            "refusal_reasons": {
+              "injection_full": 37937
+            }
+          },
+          "responses": null
+        },
+        "commit_sha256": null,
+        "confirmation_sha256": null,
+        "counts": {
+          "admitted": 29659,
+          "delivered": 29659,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 70156,
+          "pending_admission": 0,
+          "refused": 40497
+        },
+        "effect_sha256": null,
+        "event_count": 934535,
+        "global": {
+          "confirmations": null,
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 29659,
+              "delivered": 29659,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 70156,
+              "pending_admission": 0,
+              "refused": 40497
+            },
+            "delivered_payload_bytes": 474544,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 70156,
+              "numerator": 474544
+            },
+            "delivery_per_admission": {
+              "denominator": 29659,
+              "numerator": 29659
+            },
+            "delivery_per_offer": {
+              "denominator": 70156,
+              "numerator": 29659
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 63,
+              "p95": 759,
+              "p99": 11002,
+              "samples": 29659
+            },
+            "refusal_reasons": {
+              "injection_full": 40497
+            }
+          },
+          "responses": null
+        },
+        "header_bytes": 16,
+        "horizon_cycles": 21000,
+        "last_progress_cycle": 11475,
+        "measurement": [
+          1000,
+          11000
+        ],
+        "response_sha256": null,
+        "result_schema_version": 1,
+        "sequenced_sha256": "a0d17a8ecf6a3f04f935a60d2de2ec6ab562e55dcf9bb5a61ec11022c6ea3364",
+        "sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3",
+        "terminal_count": 70156,
+        "terminal_sha256": "7b54339493092ec493e35dcc45c9f4a3d53578a8c2188a8e2009db6cb77c6786",
+        "throughput": {
+          "request_payload_bytes_per_cycle": {
+            "denominator": 10000,
+            "numerator": 413504
+          },
+          "requests_per_cycle": {
+            "denominator": 10000,
+            "numerator": 25844
+          },
+          "response_payload_bytes_per_cycle": null,
+          "responses_per_cycle": null
+        },
+        "trace_sha256": "cce991f343ad40f369127ddccd431f16b39ca94c5761df5f9a7fec54dec90359"
+      },
+      "offers": 70156,
+      "original_sha256": "d95ab1b86c96e17ef575d4dc2825ae0510dbe7a3f318bff21649f8b8421d95e3",
+      "profile": "baseline",
+      "rebuild": {
+        "child_system_seconds": 0.282362,
+        "child_user_seconds": 9.220718,
+        "peak_rss_kib_linux": 29344,
+        "status": 0,
+        "wall_ns": 9563991461
+      },
+      "report_bytes": 573,
+      "report_sha256": "297f4b00ffdd2571148320799546217d637ea54466919d3d1a825f1efd305ce7",
+      "schema_version": 1,
+      "source_attestation_sha256": "11004a548e10d6378ffef01f1e4a2f451a47d504e93391a0d3360880e9d1e868",
+      "source_commit": "7cc3216577f02bb0f730094691a900b7a2bfcbb2",
+      "stage_sampled_allocated_bytes": {
+        ".regen-capture": 1572864,
+        ".regen-work": 145092608
+      },
+      "toolchain": {
+        "build_args": [
+          "build",
+          "--offline",
+          "--locked",
+          "--release",
+          "--bin",
+          "swsc"
+        ],
+        "cargo_version": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+        "rustc_vv": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7",
+        "toolchain": "1.85.1"
+      },
+      "wire_commit": "dcb5d2f6934bca134f24075912d053443360edba"
+    },
+    {
+      "binary_sha256": "fb99ae5b42a514b013aa4d21707504c5982686296de44efd71fe3c446852417d",
+      "byte_comparison": "identical",
+      "capture": {
+        "child_system_seconds": 0.271798,
+        "child_user_seconds": 11.925092,
+        "peak_rss_kib_linux": 29212,
+        "status": 0,
+        "wall_ns": 12237143401
+      },
+      "classification": "preregistered_input",
+      "filesystem_free_after_bytes": 5004189696,
+      "filesystem_free_before_bytes": 5208477696,
+      "host": {
+        "isa": "x86_64",
+        "os": "Linux",
+        "python": "3.12.14"
+      },
+      "id": "mesh8-seed29",
+      "input_bytes": 11605439,
+      "manifest_bytes": 28448,
+      "manifest_path": "benchmarks/regen/manifests/mesh8-seed29.manifest.json",
+      "manifest_sha256": "08b80f9cf3235e903cd0788c9c87d9dc37122373cf22e4bcfdaa15bad515e558",
+      "observations": {
+        "bytes": 204243404,
+        "cohort": {
+          "confirmations": null,
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 66707,
+              "delivered": 66707,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 159480,
+              "pending_admission": 0,
+              "refused": 92773
+            },
+            "delivered_payload_bytes": 1067312,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 159480,
+              "numerator": 1067312
+            },
+            "delivery_per_admission": {
+              "denominator": 66707,
+              "numerator": 66707
+            },
+            "delivery_per_offer": {
+              "denominator": 159480,
+              "numerator": 66707
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 36,
+              "p95": 262,
+              "p99": 779,
+              "samples": 66707
+            },
+            "refusal_reasons": {
+              "injection_full": 92773
+            }
+          },
+          "responses": null
+        },
+        "commit_sha256": null,
+        "confirmation_sha256": null,
+        "counts": {
+          "admitted": 74292,
+          "delivered": 74292,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 101191
+        },
+        "effect_sha256": null,
+        "event_count": 1304690,
+        "global": {
+          "confirmations": null,
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 74292,
+              "delivered": 74292,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 175483,
+              "pending_admission": 0,
+              "refused": 101191
+            },
+            "delivered_payload_bytes": 1188672,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 175483,
+              "numerator": 1188672
+            },
+            "delivery_per_admission": {
+              "denominator": 74292,
+              "numerator": 74292
+            },
+            "delivery_per_offer": {
+              "denominator": 175483,
+              "numerator": 74292
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 36,
+              "p95": 266,
+              "p99": 800,
+              "samples": 74292
+            },
+            "refusal_reasons": {
+              "injection_full": 101191
+            }
+          },
+          "responses": null
+        },
+        "header_bytes": 16,
+        "horizon_cycles": 21000,
+        "last_progress_cycle": 11120,
+        "measurement": [
+          1000,
+          11000
+        ],
+        "response_sha256": null,
+        "result_schema_version": 1,
+        "sequenced_sha256": "b044105504535be9bebdb3301bb276645a8326f6c89a192a5c620d79fc795691",
+        "sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986",
+        "terminal_count": 175483,
+        "terminal_sha256": "c3d35149076d011915ec02a37d4bfc8ebce791ee01a2e64b9dfa0797977066ae",
+        "throughput": {
+          "request_payload_bytes_per_cycle": {
+            "denominator": 10000,
+            "numerator": 1067600
+          },
+          "requests_per_cycle": {
+            "denominator": 10000,
+            "numerator": 66725
+          },
+          "response_payload_bytes_per_cycle": null,
+          "responses_per_cycle": null
+        },
+        "trace_sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      "offers": 175483,
+      "original_sha256": "5dbfcffd641917489ea86ff1ae89572e0eac64d6dde42e1f972c3c347b64c986",
+      "profile": "baseline",
+      "rebuild": {
+        "child_system_seconds": 0.360711,
+        "child_user_seconds": 12.575308,
+        "peak_rss_kib_linux": 29276,
+        "status": 0,
+        "wall_ns": 13029173743
+      },
+      "report_bytes": 576,
+      "report_sha256": "df53cbfc5ec34c5b384cba8af042353dda254a173d9a160ab419037c2cd7fa68",
+      "schema_version": 1,
+      "source_attestation_sha256": "11004a548e10d6378ffef01f1e4a2f451a47d504e93391a0d3360880e9d1e868",
+      "source_commit": "7cc3216577f02bb0f730094691a900b7a2bfcbb2",
+      "stage_sampled_allocated_bytes": {
+        ".regen-capture": 1466368,
+        ".regen-work": 205721600
+      },
+      "toolchain": {
+        "build_args": [
+          "build",
+          "--offline",
+          "--locked",
+          "--release",
+          "--bin",
+          "swsc"
+        ],
+        "cargo_version": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+        "rustc_vv": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7",
+        "toolchain": "1.85.1"
+      },
+      "wire_commit": "dcb5d2f6934bca134f24075912d053443360edba"
+    },
+    {
+      "binary_sha256": "fb99ae5b42a514b013aa4d21707504c5982686296de44efd71fe3c446852417d",
+      "byte_comparison": "identical",
+      "capture": {
+        "child_system_seconds": 1.8992719999999998,
+        "child_user_seconds": 36.501874,
+        "peak_rss_kib_linux": 29216,
+        "status": 0,
+        "wall_ns": 39400987159
+      },
+      "classification": "preregistered_input",
+      "filesystem_free_after_bytes": 4247789568,
+      "filesystem_free_before_bytes": 5004177408,
+      "host": {
+        "isa": "x86_64",
+        "os": "Linux",
+        "python": "3.12.14"
+      },
+      "id": "mesh16-seed29",
+      "input_bytes": 47886669,
+      "manifest_bytes": 79155,
+      "manifest_path": "benchmarks/regen/manifests/mesh16-seed29.manifest.json",
+      "manifest_sha256": "87830d0b23ce4c2a4d48278595b265708e67fbbf2587434a96b793e053bd6ccc",
+      "observations": {
+        "bytes": 621708059,
+        "cohort": {
+          "confirmations": null,
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 96184,
+              "delivered": 96184,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 639771,
+              "pending_admission": 0,
+              "refused": 543587
+            },
+            "delivered_payload_bytes": 1538944,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 639771,
+              "numerator": 1538944
+            },
+            "delivery_per_admission": {
+              "denominator": 96184,
+              "numerator": 96184
+            },
+            "delivery_per_offer": {
+              "denominator": 639771,
+              "numerator": 96184
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 63,
+              "p95": 462,
+              "p99": 1989,
+              "samples": 96184
+            },
+            "refusal_reasons": {
+              "injection_full": 543587
+            }
+          },
+          "responses": null
+        },
+        "commit_sha256": null,
+        "confirmation_sha256": null,
+        "counts": {
+          "admitted": 109616,
+          "delivered": 109616,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 703522,
+          "pending_admission": 0,
+          "refused": 593906
+        },
+        "effect_sha256": null,
+        "event_count": 3812864,
+        "global": {
+          "confirmations": null,
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 109616,
+              "delivered": 109616,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 703522,
+              "pending_admission": 0,
+              "refused": 593906
+            },
+            "delivered_payload_bytes": 1753856,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 703522,
+              "numerator": 1753856
+            },
+            "delivery_per_admission": {
+              "denominator": 109616,
+              "numerator": 109616
+            },
+            "delivery_per_offer": {
+              "denominator": 703522,
+              "numerator": 109616
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 64,
+              "p95": 585,
+              "p99": 4683,
+              "samples": 109616
+            },
+            "refusal_reasons": {
+              "injection_full": 593906
+            }
+          },
+          "responses": null
+        },
+        "header_bytes": 16,
+        "horizon_cycles": 21000,
+        "last_progress_cycle": 11324,
+        "measurement": [
+          1000,
+          11000
+        ],
+        "response_sha256": null,
+        "result_schema_version": 1,
+        "sequenced_sha256": "bc95510bedddc58e54de3ddc47cfe72675de76fba770a192e38118aa297726f7",
+        "sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+        "terminal_count": 703522,
+        "terminal_sha256": "6eb7a96bd1c0d2a94eca5b255c1f575ea14e5d7730a75b20b3fe3ccf52d4236a",
+        "throughput": {
+          "request_payload_bytes_per_cycle": {
+            "denominator": 10000,
+            "numerator": 1539616
+          },
+          "requests_per_cycle": {
+            "denominator": 10000,
+            "numerator": 96226
+          },
+          "response_payload_bytes_per_cycle": null,
+          "responses_per_cycle": null
+        },
+        "trace_sha256": "a56d2ed0dce349456a16a0b3ad9a68e8063b492509fd94ed522681122250cf29"
+      },
+      "offers": 703522,
+      "original_sha256": "04284cfaadd638a9fe1d9d72ed51d1634ba97550d7ca4b9dc4881f1d8acce656",
+      "profile": "baseline",
+      "rebuild": {
+        "child_system_seconds": 1.885208,
+        "child_user_seconds": 40.144567,
+        "peak_rss_kib_linux": 29344,
+        "status": 0,
+        "wall_ns": 42823186486
+      },
+      "report_bytes": 577,
+      "report_sha256": "f215b5c62b25a000af0f31f5f7b8a89f869c676616292e0a0f12c81d59ec2253",
+      "schema_version": 1,
+      "source_attestation_sha256": "11004a548e10d6378ffef01f1e4a2f451a47d504e93391a0d3360880e9d1e868",
+      "source_commit": "7cc3216577f02bb0f730094691a900b7a2bfcbb2",
+      "stage_sampled_allocated_bytes": {
+        ".regen-capture": 1572864,
+        ".regen-work": 623292416
+      },
+      "toolchain": {
+        "build_args": [
+          "build",
+          "--offline",
+          "--locked",
+          "--release",
+          "--bin",
+          "swsc"
+        ],
+        "cargo_version": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+        "rustc_vv": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7",
+        "toolchain": "1.85.1"
+      },
+      "wire_commit": "dcb5d2f6934bca134f24075912d053443360edba"
+    },
+    {
+      "binary_sha256": "34ece4322b82ae7fb3af908fd1ea8afd40d7120317c7a98e11df153ab9d416b9",
+      "byte_comparison": "identical",
+      "capture": {
+        "child_system_seconds": 0.97224,
+        "child_user_seconds": 40.568012,
+        "peak_rss_kib_linux": 29340,
+        "status": 0,
+        "wall_ns": 43643285617
+      },
+      "classification": "pre_registered_m0_xy",
+      "filesystem_free_after_bytes": 3862740992,
+      "filesystem_free_before_bytes": 4247777280,
+      "host": {
+        "isa": "x86_64",
+        "os": "Linux",
+        "python": "3.12.14"
+      },
+      "id": "hs2-load25-seed29",
+      "input_bytes": 33225317,
+      "manifest_bytes": 57847,
+      "manifest_path": "benchmarks/regen/manifests/hs2-load25-seed29.manifest.json",
+      "manifest_sha256": "5d75de548a384d0fafc270bc1fb53568ca83d1125a48387813bd9927ad0051dd",
+      "observations": {
+        "bytes": 384978141,
+        "cohort": {
+          "confirmations": {
+            "commits_without_confirmation": 122769,
+            "count": 0,
+            "latency_from_request_offer_cycles": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "samples": 0
+            },
+            "per_commit": {
+              "denominator": 122769,
+              "numerator": 0
+            }
+          },
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 122769,
+              "delivered": 122769,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 159480,
+              "pending_admission": 0,
+              "refused": 36711
+            },
+            "delivered_payload_bytes": 1964304,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 159480,
+              "numerator": 1964304
+            },
+            "delivery_per_admission": {
+              "denominator": 122769,
+              "numerator": 122769
+            },
+            "delivery_per_offer": {
+              "denominator": 159480,
+              "numerator": 122769
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 42,
+              "p95": 112,
+              "p99": 153,
+              "samples": 122769
+            },
+            "refusal_reasons": {
+              "injection_full": 36711
+            }
+          },
+          "responses": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 0,
+              "delivered": 0,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 0,
+              "pending_admission": 0,
+              "refused": 0
+            },
+            "delivered_payload_bytes": 0,
+            "delivered_payload_bytes_per_offer": null,
+            "delivery_per_admission": null,
+            "delivery_per_offer": null,
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "samples": 0
+            },
+            "refusal_reasons": {}
+          }
+        },
+        "commit_count": 135309,
+        "commit_sha256": "97d869f19baceef89742d1a21fa68f86b67eaa55d29d0ec2616f79098e7a9aa9",
+        "confirmation_count": 0,
+        "confirmation_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "control_count": 0,
+        "counts": {
+          "admitted": 135309,
+          "delivered": 135309,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 40174
+        },
+        "effect_sha256": "6dffa945f5a13437df583fbd3f9c3a36eacb8f4731fc0adad54ccdfbd098b00c",
+        "event_count": 2352624,
+        "global": {
+          "confirmations": {
+            "commits_without_confirmation": 135309,
+            "count": 0,
+            "latency_from_request_offer_cycles": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "samples": 0
+            },
+            "per_commit": {
+              "denominator": 135309,
+              "numerator": 0
+            }
+          },
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 135309,
+              "delivered": 135309,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 175483,
+              "pending_admission": 0,
+              "refused": 40174
+            },
+            "delivered_payload_bytes": 2164944,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 175483,
+              "numerator": 2164944
+            },
+            "delivery_per_admission": {
+              "denominator": 135309,
+              "numerator": 135309
+            },
+            "delivery_per_offer": {
+              "denominator": 175483,
+              "numerator": 135309
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 42,
+              "p95": 112,
+              "p99": 153,
+              "samples": 135309
+            },
+            "refusal_reasons": {
+              "injection_full": 40174
+            }
+          },
+          "responses": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 0,
+              "delivered": 0,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 0,
+              "pending_admission": 0,
+              "refused": 0
+            },
+            "delivered_payload_bytes": 0,
+            "delivered_payload_bytes_per_offer": null,
+            "delivery_per_admission": null,
+            "delivery_per_offer": null,
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "samples": 0
+            },
+            "refusal_reasons": {}
+          }
+        },
+        "header_bytes": 16,
+        "horizon_cycles": 21000,
+        "last_progress_cycle": 11088,
+        "measurement": [
+          1000,
+          11000
+        ],
+        "peak_active_packets": 686,
+        "request_counts": {
+          "admitted": 135309,
+          "delivered": 135309,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 175483,
+          "pending_admission": 0,
+          "refused": 40174
+        },
+        "response_counts": {
+          "admitted": 0,
+          "delivered": 0,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 0,
+          "pending_admission": 0,
+          "refused": 0
+        },
+        "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result_schema_version": 2,
+        "sequenced_sha256": "cffc2422fcc894a894ddec1aa2aa601a1c6e7768a2f48af74ebe0122f01e11f4",
+        "sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60",
+        "terminal_count": 175483,
+        "terminal_sha256": "8f7e03ce938ae952e7ffc934188e41cd94c7c9bb3cebc555c7c132dfbc9a5ab5",
+        "throughput": {
+          "request_payload_bytes_per_cycle": {
+            "denominator": 10000,
+            "numerator": 1964176
+          },
+          "requests_per_cycle": {
+            "denominator": 10000,
+            "numerator": 122761
+          },
+          "response_payload_bytes_per_cycle": {
+            "denominator": 10000,
+            "numerator": 0
+          },
+          "responses_per_cycle": {
+            "denominator": 10000,
+            "numerator": 0
+          }
+        },
+        "trace_sha256": "d4d24789348481a92b5892317c8140f72f4dd48c7e111399963e77b7e7bf2866"
+      },
+      "offers": 175483,
+      "original_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60",
+      "profile": "hsf",
+      "rebuild": {
+        "child_system_seconds": 2.347428,
+        "child_user_seconds": 39.965872,
+        "peak_rss_kib_linux": 29340,
+        "status": 0,
+        "wall_ns": 42542556314
+      },
+      "report_bytes": 576,
+      "report_sha256": "02220240109ed91a55c440c7badf3db843a57bc78bf4d346580e8a0e91d1cad2",
+      "schema_version": 1,
+      "source_attestation_sha256": "906da2e93b4221a871acd2b5277dcefc4b969a6c8f6fb1bfc819196ea7e4dd41",
+      "source_commit": "e1b33e333691e0c06fbe736e64b64512124dbeed",
+      "stage_sampled_allocated_bytes": {
+        ".regen-capture": 1847296,
+        ".regen-work": 386826240
+      },
+      "toolchain": {
+        "build_args": [
+          "build",
+          "--offline",
+          "--locked",
+          "--release",
+          "--bin",
+          "swsc"
+        ],
+        "cargo_version": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+        "rustc_vv": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7",
+        "toolchain": "1.85.1"
+      },
+      "wire_commit": "e1b33e333691e0c06fbe736e64b64512124dbeed"
+    },
+    {
+      "binary_sha256": "34ece4322b82ae7fb3af908fd1ea8afd40d7120317c7a98e11df153ab9d416b9",
+      "byte_comparison": "identical",
+      "capture": {
+        "child_system_seconds": 1.4574639999999999,
+        "child_user_seconds": 131.035778,
+        "peak_rss_kib_linux": 29212,
+        "status": 0,
+        "wall_ns": 132773768353
+      },
+      "classification": "exploratory_outside_hs2",
+      "filesystem_free_after_bytes": 2237849600,
+      "filesystem_free_before_bytes": 3862728704,
+      "host": {
+        "isa": "x86_64",
+        "os": "Linux",
+        "python": "3.12.14"
+      },
+      "id": "exploratory-mesh16-load25-seed29",
+      "input_bytes": 136105740,
+      "manifest_bytes": 374000,
+      "manifest_path": "benchmarks/regen/manifests/exploratory-mesh16-load25-seed29.manifest.json",
+      "manifest_sha256": "90638f3581d5e67e26a5dd36f482dd9a50748f74a04cb25b08a5ae5641649877",
+      "observations": {
+        "bytes": 1324289520,
+        "cohort": {
+          "confirmations": {
+            "commits_without_confirmation": 240975,
+            "count": 0,
+            "latency_from_request_offer_cycles": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "samples": 0
+            },
+            "per_commit": {
+              "denominator": 240975,
+              "numerator": 0
+            }
+          },
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 240975,
+              "delivered": 240975,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 639771,
+              "pending_admission": 0,
+              "refused": 398796
+            },
+            "delivered_payload_bytes": 3855600,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 639771,
+              "numerator": 3855600
+            },
+            "delivery_per_admission": {
+              "denominator": 240975,
+              "numerator": 240975
+            },
+            "delivery_per_offer": {
+              "denominator": 639771,
+              "numerator": 240975
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 70,
+              "p95": 346,
+              "p99": 1038,
+              "samples": 240975
+            },
+            "refusal_reasons": {
+              "injection_full": 398796
+            }
+          },
+          "responses": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 0,
+              "delivered": 0,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 0,
+              "pending_admission": 0,
+              "refused": 0
+            },
+            "delivered_payload_bytes": 0,
+            "delivered_payload_bytes_per_offer": null,
+            "delivery_per_admission": null,
+            "delivery_per_offer": null,
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "samples": 0
+            },
+            "refusal_reasons": {}
+          }
+        },
+        "commit_count": 267342,
+        "commit_sha256": "2ececbbc6d9accb1fa9656e5ac10630fdf5ca4f760cfd00097563f5ac3fc19f2",
+        "confirmation_count": 0,
+        "confirmation_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "control_count": 0,
+        "counts": {
+          "admitted": 267342,
+          "delivered": 267342,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 703522,
+          "pending_admission": 0,
+          "refused": 436180
+        },
+        "effect_sha256": "738aae02b3c3cd6042c87e06a398f11581d5da98655ea4965fcfbfe2b2705122",
+        "event_count": 8149406,
+        "global": {
+          "confirmations": {
+            "commits_without_confirmation": 267342,
+            "count": 0,
+            "latency_from_request_offer_cycles": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "samples": 0
+            },
+            "per_commit": {
+              "denominator": 267342,
+              "numerator": 0
+            }
+          },
+          "requests": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 267342,
+              "delivered": 267342,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 703522,
+              "pending_admission": 0,
+              "refused": 436180
+            },
+            "delivered_payload_bytes": 4277472,
+            "delivered_payload_bytes_per_offer": {
+              "denominator": 703522,
+              "numerator": 4277472
+            },
+            "delivery_per_admission": {
+              "denominator": 267342,
+              "numerator": 267342
+            },
+            "delivery_per_offer": {
+              "denominator": 703522,
+              "numerator": 267342
+            },
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": 70,
+              "p95": 354,
+              "p99": 1041,
+              "samples": 267342
+            },
+            "refusal_reasons": {
+              "injection_full": 436180
+            }
+          },
+          "responses": {
+            "censored": {
+              "by_state": {},
+              "count": 0
+            },
+            "counts": {
+              "admitted": 0,
+              "delivered": 0,
+              "dropped": 0,
+              "in_flight": 0,
+              "offered": 0,
+              "pending_admission": 0,
+              "refused": 0
+            },
+            "delivered_payload_bytes": 0,
+            "delivered_payload_bytes_per_offer": null,
+            "delivery_per_admission": null,
+            "delivery_per_offer": null,
+            "drop_reasons": {},
+            "latency_cycles": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "samples": 0
+            },
+            "refusal_reasons": {}
+          }
+        },
+        "header_bytes": 16,
+        "horizon_cycles": 21000,
+        "last_progress_cycle": 11159,
+        "measurement": [
+          1000,
+          11000
+        ],
+        "peak_active_packets": 2924,
+        "request_counts": {
+          "admitted": 267342,
+          "delivered": 267342,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 703522,
+          "pending_admission": 0,
+          "refused": 436180
+        },
+        "response_counts": {
+          "admitted": 0,
+          "delivered": 0,
+          "dropped": 0,
+          "in_flight": 0,
+          "offered": 0,
+          "pending_admission": 0,
+          "refused": 0
+        },
+        "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result_schema_version": 2,
+        "sequenced_sha256": "665348a6ac5b5cf7d1464e83749a3bd5a51ac0a43d14a2726bcfc04ff16f7b3e",
+        "sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3",
+        "terminal_count": 703522,
+        "terminal_sha256": "542c634c70f08667f33d49b92187dc9dc2072945d82f501c7877e4299ef3f10b",
+        "throughput": {
+          "request_payload_bytes_per_cycle": {
+            "denominator": 10000,
+            "numerator": 3855792
+          },
+          "requests_per_cycle": {
+            "denominator": 10000,
+            "numerator": 240987
+          },
+          "response_payload_bytes_per_cycle": {
+            "denominator": 10000,
+            "numerator": 0
+          },
+          "responses_per_cycle": {
+            "denominator": 10000,
+            "numerator": 0
+          }
+        },
+        "trace_sha256": "f3e494f904a1f5b45a664609f4076a9ac37f60ca2eb80ec895f607d5820cd09d"
+      },
+      "offers": 703522,
+      "original_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3",
+      "profile": "hsf",
+      "rebuild": {
+        "child_system_seconds": 3.81389,
+        "child_user_seconds": 139.162304,
+        "peak_rss_kib_linux": 29212,
+        "status": 0,
+        "wall_ns": 143541884876
+      },
+      "report_bytes": 592,
+      "report_sha256": "4b44b37d94bab6d4393253a8f155ff6ef52764f5cb587403ca38d20fd631dbfd",
+      "schema_version": 1,
+      "source_attestation_sha256": "906da2e93b4221a871acd2b5277dcefc4b969a6c8f6fb1bfc819196ea7e4dd41",
+      "source_commit": "e1b33e333691e0c06fbe736e64b64512124dbeed",
+      "stage_sampled_allocated_bytes": {
+        ".regen-capture": 2220032,
+        ".regen-work": 1326510080
+      },
+      "toolchain": {
+        "build_args": [
+          "build",
+          "--offline",
+          "--locked",
+          "--release",
+          "--bin",
+          "swsc"
+        ],
+        "cargo_version": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+        "rustc_vv": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7",
+        "toolchain": "1.85.1"
+      },
+      "wire_commit": "e1b33e333691e0c06fbe736e64b64512124dbeed"
+    }
+  ],
+  "environment": {
+    "cargo_home_reference": "/workspace/swsc-rust-tools/cargo",
+    "filesystem_free_at_record_bytes": 2237841408,
+    "filesystem_total_bytes": 33770192896,
+    "host": {
+      "isa": "x86_64",
+      "linux_kernel": "6.18.57",
+      "os": "Linux",
+      "python": "3.12.14"
+    },
+    "inputs_only_verified": {
+      "input_pins_match": true,
+      "source_attestations": 2,
+      "specs": 6
+    },
+    "isolated_cache_binary_sha256": {
+      "baseline": "e2cf6c15782dcbf27badd5a718f4cbbe14f430c52b8c4f88e454a7f56c4600a0",
+      "hsf": "6176415d14e1a75ff6a290988d7a2338d81ea66818816f49d0313d8d571b9208"
+    },
+    "negative_and_build_probes": {
+      "compiled-offline": {
+        "diagnostic": [],
+        "file_size_limit_bytes": null,
+        "measurement": {
+          "child_system_seconds": 2.5122,
+          "child_user_seconds": 30.556159,
+          "peak_rss_kib_linux": 290252,
+          "status": 0,
+          "wall_ns": 19053444575
+        },
+        "normal_output_published": true,
+        "result_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d",
+        "status": 0
+      },
+      "isolated-cache-binary": {
+        "diagnostic": [
+          "regen: simulator binary SHA-256 mismatch"
+        ],
+        "file_size_limit_bytes": null,
+        "measurement": {
+          "child_system_seconds": 0.037174,
+          "child_user_seconds": 0.07482799999999999,
+          "peak_rss_kib_linux": 29212,
+          "status": 1,
+          "wall_ns": 121982227
+        },
+        "normal_output_published": false,
+        "status": 1
+      },
+      "real-file-size-limit": {
+        "diagnostic": [
+          "regen: swsc stream failed: "
+        ],
+        "file_size_limit_bytes": 3145728,
+        "measurement": {
+          "child_system_seconds": 0.015248,
+          "child_user_seconds": 0.336636,
+          "peak_rss_kib_linux": 29212,
+          "status": 1,
+          "wall_ns": 360734945
+        },
+        "normal_output_published": false,
+        "status": 1
+      }
+    },
+    "registry_archive_bytes": 2047147,
+    "repository_source_attestations": {
+      "baseline": {
+        "path": "baseline.source-attestation.json",
+        "sha256": "11004a548e10d6378ffef01f1e4a2f451a47d504e93391a0d3360880e9d1e868"
+      },
+      "hsf": {
+        "path": "hsf.source-attestation.json",
+        "sha256": "906da2e93b4221a871acd2b5277dcefc4b969a6c8f6fb1bfc819196ea7e4dd41"
+      }
+    },
+    "separately_built_binary_sha256": {
+      "baseline": "fb99ae5b42a514b013aa4d21707504c5982686296de44efd71fe3c446852417d",
+      "hsf": "34ece4322b82ae7fb3af908fd1ea8afd40d7120317c7a98e11df153ab9d416b9"
+    },
+    "staging_sampling": {
+      "interval_seconds": 0.2,
+      "samples": 2418
+    },
+    "toolchain_architectures_exercised": [
+      "x86_64"
+    ],
+    "verified_registry_archives": [
+      {
+        "bytes": 10538,
+        "name": "block-buffer-0.10.4.crate",
+        "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+      },
+      {
+        "bytes": 9578,
+        "name": "cfg-if-1.0.5.crate",
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+      },
+      {
+        "bytes": 13466,
+        "name": "cpufeatures-0.2.17.crate",
+        "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+      },
+      {
+        "bytes": 9619,
+        "name": "crypto-common-0.1.7.crate",
+        "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+      },
+      {
+        "bytes": 19557,
+        "name": "digest-0.10.7.crate",
+        "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+      },
+      {
+        "bytes": 15950,
+        "name": "generic-array-0.14.7.crate",
+        "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+      },
+      {
+        "bytes": 16014,
+        "name": "itoa-1.0.19.crate",
+        "sha256": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+      },
+      {
+        "bytes": 855401,
+        "name": "libc-0.2.191.crate",
+        "sha256": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+      },
+      {
+        "bytes": 99165,
+        "name": "memchr-2.8.3.crate",
+        "sha256": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+      },
+      {
+        "bytes": 59588,
+        "name": "proc-macro2-1.0.107.crate",
+        "sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+      },
+      {
+        "bytes": 31622,
+        "name": "quote-1.0.47.crate",
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+      },
+      {
+        "bytes": 83669,
+        "name": "serde-1.0.229.crate",
+        "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+      },
+      {
+        "bytes": 63100,
+        "name": "serde_core-1.0.229.crate",
+        "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+      },
+      {
+        "bytes": 59864,
+        "name": "serde_derive-1.0.229.crate",
+        "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+      },
+      {
+        "bytes": 158079,
+        "name": "serde_json-1.0.154.crate",
+        "sha256": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+      },
+      {
+        "bytes": 29271,
+        "name": "sha2-0.10.9.crate",
+        "sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+      },
+      {
+        "bytes": 314214,
+        "name": "syn-3.0.10.crate",
+        "sha256": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+      },
+      {
+        "bytes": 105479,
+        "name": "typenum-1.20.1.crate",
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+      },
+      {
+        "bytes": 48807,
+        "name": "unicode-ident-1.0.27.crate",
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+      },
+      {
+        "bytes": 15554,
+        "name": "version_check-0.9.5.crate",
+        "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+      },
+      {
+        "bytes": 28612,
+        "name": "zmij-1.0.23.crate",
+        "sha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+      }
+    ]
+  },
+  "schema_version": 1
+}
