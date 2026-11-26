@@ -251,7 +251,7 @@
       "id": "P2-3",
       "priority": 15,
       "kind": "implementation",
-      "status": "in_progress",
+      "status": "accepted",
       "role": "Memory Engineer",
       "depends_on": [
         "P2-2"
@@ -259,15 +259,18 @@
       "blockers": [],
       "acceptance": "Passar V07, ordem de commit, acesso fora de faixa, concorrência e confirmação ausente após commit.",
       "branch": "phase2/2.3-memory",
-      "pr": null,
+      "pr": 11,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
-      "base_sha": "b5e5623b3d0546d880fe99f137eb8394faa4dbdb"
+      "base_sha": "4fbba64bc5cae08e03b16bf12b62e3822acfe8b9",
+      "head_sha": "13ddae370eb9f21d28af17b89efe19c7050da170",
+      "merge_sha": "cae58ef9d107ea76d2072e9dc82a576f7a1232d5",
+      "evidence": "evidence/phase2-2.3.md"
     },
     {
       "id": "P2-4",
       "priority": 16,
       "kind": "implementation",
-      "status": "blocked",
+      "status": "in_progress",
       "role": "Security Engineer",
       "depends_on": [
         "P2-3"
@@ -276,18 +279,37 @@
       "acceptance": "Passar V05–V06, controles autorizados, replay testado, identidade protegida, revogação, reset e janelas com estado limitado.",
       "branch": "phase2/2.4-hsf",
       "pr": null,
-      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md"
+      "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
+      "base_sha": "cae58ef9d107ea76d2072e9dc82a576f7a1232d5"
     },
     {
-      "id": "P2-5",
+      "id": "P2-CAP",
       "priority": 17,
       "kind": "implementation",
       "status": "blocked",
-      "role": "Verification Engineer",
+      "role": "NoC Engineer",
       "depends_on": [
         "P2-4"
       ],
       "blockers": [],
+      "acceptance": "Demonstrar com entradas integrais pré-registradas admissão de volume, preservação dos IDs, ordem, hashes, contabilidade e censura. Medir memória, disco e tempo, e verificar execução retomável sem truncamento. Resolver B-P2-6-CAP somente com evidencia reproduzível.",
+      "branch": "phase2/capacity-preflight",
+      "pr": null,
+      "source": "evidence/phase2-volume-preflight.md"
+    },
+    {
+      "id": "P2-5",
+      "priority": 18,
+      "kind": "implementation",
+      "status": "blocked",
+      "role": "Verification Engineer",
+      "depends_on": [
+        "P2-4",
+        "P2-CAP"
+      ],
+      "blockers": [
+        "B-P2-6-CAP"
+      ],
       "acceptance": "Publicar o modelo independente por ciclos, logs de comparação e reprodução. Resolver divergências nos casos obrigatórios com traços por ID/ciclo.",
       "branch": "phase2/2.5-verification",
       "pr": null,
@@ -295,7 +317,7 @@
     },
     {
       "id": "P2-6",
-      "priority": 18,
+      "priority": 19,
       "kind": "implementation",
       "status": "blocked",
       "role": "Chief Architect Executivo",
