@@ -13,5 +13,6 @@
 | D-GOV-009 | Vigente | 2.0 tecnicamente aceito após reexecução e verificação do SHA do PR #5 e dos blobs integrados. Base conferida em `c5681b6b4b7e86c70215afc3fecd94a624271a29`. [Evidência](evidence/2026-11-26-autonomy.md) |
 | D-GOV-010 | Vigente | Aceite técnico e integração de 2.1. Head `747cfc99efed7e678c0089c896c0f1d2e51aa3b5`, commit integrado `c86424f4330742c1e84384dba357a9eb37c88b29`. O 2.2 é elegível. [Evidência](evidence/phase2-2.1.md) |
 | D-GOV-011 | Vigente | Aceite técnico do 2.2 no head `fac913aa9c3cfa20608726df318faa976fe3f2cb`, integrado em `b5e5623b3d0546d880fe99f137eb8394faa4dbdb`. A campanha 2.6 depende da validação de capacidade dos cenários completos. [Evidência](evidence/phase2-2.2.md) |
+| D-GOV-012 | Vigente | 2.3 aceito e integrado em `cae58ef9d107ea76d2072e9dc82a576f7a1232d5`. P2-CAP antecede 2.5 porque entradas integrais da comparação excedem o limite corrente. [Memória](evidence/phase2-2.3.md) · [Volume](evidence/phase2-volume-preflight.md) |
 
 Para novas decisões, acrescente ID, data, autor, estado, alternativas relevantes, evidência, impacto e condição de reconsideração. Preserve histórico de decisões substituídas.
