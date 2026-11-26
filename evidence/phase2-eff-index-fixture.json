@@ -1,0 +1,71 @@
+{
+  "elapsed_seconds": {
+    "append": 1.179038,
+    "audit": 0.974226,
+    "generate": 0.8756,
+    "init": 0.215689,
+    "recover": 1.034971
+  },
+  "environment": {
+    "arch": "x86_64",
+    "os": "Linux",
+    "python": "3.12.14",
+    "sqlite": "3.53.1"
+  },
+  "fixture": {
+    "batch_size": 100,
+    "batches": 96,
+    "checkpoint_sha256": "778478712131cd24db74be35d1eaab757233f2a1de963a6ee8e1b91e9e7c0e78",
+    "plan_sha256": "ff735ebd611ffcefbc41fbb9773e61ac8ceeab5078394beac5ac8f6381d83805",
+    "raw_bytes_per_receipt": 56,
+    "receipts": 9600
+  },
+  "limits_observed": {
+    "index_bytes": 23482368,
+    "peak_rss_kib_linux": 32272,
+    "recovered_index_bytes": 23482368,
+    "retained_allocated_bytes": 89174016
+  },
+  "measured_work": {
+    "append_totals": {
+      "artifact_bytes_read": 537600,
+      "plan_entries_read": 9600,
+      "receipt_bytes_read": 7715593,
+      "receipts_read": 9600,
+      "tip_rows_read": 95
+    },
+    "first_batch": {
+      "artifact_bytes_read": 5600,
+      "plan_entries_read": 100,
+      "receipt_bytes_read": 80002,
+      "receipts_read": 100,
+      "tip_rows_read": 0
+    },
+    "integral_audit": {
+      "artifact_bytes_read": 537600,
+      "plan_entries_read": 9600,
+      "receipt_bytes_read": 15431186,
+      "receipts_read": 19200,
+      "tip_rows_read": 1
+    },
+    "last_batch": {
+      "artifact_bytes_read": 5600,
+      "plan_entries_read": 100,
+      "receipt_bytes_read": 80420,
+      "receipts_read": 100,
+      "tip_rows_read": 1
+    },
+    "recovery": {
+      "artifact_bytes_read": 537600,
+      "plan_entries_read": 19200,
+      "receipt_bytes_read": 7715593,
+      "receipts_read": 9600,
+      "tip_rows_read": 0
+    }
+  },
+  "projected_full_prefix_reread": {
+    "artifact_bytes": 26073600,
+    "receipt_bytes": 374044899,
+    "receipts": 465600
+  }
+}
