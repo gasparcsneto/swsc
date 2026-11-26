@@ -1,0 +1,19 @@
+# Revisão técnica independente da autoria · P2-CODEC
+
+**Tipo e conclusão.** Revisão por IA, separada da autoria deste codec. Parecer favorável ao merge como avaliação experimental. A decisão de produção permanece pendente. Examinei o formato, os caminhos de stdin/stdout e de publicação de arquivo, o relatório e os três registros de medição. [Formato](../docs/phase2/CODEC.md) · [Relatório](../reports/phase2-codec.md)
+
+## Publicação e integridade
+
+- O temporário de arquivo usa criação exclusiva e permissões privadas no Unix. A publicação exige o fluxo completo, flush e sync do arquivo. O hard link recusa colisões, inclusive se o destino surgir durante a codificação. O código remove a entrada temporária e sincroniza o diretório pai. O teste focal confirmou preservação dos bytes anteriores, ausência de publicação em truncamento, repetição em destino já preenchido e recusa de alias local por hard link.
+- Uma falha após o hard link pode deixar o destino completo visível com retorno de erro, conforme o contrato. Os testes não simulam falha de energia. O caminho pressupõe um sistema de arquivos local com hard links e diretório de publicação controlado. A formulação “substituição transacional” na nota de stdout é imprecisa diante da publicação exclusiva descrita em seguida. O comportamento aprovado aqui é publicação em nome livre.
+- O decoder verifica tamanhos, varints, deltas, código de dicionário, SHA-256 de cada bloco, digest e contadores finais e ausência de sufixo. O fallback literal conserva registros opacos, linhas parciais e bytes incomuns. Em stdout, os blocos já processados podem sair antes de uma falha de rodapé. A cadeia operacional precisa verificar o retorno de todos os processos, usar staging ao gravar saída retida e comparar o SHA-256 restaurado com a referência externa. A identidade interna do arquivo serve à integridade de transporte. O encoder processa os bytes lidos do fluxo e pressupõe entrada estável.
+
+## Verificação executada
+
+Com Rust 1.85.1, executei `cargo test --offline --locked --bin evidence_codec --target-dir /tmp/swsc-codec-target` e `cargo clippy --offline --locked --bin evidence_codec --target-dir /tmp/swsc-codec-target -- -D warnings`. Os cinco testes passaram e Clippy encerrou sem erro. Um smoke extra usou stdin e stdout com `pipefail`, um NUL, byte não UTF-8 e último registro sem LF. O `cmp` confirmou igualdade exata.
+
+Conferi os 57 pares de status e SHA-256 registrados nos dados. Foram seis casos REGEN integrais, dez casos de diversidade técnica e HSF dirigido e três recortes de tipos, com três tratamentos por caso. Todos registram êxito e os hashes restaurados conferem com os originais registrados. O SHA-256 `70ea792e460786f18b821d9def901e5a3827430c38c288a57146614600b61f02` aparece nos três arquivos e coincide com o binário release local. A revisão conferiu os registros completos da bancada. A recodificação de todos os arquivos integrais foi executada pelo autor, além dos testes focais reexecutados nesta revisão. [Resultados REGEN](../benchmarks/eff_codec/regen-results.json) · [Diversidade e dirigidos](../benchmarks/eff_codec/diversity-results.json) · [Recortes](../benchmarks/eff_codec/slice-results.json)
+
+## Limite para adoção
+
+Codec + Zstd ocupou menos espaço em todos os seis controles integrais e exigiu mais tempo que Zstd direto para codificar e restaurar em todos eles. O menor caso dirigido e dois recortes de registros literais também mostram aumento de tamanho. A bancada mediu pipes e cache de páginas, com sincronização de publicação fora da medição. O uso do formato cru exigiria manter uma versão de decoder própria. Uma decisão de produção ainda requer evidência de custo agregado, recuperação transacional da cadeia de armazenamento e compatibilidade com retenção e replay da campanha. Nenhuma conclusão é atribuída às coortes integrais C07 ou à liberação de B-P2-6-CAP.

@@ -1,0 +1,229 @@
+{
+  "codec_binary_sha256": "70ea792e460786f18b821d9def901e5a3827430c38c288a57146614600b61f02",
+  "excluded_provenance_bytes": 3252,
+  "excluded_provenance_rows": {
+    "footer": 4,
+    "header": 4
+  },
+  "schema_version": 1,
+  "scope": "technical_wire_slices_not_scientific_runs",
+  "slices": [
+    {
+      "expected_sha256": "84d30f249dce117c4b736c7cb811331e564187ba4aab630a33ef1ffb89e36c86",
+      "id": "hsf_control_response_confirmation",
+      "input_bytes": 1372,
+      "kind": "directed_hsf_wire_slice",
+      "original_sha256": "84d30f249dce117c4b736c7cb811331e564187ba4aab630a33ef1ffb89e36c86",
+      "rows_by_record": {
+        "confirmation": 3,
+        "control": 2,
+        "response": 8
+      },
+      "variants": {
+        "jsonl_zstd_1": {
+          "archive_bytes": 272,
+          "archive_sha256": "c35fc1c1c214ec4cbeb3a173d63b000e3a5688a192ea450aee52f38161694fdf",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.0031539999999999997,
+            "child_user_seconds": 0.0025039999999999997,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 4311680
+          },
+          "encode": {
+            "child_system_seconds": 0.0,
+            "child_user_seconds": 0.0031999999999999997,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 3310100
+          },
+          "restored_sha256": "84d30f249dce117c4b736c7cb811331e564187ba4aab630a33ef1ffb89e36c86"
+        },
+        "wire": {
+          "archive_bytes": 1470,
+          "archive_sha256": "5c6ee84a7ee9fc978e0a41fc735907c506eb235ee9b9e82c856bac789fd49d16",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.001052,
+            "child_user_seconds": 0.0039299999999999995,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 4026742
+          },
+          "encode": {
+            "child_system_seconds": 0.0,
+            "child_user_seconds": 0.002245,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 2369390
+          },
+          "restored_sha256": "84d30f249dce117c4b736c7cb811331e564187ba4aab630a33ef1ffb89e36c86"
+        },
+        "wire_zstd_1": {
+          "archive_bytes": 370,
+          "archive_sha256": "f9636e436355607163679801aacfa27e43d8578df963739dbae728812329cf38",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.001958,
+            "child_user_seconds": 0.005705,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 4938929
+          },
+          "encode": {
+            "child_system_seconds": 0.0,
+            "child_user_seconds": 0.004033,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 3216479
+          },
+          "restored_sha256": "84d30f249dce117c4b736c7cb811331e564187ba4aab630a33ef1ffb89e36c86"
+        }
+      }
+    },
+    {
+      "expected_sha256": "2bb4cabd8392426d36a931979d9bbcd249a5c39ef509a0b0b0ecb8bc1794e42f",
+      "id": "memory",
+      "input_bytes": 1480,
+      "kind": "directed_hsf_wire_slice",
+      "original_sha256": "2bb4cabd8392426d36a931979d9bbcd249a5c39ef509a0b0b0ecb8bc1794e42f",
+      "rows_by_record": {
+        "commit": 8
+      },
+      "variants": {
+        "jsonl_zstd_1": {
+          "archive_bytes": 181,
+          "archive_sha256": "62f0f6e464c75b8cfee398e5c15396f182a9cb287614d6c0ba70aebb587efa68",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.0037749999999999997,
+            "child_user_seconds": 0.001656,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 4002226
+          },
+          "encode": {
+            "child_system_seconds": 0.0025529999999999997,
+            "child_user_seconds": 0.0,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 2683140
+          },
+          "restored_sha256": "2bb4cabd8392426d36a931979d9bbcd249a5c39ef509a0b0b0ecb8bc1794e42f"
+        },
+        "wire": {
+          "archive_bytes": 1578,
+          "archive_sha256": "f44f17630635e37e72ecf51c26942e18bbcc3fcc7d676b1d5635573c3a387f09",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.002235,
+            "child_user_seconds": 0.002417,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 3791631
+          },
+          "encode": {
+            "child_system_seconds": 0.002464,
+            "child_user_seconds": 0.0,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 2596901
+          },
+          "restored_sha256": "2bb4cabd8392426d36a931979d9bbcd249a5c39ef509a0b0b0ecb8bc1794e42f"
+        },
+        "wire_zstd_1": {
+          "archive_bytes": 268,
+          "archive_sha256": "426b38984411939fe2b1d13ca22629494c7e973c7883602f78914b9752715a27",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.001926,
+            "child_user_seconds": 0.004946,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 4322977
+          },
+          "encode": {
+            "child_system_seconds": 0.002783,
+            "child_user_seconds": 0.0016209999999999998,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 3453153
+          },
+          "restored_sha256": "2bb4cabd8392426d36a931979d9bbcd249a5c39ef509a0b0b0ecb8bc1794e42f"
+        }
+      }
+    },
+    {
+      "expected_sha256": "298d1406a5c44c65d78192a86bd3a68c1a3caaeec332aa7151a4f4c0814bb830",
+      "id": "transport",
+      "input_bytes": 16343,
+      "kind": "directed_hsf_wire_slice",
+      "original_sha256": "298d1406a5c44c65d78192a86bd3a68c1a3caaeec332aa7151a4f4c0814bb830",
+      "rows_by_record": {
+        "event": 108,
+        "terminal": 19
+      },
+      "variants": {
+        "jsonl_zstd_1": {
+          "archive_bytes": 1481,
+          "archive_sha256": "1be031488343f2815e0dd5c29ffa4de55968e9b4fa63f22b4c3a673e57f450a4",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.002278,
+            "child_user_seconds": 0.0035819999999999997,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 4314163
+          },
+          "encode": {
+            "child_system_seconds": 0.0,
+            "child_user_seconds": 0.00294,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 3080775
+          },
+          "restored_sha256": "298d1406a5c44c65d78192a86bd3a68c1a3caaeec332aa7151a4f4c0814bb830"
+        },
+        "wire": {
+          "archive_bytes": 861,
+          "archive_sha256": "e8f48d8f51c0297d103cebdeaffa6fd8459934d4e93df7924c25455bf9d1deb6",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.0,
+            "child_user_seconds": 0.004255,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 4373983
+          },
+          "encode": {
+            "child_system_seconds": 0.0,
+            "child_user_seconds": 0.002326,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 2443240
+          },
+          "restored_sha256": "298d1406a5c44c65d78192a86bd3a68c1a3caaeec332aa7151a4f4c0814bb830"
+        },
+        "wire_zstd_1": {
+          "archive_bytes": 317,
+          "archive_sha256": "333f43f19114ebc93c163b9efa6ce8c8d94748d82a3abdd34606fc1c574fbac0",
+          "decode_with_sha256": {
+            "child_system_seconds": 0.0,
+            "child_user_seconds": 0.0067859999999999995,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 4181364
+          },
+          "encode": {
+            "child_system_seconds": 0.002095,
+            "child_user_seconds": 0.003999,
+            "peak_rss_kib_linux": 8576,
+            "status": 0,
+            "wall_ns": 5446329
+          },
+          "restored_sha256": "298d1406a5c44c65d78192a86bd3a68c1a3caaeec332aa7151a4f4c0814bb830"
+        }
+      }
+    }
+  ],
+  "source_result_sha256": {
+    "V05-denied-read": "f416f826688c91d6d853d808d962c5f477c5ce652c6a33fdab51a78797405f0c",
+    "V06-replay-before-after": "6e0136db075f269f626e839b59a99c89d89ef6480309081c2703b09fb8dab2b4",
+    "V06-reset-in-reply": "f1c1a7aeee8df4e59d815283794ca14860721281cdb64fd10a2e14af3cfc3223",
+    "V06-response-congested": "4496e5f9ffa01fe2f69cff763f52e851710527deed6f30c3173d3808c28ab282"
+  },
+  "zstd_path": "/usr/bin/zstd"
+}
