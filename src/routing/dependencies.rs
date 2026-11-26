@@ -6,6 +6,7 @@ use crate::Result;
 enum Resource {
     Admission(usize),
     Injection(usize),
+    ResponseInjection(usize),
     Entry(usize, usize),
     Serial(usize, usize),
     Reception(usize),
@@ -20,13 +21,25 @@ pub(super) struct Dependencies {
 
 impl Dependencies {
     pub(super) fn add_path(&mut self, path: &[usize]) {
-        use Resource::{Admission, Entry, Injection, Reception, Serial, Service};
+        let source = path[0];
+        self.add(
+            Resource::Admission(source),
+            Resource::Injection(source),
+            (source, path[path.len() - 1]),
+        );
+        self.add_transport_path(path, Resource::Injection(source));
+    }
+
+    pub(super) fn add_response_path(&mut self, path: &[usize]) {
+        self.add_transport_path(path, Resource::ResponseInjection(path[0]));
+    }
+
+    fn add_transport_path(&mut self, path: &[usize], mut retained: Resource) {
+        use Resource::{Entry, Reception, Serial, Service};
 
         let source = path[0];
         let destination = path[path.len() - 1];
         let endpoints = (source, destination);
-        let mut retained = Injection(source);
-        self.add(Admission(source), retained, endpoints);
         for hop in path.windows(2) {
             let next = Entry(hop[0], hop[1]);
             self.add(retained, Serial(hop[0], hop[1]), endpoints);
@@ -116,7 +129,25 @@ impl Dependencies {
 
 #[cfg(test)]
 mod tests {
-    use super::Dependencies;
+    use super::{Dependencies, Resource};
+
+    #[test]
+    fn response_injection_shares_transport_without_retaining_service() {
+        use Resource::{Admission, Entry, Injection, Reception, ResponseInjection, Service};
+
+        let mut dependencies = Dependencies::default();
+        dependencies.add_path(&[0, 1]);
+        dependencies.add_response_path(&[1, 0]);
+        dependencies.add_response_path(&[0]);
+        let edges = &dependencies.edges;
+        assert!(edges[&Admission(0)].contains_key(&Injection(0)));
+        assert!(edges[&ResponseInjection(1)].contains_key(&Entry(1, 0)));
+        assert!(edges[&ResponseInjection(0)].contains_key(&Reception(0)));
+        assert!(edges[&Reception(1)].contains_key(&Service(1)));
+        assert!(edges[&Service(1)].is_empty());
+        assert!(edges[&Service(0)].is_empty());
+        dependencies.verify().unwrap();
+    }
 
     #[test]
     fn four_turns_report_a_closed_cycle_with_route_witnesses() {

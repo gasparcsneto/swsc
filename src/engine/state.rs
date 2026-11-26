@@ -1,5 +1,6 @@
 use std::collections::{BTreeMap, VecDeque};
 
+use super::memory::{response_id, Memory, MemoryOutput};
 use super::validate::Topology;
 use super::{
     cycle_after, link_timing, Control, ControlAction, ControlEvent, Counts, DropReason,
@@ -24,7 +25,7 @@ struct Busy {
 
 #[derive(Default)]
 struct Tile {
-    inputs: [VecDeque<Queued>; 5],
+    inputs: [VecDeque<Queued>; InputPort::ALL.len()],
     reception: VecDeque<Packet>,
     admission: Option<Busy>,
     service: Option<Busy>,
@@ -63,6 +64,7 @@ struct Arrival {
 
 pub(super) struct Simulation<'a> {
     config: &'a EngineConfig,
+    memory: Option<Memory>,
     offers: &'a [Offer],
     topology: Topology,
     tiles: Vec<Tile>,
@@ -86,6 +88,7 @@ impl<'a> Simulation<'a> {
         offers: &'a [Offer],
         topology: Topology,
         control_agenda: Vec<(usize, Control)>,
+        memory: Option<Memory>,
     ) -> Result<Self> {
         let mut offers_by_cycle = Vec::new();
         offers_by_cycle
@@ -94,10 +97,18 @@ impl<'a> Simulation<'a> {
         offers_by_cycle.extend(0..offers.len());
         offers_by_cycle.sort_unstable_by_key(|&id| (offers[id].cycle, offers[id].source, id));
         let mut states = Vec::new();
+        let packet_slots = if memory.is_some() {
+            offers
+                .len()
+                .checked_mul(2)
+                .ok_or("packet state capacity overflow")?
+        } else {
+            offers.len()
+        };
         states
-            .try_reserve_exact(offers.len())
+            .try_reserve_exact(packet_slots)
             .map_err(|error| error.to_string())?;
-        states.resize(offers.len(), None);
+        states.resize(packet_slots, None);
         let mut stamps = Vec::new();
         if !control_agenda.is_empty() {
             stamps
@@ -107,6 +118,7 @@ impl<'a> Simulation<'a> {
         }
         Ok(Self {
             config,
+            memory,
             offers,
             tiles: (0..topology.len()).map(|_| Tile::default()).collect(),
             topology,
@@ -125,7 +137,7 @@ impl<'a> Simulation<'a> {
         })
     }
 
-    pub(super) fn run(mut self) -> Result<EngineResult> {
+    pub(super) fn run(mut self) -> Result<(EngineResult, Option<MemoryOutput>)> {
         let mut wake = self.next_timed_cycle(None);
         while let Some(cycle) = wake.filter(|&cycle| cycle < self.config.horizon_cycles) {
             let before = self.sequence()?;
@@ -329,8 +341,8 @@ impl<'a> Simulation<'a> {
     }
 
     fn complete(&mut self, cycle: u64, position: usize, packet: Packet) -> Result<()> {
-        self.tiles[position].service = None;
         if let Some(reason) = self.stale(packet) {
+            self.tiles[position].service = None;
             let tile = position as u64;
             self.states[packet] = Some(PacketState::Dropped {
                 tile,
@@ -345,6 +357,14 @@ impl<'a> Simulation<'a> {
                 EventKind::Dropped { tile, reason },
             );
         }
+        if let Some(memory) = &mut self.memory {
+            if let Some(request) = packet.checked_sub(self.offers.len()) {
+                memory.confirm(request, cycle);
+            } else {
+                memory.commit(packet, position as u64, cycle)?;
+            }
+        }
+        self.tiles[position].service = None;
         self.states[packet] = Some(PacketState::Delivered {
             tile: position as u64,
             cycle,
@@ -357,22 +377,88 @@ impl<'a> Simulation<'a> {
             EventKind::Delivered {
                 tile: position as u64,
             },
+        )?;
+        if packet < self.offers.len() {
+            self.respond(cycle, position, packet)?;
+        }
+        Ok(())
+    }
+
+    fn respond(&mut self, cycle: u64, position: usize, request: Packet) -> Result<()> {
+        let Some(memory) = &self.memory else {
+            return Ok(());
+        };
+        let Some(reply) = &memory.reply_offers[request] else {
+            return Ok(());
+        };
+        let packet = self
+            .offers
+            .len()
+            .checked_add(request)
+            .ok_or("response packet index overflow")?;
+        let port = InputPort::ResponseInjection;
+        let slots = memory.response_slots;
+        let no_route = reply.route.is_empty();
+        let ready_cycle = cycle_after(cycle, 1, "response eligibility")?;
+        increment(&mut self.counts.offered, "responses offered")?;
+        self.record(cycle, Phase::Destination, packet, EventKind::Offered)?;
+        let queue = &mut self.tiles[position].inputs[port.index()];
+        let refusal = if no_route {
+            Some(Refusal::NoRoute)
+        } else if queue.len() >= slots {
+            Some(Refusal::ResponseQueueFull)
+        } else {
+            None
+        };
+        if let Some(reason) = refusal {
+            return self.record_refusal(cycle, Phase::Destination, packet, reason);
+        }
+        queue.push_back(Queued {
+            id: packet,
+            hop: 0,
+            ready_cycle,
+        });
+        self.states[packet] = Some(PacketState::Queued {
+            tile: position as u64,
+            port,
+        });
+        increment(&mut self.counts.admitted, "responses admitted")?;
+        self.record(
+            cycle,
+            Phase::Destination,
+            packet,
+            EventKind::Admitted {
+                tile: position as u64,
+            },
         )
     }
 
+    fn offer(&self, packet: Packet) -> &Offer {
+        if let Some(request) = packet.checked_sub(self.offers.len()) {
+            self.memory
+                .as_ref()
+                .and_then(|memory| memory.reply_offers[request].as_ref())
+                .expect("only queued responses with a routing plan can enter transport")
+        } else {
+            &self.offers[packet]
+        }
+    }
+
     fn eject(&mut self, cycle: u64, position: usize) -> Result<()> {
-        let tile = &mut self.tiles[position];
+        let tile = &self.tiles[position];
         if tile.reception.len() as u64 >= self.config.reception_slots {
             return Ok(());
         }
         let winner = selections(tile.eject_cursor).find(|&port| {
             tile.inputs[port.index()].front().is_some_and(|packet| {
-                let offer = &self.offers[packet.id];
+                let offer = self.offer(packet.id);
                 offer.destination == position as u64
-                    && (port != InputPort::Injection || packet.ready_cycle <= cycle)
+                    && (!matches!(port, InputPort::Injection | InputPort::ResponseInjection)
+                        || packet.ready_cycle <= cycle)
             })
         });
         let Some(port) = winner else { return Ok(()) };
+        let tile = &mut self.tiles[position];
         let packet = tile.inputs[port.index()]
             .pop_front()
             .ok_or("ejection: missing head")?
@@ -456,6 +542,11 @@ impl<'a> Simulation<'a> {
                 },
             );
         }
+        if let Some(memory) = &self.memory {
+            if let Err(reason) = memory.validate_operation(id, self.offers[id].destination) {
+                return self.refuse(cycle, id, reason);
+            }
+        }
         let offer = &self.offers[id];
         if offer.route.is_empty() {
             return self.refuse(cycle, id, Refusal::NoRoute);
@@ -491,16 +582,26 @@ impl<'a> Simulation<'a> {
     }
 
     fn refuse(&mut self, cycle: u64, id: Packet, reason: Refusal) -> Result<()> {
+        self.record_refusal(cycle, Phase::Ingress, id, reason)
+    }
+
+    fn record_refusal(
+        &mut self,
+        cycle: u64,
+        phase: Phase,
+        id: Packet,
+        reason: Refusal,
+    ) -> Result<()> {
         self.states[id] = Some(PacketState::Refused { cycle, reason });
         increment(&mut self.counts.refused, "refused")?;
-        self.record(cycle, Phase::Ingress, id, EventKind::Refused { reason })
+        self.record(cycle, phase, id, EventKind::Refused { reason })
     }
 
     fn arbitrate(&mut self, cycle: u64) -> Result<()> {
         let mut grants = Vec::new();
         // Read capacities and queue heads before applying any phase-4 grants.
         for (position, tile) in self.tiles.iter().enumerate() {
-            let mut used_inputs = [false; 5];
+            let mut used_inputs = [false; InputPort::ALL.len()];
             for out in InputPort::ALL[..4].iter().copied() {
                 let output = out.index();
                 let Some(link) = self.topology[position][output] else {
@@ -523,14 +624,14 @@ impl<'a> Simulation<'a> {
                     });
                 let candidate = candidates.find(|(_, packet)| {
                     packet.ready_cycle <= cycle
-                        && self.offers[packet.id].route.get(packet.hop + 1) == Some(&link.to)
+                        && self.offer(packet.id).route.get(packet.hop + 1) == Some(&link.to)
                 });
                 let Some((input, packet)) = candidate else {
                     continue;
                 };
                 let (reuse_cycle, arrival_cycle) = link_timing(
                     cycle,
-                    self.offers[packet.id].bytes,
+                    self.offer(packet.id).bytes,
                     link.bytes_per_cycle,
                     link.latency_cycles,
                 )?;
@@ -614,7 +715,9 @@ impl<'a> Simulation<'a> {
         self.events.push(Event {
             cycle,
             phase,
-            packet: packet as u64,
+            packet: packet
+                .checked_sub(self.offers.len())
+                .map_or(packet as u64, response_id),
             sequence,
             kind,
         });
@@ -630,7 +733,18 @@ impl<'a> Simulation<'a> {
         u64::try_from(sequence).map_err(|_| "event sequence overflow".into())
     }
 
-    fn finish(mut self) -> Result<EngineResult> {
+    fn finish(mut self) -> Result<(EngineResult, Option<MemoryOutput>)> {
+        let response_states = self.states.split_off(self.offers.len());
+        for state in response_states.iter().flatten() {
+            if !matches!(
+                state,
+                PacketState::Delivered { .. }
+                    | PacketState::Refused { .. }
+                    | PacketState::Dropped { .. }
+            ) {
+                increment(&mut self.counts.in_flight, "responses in flight")?;
+            }
+        }
         let mut packets = Vec::new();
         packets
             .try_reserve_exact(self.states.len())
@@ -662,14 +776,21 @@ impl<'a> Simulation<'a> {
         {
             return Err("accounting: packet conservation violated".into());
         }
-        Ok(EngineResult {
-            events: self.events,
-            controls: self.control_events,
-            packets,
-            counts,
-            last_progress_cycle: self.last_progress,
-            horizon_cycles: self.config.horizon_cycles,
-        })
+        let memory = self
+            .memory
+            .map(|memory| memory.finish(&packets, &response_states, counts))
+            .transpose()?;
+        Ok((
+            EngineResult {
+                events: self.events,
+                controls: self.control_events,
+                packets,
+                counts,
+                last_progress_cycle: self.last_progress,
+                horizon_cycles: self.config.horizon_cycles,
+            },
+            memory,
+        ))
     }
 }
 
@@ -679,7 +800,7 @@ fn selections(cursor: Option<InputPort>) -> impl Iterator<Item = InputPort> {
         .map(move |offset| InputPort::ALL[(start + offset) % InputPort::ALL.len()])
 }
 
-fn increment(value: &mut u64, field: &str) -> Result<()> {
+pub(super) fn increment(value: &mut u64, field: &str) -> Result<()> {
     *value = value
         .checked_add(1)
         .ok_or_else(|| format!("accounting {field}: overflow"))?;
