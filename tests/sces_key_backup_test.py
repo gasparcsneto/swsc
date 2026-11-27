@@ -1,3 +1,4 @@
+import getpass
 import hashlib
 import os
 from pathlib import Path
@@ -6,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +53,20 @@ class KeyBackupTests(unittest.TestCase):
             for altered, pin in cases:
                 with self.subTest(size=len(altered)), self.assertRaises(ValueError):
                     backup.open_envelope(altered, PASSWORD, pin)
+
+    def test_terminal_confirmation_and_visible_input_refused(self):
+        with patch.object(backup.getpass, "getpass", side_effect=[PASSWORD.decode()] * 2):
+            self.assertEqual(backup.password_from_terminal(confirm=True), PASSWORD)
+        with patch.object(backup.getpass, "getpass", side_effect=["first", "second"]):
+            with self.assertRaises(ValueError):
+                backup.password_from_terminal(confirm=True)
+
+        def echo_warning(_prompt):
+            warnings.warn("terminal does not suppress echo", getpass.GetPassWarning)
+
+        with patch.object(backup.getpass, "getpass", side_effect=echo_warning):
+            with self.assertRaises(getpass.GetPassWarning):
+                backup.password_from_terminal(confirm=False)
 
     def test_cli_uses_only_private_binding_and_refuses_unpinned_output(self):
         with tempfile.TemporaryDirectory() as folder:

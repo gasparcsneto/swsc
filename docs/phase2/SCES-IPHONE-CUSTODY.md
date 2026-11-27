@@ -29,7 +29,7 @@ O conector confirmou que a pasta autorizada de testes continua privada. O format
 
 O perfil usa o segundo conjunto recomendado pelo RFC 9106. Um adversário com cópia do envelope pode testar senhas offline. Use pelo menos 24 caracteres aleatórios gerados por um gerenciador de senhas já disponível, ou equivalente de alta entropia. O utilitário só valida o tamanho de 24 a 512 bytes. A senha é a sequência UTF-8 entregue pelo cofre, sem normalização. Utilize a mesma sequência na restauração. Parâmetros e tamanhos desconhecidos são rejeitados antes da KDF. O contexto liga o backup ao catálogo selecionado. A restauração só pode demonstrar que a chave recuperada é a original ao autenticar os artefatos correspondentes. [Argon2id](https://www.rfc-editor.org/rfc/rfc9106.html#section-7.4) · [AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final)
 
-O utilitário `tools/sces_key_backup.py` usa `cryptography` com suporte a Argon2id, verificado com versão 50.0.0 no runtime atual. O protótipo consome apenas a variável privada preexistente `SWSC_SCES_BACKUP_PASSPHRASE`. Para produção, use apenas um ambiente isolado sob controle exclusivo do proprietário e uma injeção por mecanismo privado oficialmente suportado. Desative rastreamento e despejos de ambiente. O programa desabilita core dumps, retira a entrada do próprio mapa de ambiente e nunca faz subprocessos. Retirar a entrada no processo não revoga acesso de outros processos da tarefa. Uma variável direta na tarefa de engenharia não satisfaz o escopo de custódia atual. O utilitário grava com modo `0600` em diretório privado de titular validado e recusa sobrescrita. No fluxo de restauração, use um diretório temporário privado em RAM ou armazenamento cifrado.
+O utilitário `tools/sces_key_backup.py` usa `cryptography` com suporte a Argon2id, verificado com versão 50.0.0 no runtime atual. O protótipo aceita entrada local sem eco com `--password-tty`, via `getpass` da biblioteca padrão Python. Ele recusa o fallback que exibiria a senha. Também aceita a variável privada preexistente `SWSC_SCES_BACKUP_PASSPHRASE` em ambiente isolado de titular, para um mecanismo local de injeção previamente aprovado. Desative rastreamento e despejos de ambiente. O programa desabilita core dumps, retira a entrada do próprio mapa de ambiente e nunca faz subprocessos. Retirar a entrada no processo não revoga acesso de outros processos da tarefa. Uma variável direta na tarefa de engenharia não satisfaz o escopo de custódia atual. O utilitário grava com modo `0600` em diretório privado de titular validado e recusa sobrescrita. No fluxo de restauração, use um diretório temporário privado em RAM ou armazenamento cifrado.
 
 ### Aceitação da rota
 
@@ -43,6 +43,55 @@ O utilitário `tools/sces_key_backup.py` usa `cryptography` com suporte a Argon2
 
 A biblioteca, o formato e a rejeição de corrupção, senha incorreta, truncamento, âncora incorreta, sobrescrita e ausência de vínculo foram exercitados com dados sintéticos. Processos separados foram usados na mesma VM. Nenhum backup com a chave original foi produzido ou publicado. Nenhuma recuperação independente foi executada.
 
-No iPhone, abra a tarefa original e confira a presença de **Personal Vault** no Safari, sem inserir a senha de recuperação na tarefa. O cofre só resolve a custódia direta se um canal oficial permitir recuperar o arquivo original ou importar a chave de modo privado. Até confirmar essa capacidade, mantenha a tarefa original acessível e solicite ao suporte oficial um canal de exportação privado compatível com iOS e com autenticação do host quando aplicável. Informe apenas a disponibilidade do controle ou o impedimento, sem enviar valores. [Ajuda oficial do Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud)
+No iPhone, confira primeiro se o **Personal Vault** está disponível no Safari. Se o cofre não importar a chave original, a menor ação para a rota do Drive é qualificar o terminal local descrito abaixo e enviar somente a chave pública de transporte e seu fingerprint. Se o iPhone não permitir essa rota, mantenha a tarefa original acessível e consulte o suporte oficial sobre exportação privada compatível com iOS. Informe apenas a disponibilidade ou o impedimento, sem enviar valores secretos. [Ajuda oficial do Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud)
+
+### Rota sem Vault por meio de criptografia local no iPhone
+
+O [iSH](https://ish.app/) oferece um terminal Linux local gratuito pela [App Store](https://apps.apple.com/us/app/ish-shell/id1436902243). Ele usa uma distribuição Alpine em x86. A disponibilidade depende do iOS e do catálogo do titular. O App Store registra Alpine 3.14 na série enviada com o aplicativo. Essa base está fora de suporte e serve somente para preparar o ambiente novo. Se necessário, use **Settings → Filesystems → Import** para importar um Mini Root Filesystem x86 de versão suportada e selecione-o para iniciar sem substituir o sistema existente. Valide o SHA-256 do arquivo baixado contra a publicação do Alpine e mantenha os repositórios assinados da versão efetivamente iniciada. Alpine 3.23 x86 tem os pacotes no repositório main e é candidato. Antes de criar material de produção, confirme que o terminal suporta entrada local sem eco e que os pacotes suportam o teste sintético. Não mude o sistema de pacotes para contornar uma incompatibilidade. Esta etapa ainda não foi executada no iPhone do titular. [Versão e suporte do iSH](https://github.com/ish-app/ish/wiki/iSH-Alpine-Release-Issues) · [Importação no iSH](https://github.com/ish-app/ish/wiki/Install-%26-Activate-Alternate-Filesystems) · [Alpine x86 e hashes publicados](https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86/) · [Pacote Alpine x86](https://pkgs.alpinelinux.org/package/v3.23/main/x86/py3-cryptography) · [Entrada sem eco no Python](https://docs.python.org/3/library/getpass.html)
+
+No iSH, instale via repositórios oficiais se os pacotes ainda não estiverem disponíveis:
+
+```sh
+apk add openssl python3 py3-cryptography
+openssl version
+python3 -c 'from cryptography.hazmat.primitives.kdf.argon2 import Argon2id; print("Argon2id disponível")'
+```
+
+Em diretório privado de uso exclusivo, gere um par RSA temporário para **transporte**. Digite a senha da chave privada apenas no prompt local do OpenSSL. Ela é distinta da senha do backup definitivo.
+
+```sh
+(
+  set -eu
+  set -o pipefail
+  umask 077
+  mkdir -m 700 "$HOME/swsc-receptor"
+  cd "$HOME/swsc-receptor"
+  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 \
+    -aes-256-cbc -out receptor-privado.pem
+  openssl pkey -in receptor-privado.pem -pubout -out receptor-publico.pem
+  openssl pkey -pubin -in receptor-publico.pem -outform DER | sha256sum
+)
+```
+
+Compartilhe com o agente somente `receptor-publico.pem` e seu SHA-256 público. O arquivo a anexar é o que foi criado com o argumento `-pubout` e se chama `receptor-publico.pem`. Mantenha o arquivo privado cifrado e ambas as senhas no iPhone. O agente verifica o pin e testa posse enviando primeiro um desafio aleatório de 32 bytes cifrado na pasta privada autorizada. O agente informa previamente apenas o SHA-256 do envelope. O titular decifra o desafio por pipe para `sha256sum` e informa o digest nessa conversa autenticada. O agente compara ao digest esperado, que fica retido até receber a resposta. Antes de passar à chave original, valide também o ciclo completo v1 com a fixture sintética nesse iPhone. No checkout verificado, use `python3 -B -m unittest discover -s tests -p sces_key_backup_test.py` para a primeira prova de biblioteca e registre o resultado. A prova pelo Drive ainda exige o desafio e o teste de ponta a ponta com senha de fixture no terminal.
+
+Após a prova, a VM pode cifrar os 32 bytes originais para o receptor verificado usando RSA-OAEP com SHA-256 e MGF1/SHA-256. Esse envelope temporário permite transferir a chave pelo Drive sem entregá-la em claro. Confirme antes do envio que a pasta privada autorizada abrange esse objeto de transporte temporário. Verifique o SHA-256 do envelope recebido contra um recibo publicado fora do Drive, por exemplo nesta conversa autenticada, antes de abri-lo. RSA-OAEP não autentica o remetente. Obtenha todo o código e seus módulos importados no mesmo SHA aprovado pelo GitHub autorizado e use o [provedor oficial do iSH em Arquivos](https://github.com/ish-app/ish/wiki/View-iSH-files-in-Files-App) para copiar apenas código e envelopes cifrados. Guarde o PEM privado dentro do sandbox local e evite exportar ou sincronizar a árvore de chaves. Na pasta privada `$HOME/swsc-receptor`, defina `SWSC` como o caminho absoluto do checkout verificado e `PIN_CATALOGO` como o SHA-256 fixado no handoff. Em um shell com `pipefail`, o iPhone envia os bytes recuperados somente por pipe ao aplicativo de backup:
+
+```sh
+(
+  set +x
+  set -eu
+  set -o pipefail
+  umask 077
+  openssl pkeyutl -decrypt -inkey receptor-privado.pem -in transporte.oaep \
+    -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 |
+    python3 -B "$SWSC/tools/sces_key_backup.py" seal --source - \
+      --output "$PWD/swsc-backup.sceskb" --catalog-sha256 "$PIN_CATALOGO" --password-tty
+)
+```
+
+Forneça a senha de recuperação exclusivamente no prompt local sem eco. Só publique o `swsc-backup.sceskb` definitivo se o comando completo retornar código zero, incluindo ambos os estágios do pipe, e valide o readback por hash no destino privado. Se algum estágio falhar, preserve os artefatos e separe a saída que ficou sem confirmação. O formato definitivo permanece Argon2id e AES-256-GCM. Guarde a senha de recuperação separadamente. Nenhuma senha ou chave privada precisa atravessar o chat ou entrar no Codex. A identidade do destinatário vem da chave pública confirmada, e a integridade do transporte vem do pin publicado e do desafio. A recuperação do backup e a autenticação das evidências precisam de confirmação independente antes de encerrar o gate. [OpenSSL pkeyutl](https://docs.openssl.org/3.5/man1/openssl-pkeyutl/)
+
+O transporte RSA-OAEP, a passagem dos 32 bytes por pipe, a interação de senha sem eco em PTY e a abertura v1 em processo separado passaram em Linux com material sintético. O ensaio não usou o iPhone nem a chave original.
 
 Não houve despesa adicional. Permanecem abertos os gates de custódia, recuperação independente e Fase 2.6.
