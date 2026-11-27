@@ -1033,11 +1033,12 @@
         "SCES-04-PREP"
       ],
       "blockers": [
-        "B-SCES-QUOTA"
+        "B-SCES-QUOTA",
+        "B-SCES-UPLOAD"
       ],
       "acceptance": "Validar a reserva provisória de 1.000 GB, reancorar o saldo declarado e debitar IDs físicos. Qualificar progressivamente os limiares de 100 MiB, 500 MiB e 1 GiB brutos com dados reais fora de 2.6, medindo operações, vazão, memória, staging, intervenção do agente e recuperação.",
       "evidence": "reports/phase2-sces-preflight.md",
-      "outcome": "Reserva provisória e método contábil registrados. As três escalas passaram localmente. O limiar de 100 MiB bruto foi qualificado no percurso de testes do conector na mesma VM. A escala maior e a operação sustentada permanecem por aferir.",
+      "outcome": "Prova local até 1 GiB, prova remota completa de 100 MiB bruto na mesma VM e 39 segmentos parciais do controle HSF no próximo nível. A janela foi pausada após dois erros de upload.",
       "pr": 50,
       "branch": "phase2/durable-sces-v1",
       "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",

@@ -17,8 +17,8 @@ Os cinco NDJSON são resultados integrais de controles históricos REGEN H-P1, H
 | Limiar solicitado | Bruto real acumulado | Objetos locais distintos | Bytes Zstd em CAS local | Resultado |
 | ---: | ---: | ---: | ---: | --- |
 | 100 MiB | 134.516.852 | 15 | 9.814.460 | Empacotado e restaurado localmente. Publicado, relido e reconstruído a partir de readbacks do Drive na mesma VM. |
-| 500 MiB | 537.892.900 | 58 | 37.232.029 | Empacotado e restaurado localmente. Qualificação remota em progressão. |
-| 1 GiB | 1.074.241.918 | 116 | 73.632.785 | Empacotado e restaurado localmente. Qualificação remota condicionada à etapa anterior. |
+| 500 MiB | 537.892.900 | 58 | 37.232.029 | Empacotado e restaurado localmente. Pausado no conector após confirmar 39 dos 41 segmentos do segundo artefato. |
+| 1 GiB | 1.074.241.918 | 116 | 73.632.785 | Empacotado e restaurado localmente. Envio do nível ainda pendente. |
 
 O binário SCES fixou a ordem dos segmentos de até 9 MiB brutos. Para cada controle, a CLI `pack` verificou a origem, `publish` verificou o manifesto e `restore - | cmp -- origem -` verificou a reconstrução sem criar uma segunda cópia densa. Os resultados registram tempos, RSS por processo e espaço livre amostrado. [Contrato SCES](../docs/phase2/SCES.md)
 
@@ -27,3 +27,11 @@ O binário SCES fixou a ordem dos segmentos de até 9 MiB brutos. Para cada cont
 O controle REGEN de 134.516.852 bytes produziu 15 segmentos cifrados e um manifesto final cifrado. O agente usou as operações oficiais de listagem, upload, consulta por ID e download, seguidas da materialização em workspace. Os 16 envelopes totalizaram **9.818.070 bytes**, sem ultrapassar o limite de objeto. Houve **64 ações do conector e 16 materializações**, sem reenvios observados. A janela completa durou 287,457 s. As chamadas de upload somaram 147,958 s. Metadados, download e materialização dos readbacks somaram 69,065 s. A vazão de bytes publicados incluindo toda a janela foi de aproximadamente 0,033 MiB/s.
 
 O manifesto foi publicado após a confirmação do SHA-256 e AEAD de todos os segmentos. O ensaio usou uma invocação do fluxo pelo agente e uma invocação separada de recuperação. Não houve intervenção humana durante a transferência. Um CAS vazio recebeu os segmentos dos readbacks autenticados, sem usar o CAS original. A restauração com `cmp` consumiu 0,819 s além das leituras e da publicação do CAS de recuperação. O menor saldo de disco amostrado na etapa de transferência foi 1.109.803.008 bytes. Os RSS registrados pertencem aos auxiliares locais. O conector não expõe telemetria de RAM ou quota sustentada. A recuperação independente e a qualificação de produção continuam pendentes. [Recibos sanitizados](../benchmarks/sces/operational-pilot.json)
+
+## Interrupção observada no nível de 500 MiB
+
+O controle HSF de 384.978.141 bytes tem 41 segmentos. Foram enviados, relidos e autenticados 39. O próximo envelope, de 633.340 bytes, falhou duas vezes no upload nativo. A retentativa anotada levou 7,542 s e o erro não identificou a causa. A listagem após a tentativa encontrou 55 objetos do piloto, todos associados aos readbacks registrados, com 34.884.249 bytes cifrados. O nome opaco do envelope pendente não tinha correspondência. A reserva local preservou exatamente o mesmo SHA-256 e tamanho, e nenhum manifesto foi publicado para o controle incompleto.
+
+O percurso bem-sucedido dos 55 objetos usou 220 ações do conector e 55 materializações. As duas tentativas falhas e as conciliações adicionais pertencem ao registro de incidente. O valor de 34.884.249 bytes descreve objetos verificados no destino de teste. A reserva de 633.340 bytes continua no livro até conciliar a tentativa pendente. Esses valores ajudam no controle do saldo declarado. O conector não forneceu uma medição de saldo nem identificou limite operacional. A progressão remota para 1 GiB ficou pausada e os cinco controles permanecem com validação local.
+
+Retome a partir da identidade e envelope já reservados no estado privado do piloto. Confirme a pasta e o objeto por título opaco e ID exato com as ações oficiais. Verifique SHA-256 e AEAD antes de confirmar. A inspeção precisa determinar ou remover o impedimento de upload na mesma rota antes de continuar a janela. Em caso de duplicidade ou ausência de diagnóstico, preserve a reserva, o extrato e os resultados confirmados. [Recibo sanitizado](../benchmarks/sces/operational-pilot.json) · [Impedimentos](../BLOCKERS.md)
