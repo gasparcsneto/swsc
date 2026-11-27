@@ -637,7 +637,7 @@
     }
   },
   "phase2_c07": {
-    "status": "execution_candidate_frozen_pending_independent_custody_and_campaign_bindings",
+    "status": "execution_identity_formally_selected_all_hs2_inputs_verified_recovery_pending",
     "pr": 54,
     "head_sha": "3c0708cbde814cd237a11fc96a98b7790028cfc2",
     "base_sha": "43313495ccdbd15b76a4f4db5381b7ef0980229b",
@@ -646,7 +646,7 @@
     "inventory": "benchmarks/c07/freeze-v1.json",
     "evidence": "docs/phase2/C07-FREEZE.md",
     "all_inputs_materialized_and_pinned": false,
-    "selected_binary_pinned": false,
+    "selected_binary_pinned": true,
     "hsf_projection_analysis_qualified": false,
     "campaign_frozen": false,
     "collected": false,
@@ -663,7 +663,8 @@
         6937,
         175483
       ],
-      "all_pairs_verified": false
+      "all_pairs_verified": false,
+      "scope": "historical_controls"
     },
     "inputs_pr": {
       "number": 56,
@@ -683,7 +684,7 @@
       "bytes": 1483736,
       "sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8",
       "local_rebuilds_byte_equal": 2,
-      "selected_for_campaign": false,
+      "selected_for_campaign": true,
       "custody": "local_only",
       "artifact": "benchmarks/c07/binary-candidate/candidate-qa.json"
     },
@@ -698,7 +699,26 @@
       "artifact": "benchmarks/c07/hs2-analysis-controls.json",
       "historical_controls_verified": 2,
       "historical_result_artifacts_verified": 4,
-      "all_campaign_pairs_bound": false
+      "all_campaign_pairs_bound": false,
+      "all_input_pairs_bound": true
+    },
+    "selected_execution": {
+      "source_commit": "787740ebe6dd2b03b870bc03944b0ae4eafd9740",
+      "binary_sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8",
+      "plan_sha256": "91bbb10c9873cea6b24acf3765afe98231de96ef96f96980ab15cb41ce917b6a",
+      "plan_root_sha256": "7fda7d786b140c64be6f298186a5563ff2d3e934912ce53555cd981fd7d52bed",
+      "genesis_checkpoint_sha256": "a7db843ec3cb8a1678924165b912dee1a793a58cfe784b363aca64aec34c6660",
+      "selection_decision": "D-GOV-032",
+      "independent_custody_verified": false,
+      "activation_authorized": false
+    },
+    "hs2_all_input_proofs": {
+      "artifact": "benchmarks/c07/hs2-all-projections-v1.json",
+      "sha256": "af599064b14f2a7804aa235510f7898c44d6f986cca9e4dbb45adadc9dcdd517",
+      "input_pairs_verified": 120,
+      "represented_offers": 8657603,
+      "all_input_pairs_bound": true,
+      "all_authoritative_result_receipts_verified": false
     }
   }
 }

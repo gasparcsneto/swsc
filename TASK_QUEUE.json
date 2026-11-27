@@ -1117,7 +1117,7 @@
       ],
       "acceptance": "Verificar todas as entradas, mapas, planos executáveis, binário, vinculação estatística e SHA-256 antes de qualquer coleta.",
       "evidence": "docs/phase2/C07-FREEZE.md",
-      "outcome": "Pins de entradas completos, binário candidato local, plano v2 de 11.070 IDs, genésico P2-INDEX e análises H-S2 históricas validados. Restam custódia e recuperação independente, seleção de binário e vínculos de todos os pares de campanha."
+      "outcome": "Binário e plano formalmente selecionados com sha e raiz fixados. 120 pares H-S2 com prova de entrada validada. Sustenta a preparação, ainda sem custódia ou recuperação independente de insumos, ambiente e vínculos operacionais de campanha."
     }
   ]
 }
