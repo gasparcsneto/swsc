@@ -25,7 +25,7 @@ Os cinco NDJSON são resultados integrais de controles históricos REGEN H-P1, H
 | ---: | ---: | ---: | ---: | --- |
 | 100 MiB | 134.516.852 | 15 | 9.814.460 | Empacotado e restaurado localmente. Publicado, relido e reconstruído a partir de readbacks do Drive na mesma VM. |
 | 500 MiB | 537.892.900 | 58 | 37.232.029 | Empacotado e restaurado localmente. Concluído após retomada e reconstrução na mesma VM. |
-| 1 GiB | 1.074.241.918 | 116 | 73.632.785 | Empacotado e restaurado localmente. Viabilidade avaliada. Ensaio remoto pendente. |
+| 1 GiB | 1.074.241.918 | 116 | 73.632.785 | Empacotado e restaurado localmente. Tentativa remota parcial, com interrupção por retorno de política ou revisão. |
 
 O binário SCES fixou a ordem dos segmentos de até 9 MiB brutos. Para cada controle, a CLI `pack` verificou a origem, `publish` verificou o manifesto e `restore - | cmp -- origem -` verificou a reconstrução sem criar uma segunda cópia densa. Os resultados registram tempos, RSS por processo e espaço livre amostrado. [Contrato SCES](../docs/phase2/SCES.md)
 
@@ -45,9 +45,9 @@ A pausa preservou a identidade e o envelope reservado no estado privado do pilot
 
 ## Retomada concluída do nível de 500 MiB
 
-A listagem completa no início da retomada não retornou o título opaco do envelope pendente. A reserva local conservou o envelope de 633.340 bytes com seu SHA-256 original. Uma nova tentativa o publicou. O readback conferiu pasta, ID, privacidade, SHA-256 e AEAD. Os 39 segmentos anteriores permaneceram vinculados aos seus recibos. O último segmento foi conferido com o mesmo procedimento. A publicação final exigiu os 41 segmentos. O controle HSF de 384.978.141 bytes foi reconstruído e comparado integralmente. Um terceiro controle levou o bruto acumulado a 537.892.900 bytes. A causa das duas falhas da janela anterior permanece indeterminada.
+A listagem completa no início da retomada não retornou o título opaco do envelope pendente. O passivo conservou o envelope de 633.340 bytes com seu SHA-256 original. Uma nova tentativa o publicou. O readback conferiu pasta, ID, privacidade, SHA-256 e AEAD. Os 39 segmentos anteriores permaneceram vinculados aos seus recibos. O último segmento foi conferido com o mesmo procedimento. A publicação final exigiu os 41 segmentos. O controle HSF de 384.978.141 bytes foi reconstruído e comparado integralmente. Um terceiro controle levou o bruto acumulado a 537.892.900 bytes. A causa das duas falhas da janela anterior permanece indeterminada.
 
-A rotina de retomada usada na sessão reconsulta o destino antes de cada tentativa. Ela limita a três tentativas uma sequência com resposta transitória identificada, aplicando 5 s e 10 s de espera exponencial com jitter inferior a 1 s. Uma espera exigida pelo servidor acima da janela de 50 s, uma restrição ou um erro sem classificação encerra a sequência. Nenhuma espera de backoff foi acionada na retomada observada.
+A rotina de retomada reconsulta o destino antes de cada tentativa. Ela limita a três tentativas uma sequência com resposta transitória identificada, aplicando 5 s e 10 s de espera exponencial com jitter inferior a 1 s. Uma espera exigida pelo servidor acima da janela de 50 s, uma restrição ou um erro sem classificação encerra a sequência. Nenhuma espera de backoff foi acionada na retomada observada.
 
 | Medida até o nível de 500 MiB | Observado |
 | --- | ---: |
@@ -64,3 +64,28 @@ A rotina de retomada usada na sessão reconsulta o destino antes de cada tentati
 | Pico de RSS por processo local de restauração | 11.840 KiB |
 
 As somas por operação mantêm separadas as duas falhas anteriores e as listagens de conciliação. A vazão das chamadas de upload bem-sucedidas foi de aproximadamente 0,063 MiB/s. O ensaio incluiu duas sequências de retomada operadas pelo agente e nenhuma intervenção humana de transferência. Não houve execução de campanha. A restauração dos artefatos usou os segmentos dos readbacks autenticados na mesma VM. [Recibos sanitizados](../benchmarks/sces/operational-pilot.json)
+
+## Tentativa remota de 1 GiB
+
+A execução usou controles históricos autorizados na pasta privada de infraestrutura, sem coleta de 2.6. A janela iniciou a partir de 61 envelopes conferidos no piloto de 500 MiB. O quarto artefato, baseline H-S2 de 175.483 ofertas, completou 36 segmentos e um manifesto. A releitura autenticada recompôs seus 333.072.279 bytes em uma raiz nova da mesma VM. O quinto controle chegou a 10 de 22 segmentos confirmados.
+
+| Medida | Resultado |
+| --- | ---: |
+| Conferido cumulativamente por SHA-256 e AEAD | 108 envelopes, dos quais 104 segmentos e quatro manifestos |
+| Volume cifrado cumulativo no escopo | 66.027.865 bytes |
+| Bruto dos quatro artefatos reconstituídos na mesma VM | 870.965.179 bytes |
+| Novos envelopes confirmados nesta janela | 47, somando 28.782.314 bytes |
+| Ações bem-sucedidas do conector e materializações nesta janela | 195 e 47 |
+| Releituras bem-sucedidas com duas páginas de listagem | 7 |
+| Tempo da janela pela criação e última escrita do log | 854 s, com resolução de 1 s |
+| Vazão útil cifrada na janela, incluindo verificação e pausa | 33.703 bytes/s, sem extrapolação de vazão sustentada |
+| Uploads bem-sucedidos | 404,733 s somados e mediana de 8,551 s |
+| Metadados, download e materialização bem-sucedidos | 233,684 s somados e mediana de 3,938 s |
+| Publicação do quarto artefato | 665,026 s |
+| Verificação AEAD na janela e restauração do quarto bruto | 18,922 s somados de AEAD e 2,538 s da restauração local |
+| Menor saldo livre amostrado no overlay | 657.170.432 bytes |
+| Intervenção | Uma janela operada pelo agente, zero intervenções humanas de transferência |
+
+O 11º segmento do quinto artefato tinha 658.800 bytes. Sua primeira tentativa de upload durou 14,392 s e retornou a classe sanitizada `policy_or_review`, sem status HTTP, `Retry-After` ou causa específica preservada. A conciliação em quatro páginas não encontrou uma cópia. Depois da pausa, a releitura do escopo privado em duas páginas confirmou 108 envelopes e zero correspondências para o envelope reservado. Não houve segunda tentativa, troca de rota ou publicação do quinto manifesto. Os bytes selados reservados e os originais foram preservados. Backoff e jitter ficam reservados às falhas transitórias identificadas e às ações permitidas. O registro não permite atribuir a interrupção à cota.
+
+O piloto mediu progresso real e deixou o limiar remoto de 1 GiB incompleto. A VM também executava preparação C07. O saldo amostrado não mede pico de staging exclusivo, e a janela não aferiu pico de RAM do conector, TTL de sessão ou disponibilidade sustentada. O ensaio local de Rclone documentou confirmação de integridade na presença de conflito de nomes. Nenhum OAuth foi configurado e nenhum Pi foi usado. [Telemetria sanitizada](../benchmarks/sces/operational-pilot.json) · [Contingência](../docs/phase2/DRIVE.md#contingência-de-transporte-do-sces-v1-no-pi-existente)

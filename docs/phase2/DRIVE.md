@@ -102,3 +102,23 @@ df -B1 -- "$STAGING"
 ```
 
 Use Python 3.11+ com `cryptography`, Zstandard CLI e rclone verificados no equipamento. Transfira dados de teste ou evidências autorizadas do produtor para a área privada do Pi por canal autenticado, com SHA externo. Execute o mesmo fluxo `quota`, `put`, `get` e `audit`. Para mudar de escritor, encerre a atividade do primeiro host antes de iniciar no segundo. Para prova de recuperação, use outro diretório e outro processo sem cópia prévia da saída. Se Cloud e Pi estiverem disponíveis segundo as regras do provedor, faça uma prova cruzada autorizada. Registre a origem de cada medida e o estado da chave/configuração sem segredos. Uma execução local ou no Pi não mede automaticamente largura de banda, disponibilidade ou custos da conta no Codex Cloud.
+
+## Contingência de transporte do SCES v1 no Pi existente
+
+A rota de contingência transporta envelopes SCES já cifrados e mantém o formato, os pins e os recibos do SCES. O procedimento desta seção prepara a avaliação. A configuração externa depende de necessidade confirmada, autorização da identidade Google, Standard Tier sem custo adicional, saldo após reserva, limites aplicáveis e disponibilidade do Pi instalado. O fluxo anterior de `drive_archive.py` continua como prova separada de P2-DURABLE. [SCES](SCES.md) · [Preflight](../../reports/phase2-sces-preflight.md)
+
+1. Fixe uma raiz privada criada pela identidade OAuth autorizada. Use um único escritor e um novo livro de recibos para a raiz de contingência. Mantenha o processo Rclone sem a chave AES. Confirme espaço privado para o spool no Pi e preserve uma origem independente para as âncoras. Registre saldo e reserva, limites, versão efetiva do Rclone e o teto de bytes por invocação.
+2. Liste a raiz por título opaco e ID antes de cada envio. Se houver uma cópia, readback pelo destino inequívoco e autentique o SHA-256, comprimento e AEAD do envelope reservado antes de aceitar. Se houver múltiplas correspondências ou dados divergentes, interrompa essa janela. Para um objeto comprovadamente ausente, uma invocação de transporte por arquivo pode usar o comando abaixo. [Rclone copyto](https://rclone.org/commands/rclone_copyto/) · [Opções](https://rclone.org/flags/)
+
+```sh
+env -u SWSC_SCES_KEY_B64 rclone --config "$sces_rclone_conf" copyto \
+  "$sces_sealed_path" "swsc:objects/$sces_opaque_name" \
+  --ignore-existing --transfers 1 --checkers 1 \
+  --retries 3 --low-level-retries 1 --max-transfer "$sces_call_byte_budget" \
+  --cutoff-mode HARD
+```
+
+3. Reliste e recupere em área privada nova para validar o SHA-256 reservado. Um retorno zero pode indicar um objeto ignorado. Confirme a AEAD e a associação ao recibo antes de publicar. Se a cópia estiver em outra raiz ou tiver novos IDs, forme o índice com os IDs verificados dessa rota após confirmar todos os segmentos. Preserve o manifesto e o livro de recibos da rota original para auditoria.
+4. Primeiro qualifique uma fixture sintética em escopo autorizado. Interrompa e retome, confirme identidade e bytes, teste recusa de divergência e demonstre recuperação em ambiente autorizado com chave sob custódia separada. Em seguida, meça um controle representativo, reinício, tempo, throughput, quota, staging, auditoria e custo. O Pi como transporte não muda o gate de recuperação em VM distinta.
+
+No ensaio estritamente local com Rclone `v1.60.1-DEV`, `copyto --immutable --checksum` substituiu um destino sintético de mesmo tamanho. O percurso com `--ignore-existing` preservou o destino nesse caso, embora tenha retornado zero. O SHA-256 detectou o conflito e um round-trip local preservou bytes exatos. A lição para o roteiro é verificar listagem, integridade e efeito antes de confirmar. Esses ensaios usaram apenas o backend local e nenhum OAuth, Pi ou configuração externa.
