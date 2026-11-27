@@ -77,11 +77,12 @@
     "eligibility": "blocked",
     "blockers": [
       "B-SCES-RECOVERY",
-      "B-SCES-QUOTA"
+      "B-SCES-QUOTA",
+      "B-SCES-UPLOAD"
     ],
-    "action": "Qualificar o SCES ampliando o piloto de infraestrutura em ordem, com saldo ancorado e reserva provisória de 1.000 GB. Confirmar a leitura cruzada pelo Supervisor e restaurar em VM distinta com catálogo persistente e custódia separada. Avançar C07 em paralelo.",
+    "action": "Reconciliar o envelope pendente no piloto privado e diagnosticar o upload antes de voltar ao nível de 500 MiB. Confirmar a leitura cruzada pelo Supervisor e restaurar em VM distinta com catálogo persistente e custódia separada. Continuar a vinculação dos insumos de C07 em paralelo.",
     "fallback_task": "P2-DRIVE-AUTH",
-    "minimum_base_sha": "2f18daa0f26276f47271b42e19ba40a3f3a7af6a",
+    "minimum_base_sha": "4b16bebe9d7c157466f23293ddeacc489b74ed7e",
     "runbook": "docs/phase2/SCES.md",
     "independent_scientific_track": "P2-C07-MATERIALIZE",
     "fallback_condition": "considerar Rclone/Pi apenas se a rota nativa não satisfizer os critérios"
@@ -464,7 +465,7 @@
   },
   "phase2_durable_sces": {
     "baseline_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
-    "status": "real_infrastructure_pilot_in_progress_production_blocked",
+    "status": "real_infrastructure_pilot_paused_production_blocked",
     "nominal_capacity_bytes": 5000000000000,
     "effective_quota_bytes": null,
     "native_materialization_limit_bytes": 33554432,
@@ -496,7 +497,8 @@
       "B-REGEN-DURABLE",
       "B-P2-6-CAP",
       "B-CI01",
-      "B-C07-ENTRIES"
+      "B-C07-ENTRIES",
+      "B-SCES-UPLOAD"
     ],
     "pr": {
       "number": 50,
@@ -561,7 +563,26 @@
       "separate_environment_verified": false,
       "production_written": false,
       "metrics": "benchmarks/sces/operational-pilot.json",
-      "evidence": "evidence/phase2-sces-qualification.md"
+      "evidence": "evidence/phase2-sces-qualification.md",
+      "paused_checkpoint": {
+        "status": "paused_after_repeated_native_upload_error",
+        "threshold_target_mib": 500,
+        "partial_artifact": "hsf_h_s2_175483",
+        "confirmed_partial_segments": 39,
+        "required_partial_segments": 41,
+        "partial_encrypted_bytes_confirmed": 25066179,
+        "partial_manifest_published": false,
+        "failed_uploads": 2,
+        "determined_provider_quota_cause": false,
+        "retry_elapsed_ms": 7542,
+        "verified_scope_ciphertext_bytes": 34884249,
+        "pending_envelope_bytes": 633340,
+        "pending_matches_after_retry": 0,
+        "checkpoint_preserved": true,
+        "scope_success_connector_actions": 220,
+        "scope_success_materializations": 55,
+        "stage_1gib_remote_started": false
+      }
     },
     "conditional_blockers": {
       "hybrid_retention": [
@@ -570,6 +591,11 @@
       "oauth_rclone_contingency": [
         "B-DRIVE-AUTH"
       ]
+    },
+    "reserve_pr": {
+      "number": 55,
+      "head_sha": "39507f349c87c0ae4fbfe77205f417337b1683c2",
+      "merge_sha": "9847e583a9ea36646ad479570726a21de5f185d1"
     }
   },
   "phase2_c07": {
@@ -600,6 +626,11 @@
         175483
       ],
       "all_pairs_verified": false
+    },
+    "inputs_pr": {
+      "number": 56,
+      "head_sha": "8b05c4299d97c62a525badf4f25e5ff476a62e2b",
+      "merge_sha": "4b16bebe9d7c157466f23293ddeacc489b74ed7e"
     }
   }
 }
