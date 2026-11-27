@@ -1116,7 +1116,7 @@
       ],
       "acceptance": "Verificar todas as entradas, mapas, planos executáveis, binário, vinculação estatística e SHA-256 antes de qualquer coleta.",
       "evidence": "docs/phase2/C07-FREEZE.md",
-      "outcome": "Mapas H-P1 fixados (390 IDs) e dois controles H-S2 verificados entre traços v1/v2. Faltam cenários e traços completos, caso H-S2 por carga/semente, binário, vinculação de recibos, análise P2-STAT e auditoria integral."
+      "outcome": "Pins de entradas completos, binário candidato local, plano v2 de 11.070 IDs, genésico P2-INDEX e análises H-S2 históricas validados. Restam custódia e recuperação independente, seleção de binário e vínculos de todos os pares de campanha."
     }
   ]
 }
