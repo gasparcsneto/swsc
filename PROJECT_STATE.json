@@ -80,7 +80,7 @@
       "B-SCES-QUOTA",
       "B-SCES-REVIEW"
     ],
-    "action": "Recuperar os três controles em outra VM autorizada com a chave original vinculada por custódia separada. Preservar o envelope reservado e pausar novas gravações do piloto enquanto o retorno de política ou revisão estiver sem esclarecimento oficial. Verificar saldo, staging, auditoria e operação sustentada. Em C07, validar recuperação das entradas, ferramentas e vínculos fora do ambiente de origem.",
+    "action": "Consultar o handoff de custódia. Preservar a VM original, recuperar a chave original já autenticada para o cofre autorizado e vincular sua referência à VM nova. Restaurar os três controles a partir do catálogo fixado. Preservar o envelope reservado e pausar novas gravações do piloto enquanto o retorno de política ou revisão estiver sem esclarecimento oficial. Verificar saldo, staging, auditoria e operação sustentada. Em C07, validar recuperação das entradas, ferramentas e vínculos fora do ambiente de origem.",
     "fallback_task": "P2-DRIVE-AUTH",
     "minimum_base_sha": "f1419c1574919c227bdb4ddfd697cbff06404d54",
     "runbook": "docs/phase2/SCES.md",
@@ -669,6 +669,21 @@
       "head_sha": "74c64bd732d480289a7a12a58e707f0f25742eb3",
       "merge_sha": "53ebcab79af4127c7fbb5cb716bbb9508de57a9e",
       "evidence": "docs/phase2/SCES-COLD-HANDOFF.md"
+    },
+    "key_custody_recovery": {
+      "status": "original_key_authenticated_on_producer_vm",
+      "key_generation": "sces_v1_keygen_os_urandom_32",
+      "local_file_mode": "0600",
+      "private_parent_mode": "0700",
+      "catalog_indices_authenticated": 3,
+      "catalog_segments_authenticated": 58,
+      "catalog_pinned_raw_bytes": 537892900,
+      "vault_binding_observed": false,
+      "persistent_private_copy_verified": false,
+      "runtime_ssh_portal_configured": true,
+      "owner_ssh_access_tested": false,
+      "independent_vm_restore_verified": false,
+      "documentation": "docs/phase2/SCES-COLD-HANDOFF.md"
     }
   },
   "phase2_c07": {
