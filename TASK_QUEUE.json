@@ -1023,7 +1023,8 @@
       "outcome": "A chave original na VM produtora autenticou os três manifestos e 58 segmentos do catálogo de 500 MiB. Cópia persistente e vínculo Personal vault ainda não foram comprovados. A restauração em VM independente permanece pendente.",
       "handoff": "docs/phase2/SCES-COLD-HANDOFF.md",
       "iphone_custody": "docs/phase2/SCES-IPHONE-CUSTODY.md",
-      "progress_evidence": "evidence/phase26-unlock-custody.md"
+      "progress_evidence": "evidence/phase26-unlock-custody.md",
+      "device_backup_smoke": "benchmarks/sces/iphone_backup_smoke.py"
     },
     {
       "id": "SCES-04",
