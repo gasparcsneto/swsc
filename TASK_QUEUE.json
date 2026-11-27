@@ -799,7 +799,8 @@
       ],
       "pr": null,
       "acceptance": "Validar conta, Standard Tier, pasta exclusiva criada pelo mesmo aplicativo, novo consentimento drive.file, chave externa ao Git e consulta autenticada de quota.",
-      "evidence": "docs/phase2/DRIVE.md"
+      "evidence": "docs/phase2/DRIVE.md",
+      "route": "oauth_rclone_contingency_only"
     },
     {
       "id": "P2-DRIVE-QUALIFY",
@@ -816,7 +817,8 @@
       ],
       "pr": null,
       "acceptance": "Publicar sentinela sintética, retomar upload e download, conferir SHA-256 e restaurar em ambiente independente com o mesmo acesso autorizado.",
-      "evidence": "evidence/phase2-drive.md"
+      "evidence": "evidence/phase2-drive.md",
+      "route": "oauth_rclone_contingency_only"
     },
     {
       "id": "P2-DRIVE-PREFLIGHT",
@@ -833,7 +835,8 @@
       ],
       "pr": null,
       "acceptance": "Medir cota residual, limites aplicáveis, taxa, estágio e auditoria. Comparar retenção integral, preservação dos frames vigentes e REGEN complementar.",
-      "evidence": "reports/phase2-drive-preflight.md"
+      "evidence": "reports/phase2-drive-preflight.md",
+      "route": "oauth_rclone_contingency_only"
     },
     {
       "id": "REGEN-ADOPTION",
@@ -849,7 +852,7 @@
         "P2-STAT",
         "P2-BUILD",
         "P2-DURABLE",
-        "P2-DRIVE-PREFLIGHT"
+        "SCES-06"
       ],
       "blockers": [
         "B-REGEN-DURABLE",
@@ -863,7 +866,8 @@
       "merge_sha": "301f6ada8067b068004cc02a47d54a47e0498eb8",
       "base_sha": "cf25a2dd989136474c9b6f4190009d5acf1fb217",
       "review": "reviews/phase2-eff-retention.md",
-      "outcome": "ADR e seleção candidata revisados tecnicamente. Persistência durável, ratificação científica pelo SHA e C07 continuam pendentes."
+      "outcome": "ADR e seleção candidata revisados tecnicamente. Persistência durável, ratificação científica pelo SHA e C07 continuam pendentes.",
+      "applicability": "only_if_hybrid_retention_formally_proposed"
     },
     {
       "id": "P2-PREFLIGHT-V3",
@@ -878,7 +882,7 @@
         "P2-STAT",
         "P2-BUILD",
         "P2-DURABLE",
-        "REGEN-ADOPTION"
+        "SCES-06"
       ],
       "blockers": [
         "B-REGEN-DURABLE"
@@ -905,10 +909,9 @@
         "P2-STORAGE",
         "P2-PREFLIGHT",
         "REGEN-07",
-        "REGEN-ADOPTION",
         "P2-PREFLIGHT-V3",
-        "P2-DRIVE-PREFLIGHT",
-        "SCES-06"
+        "SCES-06",
+        "P2-C07-MATERIALIZE"
       ],
       "blockers": [
         "B-P2-6-CAP"
@@ -1014,9 +1017,9 @@
       "blockers": [
         "B-SCES-RECOVERY"
       ],
-      "acceptance": "Validar os mesmos objetos cifrados por SHA-256 no ChatGPT e no Codex e restaurar em VM independente, sem CAS antigo, a partir de chave e âncoras em custódia autorizada.",
-      "evidence": "evidence/phase2-sces.md",
-      "outcome": "Piloto inicial em nova sessão POSIX da mesma VM. Oferecer execução maior somente dentro de cotas oficiais."
+      "acceptance": "Conferir SHA-256 nos dois sentidos ChatGPT/Codex, restaurar em outra VM sem cache nem SQLite anterior, recuperar catálogo e objetos de fontes autorizadas e comprovar autenticação e reconstrução com chave de custódia separada.",
+      "evidence": "evidence/phase2-sces-qualification.md",
+      "outcome": "ChatGPT para Codex verificado nos dois sintéticos de até 10 MiB. Catálogo privado disponível. Contraprova no ChatGPT e recuperação em VM separada pendentes."
     },
     {
       "id": "SCES-04",
@@ -1032,9 +1035,9 @@
       "blockers": [
         "B-SCES-QUOTA"
       ],
-      "acceptance": "Dimensionar a reserva, verificar saldo durante a execução por fonte autorizada e medir limites aplicáveis do conector, taxa sustentada, memória, staging, auditoria e automação num lote representativo autorizado.",
+      "acceptance": "Validar a reserva provisória de 1.000 GB, reancorar o saldo declarado e debitar IDs físicos. Qualificar progressivamente os limiares de 100 MiB, 500 MiB e 1 GiB brutos com dados reais fora de 2.6, medindo operações, vazão, memória, staging, intervenção do agente e recuperação.",
       "evidence": "reports/phase2-sces-preflight.md",
-      "outcome": "Capacidade preliminar atendida por declaração direta do proprietário. Latências isoladas e staging histórico registrados. Saldo operacional, reserva e limites do conector continuam pendentes.",
+      "outcome": "Reserva provisória e método contábil registrados. As três escalas passaram localmente. O limiar de 100 MiB bruto foi qualificado no percurso de testes do conector na mesma VM. A escala maior e a operação sustentada permanecem por aferir.",
       "pr": 50,
       "branch": "phase2/durable-sces-v1",
       "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
@@ -1077,6 +1080,43 @@
       "acceptance": "Validar seleção segura em transcrições paginadas sintéticas, com rejeição de ambiguidade, cadeia incompleta e incompatibilidade de metadados, sem transferir nem divulgar IDs.",
       "evidence": "evidence/phase2-sces.md",
       "outcome": "CLI local, ensaios sintéticos e leitura autorizada de quatro páginas do piloto verificadas. Publicação, limites e execução sustentada pertencem a SCES-04."
+    },
+    {
+      "id": "P2-C07-PREP",
+      "priority": 46,
+      "kind": "verification",
+      "title": "Pré-registro científico e estatístico da Fase 2.6",
+      "status": "accepted",
+      "role": "Verification Engineer e Chief Architect Executivo",
+      "depends_on": [
+        "P2-5",
+        "P2-STAT"
+      ],
+      "blockers": [],
+      "acceptance": "Fixar definições, inventário e validação estática sem coletar a campanha. Identificar incompatibilidades de pareamento e configurações faltantes.",
+      "evidence": "docs/phase2/C07-FREEZE.md",
+      "pr": 54,
+      "branch": "phase2/c07-logical-freeze",
+      "head_sha": "3c0708cbde814cd237a11fc96a98b7790028cfc2",
+      "merge_sha": "2f18daa0f26276f47271b42e19ba40a3f3a7af6a",
+      "outcome": "Inventário lógico, SHA de 23 fontes, 182 subplanos e 1.244 contrastes verificados. C07 executável pendente."
+    },
+    {
+      "id": "P2-C07-MATERIALIZE",
+      "priority": 46,
+      "kind": "verification",
+      "title": "Materializar, fixar e auditar as entradas de C07",
+      "status": "blocked",
+      "role": "Verification Engineer",
+      "depends_on": [
+        "P2-C07-PREP"
+      ],
+      "blockers": [
+        "B-C07-ENTRIES"
+      ],
+      "acceptance": "Verificar todas as entradas, mapas, planos executáveis, binário, vinculação estatística e SHA-256 antes de qualquer coleta.",
+      "evidence": "docs/phase2/C07-FREEZE.md",
+      "outcome": "Faltam pins completos, binário, verificação de recibos e pareamento H-S2 entre traços v1 e v2."
     }
   ]
 }

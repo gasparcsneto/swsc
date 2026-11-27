@@ -1,6 +1,6 @@
 # Preflight da campanha integral da Fase 2
 
-**Decisão operacional em 2026-11-26.** A campanha 2.6 permanece bloqueada. O arquivo sem perdas e a retomada foram verificados por execução. O armazenamento integral estimado supera o disco local observado mesmo na faixa inferior. O proprietário declarou aproximadamente 4.999,93 GB livres no Google One, de 5 TB totais com 0,07 GB usados. Esse saldo atende preliminarmente ao dimensionamento da retenção integral comprimida. A verificação durante a execução, a reserva operacional, os limites de transferência, o staging e a recuperação independente permanecem requisitos. [Preflight SCES](phase2-sces-preflight.md) · [Estado](../PROJECT_STATE.json) · [Impedimentos](../BLOCKERS.md)
+**Decisão operacional em 2026-11-26.** A campanha 2.6 permanece bloqueada. O arquivo sem perdas e a retomada foram verificados por execução. O armazenamento integral estimado supera o disco local observado mesmo na faixa inferior. O proprietário declarou aproximadamente 4.999,93 GB livres no Google One, de 5 TB totais com 0,07 GB usados. Esse saldo atende preliminarmente ao dimensionamento da retenção integral comprimida. A reserva operacional provisória autorizada é de 1.000 GB, ou 20% da capacidade nominal. No cenário central parcial de 148,42 GB, a folga projetada após a reserva é de 3.851,51 GB. A verificação do saldo durante a execução, os limites de transferência, o staging e a recuperação independente permanecem requisitos. [Preflight SCES](phase2-sces-preflight.md) · [Estado](../PROJECT_STATE.json) · [Impedimentos](../BLOCKERS.md)
 
 ## Volume fixado no protocolo
 
@@ -26,6 +26,18 @@ O overlay compartilhado por `/workspace` e `/tmp` tinha 33,77 GB totais e 7,50 G
 
 O status do ambiente Codex Cloud confirmou execução corrente e não expôs prazo de sessão, cota restante ou disponibilidade contínua. A documentação da OpenAI indica recuperação padrão do estado salvo por até sete dias após o último início de turno ou retomada. Uma nova tarefa usa workspace separado. Use esse mecanismo para retomar lotes no mesmo ambiente e trate a retenção científica de longo prazo como condição própria. [Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud) · [Limites de uso por plano](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
 
+## Capacidade declarada e reserva operacional
+
+A âncora inicial de **4.999,93 GB** vem da declaração do proprietário em 2026-11-26. Subtraída a reserva provisória de **1.000 GB**, restam **3.999,93 GB** para o dimensionamento. A tabela combina o subtotal integral parcial de resultados Zstd L1 com entradas, manifestos científicos, E, ferramentas e índice. As bandas usam GB decimais e permanecem projeções. [Base SCES](phase2-sces-preflight.md#volume-e-objetos) · [Envelope P2-EFF](../benchmarks/eff_preflight/projected-envelope.json)
+
+| Banda | Subtotal integral parcial | Folga após a reserva e o subtotal |
+| --- | ---: | ---: |
+| Baixa | 63,84 GB | 3.936,09 GB |
+| Central | 148,42 GB | 3.851,51 GB |
+| Alta | 676,88 GB | 3.323,05 GB |
+
+Antes de admitir um lote, confirmar saldo recente com o proprietário e descontar novos objetos e duplicatas desde a âncora, incluindo commits, órfãos e custos pendentes de gravações ainda sem conciliação. Reancorar com gravações pausadas e horário de corte documentado. Conservar o extrato e subtrair da nova âncora somente os débitos ainda fora do novo saldo. A condição conservadora exige proteger a reserva e cobrir o acervo restante, evidências auxiliares, contingência D, cópias, órfãos e staging remoto previsto. O staging local, a janela de transferência, o tempo de auditoria e a recuperação independente têm requisitos próprios. A folga da tabela antecede essas verificações e parcelas adicionais. [Controle do saldo](phase2-sces-preflight.md#controle-operacional-do-saldo) · [Retomada](../docs/phase2/RESUME.md)
+
 ## Execução retomável
 
 A v2 vincula todo o plano, binário, revisão, sementes, configuração, política HSF, traço, horizonte e contagem. Cada lote publica execuções completas. O checkpoint só referencia o arquivo após verificação do resultado bruto e da compactação sem perdas. A retomada rederiva o manifesto canônico do cenário, confere tamanho e hash no CAS, valida o espaço para restaurar e relê o resultado. O validador HSF é estrutural, vincula os controles à política fixada e verifica a ordem global, commits, respostas, confirmações, IDs, conservação e censura. Os testes diferenciais de 2.5 e HSF cobrem a semântica de autorização, replay e reset no binário. [Operação](../docs/phase2/RESUME.md) · [Execução diferencial](../evidence/phase2-hsf-cap.md)
@@ -35,7 +47,7 @@ O teste local usou o binário real para lotes baseline e HSF, retomada após ind
 ## Gate de entrada em 2.6
 
 1. Comprovar retenção durável sem custo adicional para todos os traços obrigatórios e temporários, incluindo hashes e restauração. A capacidade deve ser demonstrada para a representação adotada.
-2. Atualizar o orçamento de tempo end-to-end, incluindo a frequência de retomada, auditoria, geração, verificação e limites de sessão. Verificar o maior caso e a margem disponível antes de programar lotes.
+2. Verificar saldo, reserva e custos conservadores antes de programar lotes. Atualizar o orçamento de tempo end-to-end com retomada, auditoria, geração, verificação e limites de sessão. Medir o staging do maior caso.
 3. Fixar o plano científico completo com hashes de cenário, política, traços, revisão, binário, universos de mapas e sementes, multiplicidades, janelas e denominadores. Reexecutar C07 e a verificação de reconstrução no plano fixado.
 4. Registrar os itens satisfeitos no estado e conferir a revisão exata. Se os recursos disponíveis continuarem abaixo do envelope necessário, preservar a campanha bloqueada sob Zero Additional Cost. Qualquer mudança de protocolo segue decisão científica anterior à coleta.
 
