@@ -114,7 +114,7 @@ A rota de contingência transporta envelopes SCES já cifrados e mantém o forma
 env -u SWSC_SCES_KEY_B64 rclone --config "$sces_rclone_conf" copyto \
   "$sces_sealed_path" "swsc:objects/$sces_opaque_name" \
   --ignore-existing --transfers 1 --checkers 1 \
-  --retries 3 --low-level-retries 1 --max-transfer "$sces_call_byte_budget" \
+  --retries 3 --low-level-retries 1 --max-transfer "${sces_call_byte_budget}B" \
   --cutoff-mode HARD
 ```
 
