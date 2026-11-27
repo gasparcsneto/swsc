@@ -86,7 +86,8 @@
     "runbook": "docs/phase2/SCES.md",
     "independent_scientific_track": "P2-C07-MATERIALIZE",
     "fallback_condition": "considerar Rclone/Pi somente como rota autorizada se a nativa não satisfizer os critérios, após verificar que o transporte é permitido e que a alternativa tem custo adicional zero",
-    "release_matrix": "docs/phase2/PHASE26-UNLOCK.md"
+    "release_matrix": "docs/phase2/PHASE26-UNLOCK.md",
+    "custody_next_action": "Comparar em memória a resposta do titular com o recibo privado do desafio nesta VM e confirmar o teste versionado no iSH. Manter a chave original e a pausa de gravação do Drive."
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -690,7 +691,7 @@
       "operational_segments_authenticated_locally": 104,
       "reserved_local_envelopes_authenticated": 1,
       "iphone_route": {
-        "status": "pending_owner_iphone_preflight_and_public_recipient",
+        "status": "owner_preflight_reported_recipient_pin_verified_awaiting_challenge_response",
         "personal_vault_safari_documented_web": true,
         "personal_vault_owner_safari_verified": false,
         "authorized_original_vm_password_binding_verified": false,
@@ -706,7 +707,31 @@
         "candidate_iphone_local": "ish_openssl_rsa_oaep_then_owner_tty_argon2id_aesgcm",
         "local_synthetic_owner_tty_roundtrip": true,
         "owner_iphone_preflight_verified": false,
-        "owner_public_recipient_verified": false
+        "owner_public_recipient_verified": false,
+        "challenge": {
+          "status": "awaiting_owner_response",
+          "channel": "authenticated_task_conversation",
+          "recipient_der_sha256_match": true,
+          "rsa_bits": 3072,
+          "synthetic_plaintext_bytes": 32,
+          "ciphertext_envelope_bytes": 384,
+          "proof_of_possession_verified": false,
+          "expected_digest_stored_only_in_source_vm_private_receipt": true
+        },
+        "owner_reported_runtime": {
+          "alpine": "3.23.8",
+          "architecture": "x86",
+          "openssl": "3.5.9",
+          "python": "3.12.16",
+          "cryptography": "46.0.7",
+          "argon2id_functional": true,
+          "aes_256_gcm_functional": true
+        },
+        "device_backup_smoke": {
+          "script": "benchmarks/sces/iphone_backup_smoke.py",
+          "linux_synthetic": "passed",
+          "iphone": "pending"
+        }
       }
     }
   },
@@ -809,7 +834,9 @@
       "task": "SCES-03-QUALIFY",
       "synthetic_linux_restore_bytes": 9553152,
       "owner_iphone_verified": false,
-      "independent_restore_verified": false
+      "independent_restore_verified": false,
+      "owner_iphone_preflight_reported": true,
+      "owner_possession_proof_verified": false
     },
     "transport": {
       "tasks": [
