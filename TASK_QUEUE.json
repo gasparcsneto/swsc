@@ -1019,7 +1019,7 @@
       ],
       "acceptance": "Conferir SHA-256 nos dois sentidos ChatGPT/Codex, restaurar em outra VM sem cache nem SQLite anterior, recuperar catálogo e objetos de fontes autorizadas e comprovar autenticação e reconstrução com chave de custódia separada.",
       "evidence": "evidence/phase2-sces-qualification.md",
-      "outcome": "Aceite bidirecional dos sintéticos e catálogo privado relido. Handoff publicado. A restauração cifrada em outra VM com chave sob custódia separada continua pendente.",
+      "outcome": "A chave original na VM produtora autenticou os três manifestos e 58 segmentos do catálogo de 500 MiB. Cópia persistente e vínculo Personal vault ainda não foram comprovados. A restauração em VM independente permanece pendente.",
       "handoff": "docs/phase2/SCES-COLD-HANDOFF.md"
     },
     {
