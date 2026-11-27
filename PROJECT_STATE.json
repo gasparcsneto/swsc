@@ -81,7 +81,7 @@
     ],
     "action": "Qualificar outra VM autorizada com catálogo persistente e chave em custódia separada. Validar quota e ritmo sustentado antes da rota de produção. A contingência avaliada usa Rclone no Pi existente com custo confirmado. Avançar C07 em paralelo.",
     "fallback_task": "P2-DRIVE-AUTH",
-    "minimum_base_sha": "4b16bebe9d7c157466f23293ddeacc489b74ed7e",
+    "minimum_base_sha": "f1419c1574919c227bdb4ddfd697cbff06404d54",
     "runbook": "docs/phase2/SCES.md",
     "independent_scientific_track": "P2-C07-MATERIALIZE",
     "fallback_condition": "considerar Rclone/Pi apenas se a rota nativa não satisfizer os critérios"
@@ -605,10 +605,20 @@
       "number": 55,
       "head_sha": "39507f349c87c0ae4fbfe77205f417337b1683c2",
       "merge_sha": "9847e583a9ea36646ad479570726a21de5f185d1"
+    },
+    "cross_acceptance_pr": {
+      "number": 58,
+      "head_sha": "b404484b01f91e0800981522ba40a77ed7c52123",
+      "merge_sha": "0aa7adf37fb806c7817b01acb8a34d7f5e4302c7"
+    },
+    "resumption_pr": {
+      "number": 59,
+      "head_sha": "ecd0e96f306175765f168cafe366fda264b0ae6d",
+      "merge_sha": "f1419c1574919c227bdb4ddfd697cbff06404d54"
     }
   },
   "phase2_c07": {
-    "status": "logical_freeze_integrated_executable_gate_pending",
+    "status": "execution_candidate_frozen_pending_independent_custody_and_campaign_bindings",
     "pr": 54,
     "head_sha": "3c0708cbde814cd237a11fc96a98b7790028cfc2",
     "base_sha": "43313495ccdbd15b76a4f4db5381b7ef0980229b",
@@ -640,6 +650,36 @@
       "number": 56,
       "head_sha": "8b05c4299d97c62a525badf4f25e5ff476a62e2b",
       "merge_sha": "4b16bebe9d7c157466f23293ddeacc489b74ed7e"
+    },
+    "input_hash_catalog": {
+      "scenario_hashes": 11070,
+      "trace_groups": 1110,
+      "directed_fixture_hashes": 177,
+      "artifact": "benchmarks/c07/input-pins-v1.json",
+      "sha256": "319a847e40a5561797c19402865b4024ce75c7f22a35927a7cc6dc407c94b4e5",
+      "all_input_hashes_computed": true,
+      "independent_durable_inputs_recovered": false
+    },
+    "binary_candidate": {
+      "bytes": 1483736,
+      "sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8",
+      "local_rebuilds_byte_equal": 2,
+      "selected_for_campaign": false,
+      "custody": "local_only",
+      "artifact": "benchmarks/c07/binary-candidate/candidate-qa.json"
+    },
+    "execution_candidate": {
+      "artifact": "benchmarks/c07/execution-candidate-v1.json",
+      "sha256": "bcdf7288e873eb0191188844aa18bc199ac5c4c2df2e0ed4445ef19b9c555b42",
+      "plan_sha256": "91bbb10c9873cea6b24acf3765afe98231de96ef96f96980ab15cb41ce917b6a",
+      "indexed_campaign_receipts": 0,
+      "synthetic_binding_rejections": 6
+    },
+    "hs2_analysis": {
+      "artifact": "benchmarks/c07/hs2-analysis-controls.json",
+      "historical_controls_verified": 2,
+      "historical_result_artifacts_verified": 4,
+      "all_campaign_pairs_bound": false
     }
   }
 }
