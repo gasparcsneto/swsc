@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import shutil
 import sqlite3
+import stat
 import subprocess
 import sys
 import tempfile
@@ -29,15 +30,25 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def private(path):
+def private(path, *, directory=False):
     info = path.lstat()
-    require(not path.is_symlink() and info.st_uid == os.geteuid()
+    expected_type = stat.S_ISDIR if directory else stat.S_ISREG
+    require(expected_type(info.st_mode) and path.resolve(strict=True) == path
+            and info.st_uid == os.geteuid()
             and not info.st_mode & 0o077, "state must be private and owned")
     return path
 
 
 def checked_id(value):
     require(isinstance(value, str) and ID.fullmatch(value), "invalid Drive identity")
+    return value
+
+
+def drive_bytes(value):
+    if isinstance(value, str) and re.fullmatch(r"[0-9]{1,19}", value):
+        value = int(value)
+    require(type(value) is int and 0 <= value <= (1 << 63) - 1,
+            "invalid Drive byte count")
     return value
 
 
@@ -120,7 +131,7 @@ class Drive:
         self.verify_private(self.get(f"files/{self.folder}", fields=METADATA),
                             self.folder, home, folder=True)
         quota = about["storageQuota"]
-        free = int(quota["limit"]) - int(quota["usage"])
+        free = drive_bytes(quota["limit"]) - drive_bytes(quota["usage"])
         require(free >= 0, "invalid Drive quota")
         return free
 
@@ -158,12 +169,12 @@ class Drive:
         self.rclone("copyto", str(source), f"swsc:{name}",
                     "--no-traverse", "--ignore-existing",
                     "--transfers", "1", "--checkers", "1", "--max-transfer",
-                    str(size), "--cutoff-mode", "HARD")
+                    f"{size}B", "--cutoff-mode", "HARD")
 
 
 def ledger(root):
     path = root / "capacity.sqlite"
-    if path.exists():
+    if path.exists() or path.is_symlink():
         private(path)
     db = sqlite3.connect(path)
     db.execute("PRAGMA synchronous = FULL")
@@ -176,6 +187,8 @@ def ledger(root):
         CREATE TABLE IF NOT EXISTS debits(
             name TEXT PRIMARY KEY, digest TEXT NOT NULL, bytes INTEGER NOT NULL,
             physical_id TEXT UNIQUE, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+        CREATE UNIQUE INDEX IF NOT EXISTS single_pending_debit
+            ON debits((1)) WHERE physical_id IS NULL;
     """)
     return db
 
@@ -192,18 +205,29 @@ def initialize(db, drive, budget):
 def publish(root, name, copy, receipt):
     directory = root / "readback"
     directory.mkdir(mode=0o700, exist_ok=True)
-    private(directory)
+    private(directory, directory=True)
     output = directory / name
+    os.chmod(copy, 0o600)
     try:
         os.link(copy, output)
     except FileExistsError:
-        check_file(output, receipt["bytes"], receipt["sha256"])
-    with tempfile.NamedTemporaryFile(mode="w", dir=directory, delete=False) as stream:
-        path = Path(stream.name)
-        json.dump(receipt, stream)
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(path, directory / f"{name}.json")
+        check_file(private(output), receipt["bytes"], receipt["sha256"])
+    receipt_path = directory / f"{name}.json"
+    path = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=directory, delete=False) as stream:
+            path = Path(stream.name)
+            json.dump(receipt, stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+        try:
+            os.link(path, receipt_path)
+        except FileExistsError:
+            require(private(receipt_path).read_bytes() == path.read_bytes(),
+                    "existing readback receipt conflicts")
+    finally:
+        if path is not None:
+            path.unlink()
     fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
     try:
         os.fsync(fd)
@@ -214,14 +238,15 @@ def publish(root, name, copy, receipt):
 def transfer(root, db, drive):
     request = json.loads(private(root / "pending.json").read_text())
     name = request["name"]
-    pending = json.loads(private(private(root / "sces-state") / "pending.json").read_text())
+    sces = private(root / "sces-state", directory=True)
+    pending = json.loads(private(sces / "pending.json").read_text())
     size, digest = pending["ciphertext_bytes"], pending["ciphertext_sha256"]
     require(pending["kind"] in {"object", "final"} and pending["schema_version"] == 1
             and DIGEST.fullmatch(name) and DIGEST.fullmatch(digest),
             "invalid SCES reservation")
     require(type(size) is int and 0 < size <= MAX_ENVELOPE, "invalid SCES envelope size")
     require(shutil.disk_usage(root).free >= 2 * MAX_ENVELOPE, "insufficient readback space")
-    source = private(private(root / "reserved") / name)
+    source = private(private(root / "reserved", directory=True) / name)
     check_file(source, size, digest)
     state = db.execute("SELECT folder, owner, free, budget, debited FROM anchor").fetchone()
     require(state and state[:2] == (drive.folder, drive.owner), "capacity anchor differs")
@@ -247,7 +272,8 @@ def transfer(root, db, drive):
         require(live_free >= RESERVE + size, "insufficient live capacity for pending send")
         drive.upload(source, name, size)
         item = drive.lookup(name)
-    require(item and item["name"] == name and int(item["size"]) == size, "remote envelope differs")
+    require(item and item["name"] == name and drive_bytes(item["size"]) == size,
+            "remote envelope differs")
     physical_id = checked_id(item["id"])
     require(previous[2] in (None, physical_id), "physical ID changed")
     drive.verify_private(item, physical_id, drive.folder)
@@ -271,8 +297,10 @@ def main():
     actions.add_argument("--capacity-status", action="store_true")
     args = parser.parse_args()
     os.umask(0o077)
-    root = private(args.state.absolute())
-    with (root / "transfer.lock").open("a") as lock:
+    root = private(args.state.absolute(), directory=True)
+    flags = os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK
+    with os.fdopen(os.open(root / "transfer.lock", flags, 0o600), "rb") as lock:
+        private(root / "transfer.lock")
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with ledger(root) as db:
             if args.capacity_status:
@@ -288,7 +316,7 @@ def main():
             elif args.initialize_budget_bytes is not None:
                 initialize(db, Drive(root), args.initialize_budget_bytes)
             else:
-                sces = private(root / "sces-state")
+                sces = private(root / "sces-state", directory=True)
                 fd = os.open(sces / ".lock", os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK)
                 try:
                     fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)

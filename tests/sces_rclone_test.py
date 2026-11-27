@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 from pathlib import Path
 import sqlite3
 import sys
@@ -187,6 +188,34 @@ class TransferTests(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError):
             worker.initialize(self.db, self.drive, 2000)
 
+    def test_ledger_allows_only_one_unresolved_write(self):
+        self.drive.fail = "before"
+        with self.assertRaises(OSError):
+            self.run_transfer()
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("INSERT INTO debits(name, digest, bytes) VALUES (?, ?, ?)",
+                            ("second", self.digest, self.size))
+        self.assertEqual(self.debit(), [(self.size, None)])
+
+    def test_readback_receipt_conflict_is_preserved(self):
+        self.run_transfer()
+        path = (self.root / "readback" / self.name).with_suffix(".json")
+        original = path.read_bytes()
+        divergent = original.replace(b'"id": "object"', b'"id": "wrong"')
+        self.assertNotEqual(original, divergent)
+        path.write_bytes(divergent)
+        with self.assertRaisesRegex(ValueError, "receipt conflicts"):
+            self.run_transfer()
+        self.assertEqual(path.read_bytes(), divergent)
+        self.assertEqual(self.drive.uploads, 1)
+
+    def test_fifo_is_rejected_before_processing_reserved_source(self):
+        self.source.unlink()
+        os.mkfifo(self.source, 0o600)
+        with self.assertRaisesRegex(ValueError, "state must be private"):
+            self.run_transfer()
+        self.assertEqual(self.drive.uploads, 0)
+
 
 class DriveContractTests(unittest.TestCase):
     def setUp(self):
@@ -232,6 +261,18 @@ class DriveContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "account"):
             self.drive.admission()
         self.assertEqual(self.drive.get.call_count, 1)
+
+    def test_upload_limit_is_in_bytes(self):
+        self.drive.rclone = Mock()
+        self.drive.upload(Path("/fixture"), "a" * 64, 37)
+        args = self.drive.rclone.call_args.args
+        self.assertEqual(args[args.index("--max-transfer") + 1], "37B")
+
+    def test_drive_byte_counts_reject_lossy_or_overflowing_values(self):
+        self.assertEqual(worker.drive_bytes("658800"), 658800)
+        for value in (True, 1.5, "-1", "7e3", "９", str(1 << 63)):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                worker.drive_bytes(value)
 
 
 if __name__ == "__main__":
