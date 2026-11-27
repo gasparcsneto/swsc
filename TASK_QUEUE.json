@@ -1019,7 +1019,8 @@
       ],
       "acceptance": "Conferir SHA-256 nos dois sentidos ChatGPT/Codex, restaurar em outra VM sem cache nem SQLite anterior, recuperar catálogo e objetos de fontes autorizadas e comprovar autenticação e reconstrução com chave de custódia separada.",
       "evidence": "evidence/phase2-sces-qualification.md",
-      "outcome": "Validação bidirecional de 1 e 10 MiB concluída pelo Codex e pelo Supervisor, com SHA-256 coincidente. Reconstrução cifrada em VM independente com custódia separada continua pendente."
+      "outcome": "Aceite bidirecional dos sintéticos e catálogo privado relido. Handoff publicado. A restauração cifrada em outra VM com chave sob custódia separada continua pendente.",
+      "handoff": "docs/phase2/SCES-COLD-HANDOFF.md"
     },
     {
       "id": "SCES-04",
