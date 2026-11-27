@@ -683,7 +683,11 @@
       "runtime_ssh_portal_configured": true,
       "owner_ssh_access_tested": false,
       "independent_vm_restore_verified": false,
-      "documentation": "docs/phase2/SCES-COLD-HANDOFF.md"
+      "documentation": "docs/phase2/SCES-COLD-HANDOFF.md",
+      "ssh_host_fingerprint_verified": false,
+      "operational_manifests_authenticated_locally": 4,
+      "operational_segments_authenticated_locally": 104,
+      "reserved_local_envelopes_authenticated": 1
     }
   },
   "phase2_c07": {
