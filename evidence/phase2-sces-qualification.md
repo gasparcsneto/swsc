@@ -24,8 +24,8 @@ Os cinco NDJSON são resultados integrais de controles históricos REGEN H-P1, H
 | Limiar solicitado | Bruto real acumulado | Objetos locais distintos | Bytes Zstd em CAS local | Resultado |
 | ---: | ---: | ---: | ---: | --- |
 | 100 MiB | 134.516.852 | 15 | 9.814.460 | Empacotado e restaurado localmente. Publicado, relido e reconstruído a partir de readbacks do Drive na mesma VM. |
-| 500 MiB | 537.892.900 | 58 | 37.232.029 | Empacotado e restaurado localmente. Pausado no conector após confirmar 39 dos 41 segmentos do segundo artefato. |
-| 1 GiB | 1.074.241.918 | 116 | 73.632.785 | Empacotado e restaurado localmente. Envio do nível ainda pendente. |
+| 500 MiB | 537.892.900 | 58 | 37.232.029 | Empacotado e restaurado localmente. Concluído após retomada e reconstrução na mesma VM. |
+| 1 GiB | 1.074.241.918 | 116 | 73.632.785 | Empacotado e restaurado localmente. Viabilidade avaliada. Ensaio remoto pendente. |
 
 O binário SCES fixou a ordem dos segmentos de até 9 MiB brutos. Para cada controle, a CLI `pack` verificou a origem, `publish` verificou o manifesto e `restore - | cmp -- origem -` verificou a reconstrução sem criar uma segunda cópia densa. Os resultados registram tempos, RSS por processo e espaço livre amostrado. [Contrato SCES](../docs/phase2/SCES.md)
 
@@ -41,4 +41,26 @@ O controle HSF de 384.978.141 bytes tem 41 segmentos. Foram enviados, relidos e 
 
 O percurso bem-sucedido dos 55 objetos usou 220 ações do conector e 55 materializações. As duas tentativas falhas e as conciliações adicionais pertencem ao registro de incidente. O valor de 34.884.249 bytes descreve objetos verificados no destino de teste. A reserva de 633.340 bytes continua no livro até conciliar a tentativa pendente. Esses valores ajudam no controle do saldo declarado. O conector não forneceu uma medição de saldo nem identificou limite operacional. A progressão remota para 1 GiB ficou pausada e os cinco controles permanecem com validação local.
 
-Retome a partir da identidade e envelope já reservados no estado privado do piloto. Confirme a pasta e o objeto por título opaco e ID exato com as ações oficiais. Verifique SHA-256 e AEAD antes de confirmar. A inspeção precisa determinar ou remover o impedimento de upload na mesma rota antes de continuar a janela. Em caso de duplicidade ou ausência de diagnóstico, preserve a reserva, o extrato e os resultados confirmados. [Recibo sanitizado](../benchmarks/sces/operational-pilot.json) · [Impedimentos](../BLOCKERS.md)
+A pausa preservou a identidade e o envelope reservado no estado privado do piloto. Confirme a pasta e o objeto por título opaco e ID exato com as ações oficiais. Verifique SHA-256 e AEAD antes de confirmar. Essa conciliação se aplica a futuras interrupções na mesma rota. Em caso de duplicidade ou ausência de diagnóstico, preserve a reserva, o extrato e os resultados confirmados. [Recibo sanitizado](../benchmarks/sces/operational-pilot.json) · [Impedimentos](../BLOCKERS.md)
+
+## Retomada concluída do nível de 500 MiB
+
+A listagem completa no início da retomada não retornou o título opaco do envelope pendente. A reserva local conservou o envelope de 633.340 bytes com seu SHA-256 original. Uma nova tentativa o publicou. O readback conferiu pasta, ID, privacidade, SHA-256 e AEAD. Os 39 segmentos anteriores permaneceram vinculados aos seus recibos. O último segmento foi conferido com o mesmo procedimento. A publicação final exigiu os 41 segmentos. O controle HSF de 384.978.141 bytes foi reconstruído e comparado integralmente. Um terceiro controle levou o bruto acumulado a 537.892.900 bytes. A causa das duas falhas da janela anterior permanece indeterminada.
+
+A rotina de retomada usada na sessão reconsulta o destino antes de cada tentativa. Ela limita a três tentativas uma sequência com resposta transitória identificada, aplicando 5 s e 10 s de espera exponencial com jitter inferior a 1 s. Uma espera exigida pelo servidor acima da janela de 50 s, uma restrição ou um erro sem classificação encerra a sequência. Nenhuma espera de backoff foi acionada na retomada observada.
+
+| Medida até o nível de 500 MiB | Observado |
+| --- | ---: |
+| Volume acumulado bruto reconstruído | 537.892.900 bytes |
+| Volume cifrado e conferido na pasta privada | 37.245.551 bytes |
+| Segmentos e manifestos confirmados | 58 + 3 |
+| Ações do conector e materializações no percurso bem-sucedido | 244 + 61 |
+| Mediana das chamadas de upload bem-sucedidas | 9,139 s |
+| Mediana de metadados, download e materialização do readback | 4,023 s |
+| Soma das latências de upload bem-sucedido | 566,843 s |
+| Soma das latências de readback | 280,765 s |
+| Janelas medidas da retomada | 19,570 s, 32,286 s e 46,228 s |
+| Restauração local com cmp dos três controles | 2,914 s |
+| Pico de RSS por processo local de restauração | 11.840 KiB |
+
+As somas por operação mantêm separadas as duas falhas anteriores e as listagens de conciliação. A vazão das chamadas de upload bem-sucedidas foi de aproximadamente 0,063 MiB/s. O ensaio incluiu duas sequências de retomada operadas pelo agente e nenhuma intervenção humana de transferência. Não houve execução de campanha. A restauração dos artefatos usou os segmentos dos readbacks autenticados na mesma VM. [Recibos sanitizados](../benchmarks/sces/operational-pilot.json)

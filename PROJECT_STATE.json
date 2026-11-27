@@ -77,10 +77,9 @@
     "eligibility": "blocked",
     "blockers": [
       "B-SCES-RECOVERY",
-      "B-SCES-QUOTA",
-      "B-SCES-UPLOAD"
+      "B-SCES-QUOTA"
     ],
-    "action": "Reconciliar o envelope pendente no piloto privado e diagnosticar o upload antes de voltar ao nível de 500 MiB. Restaurar em VM distinta com catálogo persistente e custódia separada. Continuar a vinculação dos insumos de C07 em paralelo.",
+    "action": "Qualificar outra VM autorizada com catálogo persistente e chave em custódia separada. Validar quota e ritmo sustentado antes da rota de produção. A contingência avaliada usa Rclone no Pi existente com custo confirmado. Avançar C07 em paralelo.",
     "fallback_task": "P2-DRIVE-AUTH",
     "minimum_base_sha": "4b16bebe9d7c157466f23293ddeacc489b74ed7e",
     "runbook": "docs/phase2/SCES.md",
@@ -465,7 +464,7 @@
   },
   "phase2_durable_sces": {
     "baseline_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
-    "status": "real_infrastructure_pilot_paused_production_blocked",
+    "status": "real_infrastructure_pilot_500_verified_same_vm_production_blocked",
     "nominal_capacity_bytes": 5000000000000,
     "effective_quota_bytes": null,
     "native_materialization_limit_bytes": 33554432,
@@ -497,8 +496,7 @@
       "B-REGEN-DURABLE",
       "B-P2-6-CAP",
       "B-CI01",
-      "B-C07-ENTRIES",
-      "B-SCES-UPLOAD"
+      "B-C07-ENTRIES"
     ],
     "pr": {
       "number": 50,
@@ -562,15 +560,16 @@
         1024
       ],
       "remote_thresholds_verified_mib": [
-        100
+        100,
+        500
       ],
-      "remote_raw_bytes_verified": 134516852,
-      "remote_ciphertext_bytes_verified": 9818070,
+      "remote_raw_bytes_verified": 537892900,
+      "remote_ciphertext_bytes_verified": 37245551,
       "separate_environment_verified": false,
       "production_written": false,
       "metrics": "benchmarks/sces/operational-pilot.json",
       "evidence": "evidence/phase2-sces-qualification.md",
-      "paused_checkpoint": {
+      "prior_checkpoint": {
         "status": "paused_after_repeated_native_upload_error",
         "threshold_target_mib": 500,
         "partial_artifact": "hsf_h_s2_175483",
@@ -588,7 +587,11 @@
         "scope_success_connector_actions": 220,
         "scope_success_materializations": 55,
         "stage_1gib_remote_started": false
-      }
+      },
+      "upload_incident_resolved": true,
+      "remote_1gib_evaluated": true,
+      "remote_1gib_executed": false,
+      "production_sustained_route_qualified": false
     },
     "conditional_blockers": {
       "hybrid_retention": [
