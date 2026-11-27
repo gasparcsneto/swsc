@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "observed_on": "2026-11-26",
+  "observed_on": "2026-11-27",
   "repository": "gasparcsneto/swsc",
   "phase": {
     "current": 2,
@@ -77,14 +77,15 @@
     "eligibility": "blocked",
     "blockers": [
       "B-SCES-RECOVERY",
-      "B-SCES-QUOTA"
+      "B-SCES-QUOTA",
+      "B-SCES-REVIEW"
     ],
-    "action": "Usar o handoff SCES para recuperar o lote em outra VM autorizada com a chave original vinculada a partir do cofre privado. Validar quota e operação sustentada antes da coleta. Avançar a preparação C07 em paralelo.",
+    "action": "Recuperar os três controles em outra VM autorizada com a chave original vinculada por custódia separada. Preservar o envelope reservado e pausar novas gravações do piloto enquanto o retorno de política ou revisão estiver sem esclarecimento oficial. Verificar saldo, staging, auditoria e operação sustentada. Em C07, validar recuperação das entradas, ferramentas e vínculos fora do ambiente de origem.",
     "fallback_task": "P2-DRIVE-AUTH",
     "minimum_base_sha": "f1419c1574919c227bdb4ddfd697cbff06404d54",
     "runbook": "docs/phase2/SCES.md",
     "independent_scientific_track": "P2-C07-MATERIALIZE",
-    "fallback_condition": "considerar Rclone/Pi apenas se a rota nativa não satisfizer os critérios"
+    "fallback_condition": "considerar Rclone/Pi somente como rota autorizada se a nativa não satisfizer os critérios, após verificar que o transporte é permitido e que a alternativa tem custo adicional zero"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -496,7 +497,8 @@
       "B-REGEN-DURABLE",
       "B-P2-6-CAP",
       "B-CI01",
-      "B-C07-ENTRIES"
+      "B-C07-ENTRIES",
+      "B-SCES-REVIEW"
     ],
     "pr": {
       "number": 50,
@@ -563,8 +565,8 @@
         100,
         500
       ],
-      "remote_raw_bytes_verified": 537892900,
-      "remote_ciphertext_bytes_verified": 37245551,
+      "remote_raw_bytes_verified": 870965179,
+      "remote_ciphertext_bytes_verified": 66027865,
       "separate_environment_verified": false,
       "production_written": false,
       "metrics": "benchmarks/sces/operational-pilot.json",
@@ -590,8 +592,19 @@
       },
       "upload_incident_resolved": true,
       "remote_1gib_evaluated": true,
-      "remote_1gib_executed": false,
-      "production_sustained_route_qualified": false
+      "remote_1gib_executed": true,
+      "production_sustained_route_qualified": false,
+      "remote_1gib_verified": false,
+      "current_status": "paused_after_native_policy_or_review_response",
+      "remote_1gib_scope": {
+        "authenticated_objects": 108,
+        "complete_artifacts": 4,
+        "pending_envelope_bytes": 658800,
+        "pending_remote_matches": 0,
+        "partial_artifact_confirmed_segments": 10,
+        "partial_artifact_total_segments": 22,
+        "partial_artifact_manifest_published": false
+      }
     },
     "conditional_blockers": {
       "hybrid_retention": [
@@ -634,6 +647,28 @@
       "steps_executed": 0,
       "open": true,
       "evidence": "reports/ci-b-ci01.md"
+    },
+    "operational_preflight": {
+      "status": "integral_stress_budget_preliminary_not_qualified",
+      "central_partial_gb_historical": 148.42,
+      "high_stress_subtotal_gb": 2870.736,
+      "protected_reserve_gb": 1000,
+      "provisional_high_stress_headroom_gb": 1129.194,
+      "illustrative_additional_contingency_gb": 1000,
+      "provisional_high_stress_headroom_with_contingency_gb": 129.194,
+      "connector_quota_measured": false,
+      "route_sustainable_demonstrated": false,
+      "full_staging_demonstrated": false,
+      "additional_cost": false,
+      "rclone_contingency": "local_runbook_validated_no_external_setup",
+      "decision": "D-GOV-033",
+      "report": "reports/phase2-sces-preflight.md"
+    },
+    "cold_handoff_pr": {
+      "number": 61,
+      "head_sha": "74c64bd732d480289a7a12a58e707f0f25742eb3",
+      "merge_sha": "53ebcab79af4127c7fbb5cb716bbb9508de57a9e",
+      "evidence": "docs/phase2/SCES-COLD-HANDOFF.md"
     }
   },
   "phase2_c07": {
@@ -719,6 +754,12 @@
       "represented_offers": 8657603,
       "all_input_pairs_bound": true,
       "all_authoritative_result_receipts_verified": false
+    },
+    "candidate_selection_pr": {
+      "number": 62,
+      "head_sha": "fa7e101edbc7061f022b0c4682637411775f330b",
+      "merge_sha": "0c3399b6e82ab5e864e71963dc301c6923753268",
+      "evidence": "benchmarks/c07/hs2-all-projections.md"
     }
   }
 }
