@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Transport one already reserved SCES envelope and stage its readback."""
+"""Transfer SCES reservations to a dedicated, owner-only My Drive folder."""
+import argparse
+import configparser
 import fcntl
 import hashlib
 import json
@@ -7,113 +9,297 @@ import os
 from pathlib import Path
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
+import urllib.parse
+import urllib.request
 
 RESERVE = 1_000_000_000_000
 MAX_ENVELOPE = 10 << 20
+FOLDER = "application/vnd.google-apps.folder"
+METADATA = "id,name,parents,ownedByMe,shared,trashed,mimeType,size"
+ID = re.compile(r"[A-Za-z0-9_-]+")
+DIGEST = re.compile(r"[a-f0-9]{64}")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def private(path):
+    info = path.lstat()
+    require(not path.is_symlink() and info.st_uid == os.geteuid()
+            and not info.st_mode & 0o077, "state must be private and owned")
+    return path
+
+
+def checked_id(value):
+    require(isinstance(value, str) and ID.fullmatch(value), "invalid Drive identity")
+    return value
 
 
 def check_file(path, size, digest):
-    if path.stat().st_size != size:
-        raise ValueError("envelope size differs from reservation")
+    require(path.stat().st_size == size, "envelope size differs from reservation")
     with path.open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
-            raise ValueError("envelope hash differs from reservation")
+        require(hashlib.file_digest(stream, "sha256").hexdigest() == digest,
+                "envelope hash differs from reservation")
 
 
-def transfer(root):
-    if root.stat().st_mode & 0o077:
-        raise ValueError("state directory must be private")
-    cfg = root / "rclone.conf"
-    if cfg.stat().st_mode & 0o077:
-        raise ValueError("Rclone configuration must be private")
-    request = json.loads((root / "pending.json").read_text())
-    name, size, digest = (request[key] for key in ("name", "bytes", "sha256"))
-    if not re.fullmatch(r"[a-f0-9]{64}", name) or not re.fullmatch(r"[a-f0-9]{64}", digest):
-        raise ValueError("invalid SCES name or hash")
-    if type(size) is not int or not 0 < size <= MAX_ENVELOPE:
-        raise ValueError("invalid SCES envelope size")
-    if shutil.disk_usage(root).free < 2 * MAX_ENVELOPE:
-        raise ValueError("insufficient local readback space")
-    source = root / "reserved" / name
-    check_file(source, size, digest)
-    env = {key: value for key, value in os.environ.items()
-           if key in ("PATH", "HOME", "LANG", "LC_ALL")}
-    remote = "swsc:objects"
-    destination = f"{remote}/{name}"
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
-    def rclone(*args):
-        return subprocess.run(
-            ["rclone", "--config", str(cfg), "--retries", "1",
+
+class Drive:
+    def __init__(self, root):
+        self.config = private(root / "rclone.conf")
+        self.policy = json.loads(private(root / "destination.json").read_text())
+        self.folder = checked_id(self.policy["folder_id"])
+        self.owner = checked_id(self.policy["owner_permission_id"])
+        config = self.read_config()
+        require(config["root_folder_id"] == self.folder, "Rclone root pin differs")
+        self.rclone("about", "swsc:", "--json")  # Refresh OAuth through Rclone.
+        self.token = json.loads(self.read_config()["token"])["access_token"]
+
+    def read_config(self):
+        config = configparser.ConfigParser(interpolation=None)
+        config.read_string(self.config.read_text())
+        require(config.sections() == ["swsc"] and not config.defaults(),
+                "expected a dedicated swsc remote")
+        remote = config["swsc"]
+        require(set(remote) <= {"type", "scope", "token", "root_folder_id",
+                                "client_id", "client_secret", "team_drive"}
+                and not remote.get("team_drive")
+                and remote.get("type") == "drive" and remote.get("scope") == "drive.file",
+                "unexpected Drive configuration")
+        return remote
+
+    def rclone(self, *args):
+        env = {key: value for key, value in os.environ.items()
+               if key in {"PATH", "HOME", "LANG", "LC_ALL"}}
+        subprocess.run(
+            ["rclone", "--config", str(self.config), "--retries", "1",
              "--low-level-retries", "1", *args],
             check=True, capture_output=True, env=env, timeout=300,
-        ).stdout
+        )
 
-    def lookup():
-        entries = json.loads(rclone("lsjson", "--files-only", remote))
-        matches = [entry for entry in entries if entry["Name"] == name]
-        if len(matches) > 1:
-            raise ValueError("ambiguous Rclone destination")
-        return matches[0] if matches else None
+    def open(self, endpoint, **params):
+        url = "https://www.googleapis.com/drive/v3/" + endpoint
+        request = urllib.request.Request(
+            url + "?" + urllib.parse.urlencode(params),
+            headers={"Authorization": "Bearer " + self.token},
+        )
+        return urllib.request.build_opener(NoRedirect()).open(request, timeout=30)
 
-    entry = lookup()
-    if entry is None:
-        free = json.loads(rclone("about", "swsc:", "--json")).get("free")
-        remaining = request["remaining_budget_bytes"]
-        if type(free) is not int or type(remaining) is not int or remaining < size:
-            raise ValueError("invalid or unavailable capacity budget")
-        if free < RESERVE + remaining:
-            raise ValueError("insufficient remote capacity")
-        rclone("copyto", str(source), destination, "--ignore-existing",
-               "--transfers", "1", "--checkers", "1", "--max-transfer",
-               str(size), "--cutoff-mode", "HARD")
-        entry = lookup()
-    if not entry or entry["Size"] != size or not entry.get("ID"):
-        raise ValueError("remote metadata does not match the reservation")
+    def get(self, endpoint, **params):
+        with self.open(endpoint, **params) as response:
+            data = response.read((1 << 20) + 1)
+            require(len(data) <= 1 << 20, "Drive response exceeds metadata bound")
+            return json.loads(data)
+
+    def verify_private(self, item, physical_id, parent, *, folder=False):
+        require(item["id"] == physical_id and item["parents"] == [parent]
+                and item["ownedByMe"] is True and item["shared"] is False
+                and item["trashed"] is False
+                and (item["mimeType"] == FOLDER if folder
+                     else item["mimeType"] == "application/octet-stream"),
+                "Drive identity, parent, type or privacy differs")
+        acl = self.get(f"files/{physical_id}/permissions", pageSize=2,
+                       fields="nextPageToken,permissions(id,type,role)")
+        require(not acl.get("nextPageToken") and acl["permissions"] == [
+            {"id": self.owner, "type": "user", "role": "owner"}],
+            "Drive ACL is not owner-only")
+
+    def admission(self):
+        about = self.get("about", fields="user(permissionId),storageQuota(limit,usage)")
+        require(about["user"]["permissionId"] == self.owner, "Drive account differs")
+        home = checked_id(self.get("files/root", fields="id")["id"])
+        self.verify_private(self.get(f"files/{self.folder}", fields=METADATA),
+                            self.folder, home, folder=True)
+        quota = about["storageQuota"]
+        free = int(quota["limit"]) - int(quota["usage"])
+        require(free >= 0, "invalid Drive quota")
+        return free
+
+    def verify_empty(self):
+        result = self.get("files", q=f"'{self.folder}' in parents and trashed = false",
+                          spaces="drive", corpora="user", pageSize=1,
+                          fields="nextPageToken,incompleteSearch,files(id)")
+        require(not result.get("incompleteSearch") and not result.get("nextPageToken")
+                and result["files"] == [], "qualification folder must be empty")
+
+    def lookup(self, name):
+        # Both inputs are validated before interpolation. Drive filters server-side.
+        result = self.get("files", q=f"'{self.folder}' in parents and name = '{name}' and trashed = false",
+                          spaces="drive", corpora="user", pageSize=2,
+                          fields=f"nextPageToken,incompleteSearch,files({METADATA})")
+        entries = result["files"]
+        require(not result.get("incompleteSearch") and not result.get("nextPageToken")
+                and len(entries) <= 1, "incomplete or ambiguous Drive lookup")
+        return entries[0] if entries else None
+
+    def readback(self, physical_id, output, size):
+        with self.open(f"files/{physical_id}", alt="media") as response:
+            with output.open("xb") as stream:
+                remaining = size
+                while remaining:
+                    data = response.read(min(remaining, 256 << 10))
+                    require(data, "truncated readback")
+                    stream.write(data)
+                    remaining -= len(data)
+                require(not response.read(1), "oversized readback")
+                stream.flush()
+                os.fsync(stream.fileno())
+
+    def upload(self, source, name, size):
+        self.rclone("copyto", str(source), f"swsc:{name}",
+                    "--no-traverse", "--ignore-existing",
+                    "--transfers", "1", "--checkers", "1", "--max-transfer",
+                    str(size), "--cutoff-mode", "HARD")
+
+
+def ledger(root):
+    path = root / "capacity.sqlite"
+    if path.exists():
+        private(path)
+    db = sqlite3.connect(path)
+    db.execute("PRAGMA synchronous = FULL")
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS anchor(
+            singleton INTEGER PRIMARY KEY CHECK(singleton = 1),
+            folder TEXT NOT NULL, owner TEXT NOT NULL, free INTEGER NOT NULL,
+            budget INTEGER NOT NULL, debited INTEGER NOT NULL,
+            created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+        CREATE TABLE IF NOT EXISTS debits(
+            name TEXT PRIMARY KEY, digest TEXT NOT NULL, bytes INTEGER NOT NULL,
+            physical_id TEXT UNIQUE, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+    """)
+    return db
+
+
+def initialize(db, drive, budget):
+    free = drive.admission()
+    require(0 < budget <= free - RESERVE, "budget exceeds available capacity")
+    drive.verify_empty()
+    with db:
+        db.execute("INSERT INTO anchor(singleton, folder, owner, free, budget, debited) "
+                   "VALUES(1, ?, ?, ?, ?, 0)", (drive.folder, drive.owner, free, budget))
+
+
+def publish(root, name, copy, receipt):
+    directory = root / "readback"
+    directory.mkdir(mode=0o700, exist_ok=True)
+    private(directory)
+    output = directory / name
+    try:
+        os.link(copy, output)
+    except FileExistsError:
+        check_file(output, receipt["bytes"], receipt["sha256"])
+    with tempfile.NamedTemporaryFile(mode="w", dir=directory, delete=False) as stream:
+        path = Path(stream.name)
+        json.dump(receipt, stream)
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(path, directory / f"{name}.json")
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def transfer(root, db, drive):
+    request = json.loads(private(root / "pending.json").read_text())
+    name = request["name"]
+    pending = json.loads(private(private(root / "sces-state") / "pending.json").read_text())
+    size, digest = pending["ciphertext_bytes"], pending["ciphertext_sha256"]
+    require(pending["kind"] in {"object", "final"} and pending["schema_version"] == 1
+            and DIGEST.fullmatch(name) and DIGEST.fullmatch(digest),
+            "invalid SCES reservation")
+    require(type(size) is int and 0 < size <= MAX_ENVELOPE, "invalid SCES envelope size")
+    require(shutil.disk_usage(root).free >= 2 * MAX_ENVELOPE, "insufficient readback space")
+    source = private(private(root / "reserved") / name)
+    check_file(source, size, digest)
+    state = db.execute("SELECT folder, owner, free, budget, debited FROM anchor").fetchone()
+    require(state and state[:2] == (drive.folder, drive.owner), "capacity anchor differs")
+    _, _, anchor_free, budget, debited = state
+    live_free = drive.admission()
+    previous = db.execute("SELECT digest, bytes, physical_id FROM debits WHERE name=?",
+                          (name,)).fetchone()
+    item = drive.lookup(name)
+    new_debit = previous is None
+    if new_debit:
+        require(item is None, "unledgered Drive object")
+        require(db.execute("SELECT 1 FROM debits WHERE physical_id IS NULL LIMIT 1").fetchone() is None,
+                "reconcile outstanding debit before advancing")
+        require(debited + size <= budget and anchor_free - debited >= RESERVE + size
+                and live_free >= RESERVE + budget - debited, "insufficient admitted capacity")
+        with db:
+            db.execute("INSERT INTO debits(name, digest, bytes) VALUES(?, ?, ?)", (name, digest, size))
+            db.execute("UPDATE anchor SET debited = debited + ?", (size,))
+        previous = (digest, size, None)
+    require(previous[:2] == (digest, size), "capacity debit differs from SCES reservation")
+    if item is None:
+        require(new_debit, "pending object absent; reconcile failed write before any resend")
+        require(live_free >= RESERVE + size, "insufficient live capacity for pending send")
+        drive.upload(source, name, size)
+        item = drive.lookup(name)
+    require(item and item["name"] == name and int(item["size"]) == size, "remote envelope differs")
+    physical_id = checked_id(item["id"])
+    require(previous[2] in (None, physical_id), "physical ID changed")
+    drive.verify_private(item, physical_id, drive.folder)
     with tempfile.TemporaryDirectory(prefix="readback-", dir=root) as directory:
         copy = Path(directory) / "sealed"
-        rclone("copyto", destination, str(copy), "--max-transfer",
-               str(size), "--cutoff-mode", "HARD")
+        drive.readback(physical_id, copy, size)
         check_file(copy, size, digest)
-        if lookup() != entry:
-            raise ValueError("remote object changed during readback")
-        output = root / "readback"
-        output.mkdir(mode=0o700, exist_ok=True)
-        with copy.open("rb") as stream:
-            os.fsync(stream.fileno())
-        published = output / name
-        try:
-            os.link(copy, published)
-        except FileExistsError:
-            check_file(published, size, digest)
-        with tempfile.NamedTemporaryFile(
-            mode="w", dir=output, delete=False
-        ) as receipt:
-            json.dump({"id": entry["ID"], "bytes": size, "sha256": digest}, receipt)
-            receipt.flush()
-            os.fsync(receipt.fileno())
-            receipt_path = Path(receipt.name)
-        os.replace(receipt_path, output / f"{name}.json")
-        directory_fd = os.open(output, os.O_RDONLY | os.O_DIRECTORY)
-        try:
-            os.fsync(directory_fd)
-        finally:
-            os.close(directory_fd)
+        exact = drive.get(f"files/{physical_id}", fields=METADATA)
+        drive.verify_private(exact, physical_id, drive.folder)
+        require(exact == item, "remote metadata changed during readback")
+        with db:
+            db.execute("UPDATE debits SET physical_id=? WHERE name=?", (physical_id, name))
+        publish(root, name, copy, {"id": physical_id, "bytes": size, "sha256": digest})
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("state", type=Path)
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--initialize-budget-bytes", type=int)
+    actions.add_argument("--capacity-status", action="store_true")
+    args = parser.parse_args()
     os.umask(0o077)
-    root = Path(sys.argv[1]).resolve()
+    root = private(args.state.absolute())
     with (root / "transfer.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        transfer(root)
+        with ledger(root) as db:
+            if args.capacity_status:
+                free, budget, debited = db.execute(
+                    "SELECT free, budget, debited FROM anchor"
+                ).fetchone()
+                unresolved = db.execute(
+                    "SELECT COALESCE(SUM(bytes), 0) FROM debits WHERE physical_id IS NULL"
+                ).fetchone()[0]
+                print(json.dumps({"anchor_free_bytes": free, "operational_reserve_bytes": RESERVE,
+                                  "window_budget_bytes": budget, "held_bytes": debited,
+                                  "unresolved_bytes": unresolved}))
+            elif args.initialize_budget_bytes is not None:
+                initialize(db, Drive(root), args.initialize_budget_bytes)
+            else:
+                sces = private(root / "sces-state")
+                fd = os.open(sces / ".lock", os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK)
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    transfer(root, db, Drive(root))
+                finally:
+                    os.close(fd)
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, TypeError, KeyError, sqlite3.Error, subprocess.SubprocessError) as error:
         print(f"SCES transport paused ({type(error).__name__})", file=sys.stderr)
         sys.exit(1)
