@@ -11,3 +11,15 @@ Os dois runs consultados concluíram `skipped`. O GitHub pode reportar conclusã
 | Gate local | Executar os comandos obrigatórios na revisão exata e registrar separadamente o estado dos checks Actions e o resultado local. Qualquer proteção de branch aplicável continua a valer. |
 
 B-CI01 continua aberto. A investigação não alterou configuração do GitHub. [Cobrança do GitHub Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) · [Runners próprios](https://docs.github.com/en/actions/reference/runners/self-hosted-runners) · [Acesso a runners](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access) · [Orçamentos do GitHub](https://docs.github.com/en/billing/how-tos/set-up-budgets)
+
+## Reavaliação em 46aa92720a13fa9fa462499b5fffd2e17458c3be
+
+O repositório é privado. O workflow vigente seleciona `self-hosted, linux, x64, swsc` e exige a habilitação `SWSC_RUNNER_READY=true`. A camada de conexão consultada não permitiu verificar configuração de runner e variáveis. O push na main e o job do PR #60 terminaram `skipped` e a resposta mostrou `steps=[]` para ambos. A suíte registrada no PR #60 foi local. O status do workflow não atesta a execução de um teste. [Job da main](https://github.com/gasparcsneto/swsc/actions/runs/45919773855/job/140247471716) · [Job do PR #60](https://github.com/gasparcsneto/swsc/actions/runs/45919625633/job/140246987196) · [Condições no GitHub](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions)
+
+| Alternativa | Evidência necessária antes de habilitar |
+| --- | --- |
+| GitHub-hosted padrão | Saldo da franquia disponível e bloqueio efetivo de cobrança excedente, incluindo armazenamento ou cache aplicáveis. Sem runner maior, plano adicional ou alteração de visibilidade. |
+| Runner próprio Linux x64 | Host existente e autorizado. Ambiente isolado por job, sem segredos de SCES, acesso à LAN do proprietário ou outros workloads. Execução por revisão aceita, enrolamento restrito e limpeza. Um label não oferece isolamento. |
+| Raspberry Pi 4B existente | Pode servir a uma checagem ARM separada se disponível e autorizado. O Pi não atende à reprodução do alvo C07 x86_64. Separe o workload de CI dos segredos e do transporte do Drive. |
+
+Mantenha o gate local no SHA exato até confirmar uma dessas condições de custo zero e isolamento. O fechamento exige execução independente do checkout do SHA, etapas e suíte obrigatória com código de saída zero e evidência de que os testes requeridos rodaram. Verifique antecipadamente toolchain, Zstandard, Python, cryptography e demais dependências que podem produzir skips. Nenhum runner foi provisionado nem workflow disparado nesta reavaliação. [Cobrança do Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) · [Orçamentos](https://docs.github.com/en/billing/how-tos/set-up-budgets) · [Runner próprio](https://docs.github.com/en/actions/reference/runners/self-hosted-runners) · [Uso seguro](https://docs.github.com/en/actions/reference/security/secure-use)

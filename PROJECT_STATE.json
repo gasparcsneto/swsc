@@ -79,7 +79,7 @@
       "B-SCES-RECOVERY",
       "B-SCES-QUOTA"
     ],
-    "action": "Qualificar outra VM autorizada com catálogo persistente e chave em custódia separada. Validar quota e ritmo sustentado antes da rota de produção. A contingência avaliada usa Rclone no Pi existente com custo confirmado. Avançar C07 em paralelo.",
+    "action": "Usar o handoff SCES para recuperar o lote em outra VM autorizada com a chave original vinculada a partir do cofre privado. Validar quota e operação sustentada antes da coleta. Avançar a preparação C07 em paralelo.",
     "fallback_task": "P2-DRIVE-AUTH",
     "minimum_base_sha": "f1419c1574919c227bdb4ddfd697cbff06404d54",
     "runbook": "docs/phase2/SCES.md",
@@ -615,6 +615,25 @@
       "number": 59,
       "head_sha": "ecd0e96f306175765f168cafe366fda264b0ae6d",
       "merge_sha": "f1419c1574919c227bdb4ddfd697cbff06404d54"
+    },
+    "independent_handoff": {
+      "document": "docs/phase2/SCES-COLD-HANDOFF.md",
+      "code_sha": "46aa92720a13fa9fa462499b5fffd2e17458c3be",
+      "sces_version": 1,
+      "catalogue_name": "SWSC-SCES-independent-catalog-v1-20261127.json",
+      "catalogue_bytes": 17185,
+      "catalogue_sha256": "431d0baf07ec0f7778a62e8ce43ed1613c7e6d636f9a51d57db7bded8398ae77",
+      "catalogue_readback_verified": true,
+      "artifact_count": 3,
+      "independent_vm_verified": false,
+      "separate_key_custody_verified": false
+    },
+    "ci_b_ci01_recheck": {
+      "scope": "main_46aa92720a13fa9fa462499b5fffd2e17458c3be",
+      "github_actions": "skipped",
+      "steps_executed": 0,
+      "open": true,
+      "evidence": "reports/ci-b-ci01.md"
     }
   },
   "phase2_c07": {
