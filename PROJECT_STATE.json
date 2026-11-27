@@ -585,6 +585,21 @@
     "selected_binary_pinned": false,
     "hsf_projection_analysis_qualified": false,
     "campaign_frozen": false,
-    "collected": false
+    "collected": false,
+    "hp1_maps": {
+      "artifact": "benchmarks/c07/hp1-maps-v1.json",
+      "sha256": "afa24f6f6f98d1e4937d3345213c6427bedc695d76560ff64dcdbe75e537978f",
+      "positive_maps": 360,
+      "common_controls": 30
+    },
+    "hs2_projection_inputs": {
+      "artifact": "benchmarks/c07/hs2-projection-controls.json",
+      "sha256": "d0238d3df968f933caaa71709f684d07a3efe7835c51d19c12dc2df21480ee80",
+      "historical_control_sizes": [
+        6937,
+        175483
+      ],
+      "all_pairs_verified": false
+    }
   }
 }
