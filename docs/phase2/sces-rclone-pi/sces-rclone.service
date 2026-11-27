@@ -1,0 +1,9 @@
+[Unit]
+Description=Transfer one reserved SCES envelope
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=yes
+ExecStart=/usr/bin/python3 -B %h/.local/libexec/sces-rclone-transfer.py %h/.local/state/sces-rclone
+TimeoutStartSec=25min
