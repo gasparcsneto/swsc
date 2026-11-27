@@ -921,7 +921,8 @@
       "pr": null,
       "source": "https://github.com/gasparcsneto/swsc/blob/b1052961d4538c2cd575441279139bef8e757a4a/docs/phase1/PHASE2_GATE.md",
       "minimum_base_sha": "adfaacc3676589c18d3ce8d336d5fb30c789b732",
-      "blocker_evidence": "reports/phase2-sces-preflight.md"
+      "blocker_evidence": "reports/phase2-sces-preflight.md",
+      "release_matrix": "docs/phase2/PHASE26-UNLOCK.md"
     },
     {
       "id": "SCES-01",
@@ -1021,7 +1022,8 @@
       "evidence": "evidence/phase2-sces-qualification.md",
       "outcome": "A chave original na VM produtora autenticou os três manifestos e 58 segmentos do catálogo de 500 MiB. Cópia persistente e vínculo Personal vault ainda não foram comprovados. A restauração em VM independente permanece pendente.",
       "handoff": "docs/phase2/SCES-COLD-HANDOFF.md",
-      "iphone_custody": "docs/phase2/SCES-IPHONE-CUSTODY.md"
+      "iphone_custody": "docs/phase2/SCES-IPHONE-CUSTODY.md",
+      "progress_evidence": "evidence/phase26-unlock-custody.md"
     },
     {
       "id": "SCES-04",
@@ -1045,7 +1047,8 @@
       "branch": "phase2/durable-sces-v1",
       "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
       "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
-      "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410"
+      "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410",
+      "progress_evidence": "evidence/phase26-unlock-transport.md"
     },
     {
       "id": "SCES-06",
@@ -1068,7 +1071,8 @@
       "branch": "phase2/durable-sces-v1",
       "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
       "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
-      "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410"
+      "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410",
+      "staging_evidence": "evidence/phase26-staging.md"
     },
     {
       "id": "SCES-04-PREP",
@@ -1121,7 +1125,8 @@
       ],
       "acceptance": "Verificar todas as entradas, mapas, planos executáveis, binário, vinculação estatística e SHA-256 antes de qualquer coleta.",
       "evidence": "docs/phase2/C07-FREEZE.md",
-      "outcome": "Binário e plano formalmente selecionados com sha e raiz fixados. 120 pares H-S2 com prova de entrada validada. Sustenta a preparação, ainda sem custódia ou recuperação independente de insumos, ambiente e vínculos operacionais de campanha."
+      "outcome": "Binário e plano formalmente selecionados com sha e raiz fixados. 120 pares H-S2 com prova de entrada validada. Sustenta a preparação, ainda sem custódia ou recuperação independente de insumos, ambiente e vínculos operacionais de campanha.",
+      "progress_evidence": "reports/c07-unlock-audit.md"
     }
   ]
 }

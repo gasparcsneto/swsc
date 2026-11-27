@@ -80,12 +80,13 @@
       "B-SCES-QUOTA",
       "B-SCES-REVIEW"
     ],
-    "action": "Com acesso apenas ao iPhone, verificar o Personal Vault no Safari e, se necessário, qualificar o iSH local com desafio sintético e com apenas uma chave pública de transporte enviada ao agente antes de qualificar a restauração em outra VM. Consultar o handoff de custódia. Preservar a VM original, recuperar a chave original já autenticada para o cofre autorizado e vincular sua referência à VM nova. Restaurar os três controles a partir do catálogo fixado. Preservar o envelope reservado e pausar novas gravações do piloto enquanto o retorno de política ou revisão estiver sem esclarecimento oficial. Verificar saldo, staging, auditoria e operação sustentada. Em C07, validar recuperação das entradas, ferramentas e vínculos fora do ambiente de origem.",
+    "action": "Use a matriz para continuar A, B, C e D pelas tarefas existentes, mantendo a pausa de gravação do piloto e C07 inativo. Priorize o preflight iPhone com material sintético, esclarecimento oficial de B-SCES-REVIEW, recuperação de fontes C07 em ambiente distinto e confirmação de CI sem despesas.",
     "fallback_task": "P2-DRIVE-AUTH",
     "minimum_base_sha": "f1419c1574919c227bdb4ddfd697cbff06404d54",
     "runbook": "docs/phase2/SCES.md",
     "independent_scientific_track": "P2-C07-MATERIALIZE",
-    "fallback_condition": "considerar Rclone/Pi somente como rota autorizada se a nativa não satisfizer os critérios, após verificar que o transporte é permitido e que a alternativa tem custo adicional zero"
+    "fallback_condition": "considerar Rclone/Pi somente como rota autorizada se a nativa não satisfizer os critérios, após verificar que o transporte é permitido e que a alternativa tem custo adicional zero",
+    "release_matrix": "docs/phase2/PHASE26-UNLOCK.md"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -799,5 +800,50 @@
       "merge_sha": "0c3399b6e82ab5e864e71963dc301c6923753268",
       "evidence": "benchmarks/c07/hs2-all-projections.md"
     }
+  },
+  "phase26_unlock": {
+    "reference_main_sha": "2b18b10340f84f2c42d835ca2d12e1f8e0a733a4",
+    "release_matrix": "docs/phase2/PHASE26-UNLOCK.md",
+    "decision": "blocked",
+    "custody": {
+      "task": "SCES-03-QUALIFY",
+      "synthetic_linux_restore_bytes": 9553152,
+      "owner_iphone_verified": false,
+      "independent_restore_verified": false
+    },
+    "transport": {
+      "tasks": [
+        "SCES-04",
+        "SCES-06"
+      ],
+      "preparatory_pr": 64,
+      "preparatory_head_sha": "995dbd2120c032068910ddddd4c140bd6e642de4",
+      "confirmed_objects_reconciled": 108,
+      "confirmed_ciphertext_bytes_reconciled": 66027865,
+      "separate_pending_reserved_bytes": 658800,
+      "manifest_owner_only_acl_sample": 4,
+      "provider_quota_measured": false,
+      "sustained_transfer_verified": false,
+      "support_request_submitted": false,
+      "largest_historical_local_staging_peak_bytes": 1678127104,
+      "staging_kind": "authorized_temporary_tmpfs",
+      "preparatory_merge_sha": "82c0e1e7714cc44473c64de61b36a7e0e4c4bc1b"
+    },
+    "science": {
+      "task": "P2-C07-MATERIALIZE",
+      "same_vm_cold_build_exact": true,
+      "synthetic_publisher_receipt_checkpoint_verified": true,
+      "independent_source_recovery_verified": false,
+      "real_campaign_receipts": 0
+    },
+    "ci": {
+      "local_main_suite_exit": 0,
+      "local_rust_tests": 82,
+      "local_python_tests": 145,
+      "independent_actions_verified": false,
+      "blocker": "B-CI01"
+    },
+    "financial_policy": "zero_additional_cost",
+    "retention": "full"
   }
 }
