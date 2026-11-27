@@ -4,11 +4,18 @@ Base operacional `43313495ccdbd15b76a4f4db5381b7ef0980229b`. A reserva provisór
 
 ## Validação cruzada e custódia
 
-O Codex releu os arquivos de **1 MiB e 10 MiB** originados no ChatGPT. Os tamanhos e SHA-256 coincidiram com os pins registrados. O arquivo monolítico de 100 MiB recebeu conferência de tamanho e metadados. A prova histórica estabelece o teto de 32 MiB na materialização desse percurso. Os dois sintéticos originados no Codex foram relidos pelo Codex. A releitura independente desses arquivos no ChatGPT ainda depende do Supervisor. [Prova anterior](phase2-native-drive.md)
+O Codex releu os arquivos de **1 MiB e 10 MiB** originados no ChatGPT. Os tamanhos e SHA-256 coincidiram com os pins registrados. O arquivo monolítico de 100 MiB recebeu conferência de tamanho e metadados. A prova histórica estabelece o teto de 32 MiB na materialização desse percurso. Os dois sintéticos originados no Codex foram relidos pelo Codex. O Supervisor relatou a releitura independente dos dois sintéticos do Codex no ChatGPT. Os tamanhos e os SHA-256 coincidem com os pins registrados no catálogo e em `benchmarks/native_drive/receipts.json`. O aceite bidirecional cobre os sintéticos de 1 MiB e 10 MiB. A recuperação cifrada integral em outra VM tem um gate próprio. [Prova anterior](phase2-native-drive.md)
 
 O catálogo `SWSC-SCES-cross-check-20261126.json` foi colocado na área privada de testes já autorizada. Contém referências, tamanhos e SHA-256 das amostras disponíveis e indica quando o pin integral está ausente. Inclui os hashes e IDs dos envelopes do piloto sintético SCES. A releitura autorizada confirmou os 2.701 bytes do catálogo e seu SHA-256. O registro público contém apenas o nome e o resultado da conferência.
 
 Os portais disponíveis nesta sessão apontam para a VM da tarefa. O ambiente não ofereceu acesso verificável a uma segunda VM nem a custódia separada autorizada. Um novo processo e um CAS vazio exercitam a reconstituição na mesma VM. A qualificação independente exige que catálogo, objetos e chave venham exclusivamente das fontes persistentes autorizadas, com custódia de chave separada. [Impedimentos](../BLOCKERS.md)
+
+| Arquivo recuperado pelo Supervisor | Tamanho | SHA-256 conferido |
+| --- | ---: | --- |
+| Sintético de 1 MiB | 1.048.576 bytes | `b5fe43cbed697a0ddbfc9b7a43ca2af588019bbc4b1239fccbb59fd79cf24244` |
+| Sintético de 10 MiB | 10.485.760 bytes | `01d9bac79e64138b2b47b56b7c9631dc264ab07762c0f163a59776209f64a613` |
+
+Fonte do aceite de 2026-11-27 é o relato direto do Chief Architect Supervisor. [Pins dos sintéticos](../benchmarks/native_drive/receipts.json)
 
 ## Controles reais fora da campanha
 

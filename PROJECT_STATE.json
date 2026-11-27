@@ -80,7 +80,7 @@
       "B-SCES-QUOTA",
       "B-SCES-UPLOAD"
     ],
-    "action": "Reconciliar o envelope pendente no piloto privado e diagnosticar o upload antes de voltar ao nível de 500 MiB. Confirmar a leitura cruzada pelo Supervisor e restaurar em VM distinta com catálogo persistente e custódia separada. Continuar a vinculação dos insumos de C07 em paralelo.",
+    "action": "Reconciliar o envelope pendente no piloto privado e diagnosticar o upload antes de voltar ao nível de 500 MiB. Restaurar em VM distinta com catálogo persistente e custódia separada. Continuar a vinculação dos insumos de C07 em paralelo.",
     "fallback_task": "P2-DRIVE-AUTH",
     "minimum_base_sha": "4b16bebe9d7c157466f23293ddeacc489b74ed7e",
     "runbook": "docs/phase2/SCES.md",
@@ -546,7 +546,13 @@
         10
       ],
       "chatgpt_original_metadata_only_mib": 100,
-      "codex_to_chatgpt_supervisor_verified": false
+      "codex_to_chatgpt_supervisor_verified": true,
+      "bidirectional_verified_mib": [
+        1,
+        10
+      ],
+      "supervisor_acceptance_source": "direct_independent_supervisor_report",
+      "supervisor_acceptance_date": "2026-11-27"
     },
     "operational_pilot": {
       "scope": "private_test_area_historical_controls_excluded_from_phase26",
