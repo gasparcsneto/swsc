@@ -1116,7 +1116,7 @@
       ],
       "acceptance": "Verificar todas as entradas, mapas, planos executáveis, binário, vinculação estatística e SHA-256 antes de qualquer coleta.",
       "evidence": "docs/phase2/C07-FREEZE.md",
-      "outcome": "Faltam pins completos, binário, verificação de recibos e pareamento H-S2 entre traços v1 e v2."
+      "outcome": "Mapas H-P1 fixados (390 IDs) e dois controles H-S2 verificados entre traços v1/v2. Faltam cenários e traços completos, caso H-S2 por carga/semente, binário, vinculação de recibos, análise P2-STAT e auditoria integral."
     }
   ]
 }
