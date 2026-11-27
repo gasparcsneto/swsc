@@ -1020,7 +1020,8 @@
       "acceptance": "Conferir SHA-256 nos dois sentidos ChatGPT/Codex, restaurar em outra VM sem cache nem SQLite anterior, recuperar catálogo e objetos de fontes autorizadas e comprovar autenticação e reconstrução com chave de custódia separada.",
       "evidence": "evidence/phase2-sces-qualification.md",
       "outcome": "A chave original na VM produtora autenticou os três manifestos e 58 segmentos do catálogo de 500 MiB. Cópia persistente e vínculo Personal vault ainda não foram comprovados. A restauração em VM independente permanece pendente.",
-      "handoff": "docs/phase2/SCES-COLD-HANDOFF.md"
+      "handoff": "docs/phase2/SCES-COLD-HANDOFF.md",
+      "iphone_custody": "docs/phase2/SCES-IPHONE-CUSTODY.md"
     },
     {
       "id": "SCES-04",
