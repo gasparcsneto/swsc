@@ -1,0 +1,29 @@
+# SCES · Qualificação operacional
+
+Base operacional `43313495ccdbd15b76a4f4db5381b7ef0980229b`. A reserva provisória é de 1.000 GB. O saldo inicial de 4.999,93 GB foi declarado pelo proprietário. O conector nativo não anunciou uma ação de leitura de cota. A API oficial oferece `about.get` para clientes autorizados. O controle vigente debita por ID físico e reconcilia por corte de extrato e nova declaração. A qualificação usa a pasta privada de testes, os recursos existentes e envelopes de até 10 MiB. [Preflight](../reports/phase2-sces-preflight.md) · [Rotas](../docs/phase2/NATIVE-DRIVE.md)
+
+## Validação cruzada e custódia
+
+O Codex releu os arquivos de **1 MiB e 10 MiB** originados no ChatGPT. Os tamanhos e SHA-256 coincidiram com os pins registrados. O arquivo monolítico de 100 MiB recebeu conferência de tamanho e metadados. A prova histórica estabelece o teto de 32 MiB na materialização desse percurso. Os dois sintéticos originados no Codex foram relidos pelo Codex. A releitura independente desses arquivos no ChatGPT ainda depende do Supervisor. [Prova anterior](phase2-native-drive.md)
+
+O catálogo `SWSC-SCES-cross-check-20261126.json` foi colocado na área privada de testes já autorizada. Contém referências, tamanhos e SHA-256 das amostras disponíveis e indica quando o pin integral está ausente. Inclui os hashes e IDs dos envelopes do piloto sintético SCES. A releitura autorizada confirmou os 2.701 bytes do catálogo e seu SHA-256. O registro público contém apenas o nome e o resultado da conferência.
+
+Os portais disponíveis nesta sessão apontam para a VM da tarefa. O ambiente não ofereceu acesso verificável a uma segunda VM nem a custódia separada autorizada. Um novo processo e um CAS vazio exercitam a reconstituição na mesma VM. A qualificação independente exige que catálogo, objetos e chave venham exclusivamente das fontes persistentes autorizadas, com custódia de chave separada. [Impedimentos](../BLOCKERS.md)
+
+## Controles reais fora da campanha
+
+Os cinco NDJSON são resultados integrais de controles históricos REGEN H-P1, HSF H-S2 e CAP-04. Foram conferidos contra SHA-256 anteriores e preservados. Nenhum dado deste ensaio entra nos 9.600 resultados de 2.6. O ensaio agrupa artefatos completos e mede os limiares em **bytes brutos acumulados**. O volume cifrado efetivamente enviado é registrado à parte. [REGEN](phase2-regen.md) · [HSF](phase2-hsf-cap.md) · [CAP-04](cap-04.md) · [Medições](../benchmarks/sces/operational-pilot.json)
+
+| Limiar solicitado | Bruto real acumulado | Objetos locais distintos | Bytes Zstd em CAS local | Resultado |
+| ---: | ---: | ---: | ---: | --- |
+| 100 MiB | 134.516.852 | 15 | 9.814.460 | Empacotado e restaurado localmente. Publicado, relido e reconstruído a partir de readbacks do Drive na mesma VM. |
+| 500 MiB | 537.892.900 | 58 | 37.232.029 | Empacotado e restaurado localmente. Qualificação remota em progressão. |
+| 1 GiB | 1.074.241.918 | 116 | 73.632.785 | Empacotado e restaurado localmente. Qualificação remota condicionada à etapa anterior. |
+
+O binário SCES fixou a ordem dos segmentos de até 9 MiB brutos. Para cada controle, a CLI `pack` verificou a origem, `publish` verificou o manifesto e `restore - | cmp -- origem -` verificou a reconstrução sem criar uma segunda cópia densa. Os resultados registram tempos, RSS por processo e espaço livre amostrado. [Contrato SCES](../docs/phase2/SCES.md)
+
+## Primeira janela no Drive
+
+O controle REGEN de 134.516.852 bytes produziu 15 segmentos cifrados e um manifesto final cifrado. O agente usou as operações oficiais de listagem, upload, consulta por ID e download, seguidas da materialização em workspace. Os 16 envelopes totalizaram **9.818.070 bytes**, sem ultrapassar o limite de objeto. Houve **64 ações do conector e 16 materializações**, sem reenvios observados. A janela completa durou 287,457 s. As chamadas de upload somaram 147,958 s. Metadados, download e materialização dos readbacks somaram 69,065 s. A vazão de bytes publicados incluindo toda a janela foi de aproximadamente 0,033 MiB/s.
+
+O manifesto foi publicado após a confirmação do SHA-256 e AEAD de todos os segmentos. O ensaio usou uma invocação do fluxo pelo agente e uma invocação separada de recuperação. Não houve intervenção humana durante a transferência. Um CAS vazio recebeu os segmentos dos readbacks autenticados, sem usar o CAS original. A restauração com `cmp` consumiu 0,819 s além das leituras e da publicação do CAS de recuperação. O menor saldo de disco amostrado na etapa de transferência foi 1.109.803.008 bytes. Os RSS registrados pertencem aos auxiliares locais. O conector não expõe telemetria de RAM ou quota sustentada. A recuperação independente e a qualificação de produção continuam pendentes. [Recibos sanitizados](../benchmarks/sces/operational-pilot.json)

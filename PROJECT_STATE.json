@@ -79,10 +79,12 @@
       "B-SCES-RECOVERY",
       "B-SCES-QUOTA"
     ],
-    "action": "A capacidade preliminar foi atendida por declaração direta do proprietário. Confirmar custódia autorizada e recuperar em VM distinta, validar o intercâmbio ChatGPT/Codex, definir reserva operacional, verificar o saldo durante a execução e medir no conector os limites de um lote representativo.",
+    "action": "Qualificar o SCES ampliando o piloto de infraestrutura em ordem, com saldo ancorado e reserva provisória de 1.000 GB. Confirmar a leitura cruzada pelo Supervisor e restaurar em VM distinta com catálogo persistente e custódia separada. Avançar C07 em paralelo.",
     "fallback_task": "P2-DRIVE-AUTH",
-    "minimum_base_sha": "9637723c77261ca80c4ed00f573c8edc79b20410",
-    "runbook": "docs/phase2/SCES.md"
+    "minimum_base_sha": "2f18daa0f26276f47271b42e19ba40a3f3a7af6a",
+    "runbook": "docs/phase2/SCES.md",
+    "independent_scientific_track": "P2-C07-MATERIALIZE",
+    "fallback_condition": "considerar Rclone/Pi apenas se a rota nativa não satisfizer os critérios"
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -456,11 +458,13 @@
       "B-REGEN-DURABLE",
       "B-P2-6-CAP",
       "B-REGEN-POLICY"
-    ]
+    ],
+    "route_role": "contingency_only_oauth_rclone_pi",
+    "required_for_native_connector": false
   },
   "phase2_durable_sces": {
     "baseline_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
-    "status": "synthetic_pilot_validated_production_blocked",
+    "status": "real_infrastructure_pilot_in_progress_production_blocked",
     "nominal_capacity_bytes": 5000000000000,
     "effective_quota_bytes": null,
     "native_materialization_limit_bytes": 33554432,
@@ -491,8 +495,8 @@
       "B-SCES-RECOVERY",
       "B-REGEN-DURABLE",
       "B-P2-6-CAP",
-      "B-REGEN-POLICY",
-      "B-CI01"
+      "B-CI01",
+      "B-C07-ENTRIES"
     ],
     "pr": {
       "number": 50,
@@ -516,8 +520,12 @@
       "unit": "decimal_GB",
       "preliminary_capacity_requirement": "satisfied",
       "measured_by_connector": false,
-      "operational_reserve_gb": null,
-      "runtime_balance_verified": false
+      "operational_reserve_gb": 1000,
+      "runtime_balance_verified": false,
+      "operational_reserve_source": "supervisor_instruction",
+      "operational_reserve_provisional": true,
+      "operational_reserve_fraction_of_nominal": 0.2,
+      "projected_central_headroom_gb_after_reserve": 3851.51
     },
     "native_transfer_reconciliation": {
       "status": "local_validation_with_read_only_connector_listing",
@@ -526,6 +534,57 @@
       "connector_execution_qualified": false,
       "verified_listing_pages": 4,
       "verified_listing_objects": 4
+    },
+    "default_drive_route": "native_connector",
+    "cross_check": {
+      "private_catalog_available": true,
+      "catalog_readback_verified": true,
+      "chatgpt_to_codex_payload_sizes_mib": [
+        1,
+        10
+      ],
+      "chatgpt_original_metadata_only_mib": 100,
+      "codex_to_chatgpt_supervisor_verified": false
+    },
+    "operational_pilot": {
+      "scope": "private_test_area_historical_controls_excluded_from_phase26",
+      "local_thresholds_verified_mib": [
+        100,
+        500,
+        1024
+      ],
+      "remote_thresholds_verified_mib": [
+        100
+      ],
+      "remote_raw_bytes_verified": 134516852,
+      "remote_ciphertext_bytes_verified": 9818070,
+      "separate_environment_verified": false,
+      "production_written": false,
+      "metrics": "benchmarks/sces/operational-pilot.json",
+      "evidence": "evidence/phase2-sces-qualification.md"
+    },
+    "conditional_blockers": {
+      "hybrid_retention": [
+        "B-REGEN-POLICY"
+      ],
+      "oauth_rclone_contingency": [
+        "B-DRIVE-AUTH"
+      ]
     }
+  },
+  "phase2_c07": {
+    "status": "logical_freeze_integrated_executable_gate_pending",
+    "pr": 54,
+    "head_sha": "3c0708cbde814cd237a11fc96a98b7790028cfc2",
+    "base_sha": "43313495ccdbd15b76a4f4db5381b7ef0980229b",
+    "merge_sha": "2f18daa0f26276f47271b42e19ba40a3f3a7af6a",
+    "inventory_sha256": "45fa6f84cb8247f613f055551b9ec3e8b5efdebd42366a3c59248ffca7bf6283",
+    "inventory": "benchmarks/c07/freeze-v1.json",
+    "evidence": "docs/phase2/C07-FREEZE.md",
+    "all_inputs_materialized_and_pinned": false,
+    "selected_binary_pinned": false,
+    "hsf_projection_analysis_qualified": false,
+    "campaign_frozen": false,
+    "collected": false
   }
 }
