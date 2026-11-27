@@ -1,0 +1,25 @@
+{
+  "backup_bytes": 125,
+  "fixtures": 2,
+  "independent_environment_validated": false,
+  "iphone_validated": false,
+  "negative_tests": [
+    "incorrect password",
+    "corrupted SCES object"
+  ],
+  "producer_cache_reused": false,
+  "producer_fixture_directory_removed_before_restore": true,
+  "raw_bytes": 9553152,
+  "raw_sha256": [
+    "3d3ac9bee6104da41a6b23e84f1447690255550dabc7435536203e8663c12af0",
+    "79e28d8ca7936b6e93b4d6574130357a453749d91a4f71321599a06dbf060350"
+  ],
+  "real_secret_accessed": false,
+  "real_storage_changed": false,
+  "rsa_wrap_bytes": 384,
+  "sces_binary_sha256": "7b066059247a0c5d28be3c515977c43883001141c39f10bc11d0bc8c384a8295",
+  "sces_cipher_bytes": 1432,
+  "scope": "synthetic Linux test on original VM, no iPhone or remote storage",
+  "segments": 3,
+  "source_revision": "2b18b10340f84f2c42d835ca2d12e1f8e0a733a4"
+}

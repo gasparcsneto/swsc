@@ -1,0 +1,176 @@
+{
+  "runs": [
+    {
+      "capture": {
+        "byte_identical": true,
+        "distinct_segments": 141,
+        "index_envelope_bytes": 17021,
+        "index_envelopes": 1,
+        "max_object_envelope_bytes": 680436,
+        "object_envelopes": 141,
+        "raw_bytes": 1324289520,
+        "raw_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3",
+        "segments": 141,
+        "source_unchanged": true,
+        "total_ciphertext_readback_bytes": 87909366
+      },
+      "class": "exploratory_outside_hs2",
+      "environment": {
+        "cold_cas_initially_absent": true,
+        "cryptography": "50.0.0",
+        "filesystem": "tmpfs\ntmpfs",
+        "host": "x86_64",
+        "network_transfer_performed": false,
+        "peak_rusage_children_kib_linux": 25560,
+        "peak_rusage_self_kib_linux": 25560,
+        "python": "3.12.14",
+        "same_vm_as_original": true,
+        "sces_binary_sha256": "7b066059247a0c5d28be3c515977c43883001141c39f10bc11d0bc8c384a8295",
+        "separate_restore_process": true,
+        "source_disk_not_staged": true,
+        "synthetic_key_used": true,
+        "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***"
+      },
+      "kind": "historical_exploratory_hsf_infrastructure_probe",
+      "schema_version": 1,
+      "staging": {
+        "cgroup_memory_current_bytes_peak_global_sampled": 3950358528,
+        "local_ciphertext_copy_wall_ms_excluding_aead": 30,
+        "peak_local_allocated_bytes": 1678127104,
+        "stages": {
+          "byte_compare": {
+            "allocated_bytes_after": 1678127104,
+            "filesystem_free_bytes_after": 7763189760,
+            "min_filesystem_free_bytes_sampled": 7763189760,
+            "peak_allocated_bytes_sampled": 1678127104,
+            "peak_process_tree_rss_kib_sampled": 24604,
+            "samples_50ms": 7,
+            "wall_ms": 406
+          },
+          "fresh_process_cold_aead_unpack_and_sha256": {
+            "allocated_bytes_after": 1678127104,
+            "filesystem_free_bytes_after": 7763189760,
+            "min_filesystem_free_bytes_sampled": 7763189760,
+            "peak_allocated_bytes_sampled": 1678127104,
+            "peak_process_tree_rss_kib_sampled": 24604,
+            "samples_50ms": 157,
+            "wall_ms": 8975
+          },
+          "sces_pack": {
+            "allocated_bytes_after": 88211456,
+            "filesystem_free_bytes_after": 9353105408,
+            "min_filesystem_free_bytes_sampled": 9353105408,
+            "peak_allocated_bytes_sampled": 88211456,
+            "peak_process_tree_rss_kib_sampled": 20780,
+            "samples_50ms": 93,
+            "wall_ms": 4821
+          },
+          "seal_local_readback_aead_and_receipts": {
+            "allocated_bytes_after": 265510912,
+            "filesystem_free_bytes_after": 9175805952,
+            "min_filesystem_free_bytes_sampled": 9175805952,
+            "peak_allocated_bytes_sampled": 265510912,
+            "peak_process_tree_rss_kib_sampled": 25412,
+            "samples_50ms": 32,
+            "wall_ms": 1806
+          }
+        },
+        "startup_free_bytes": 9441312768,
+        "steady_inventory_bytes": {
+          "materialized_readbacks": 87909366,
+          "producer_cas": 87914107,
+          "receipt_book": 293019,
+          "recovery_cas_plus_brute": 1412301753,
+          "sealed": 87909366
+        }
+      }
+    },
+    {
+      "capture": {
+        "byte_identical": true,
+        "distinct_segments": 141,
+        "index_envelope_bytes": 16984,
+        "index_envelopes": 1,
+        "max_object_envelope_bytes": 680436,
+        "object_envelopes": 141,
+        "raw_bytes": 1324289520,
+        "raw_sha256": "2b0eb04d54410a65f00ab788de8c7c7032cf37a106b8ee6dcc28159328e1d9a3",
+        "segments": 141,
+        "source_unchanged": true,
+        "total_ciphertext_readback_bytes": 87909329
+      },
+      "class": "exploratory_outside_hs2",
+      "environment": {
+        "cold_cas_initially_absent": true,
+        "cryptography": "50.0.0",
+        "filesystem": "tmpfs",
+        "host": "x86_64",
+        "network_transfer_performed": false,
+        "peak_rusage_children_kib_linux": 26024,
+        "peak_rusage_self_kib_linux": 26024,
+        "python": "3.12.14",
+        "same_vm_as_original": true,
+        "sces_binary_sha256": "7b066059247a0c5d28be3c515977c43883001141c39f10bc11d0bc8c384a8295",
+        "separate_restore_process": true,
+        "source_disk_not_staged": true,
+        "synthetic_key_used": true,
+        "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***"
+      },
+      "kind": "historical_exploratory_hsf_infrastructure_probe",
+      "schema_version": 1,
+      "staging": {
+        "cgroup_memory_current_bytes_peak_global_sampled": 3889614848,
+        "local_ciphertext_copy_wall_ms_excluding_aead": 33,
+        "peak_local_allocated_bytes": 1678127104,
+        "stages": {
+          "byte_compare": {
+            "allocated_bytes_after": 1678127104,
+            "filesystem_free_bytes_after": 7763189760,
+            "min_filesystem_free_bytes_sampled": 7763189760,
+            "peak_allocated_bytes_sampled": 1678127104,
+            "peak_process_tree_rss_kib_sampled": 24308,
+            "samples_50ms": 8,
+            "wall_ms": 431
+          },
+          "fresh_process_cold_aead_unpack_and_sha256": {
+            "allocated_bytes_after": 1678127104,
+            "filesystem_free_bytes_after": 7763189760,
+            "min_filesystem_free_bytes_sampled": 7763189760,
+            "peak_allocated_bytes_sampled": 1678127104,
+            "peak_process_tree_rss_kib_sampled": 24308,
+            "samples_50ms": 166,
+            "wall_ms": 9625
+          },
+          "sces_pack": {
+            "allocated_bytes_after": 88211456,
+            "filesystem_free_bytes_after": 9353105408,
+            "min_filesystem_free_bytes_sampled": 9353105408,
+            "peak_allocated_bytes_sampled": 88211456,
+            "peak_process_tree_rss_kib_sampled": 20808,
+            "samples_50ms": 99,
+            "wall_ms": 5111
+          },
+          "seal_local_readback_aead_and_receipts": {
+            "allocated_bytes_after": 265510912,
+            "filesystem_free_bytes_after": 9175805952,
+            "min_filesystem_free_bytes_sampled": 9175805952,
+            "peak_allocated_bytes_sampled": 265510912,
+            "peak_process_tree_rss_kib_sampled": 25352,
+            "samples_50ms": 39,
+            "wall_ms": 2178
+          }
+        },
+        "startup_free_bytes": 9441312768,
+        "steady_inventory_bytes": {
+          "materialized_readbacks": 87909329,
+          "producer_cas": 87914107,
+          "receipt_book": 293019,
+          "recovery_cas_plus_brute": 1412301753,
+          "sealed": 87909329
+        }
+      }
+    }
+  ],
+  "source_blobs_verified": 10,
+  "source_snapshot_commit": "2b18b10340f84f2c42d835ca2d12e1f8e0a733a4"
+}

@@ -1,0 +1,299 @@
+{
+  "additional_test_fixture_git_blobs_verified": 2,
+  "all_material_inputs_recovered_from_durable_storage": false,
+  "campaign_started": false,
+  "classification": "local_c07_unlock_verification_only",
+  "direct_runtime_dependencies": {
+    "cross_host_recovery_qualified": false,
+    "direct_runtime_libraries_exact": {
+      "ld-linux-x86-64.so.2": {
+        "bytes": 225672,
+        "sha256": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307"
+      },
+      "libc.so.6": {
+        "bytes": 1995216,
+        "sha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92"
+      },
+      "libgcc_s.so.1": {
+        "bytes": 182856,
+        "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+      }
+    },
+    "python_version": "Python 3.12.14",
+    "zstandard_version": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***"
+  },
+  "independent_vm_or_host_verified": false,
+  "indexed_campaign_receipts": 0,
+  "local_git_blob_checks": 170,
+  "materialization": {
+    "campaign_started": false,
+    "elapsed_seconds": 11.166,
+    "generator_sha256": "79003452486b492537e1a5d64762e081fd4cf7e56b472348d2bbe03eeb76c8cc",
+    "hs2_pair_sample": {
+      "baseline_run_id": "primary-n08-M0-uniform-l25-b032-xy-s29",
+      "hsf_run_id": "hs2-n08-M0-uniform-l25-b032-hsf-s29",
+      "input_case_sha256": "4c86aea6b5f87607574987f67d14b2c5cb8f9e52367e7c5e07d7cc79b6b5065d",
+      "load_numerator": 25,
+      "name": "hs2-load25-seed29",
+      "policy_sha256": "4da0a9badb948f1b8e6de77239ed2a5066844651242409f955b591ec6e50d7d6",
+      "projection": {
+        "fields": [
+          "id",
+          "cycle",
+          "source",
+          "destination",
+          "bytes"
+        ],
+        "format": "swsc-c07-hs2-canonical-tuples-v1",
+        "measurement_offers": 159480,
+        "offers": 175483,
+        "sha256": "7cb274762586ceee074c9eb36028d40083ea68aad660d76722b6009be7e1db93",
+        "warmup_offers": 16003
+      },
+      "proof_sha256": "effd7093b50620950d34cd8a3686dc599d4722e297167c30851a1c2e65a59771",
+      "scenario_sha256": {
+        "baseline": "09e7a76115eaf937652c8efd06a066d873e264972eb91fd72e9a57d8076c14e1",
+        "hsf": "dad202b61b9b9d5d9bd93af95bcfcfbda6e657bba23e9a72755247fd3946c31e"
+      },
+      "trace_sha256": {
+        "baseline_v1": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73",
+        "hsf_v2": "d4d24789348481a92b5892317c8140f72f4dd48c7e111399963e77b7e7bf2866"
+      },
+      "traffic_seed": 29
+    },
+    "hs2_staged_allocated_bytes": 44838912,
+    "hs2_staged_logical_bytes": 44830751,
+    "largest_input_sample": {
+      "allocated_workspace_bytes": 48893952,
+      "scenario": "primary-n16-M0-hotspot-l25-b128-up_down-s21",
+      "scenario_sha256": "8d6276e42eb455e0859199926491e91be7fdbde828f90aee58992b3da40341de",
+      "scenario_validation_only": true,
+      "trace_bytes": 48822167,
+      "trace_group": "mesh-n16-hotspot-l25-b128-s21",
+      "trace_offers": 705662,
+      "trace_sha256": "4a0647fdb6856940d6fc4714b86a76b5e415046d05e107a8b59808b55b2afc6a"
+    },
+    "local_materialization_only": true,
+    "simulator_sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8"
+  },
+  "producer_to_ledger_drill": {
+    "campaign_started": false,
+    "classification": "synthetic_inputs_and_test_plan_only",
+    "elapsed_seconds": 0.516,
+    "independent_host_verified": false,
+    "producer_validated_on_resume": 2,
+    "published_campaign_receipts": 0,
+    "recovered_without_previous_sqlite": true,
+    "same_size_tampering_rejected": true,
+    "test_archives": {
+      "baseline": {
+        "compressed_bytes": 496,
+        "original_bytes": 1188
+      },
+      "hsf": {
+        "compressed_bytes": 933,
+        "original_bytes": 3548
+      }
+    },
+    "test_checkpoint_sha256": "bad837af36968cae1d47a269f0325ac98b43702fe9a16bf6ff3e76651b7286f4",
+    "test_plan_sha256": "6f9937286011a2ea92f1651a4f97fd977d777aeada787a2ff3014f00af29aa44",
+    "test_receipt_count": 2
+  },
+  "receipt_chain_audit": {
+    "campaign_started": false,
+    "candidate_plan_sha256": "91bbb10c9873cea6b24acf3765afe98231de96ef96f96980ab15cb41ce917b6a",
+    "directed_fixtures": 177,
+    "elapsed_seconds": 1.92,
+    "family_counts": {
+      "hp1": 390,
+      "hs2": 120,
+      "primary": 9600,
+      "sensitivity": 960
+    },
+    "hs2_corresponding_offers": {
+      "cohort": 7869913,
+      "offered": 8657603
+    },
+    "hs2_independent_static_bindings": 120,
+    "independent_genesis_checkpoint_sha256": "a7db843ec3cb8a1678924165b912dee1a793a58cfe784b363aca64aec34c6660",
+    "independent_merkle_root_sha256": "7fda7d786b140c64be6f298186a5563ff2d3e934912ce53555cd981fd7d52bed",
+    "indexed_campaign_receipts": 0,
+    "negative_cases_rejected": [
+      "stale_checkpoint",
+      "incomplete_corpus",
+      "swapped_trace_pin",
+      "same_size_changed_artifact",
+      "wrong_plan_pin"
+    ],
+    "plan_positions": 11070,
+    "synthetic_audit": {
+      "artifact_bytes_read": 472,
+      "plan_entries_read": 11070,
+      "receipt_bytes_read": 12608,
+      "receipts_read": 16,
+      "tip_rows_read": 1
+    },
+    "synthetic_batches": [
+      {
+        "artifact_bytes_read": 177,
+        "plan_entries_read": 3,
+        "receipt_bytes_read": 2364,
+        "receipts_read": 3,
+        "tip_rows_read": 0
+      },
+      {
+        "artifact_bytes_read": 295,
+        "plan_entries_read": 5,
+        "receipt_bytes_read": 3940,
+        "receipts_read": 5,
+        "tip_rows_read": 1
+      }
+    ],
+    "synthetic_fixture_classification": "temporary test only, no authoritative campaign receipts",
+    "synthetic_recovery": {
+      "artifact_bytes_read": 472,
+      "plan_entries_read": 11078,
+      "receipt_bytes_read": 6304,
+      "receipts_read": 8,
+      "tip_rows_read": 0
+    },
+    "trace_groups": 1110
+  },
+  "recovered_binary": {
+    "manifest.json": {
+      "bytes": 5093,
+      "sha256": "3fb112b4b41166529c953b67dc56dd516911f68cc38cbf092bd8f09dec741dc8"
+    },
+    "sbom.json": {
+      "bytes": 5330,
+      "sha256": "f347626fa31b201d647c66196e8878c50753cc8fa0a9bc15a7fe97a80f815359"
+    },
+    "swsc": {
+      "bytes": 1483736,
+      "sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8"
+    }
+  },
+  "source_main_sha": "2b18b10340f84f2c42d835ca2d12e1f8e0a733a4",
+  "tool_build_measurement": {
+    "elapsed_seconds": 10.874,
+    "exit_status": 0,
+    "initial_workspace_bytes": 7790592,
+    "max_children_rss_kib": 326184,
+    "peak_workspace_bytes_sampled": 81268736,
+    "sample_interval_s": 0.2,
+    "source": "same_vm_new_source_cache_and_build_target"
+  },
+  "tool_source_and_dependency_checks": {
+    "archive_bytes": 2047147,
+    "archives": [
+      {
+        "archive": "block-buffer-0.10.4.crate",
+        "bytes": 10538,
+        "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+      },
+      {
+        "archive": "cfg-if-1.0.5.crate",
+        "bytes": 9578,
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+      },
+      {
+        "archive": "cpufeatures-0.2.17.crate",
+        "bytes": 13466,
+        "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+      },
+      {
+        "archive": "crypto-common-0.1.7.crate",
+        "bytes": 9619,
+        "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+      },
+      {
+        "archive": "digest-0.10.7.crate",
+        "bytes": 19557,
+        "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+      },
+      {
+        "archive": "generic-array-0.14.7.crate",
+        "bytes": 15950,
+        "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+      },
+      {
+        "archive": "itoa-1.0.19.crate",
+        "bytes": 16014,
+        "sha256": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+      },
+      {
+        "archive": "libc-0.2.191.crate",
+        "bytes": 855401,
+        "sha256": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+      },
+      {
+        "archive": "memchr-2.8.3.crate",
+        "bytes": 99165,
+        "sha256": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+      },
+      {
+        "archive": "proc-macro2-1.0.107.crate",
+        "bytes": 59588,
+        "sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+      },
+      {
+        "archive": "quote-1.0.47.crate",
+        "bytes": 31622,
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+      },
+      {
+        "archive": "serde-1.0.229.crate",
+        "bytes": 83669,
+        "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+      },
+      {
+        "archive": "serde_core-1.0.229.crate",
+        "bytes": 63100,
+        "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+      },
+      {
+        "archive": "serde_derive-1.0.229.crate",
+        "bytes": 59864,
+        "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+      },
+      {
+        "archive": "serde_json-1.0.154.crate",
+        "bytes": 158079,
+        "sha256": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+      },
+      {
+        "archive": "sha2-0.10.9.crate",
+        "bytes": 29271,
+        "sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+      },
+      {
+        "archive": "syn-3.0.10.crate",
+        "bytes": 314214,
+        "sha256": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+      },
+      {
+        "archive": "typenum-1.20.1.crate",
+        "bytes": 105479,
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+      },
+      {
+        "archive": "unicode-ident-1.0.27.crate",
+        "bytes": 48807,
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+      },
+      {
+        "archive": "version_check-0.9.5.crate",
+        "bytes": 15554,
+        "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+      },
+      {
+        "archive": "zmij-1.0.23.crate",
+        "bytes": 28612,
+        "sha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+      }
+    ],
+    "source_git_blobs": 21,
+    "tree_pinned": "787740ebe6dd2b03b870bc03944b0ae4eafd9740",
+    "uses_seed_extracted_sources": false
+  }
+}
