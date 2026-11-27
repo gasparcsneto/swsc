@@ -80,7 +80,7 @@
       "B-SCES-QUOTA",
       "B-SCES-REVIEW"
     ],
-    "action": "Consultar o handoff de custódia. Preservar a VM original, recuperar a chave original já autenticada para o cofre autorizado e vincular sua referência à VM nova. Restaurar os três controles a partir do catálogo fixado. Preservar o envelope reservado e pausar novas gravações do piloto enquanto o retorno de política ou revisão estiver sem esclarecimento oficial. Verificar saldo, staging, auditoria e operação sustentada. Em C07, validar recuperação das entradas, ferramentas e vínculos fora do ambiente de origem.",
+    "action": "Com acesso apenas ao iPhone, verificar o Personal Vault no Safari e comprovar um canal oficial com controle exclusivo do titular antes de qualificar a restauração em outra VM. Consultar o handoff de custódia. Preservar a VM original, recuperar a chave original já autenticada para o cofre autorizado e vincular sua referência à VM nova. Restaurar os três controles a partir do catálogo fixado. Preservar o envelope reservado e pausar novas gravações do piloto enquanto o retorno de política ou revisão estiver sem esclarecimento oficial. Verificar saldo, staging, auditoria e operação sustentada. Em C07, validar recuperação das entradas, ferramentas e vínculos fora do ambiente de origem.",
     "fallback_task": "P2-DRIVE-AUTH",
     "minimum_base_sha": "f1419c1574919c227bdb4ddfd697cbff06404d54",
     "runbook": "docs/phase2/SCES.md",
@@ -687,7 +687,22 @@
       "ssh_host_fingerprint_verified": false,
       "operational_manifests_authenticated_locally": 4,
       "operational_segments_authenticated_locally": 104,
-      "reserved_local_envelopes_authenticated": 1
+      "reserved_local_envelopes_authenticated": 1,
+      "iphone_route": {
+        "status": "blocked_on_official_owner_exclusive_secret_path",
+        "personal_vault_safari_documented_web": true,
+        "personal_vault_owner_safari_verified": false,
+        "authorized_original_vm_password_binding_verified": false,
+        "official_ios_ssh_confirmed": false,
+        "trusted_original_host_fingerprint_available": false,
+        "authorized_drive_private_folder_verified": true,
+        "candidate_format": "sces-key-backup-v1",
+        "local_synthetic_codec_validation": true,
+        "original_backup_published": false,
+        "independent_recovery_verified": false,
+        "report": "docs/phase2/SCES-IPHONE-CUSTODY.md",
+        "owner_exclusive_password_path_verified": false
+      }
     }
   },
   "phase2_c07": {
