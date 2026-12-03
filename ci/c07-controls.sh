@@ -78,16 +78,21 @@ PY
     ;;
   debian-bootstrap)
     # Frozen, signed Debian archive. Only its time-validity check is relaxed.
-    printf '%s\n' 'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/20260720T000000Z/ trixie main' >"$work/sources.list"
+    printf '%s\n' 'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/20260920T000000Z/ trixie main' >"$work/sources.list"
     apt=(apt-get -o "Dir::Etc::sourcelist=$work/sources.list" -o Dir::Etc::sourceparts=- \
       -o Acquire::https::CaInfo=/host-ca.pem \
       -o Acquire::Retries=2 -o Acquire::http::Timeout=30)
     step debian_archive "${apt[@]}" update
-    step debian_tools "${apt[@]}" install -y --no-install-recommends --allow-downgrades \
+    if ! step debian_tools "${apt[@]}" install -y --no-install-recommends --allow-downgrades \
       python3 zstd gcc=4:14.2.0-1 gcc-14=14.2.0-19 \
       gcc-14-x86-64-linux-gnu=14.2.0-19 libgcc-14-dev=14.2.0-19 libgcc-s1=14.2.0-19 \
       binutils=2.44-3 binutils-x86-64-linux-gnu=2.44-3 \
-      libc6=2.41-12+deb13u4 libc-bin=2.41-12+deb13u4 libc6-dev=2.41-12+deb13u4
+      libc6=2.41-12+deb13u4 libc-bin=2.41-12+deb13u4 libc6-dev=2.41-12+deb13u4; then
+      # Only package solver failures from the fixed public archive are reportable.
+      grep -hm 8 -E '^E: (Version |Unable to correct problems)|^ *[^ ]+ : (Depends|Conflicts): ' \
+        "$work/debian_tools.err" "$work/debian_tools.out" >&2 || true
+      exit 1
+    fi
     bash "$repo/ci/c07-controls.sh pinned-build" /selected-source /seed /rust-1.85.1
     ;;
   pinned-build)

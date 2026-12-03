@@ -8,10 +8,19 @@ on:
       - ci/c07-controls.sh
       - benchmarks/c07/**
       - benchmarks/cap06/tools/**
+      - benchmarks/cap06/evidence/capacity-v1.json
       - benchmarks/hsf_cap/prepare.py
+      - benchmarks/hsf_cap/records/inputs.json
+      - benchmarks/preflight/counts.json
+      - docs/phase1/**
+      - docs/phase2/RESUME.md
+      - docs/phase2/SCIENTIFIC-STATISTICS.md
       - examples/c07_trace_pins.rs
+      - examples/preregistered_counts.rs
       - tools/**
       - tests/campaign_v2_test.py
+      - tests/fixtures/minimal.json
+      - verification/**
       - src/**
       - Cargo.toml
       - Cargo.lock
