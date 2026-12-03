@@ -1024,6 +1024,7 @@
       "recovery_incident": "evidence/2026-12-03-sces-custody-recovery.md",
       "handoff": "docs/phase2/SCES-COLD-HANDOFF.md",
       "iphone_custody": "docs/phase2/SCES-IPHONE-CUSTODY.md",
+      "critical_path": "reports/phase26-critical-path.md",
       "progress_evidence": "evidence/phase26-unlock-custody.md",
       "device_backup_smoke": "benchmarks/sces/iphone_backup_smoke.py"
     },
@@ -1050,7 +1051,8 @@
       "head_sha": "9bd770d8d3fbe27dd56e031cdd82ec0ce5ef7ff1",
       "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
       "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410",
-      "progress_evidence": "evidence/phase26-unlock-transport.md"
+      "progress_evidence": "evidence/phase26-unlock-transport.md",
+      "critical_path": "reports/phase26-critical-path.md"
     },
     {
       "id": "SCES-06",
@@ -1068,6 +1070,7 @@
       ],
       "acceptance": "Demonstrar orçamento completo, alternativa Zero Additional Cost, durabilidade, recuperação, auditoria e compatibilidade com C07.",
       "evidence": "reports/phase2-sces-preflight.md",
+      "critical_path": "reports/phase26-critical-path.md",
       "outcome": "Orçamento integral calculado sob hipóteses de estresse, com reserva de 1 TB, evidências auxiliares, transferências, staging e auditoria. A viabilidade exige medir saldo, volumes por classe e custos operacionais e comprovar recuperação independente. Campanha permanece bloqueada.",
       "pr": 50,
       "branch": "phase2/durable-sces-v1",
