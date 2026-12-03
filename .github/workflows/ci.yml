@@ -17,24 +17,58 @@ concurrency:
 jobs:
   verify:
     name: Rust verification and release build
-    # Run only on a provisioned, isolated runner for trusted repository branches.
+    # Only standard runners for this public repository are authorized.
     if: >-
-      vars.SWSC_RUNNER_READY == 'true' &&
+      github.repository == 'gasparcsneto/swsc' &&
+      github.event.repository.visibility == 'public' &&
       (github.event_name != 'pull_request' ||
        github.event.pull_request.head.repo.full_name == github.repository) &&
       (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
-    runs-on: [self-hosted, linux, x64, swsc]
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      SWSC_CARGO_OFFLINE: '1'
+      SWSC_EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate the requested commit identifier
+        shell: bash
+        run: '[[ "$SWSC_EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
-          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - name: Verify requested Git revision
+          persist-credentials: false
+      - name: Verify source and prepare the ephemeral runner
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$SWSC_EXPECTED_SHA"
+          test "$(uname -m)" = x86_64
+          test "$(git status --porcelain)" = ''
+          df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE"
+          zstd --version
+          rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
+          python3.12 -m venv "$RUNNER_TEMP/swsc-python"
+          "$RUNNER_TEMP/swsc-python/bin/python3" -m pip install \
+            --no-cache-dir --only-binary=:all: 'cryptography==50.0.0'
+          "$RUNNER_TEMP/swsc-python/bin/python3" - <<'PY'
+          import os
+          import sys
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
+
+          if sys.version_info[:2] != (3, 12):
+              raise SystemExit("Python 3.12 required")
+          os.close(os.memfd_create("swsc-ci-preflight"))
+          Argon2id(salt=b"a" * 16, length=32, iterations=1, lanes=1, memory_cost=1024).derive(b"fixture")
+          AESGCM(bytes(32)).encrypt(bytes(12), b"fixture", None)
+          PY
+          printf '%s\n' "$RUNNER_TEMP/swsc-python/bin" >> "$GITHUB_PATH"
+          cargo fetch --locked
+      - name: Run the repository gate
+        shell: bash
         env:
-          SWSC_EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: test "$(git rev-parse HEAD)" = "$SWSC_EXPECTED_SHA"
-      - name: Format, lint, test, build and compare manifests
-        run: bash ci/check.sh
+          SWSC_CARGO_OFFLINE: '1'
+        run: |
+          test "$(git rev-parse HEAD)" = "$SWSC_EXPECTED_SHA"
+          python3 --version
+          bash ci/check.sh
