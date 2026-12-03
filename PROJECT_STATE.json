@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "observed_on": "2026-11-27",
+  "observed_on": "2026-12-03",
   "repository": "gasparcsneto/swsc",
   "phase": {
     "current": 2,
@@ -80,14 +80,14 @@
       "B-SCES-QUOTA",
       "B-SCES-REVIEW"
     ],
-    "action": "Use a matriz para continuar A, B, C e D pelas tarefas existentes, mantendo a pausa de gravação do piloto e C07 inativo. Priorize o preflight iPhone com material sintético, esclarecimento oficial de B-SCES-REVIEW, recuperação de fontes C07 em ambiente distinto e confirmação de CI sem despesas.",
+    "action": "Continue custódia, transporte e C07 pelas tarefas existentes. Preserve a pausa de gravação, a retenção integral e C07 inativo. A rota pública nativa do CI está qualificada por SHA.",
     "fallback_task": "P2-DRIVE-AUTH",
     "minimum_base_sha": "f1419c1574919c227bdb4ddfd697cbff06404d54",
     "runbook": "docs/phase2/SCES.md",
     "independent_scientific_track": "P2-C07-MATERIALIZE",
     "fallback_condition": "considerar Rclone/Pi somente como rota autorizada se a nativa não satisfizer os critérios, após verificar que o transporte é permitido e que a alternativa tem custo adicional zero",
     "release_matrix": "docs/phase2/PHASE26-UNLOCK.md",
-    "custody_next_action": "Comparar em memória a resposta do titular com o recibo privado do desafio nesta VM e confirmar o teste versionado no iSH. Manter a chave original e a pausa de gravação do Drive."
+    "custody_next_action": "Qualificar persistência privada e recuperação em outra VM com fixture, antes de gerar a chave da nova época. Reutilizar a prova RSA e o teste do iPhone aprovados."
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -107,10 +107,24 @@
   },
   "ci": {
     "workflow": ".github/workflows/ci.yml",
-    "runner_status": "not_verified",
-    "verification_mode": "local_bootstrap",
-    "blocker": "B-CI01",
-    "investigation": "reports/ci-b-ci01.md"
+    "runner_status": "verified_github_hosted_standard_public",
+    "verification_mode": "official_native_actions_exact_sha",
+    "investigation": "reports/ci-b-ci01.md",
+    "closed_blocker": "B-CI01",
+    "qualification": {
+      "status": "success",
+      "workflow": ".github/workflows/ci.yml",
+      "runner": "github_hosted_standard_ubuntu_24_04_x64_public",
+      "tested_sha": "9ebe0005a2f56547c77646071dcced1863fead21",
+      "integration_sha": "32ed9eaf4440f1ed74de05278311fb3949ad38f5",
+      "run_id": 47026953713,
+      "job_id": 143982099166,
+      "rust_tests": 82,
+      "python_tests": 161,
+      "artifact_uploads": 0,
+      "additional_cost": false,
+      "evidence": "https://github.com/gasparcsneto/swsc/actions/runs/47026953713"
+    }
   },
   "phase2_increment_2_1": {
     "number": 7,
@@ -437,8 +451,7 @@
     "open_blockers": [
       "B-P2-6-CAP",
       "B-REGEN-DURABLE",
-      "B-REGEN-POLICY",
-      "B-CI01"
+      "B-REGEN-POLICY"
     ]
   },
   "phase2_durable_drive": {
@@ -498,7 +511,6 @@
       "B-SCES-RECOVERY",
       "B-REGEN-DURABLE",
       "B-P2-6-CAP",
-      "B-CI01",
       "B-C07-ENTRIES",
       "B-SCES-REVIEW"
     ],
@@ -648,7 +660,8 @@
       "github_actions": "skipped",
       "steps_executed": 0,
       "open": true,
-      "evidence": "reports/ci-b-ci01.md"
+      "evidence": "reports/ci-b-ci01.md",
+      "historical": true
     },
     "operational_preflight": {
       "status": "integral_stress_budget_preliminary_not_qualified",
@@ -893,14 +906,18 @@
       "same_vm_cold_build_exact": true,
       "synthetic_publisher_receipt_checkpoint_verified": true,
       "independent_source_recovery_verified": false,
-      "real_campaign_receipts": 0
+      "real_campaign_receipts": 0,
+      "checked_versioned_anchor_count": 6,
+      "anchor_check_scope": "versioned_hashes_only_no_independent_custody"
     },
     "ci": {
       "local_main_suite_exit": 0,
       "local_rust_tests": 82,
       "local_python_tests": 145,
-      "independent_actions_verified": false,
-      "blocker": "B-CI01"
+      "independent_actions_verified": true,
+      "closed_blocker": "B-CI01",
+      "qualification_run": 47026953713,
+      "qualification_sha": "9ebe0005a2f56547c77646071dcced1863fead21"
     },
     "financial_policy": "zero_additional_cost",
     "retention": "full"
