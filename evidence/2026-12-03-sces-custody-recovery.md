@@ -1,12 +1,12 @@
 # Incidente de custódia SCES · 2026-12-03
 
-Base integrada `f0de06b25c091acec083a9c1a691130f0678e03a` (PR #68). O proprietário informou a exclusão das tarefas Cloud anteriores e a geração de outro par RSA-3072 no iSH. O PR #65 registra a autenticação histórica com a chave mestra original na VM produtora. Os PRs #66–#68 registram a rota móvel candidata, a matriz de liberação e o teste de terminal. O desafio anterior fica supersedido. A prova de posse do novo par está pendente.
+Base integrada `f0de06b25c091acec083a9c1a691130f0678e03a` (PR #68). O proprietário informou a exclusão das tarefas Cloud anteriores e a geração de outro par RSA-3072 no iSH. O PR #65 registra a autenticação histórica com a chave mestra original na VM produtora. Os PRs #66–#68 registram a rota móvel candidata, a matriz de liberação e o teste de terminal. O desafio anterior fica supersedido. A prova de posse do novo par foi verificada na conversa autenticada.
 
 ## Recuperabilidade
 
 O registro anterior identifica a VM produtora como última localização verificada da chave SCES de 32 bytes. Não há vínculo Vault observado na origem ou backup persistente verificado. A instância atual é distinta, sem vínculos de segredos ou variáveis observados. A documentação oficial exclui restauração de chats Codex apagados e descreve workspaces separados para tarefas novas. Não foi identificada rota oficial para recuperar o arquivo local a partir da tarefa excluída. Uma cópia preexistente sob controle do proprietário, se descoberta, ainda pode ser testada contra o catálogo original. A chave RSA nova serve ao transporte e não deriva a chave SCES original. [Exclusão de chats Codex](https://help.openai.com/en/articles/20001333-archiving-and-deleting-codex-chats-in-the-chatgpt-app) · [Workspaces Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud) · [Handoff histórico](../docs/phase2/SCES-COLD-HANDOFF.md)
 
-OpenSSL validou a chave pública RSA de 3.072 bits, expoente 65537 e SHA-256 DER SPKI `1c4b270c47a138da85a43e0ea2e2a68b3e3bd3e2fe349197940616b6a20fc03d`. Desafio novo de 32 bytes aleatórios, RSA-OAEP SHA-256 e MGF1 SHA-256, com envelope de 384 bytes. O digest esperado fica em recibo privado da tarefa atual. A prova exige a resposta do titular no iSH e comparação nesta tarefa. Se o recibo se perder, emitir desafio novo. O smoke de terminal no iPhone permanece pendente.
+OpenSSL validou a chave pública RSA de 3.072 bits, expoente 65537 e SHA-256 DER SPKI `1c4b270c47a138da85a43e0ea2e2a68b3e3bd3e2fe349197940616b6a20fc03d`. Desafio novo de 32 bytes aleatórios, RSA-OAEP SHA-256 e MGF1 SHA-256, com envelope de 384 bytes. O digest esperado fica em recibo privado da tarefa atual. O titular devolveu o digest na conversa autenticada. A comparação com o recibo privado da tarefa de origem confirmou igualdade exata. A prova cobre somente a posse da chave privada correspondente. O smoke de terminal no iPhone permanece pendente.
 
 ## Plano de repetição condicionado
 
