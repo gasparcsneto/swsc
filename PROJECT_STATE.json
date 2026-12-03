@@ -915,6 +915,20 @@
         "scientific_transport_authorized": false,
         "evidence": "evidence/phase26-sces-support-diagnostic.md"
       },
+      "encrypted_support_diagnostics": {
+        "scope": "two_sequential_synthetic_encrypted_connector_uploads",
+        "provenance": "ai_assisted_guidance_reported_and_authorized_by_owner",
+        "upload_invocations": 2,
+        "fixture_bytes": [
+          5000,
+          658800
+        ],
+        "readback_exact": true,
+        "owner_only_acl_verified": true,
+        "second_after_first_and_destination_verified": true,
+        "scientific_transport_authorized": false,
+        "evidence": "evidence/phase26-sces-encrypted-diagnostics.md"
+      },
       "largest_historical_local_staging_peak_bytes": 1678127104,
       "staging_kind": "authorized_temporary_tmpfs",
       "preparatory_merge_sha": "82c0e1e7714cc44473c64de61b36a7e0e4c4bc1b"
