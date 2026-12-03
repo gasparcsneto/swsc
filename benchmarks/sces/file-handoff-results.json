@@ -1,0 +1,43 @@
+{
+  "scope": "local_synthetic_container_probe",
+  "python": "3.12.14",
+  "cryptography": "50.0.0",
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "raw_bytes": 14155776,
+  "envelopes": 12,
+  "envelope_bytes": 14157198,
+  "container_bytes": [
+    8816020,
+    5341778
+  ],
+  "container_members": [
+    9,
+    3
+  ],
+  "overhead_bytes": 600,
+  "recovered_exact": 12,
+  "negative_cases_passed": 8,
+  "selective_full_fetch_model": {
+    "bytes_without_cache": 95369514,
+    "bytes_with_each_container_reused": 14157798,
+    "worst_container_bytes": 8816020,
+    "worst_envelope_bytes": 65602
+  },
+  "single_container_corruption": {
+    "affected_members": 9,
+    "unaffected_raws_recovered_exact": 3
+  },
+  "remote_transfers": 0,
+  "file_handoff": {
+    "same_vm": true,
+    "ready_bytes": 14157798,
+    "restored_bytes": 14155776,
+    "restored_raws_exact": 12,
+    "partial_bytes_kept_out_of_ready": 4096,
+    "no_overwrite_verified": true,
+    "final_allocated_file_bytes": 42487808,
+    "publish_ns_with_fsync_and_integrity_check": 66858825,
+    "copy_ns_with_fsync": 42022325,
+    "recovery_ns_with_fsync_and_aead": 166868396
+  }
+}

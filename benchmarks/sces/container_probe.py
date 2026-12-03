@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """Evaluate opaque SCES envelope packing locally with synthetic inputs only."""
 
+import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
 import platform
+import shutil
 import struct
 import subprocess
 import sys
+import tempfile
+import time
 
 from cryptography import __version__ as cryptography_version
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 import drive_crypto
 import sces_crypto
+from drive_archive import sync_directory
 
 MAGIC = b"SWSCCT\x01\0"
 HEADER = struct.Struct(">8sI")
@@ -84,9 +89,84 @@ def require_recovered(key, reference, envelope):
     ).stdout
     if restored != frame or raw != source:
         raise ValueError("recovered bytes differ")
+    return raw
 
 
-def run():
+def write_new(path, data):
+    with path.open("xb") as target:
+        target.write(data)
+        target.flush()
+        os.fsync(target.fileno())
+
+
+def file_handoff_probe(containers, pins, references, key):
+    """Exercise a local publication/copy boundary with no sync client or network."""
+    with tempfile.TemporaryDirectory(prefix="swsc-file-handoff-") as path:
+        root = Path(path)
+        stage, ready, replica, restored = (root / name for name in ("stage", "ready", "replica", "restored"))
+        for directory in (stage, ready, replica, restored):
+            directory.mkdir(mode=0o700)
+
+        write_new(stage / "interrupted.part", containers[1][:4096])
+        if list(ready.iterdir()):
+            raise ValueError("incomplete container appeared in the ready area")
+        started = time.monotonic_ns()
+        for n, (blob, pin) in enumerate(zip(containers, pins, strict=True)):
+            pending, published = stage / f"{n}.part", ready / f"{n}.cipher"
+            write_new(pending, blob)
+            unpack(pending.read_bytes(), pin)
+            os.link(pending, published)
+            pending.unlink()
+            sync_directory(ready)
+        publish_ns = time.monotonic_ns() - started
+        first = ready / "0.cipher"
+        try:
+            os.link(stage / "interrupted.part", first)
+        except FileExistsError:
+            pass
+        else:
+            raise ValueError("publication overwrote a ready container")
+
+        started = time.monotonic_ns()
+        ready_names = sorted(file.name for file in ready.iterdir())
+        if ready_names != [f"{n}.cipher" for n in range(len(pins))]:
+            raise ValueError("unexpected file in the ready area")
+        for name in ready_names:
+            with (ready / name).open("rb") as source, (replica / name).open("xb") as target:
+                shutil.copyfileobj(source, target)
+                target.flush()
+                os.fsync(target.fileno())
+        sync_directory(replica)
+        copy_ns = time.monotonic_ns() - started
+
+        started = time.monotonic_ns()
+        seen = set()
+        for n, pin in enumerate(pins):
+            members = unpack((replica / f"{n}.cipher").read_bytes(), pin)
+            for digest, envelope in members.items():
+                raw = require_recovered(key, references[digest], envelope)
+                write_new(restored / digest.hex(), raw)
+                seen.add(digest)
+        sync_directory(restored)
+        recovery_ns = time.monotonic_ns() - started
+        if seen != references.keys():
+            raise ValueError("replica didn't cover all pinned envelopes")
+        return {
+            "same_vm": True,
+            "ready_bytes": sum(map(len, containers)),
+            "restored_bytes": sum(file.stat().st_size for file in restored.iterdir()),
+            "restored_raws_exact": len(seen),
+            "partial_bytes_kept_out_of_ready": 4096,
+            "no_overwrite_verified": True,
+            "final_allocated_file_bytes": sum(file.stat().st_blocks * 512
+                                              for file in root.glob("*/*")),
+            "publish_ns_with_fsync_and_integrity_check": publish_ns,
+            "copy_ns_with_fsync": copy_ns,
+            "recovery_ns_with_fsync_and_aead": recovery_ns,
+        }
+
+
+def run(file_handoff=False):
     key = os.urandom(32)
     expected = []
     for index, kib in enumerate(FIXTURE_KIB):
@@ -152,7 +232,7 @@ def run():
     envelope_bytes = sum(len(row[3]) for row in expected)
     worst_read, worst_envelope = max(read_costs.values(), key=lambda pair: pair[0] / pair[1])
     full_read_per_member = sum(pair[0] for pair in read_costs.values())
-    return {
+    result = {
         "scope": "local_synthetic_container_probe",
         "python": platform.python_version(),
         "cryptography": cryptography_version,
@@ -177,7 +257,12 @@ def run():
         },
         "remote_transfers": 0,
     }
+    if file_handoff:
+        result["file_handoff"] = file_handoff_probe(containers, pins, references, key)
+    return result
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--file-handoff", action="store_true")
+    print(json.dumps(run(parser.parse_args().file_handoff), indent=2))
