@@ -1055,6 +1055,7 @@
       "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410",
       "progress_evidence": "evidence/phase26-unlock-transport.md",
       "support_diagnostic": "evidence/phase26-sces-support-diagnostic.md",
+      "encrypted_support_diagnostics": "evidence/phase26-sces-encrypted-diagnostics.md",
       "critical_path": "reports/phase26-critical-path.md"
     },
     {
