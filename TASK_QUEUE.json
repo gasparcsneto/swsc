@@ -1056,6 +1056,8 @@
       "progress_evidence": "evidence/phase26-unlock-transport.md",
       "support_diagnostic": "evidence/phase26-sces-support-diagnostic.md",
       "encrypted_support_diagnostics": "evidence/phase26-sces-encrypted-diagnostics.md",
+      "bounded_storage_qualification": "evidence/phase26-sces-bounded-qualification.md",
+      "local_container_assessment": "reports/sces-container-layer-local.md",
       "critical_path": "reports/phase26-critical-path.md"
     },
     {
