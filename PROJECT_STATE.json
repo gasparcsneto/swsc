@@ -673,6 +673,18 @@
       "evidence": "docs/phase2/SCES-COLD-HANDOFF.md"
     },
     "key_custody_recovery": {
+      "incident_2026_12_03": {
+        "status": "original_key_no_official_recovery_route_identified",
+        "prior_cloud_tasks_deleted_owner_reported": true,
+        "persistent_copy_verified": false,
+        "historical_challenge_superseded": true,
+        "replacement_rsa_public_key_validated": true,
+        "replacement_rsa_der_sha256": "1c4b270c47a138da85a43e0ea2e2a68b3e3bd3e2fe349197940616b6a20fc03d",
+        "replacement_challenge_status": "awaiting_owner_response",
+        "replacement_custody_verified": false,
+        "independent_recovery_verified": false,
+        "evidence": "evidence/2026-12-03-sces-custody-recovery.md"
+      },
       "status": "original_key_authenticated_on_producer_vm",
       "key_generation": "sces_v1_keygen_os_urandom_32",
       "local_file_mode": "0600",
