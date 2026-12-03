@@ -4,6 +4,8 @@
 
 Na coluna SHA, os 40 dígitos identificam uma revisão Git. Os hashes SHA-256 de binários, entradas e registros canônicos permanecem na evidência vinculada. O estado descreve o escopo comprovado em cada linha.
 
+O [grafo do caminho crítico](../../reports/phase26-critical-path.md) relaciona a consulta ao provedor, a custódia privada, os pilotos de recuperação e o gate final. O build e os insumos públicos C07 já tiveram verificação oficial independente, e o piloto distribuído recuperou fixtures em outro runner. A recuperação operacional das fontes privadas permanece aberta. [C07 oficial](https://github.com/gasparcsneto/swsc/actions/runs/47032654270) · [Piloto distribuído](https://github.com/gasparcsneto/swsc/actions/runs/47123464756)
+
 | Critério | Estado | Evidência verificável | SHA correspondente | Dependências | Responsável | Próxima ação | Intervenção do proprietário |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A · Procedimento iPhone e posse do receptor | Qualificação sintética concluída | Prova RSA-3072 verificada; 7 hashes, 5 testes unitários e ciclo de terminal no iSH aprovado sem eco. [Evidência](../../evidence/2026-12-03-sces-custody-recovery.md#execução-sintética-no-iphone) | `5ecbcd1dff87d9ffa4a6147595a207230f436b9f`, com espera de PTY ajustada na execução | Receptor público fixado e fixtures já conferidas | Security Engineer e Verification Engineer | Reutilizar a qualificação na rota privada selecionada | Nenhuma para o teste aprovado |

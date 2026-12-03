@@ -873,6 +873,14 @@
   "phase26_unlock": {
     "reference_main_sha": "2b18b10340f84f2c42d835ca2d12e1f8e0a733a4",
     "release_matrix": "docs/phase2/PHASE26-UNLOCK.md",
+    "critical_path_audit": {
+      "reference_main_sha": "d9da6a7b78dda7e692010ce14d9d15db532256eb",
+      "report": "reports/phase26-critical-path.md",
+      "external_dependency": "B-SCES-REVIEW",
+      "synthetic_distributed_run": 47123464756,
+      "performance_evidence": "benchmarks/distributed/measurements-v1.json",
+      "performance_scope": "synthetic_local_single_host"
+    },
     "decision": "blocked",
     "custody": {
       "task": "SCES-03-QUALIFY",
@@ -905,6 +913,8 @@
       "task": "P2-C07-MATERIALIZE",
       "same_vm_cold_build_exact": true,
       "synthetic_publisher_receipt_checkpoint_verified": true,
+      "independent_public_c07_controls_run": 47032654270,
+      "independent_cross_runner_fixture_recovery_run": 47123464756,
       "independent_source_recovery_verified": false,
       "real_campaign_receipts": 0,
       "checked_versioned_anchor_count": 6,
