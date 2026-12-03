@@ -17,5 +17,15 @@
   "overhead_bytes": 600,
   "recovered_exact": 12,
   "negative_cases_passed": 8,
+  "selective_full_fetch_model": {
+    "bytes_without_cache": 95369514,
+    "bytes_with_each_container_reused": 14157798,
+    "worst_container_bytes": 8816020,
+    "worst_envelope_bytes": 65602
+  },
+  "single_container_corruption": {
+    "affected_members": 9,
+    "unaffected_raws_recovered_exact": 3
+  },
   "remote_transfers": 0
 }

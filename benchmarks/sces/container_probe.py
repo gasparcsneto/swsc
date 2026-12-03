@@ -74,6 +74,18 @@ def reject(operation, reason):
     raise AssertionError("damaged input accepted")
 
 
+def require_recovered(key, reference, envelope):
+    source, frame, context, original_envelope = reference
+    if envelope != original_envelope:
+        raise ValueError("recovered envelope differs")
+    restored = drive_crypto.unseal(key, context, envelope, sces_crypto.MAX_ENVELOPE)
+    raw = subprocess.run(
+        ["zstd", "-q", "-d", "--check", "-c"], input=restored, capture_output=True, check=True,
+    ).stdout
+    if restored != frame or raw != source:
+        raise ValueError("recovered bytes differ")
+
+
 def run():
     key = os.urandom(32)
     expected = []
@@ -98,23 +110,26 @@ def run():
         used += ENTRY.size + len(envelope)
     containers.append(pack(group))
 
-    recovered = {}
-    for blob in containers:
-        for digest, envelope in unpack(blob, sha(blob)).items():
+    pins = [sha(blob) for blob in containers]
+    recovered, read_costs = {}, {}
+    for blob, pin in zip(containers, pins, strict=True):
+        for digest, envelope in unpack(blob, pin).items():
             if digest in recovered:
                 raise ValueError("duplicate between containers")
             recovered[digest] = envelope
-    for source, frame, context, envelope in expected:
-        restored = drive_crypto.unseal(key, context, recovered[sha(envelope)], sces_crypto.MAX_ENVELOPE)
-        raw = subprocess.run(
-            ["zstd", "-q", "-d", "--check", "-c"], input=restored, capture_output=True, check=True,
-        ).stdout
-        if restored != frame or raw != source:
-            raise ValueError("recovered bytes differ")
+            read_costs[digest] = (len(blob), len(envelope))
+    references = {sha(row[3]): row for row in expected}
+    for digest, reference in references.items():
+        require_recovered(key, reference, recovered[digest])
 
     blob = containers[0]
     changed = blob[:-1] + bytes([blob[-1] ^ 1])
-    reject(lambda: unpack(changed, sha(blob)), "outer pin or size")
+    reject(lambda: unpack(changed, pins[0]), "outer pin or size")
+    survivors = {}
+    for intact, pin in zip(containers[1:], pins[1:], strict=True):
+        survivors.update(unpack(intact, pin))
+    for digest, envelope in survivors.items():
+        require_recovered(key, references[digest], envelope)
     reject(lambda: unpack(changed, sha(changed)), "duplicate or incorrect member pin")
     gap = bytearray(blob)
     struct.pack_into(">Q", gap, HEADER.size, 1)
@@ -135,6 +150,8 @@ def run():
 
     source_bytes = sum(len(row[0]) for row in expected)
     envelope_bytes = sum(len(row[3]) for row in expected)
+    worst_read, worst_envelope = max(read_costs.values(), key=lambda pair: pair[0] / pair[1])
+    full_read_per_member = sum(pair[0] for pair in read_costs.values())
     return {
         "scope": "local_synthetic_container_probe",
         "python": platform.python_version(),
@@ -148,6 +165,16 @@ def run():
         "overhead_bytes": sum(map(len, containers)) - envelope_bytes,
         "recovered_exact": len(recovered),
         "negative_cases_passed": 8,
+        "selective_full_fetch_model": {
+            "bytes_without_cache": full_read_per_member,
+            "bytes_with_each_container_reused": sum(map(len, containers)),
+            "worst_container_bytes": worst_read,
+            "worst_envelope_bytes": worst_envelope,
+        },
+        "single_container_corruption": {
+            "affected_members": HEADER.unpack_from(blob)[1],
+            "unaffected_raws_recovered_exact": len(survivors),
+        },
         "remote_transfers": 0,
     }
 
