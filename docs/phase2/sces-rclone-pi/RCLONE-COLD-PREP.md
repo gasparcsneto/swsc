@@ -1,6 +1,6 @@
 # Preparação do transporte SCES no Raspberry Pi 4B
 
-Use o pacote somente para uma fixture sintética em janela aprovada, com Raspberry Pi OS, Python 3.11+, Rclone oficial, Zstandard e espaço medido. B-SCES-REVIEW impede repetir a operação interrompida. Conserve as 108 confirmações, a reserva e as âncoras da rota original. A habilitação desta contingência requer autorização do transporte, da conta e da pasta dedicada e custo incremental zero.
+O pacote permanece em preparação local. A configuração e os testes remotos abaixo dependem de escopo de uso esclarecido com o Google para conteúdo gerado pelo SWSC e de autorização específica de transporte, pasta e conta, a custo incremental zero. B-SCES-REVIEW impede repetir a operação interrompida. Conserve as 108 confirmações, a reserva e as âncoras da rota original. [Avaliação de escopo](../../../reports/phase26-independent-storage.md)
 
 ## Instalação e identidade
 

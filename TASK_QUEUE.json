@@ -789,7 +789,7 @@
       "priority": 42,
       "kind": "owner_authorization",
       "title": "Configurar Drive privado com OAuth de escopo mínimo",
-      "status": "awaiting_human",
+      "status": "blocked",
       "role": "Proprietário e Technical Coordinator",
       "depends_on": [
         "P2-DURABLE-DRIVE"
@@ -800,6 +800,8 @@
       "pr": null,
       "acceptance": "Validar conta, Standard Tier, pasta exclusiva criada pelo mesmo aplicativo, novo consentimento drive.file, chave externa ao Git e consulta autenticada de quota.",
       "evidence": "docs/phase2/DRIVE.md",
+      "scope_assessment": "reports/phase26-independent-storage.md",
+      "outcome": "Aguardar esclarecimento do Google sobre a finalidade de armazenamento do corpus antes de solicitar consentimento OAuth.",
       "route": "oauth_rclone_contingency_only"
     },
     {
@@ -1052,6 +1054,7 @@
       "base_sha": "11acaab4ff0cdb69ef9a3c68ba3ee09621d023bd",
       "merge_sha": "9637723c77261ca80c4ed00f573c8edc79b20410",
       "progress_evidence": "evidence/phase26-unlock-transport.md",
+      "support_diagnostic": "evidence/phase26-sces-support-diagnostic.md",
       "critical_path": "reports/phase26-critical-path.md"
     },
     {

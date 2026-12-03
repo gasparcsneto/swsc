@@ -1,6 +1,6 @@
 # P2-DURABLE · Google Drive e recuperação pelo Raspberry Pi
 
-O proprietário disponibilizou uma capacidade nominal de 5 TB para avaliação. A autorização OAuth da conta ainda precisa ser configurada. A etapa inicial usa somente um artefato sintético após configurar o acesso autorizado. B-REGEN-DURABLE e B-P2-6-CAP permanecem abertos até medir a cota utilizável e recuperar evidência íntegra em outro ambiente. A fase 2.6 continua bloqueada. [Governança](../../GOVERNANCE.md) · [Impedimentos](../../BLOCKERS.md)
+O proprietário disponibilizou uma capacidade nominal de 5 TB para avaliação. A configuração e os testes remotos deste runbook estão suspensos até esclarecer com o Google a admissibilidade de arquivar conteúdo produzido pelo SWSC. Os passos abaixo ficam como referência condicional, e a bancada local continua elegível. B-REGEN-DURABLE, B-P2-6-CAP e a Fase 2.6 permanecem bloqueados. [Avaliação de escopo e fontes oficiais](../../reports/phase26-independent-storage.md) · [Impedimentos](../../BLOCKERS.md)
 
 ## Acesso mínimo e capacidade
 

@@ -455,7 +455,8 @@
     ]
   },
   "phase2_durable_drive": {
-    "status": "local_pilot_validated_authentication_pending",
+    "status": "local_pilot_validated_remote_scope_blocked",
+    "scope_assessment": "reports/phase26-independent-storage.md",
     "nominal_capacity_bytes": 5000000000000,
     "effective_quota_bytes": null,
     "live_configuration_verified": false,
@@ -904,7 +905,16 @@
       "manifest_owner_only_acl_sample": 4,
       "provider_quota_measured": false,
       "sustained_transfer_verified": false,
-      "support_request_submitted": false,
+      "support_request_submitted": true,
+      "support_response_provenance": "ai_assisted_guidance_reported_by_owner",
+      "support_diagnostic": {
+        "scope": "single_plaintext_synthetic_connector_upload",
+        "upload_invocations": 1,
+        "bytes": 112,
+        "readback_exact": true,
+        "scientific_transport_authorized": false,
+        "evidence": "evidence/phase26-sces-support-diagnostic.md"
+      },
       "largest_historical_local_staging_peak_bytes": 1678127104,
       "staging_kind": "authorized_temporary_tmpfs",
       "preparatory_merge_sha": "82c0e1e7714cc44473c64de61b36a7e0e4c4bc1b"
