@@ -1,0 +1,92 @@
+name: SWSC distributed synthetic pilot
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/distributed-pilot.yml
+      - benchmarks/distributed/drill.py
+      - benchmarks/c07/plan_candidate.py
+      - benchmarks/c07/execution-candidate-v1.json
+      - tests/campaign_v2_test.py
+      - tests/fixtures/minimal.json
+      - src/**
+      - Cargo.lock
+      - Cargo.toml
+      - rust-toolchain.toml
+      - tools/campaign.py
+      - tools/archive_result.py
+      - tools/evidence_index.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: swsc-distributed-pilot-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  SWSC_EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  CARGO_INCREMENTAL: '0'
+  SOURCE_DATE_EPOCH: '0'
+  LC_ALL: C
+  TZ: UTC
+
+jobs:
+  workers:
+    name: Synthetic worker ${{ matrix.shard }}
+    if: >-
+      github.repository == 'gasparcsneto/swsc' &&
+      github.event.repository.visibility == 'public' &&
+      (github.event_name != 'pull_request' ||
+       github.event.pull_request.head.repo.full_name == github.repository) &&
+      (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1]
+    outputs:
+      shard_0: ${{ steps.produce.outputs.shard_0 }}
+      shard_1: ${{ steps.produce.outputs.shard_1 }}
+    steps:
+      - &checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - &build
+        name: Verify revision and build the fixture executable
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$SWSC_EXPECTED_SHA"
+          test "$(uname -m)" = x86_64
+          zstd --version
+          printf 'checkout %s\n' "$SWSC_EXPECTED_SHA"
+          rustup toolchain install 1.85.1 --profile minimal
+          export RUSTFLAGS="--remap-path-prefix=$PWD=/swsc"
+          cargo +1.85.1 build --locked --release --bin swsc
+      - name: Interrupt and resume one synthetic shard
+        id: produce
+        shell: bash
+        env:
+          SWSC_SHARD: ${{ matrix.shard }}
+        run: python3 -B benchmarks/distributed/drill.py --binary target/release/swsc --shard "$SWSC_SHARD"
+
+  collector:
+    name: Independent synthetic recovery
+    needs: workers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *build
+      - name: Restore, reconcile and audit the synthetic shards
+        shell: bash
+        env:
+          SHARD_0: ${{ needs.workers.outputs.shard_0 }}
+          SHARD_1: ${{ needs.workers.outputs.shard_1 }}
+        run: python3 -B benchmarks/distributed/drill.py --binary target/release/swsc
