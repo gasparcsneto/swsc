@@ -1,0 +1,5 @@
+Python SQLite OpenSSL cryptography memfd_create
+3.12.13 3.37.0 OpenSSL 3.6.2 7 Apr 2026 48.0.1 False
+
+Manifesto sintético reproduzido
+688db7a232b4cdc8336e8a7b3c6fdec4dbfbcad4f93ce87ec720d9c26a2d8368  first.json

@@ -9,6 +9,7 @@ authenticated but not serialized in the envelope.
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import hmac
 import os
 from pathlib import Path
@@ -16,6 +17,7 @@ import re
 import stat
 import struct
 import subprocess
+import sys
 
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -90,6 +92,25 @@ def seal(key: bytes, context: bytes, plaintext: bytes) -> bytes:
 
 
 def _decompress(compressed: bytes, size: int) -> bytes:
+    command = ["zstd", "-q", "-d", "--check", "-M64MiB", "-c"]
+    if sys.platform == "darwin":
+        # Feed the authenticated frame concurrently while enforcing the output
+        # bound. Neither the input nor the plaintext needs a staging file.
+        with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                              stderr=subprocess.DEVNULL) as process:
+            def feed():
+                with process.stdin as sink:
+                    sink.write(compressed)
+
+            with ThreadPoolExecutor(max_workers=1) as writer:
+                task = writer.submit(feed)
+                plaintext = _read_bounded(process, size)
+                try:
+                    task.result()
+                except BrokenPipeError as error:
+                    raise ValueError("Zstandard did not consume the compressed block") from error
+                return plaintext
+
     # A Linux memory file feeds zstd without a disk pathname or a second pipe
     # that can deadlock while stdout is waiting to drain.
     flags = os.MFD_CLOEXEC
@@ -97,20 +118,24 @@ def _decompress(compressed: bytes, size: int) -> bytes:
         source.write(compressed)
         source.seek(0)
         with subprocess.Popen(
-            ["zstd", "-q", "-d", "--check", "-M64MiB", "-c"], stdin=source,
+            command, stdin=source,
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
         ) as process:
-            try:
-                plaintext = process.stdout.read(size + 1)
-                if len(plaintext) > size:
-                    raise ValueError("decompressed block exceeds its declared size")
-                if process.wait() != 0 or len(plaintext) != size:
-                    raise ValueError("invalid compressed block or incorrect plaintext length")
-                return plaintext
-            finally:
-                if process.poll() is None:
-                    process.kill()
-                    process.wait()
+            return _read_bounded(process, size)
+
+
+def _read_bounded(process: subprocess.Popen, size: int) -> bytes:
+    try:
+        plaintext = process.stdout.read(size + 1)
+        if len(plaintext) > size:
+            raise ValueError("decompressed block exceeds its declared size")
+        if process.wait() != 0 or len(plaintext) != size:
+            raise ValueError("invalid compressed block or incorrect plaintext length")
+        return plaintext
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait()
 
 
 def unseal(key: bytes, context: bytes, ciphertext: bytes, max_plain: int) -> bytes:

@@ -1,0 +1,17 @@
+#!/usr/bin/python3
+"""Provide SCES's GNU df query on Mac using the native filesystem API."""
+
+import os
+import sys
+
+args = sys.argv[1:]
+if len(args) == 4 and args[:3] == ["-B1", "--output=avail", "--"]:
+    try:
+        fs = os.statvfs(args[3])
+    except OSError as error:
+        sys.exit(f"df: {error}")
+    if not 0 <= fs.f_bavail <= fs.f_blocks or fs.f_frsize <= 0:
+        sys.exit("df: invalid filesystem capacity")
+    print(f"Avail\n{fs.f_bavail * fs.f_frsize}")
+else:
+    os.execv("/bin/df", ["df", *args])

@@ -1,0 +1,53 @@
+{
+  "sces_binary_sha256": "b7832857cd7302612b1ce32c977d154def3b7fb4452134bc7ff2e632574c6a12",
+  "fixtures": [
+    {
+      "fixture": "repeated_SWSC",
+      "raw_bytes": 4194304,
+      "raw_sha256": "7fdb9bab5395590af423f8d495b67aa6a6b664f24bb426df9a2e07bd99af4fcc",
+      "segments": 1,
+      "frame_bytes": 402,
+      "measured_raw_bytes": 4194304,
+      "measured_frame_bytes": 402,
+      "measured_ciphertext_with_tag_bytes": 418,
+      "compress_subprocess_ns": 222703147,
+      "aead_seal_ns": 73478,
+      "aead_open_ns": 18910,
+      "ciphertext_with_index_bytes": 526,
+      "pack_seal_and_confirm_ns": 6941499489,
+      "receipt_rebuild_ns": 253855613,
+      "recovered_receipt_state": {
+        "deliveries": 1,
+        "plans": 1,
+        "receipts": 1,
+        "status": "rebuilt"
+      },
+      "restore_aead_and_decompress_ns": 1678578259,
+      "restored_exact": true
+    },
+    {
+      "fixture": "swsc-edge-sces-v1",
+      "raw_bytes": 10485760,
+      "raw_sha256": "8120ae778ea47a4534ea55a78afe5bef657eb9f0ff9f2bf96e05b4e393e03e81",
+      "segments": 2,
+      "frame_bytes": 10486026,
+      "measured_raw_bytes": 4194304,
+      "measured_frame_bytes": 4194413,
+      "measured_ciphertext_with_tag_bytes": 4194429,
+      "compress_subprocess_ns": 153088057,
+      "aead_seal_ns": 5667566,
+      "aead_open_ns": 5814881,
+      "ciphertext_with_index_bytes": 10486926,
+      "pack_seal_and_confirm_ns": 7245262526,
+      "receipt_rebuild_ns": 201654495,
+      "recovered_receipt_state": {
+        "deliveries": 2,
+        "plans": 2,
+        "receipts": 3,
+        "status": "rebuilt"
+      },
+      "restore_aead_and_decompress_ns": 2099483701,
+      "restored_exact": true
+    }
+  ]
+}

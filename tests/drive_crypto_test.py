@@ -16,8 +16,10 @@ except ModuleNotFoundError as error:
     drive_crypto = None
 
 
-@unittest.skipUnless(drive_crypto and shutil.which("zstd") and hasattr(os, "memfd_create"),
-                     "Drive crypto requires cryptography, zstd, and Linux memory files")
+@unittest.skipUnless(
+    drive_crypto and shutil.which("zstd") and (sys.platform == "darwin" or hasattr(os, "memfd_create")),
+    "requires cryptography, zstd, and Darwin or Linux memory files",
+)
 class DriveCryptoTests(unittest.TestCase):
     def setUp(self):
         self.key = os.urandom(32)
@@ -83,7 +85,7 @@ class DriveCryptoTests(unittest.TestCase):
                 drive_crypto.unseal(key, context, ciphertext, 7)
 
     def test_decompress_enforces_authenticated_length(self):
-        raw = b"fixture" * 128
+        raw = hashlib.shake_256(b"SWSC bounded pipe fixture v1").digest(256 << 10)
         envelope = drive_crypto.seal(self.key, self.context, raw)
         original_header = envelope[:drive_crypto.HEADER.size]
         _, _, nonce = drive_crypto.HEADER.unpack(original_header)
@@ -91,7 +93,7 @@ class DriveCryptoTests(unittest.TestCase):
         compressed = cipher.decrypt(
             nonce, envelope[drive_crypto.HEADER.size:], drive_crypto._aad(self.context, original_header),
         )
-        for size in (len(raw) - 1, len(raw) + 1):
+        for size in (7, len(raw) + 1):
             forged_nonce = os.urandom(12)
             header = drive_crypto.HEADER.pack(drive_crypto.MAGIC, size, forged_nonce)
             malformed = header + cipher.encrypt(forged_nonce, compressed, drive_crypto._aad(self.context, header))

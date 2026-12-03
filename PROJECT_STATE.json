@@ -985,5 +985,18 @@
     },
     "financial_policy": "zero_additional_cost",
     "retention": "full"
+  },
+  "edge_node_macos": {
+    "task": "P2-EDGE-NODE",
+    "status": "in_review",
+    "scope": "local_synthetic_macos_intel",
+    "branch": "ops/macos-intel-edge-node",
+    "source_sha": "04ddfa9a45012d034f74b8873ba52fb93e1da290",
+    "minimum_free_gib": 100,
+    "production_custody": "unsuitable_on_monterey",
+    "service_activation": "requires_owner_approval",
+    "independent_recovery_verified": false,
+    "report": "reports/edge-node-macos.md",
+    "runbook": "docs/phase2/EDGE-NODE-MACOS.md"
   }
 }
