@@ -1,0 +1,225 @@
+test_compressor_failure_rolls_back_without_litter (archive_result_test.ArchiveResultTest.test_compressor_failure_rolls_back_without_litter) ... ok
+test_concurrent_valid_publications_converge_to_one_complete_entry (archive_result_test.ArchiveResultTest.test_concurrent_valid_publications_converge_to_one_complete_entry) ... ok
+test_corruption_and_truncation_fail_verification_and_restore (archive_result_test.ArchiveResultTest.test_corruption_and_truncation_fail_verification_and_restore) ... ok
+test_existing_restore_destination_is_not_overwritten (archive_result_test.ArchiveResultTest.test_existing_restore_destination_is_not_overwritten) ... ok
+test_existing_unverified_entry_is_never_replaced (archive_result_test.ArchiveResultTest.test_existing_unverified_entry_is_never_replaced) ... ok
+test_hsf_v2_round_trip_reconstructs_records_and_both_hashes (archive_result_test.ArchiveResultTest.test_hsf_v2_round_trip_reconstructs_records_and_both_hashes) ... ok
+test_late_content_address_collision_does_not_publish_over_occupant (archive_result_test.ArchiveResultTest.test_late_content_address_collision_does_not_publish_over_occupant) ... ok
+test_matching_private_restore_is_idempotent (archive_result_test.ArchiveResultTest.test_matching_private_restore_is_idempotent) ... ok
+test_opaque_binary_and_idempotent_archive_keep_published_bytes (archive_result_test.ArchiveResultTest.test_opaque_binary_and_idempotent_archive_keep_published_bytes) ... ok
+test_public_existing_archive_root_is_rejected (archive_result_test.ArchiveResultTest.test_public_existing_archive_root_is_rejected) ... ok
+test_source_mutation_during_archiving_preserves_prior_source_and_no_archive (archive_result_test.ArchiveResultTest.test_source_mutation_during_archiving_preserves_prior_source_and_no_archive) ... ok
+test_wrong_or_stale_input_sha_does_not_publish (archive_result_test.ArchiveResultTest.test_wrong_or_stale_input_sha_does_not_publish) ... ok
+test_completed_run_is_verified_and_not_reexecuted (campaign_test.Campaign.test_completed_run_is_verified_and_not_reexecuted) ... ok
+test_failure_keeps_previous_runs_and_restarts_only_missing_run (campaign_test.Campaign.test_failure_keeps_previous_runs_and_restarts_only_missing_run) ... ok
+test_prevents_invalid_output_and_changed_inputs (campaign_test.Campaign.test_prevents_invalid_output_and_changed_inputs) ... ok
+test_refuses_corrupt_checkpoint_or_different_identity (campaign_test.Campaign.test_refuses_corrupt_checkpoint_or_different_identity) ... ok
+test_rejects_a_reduced_or_reordered_plan_in_the_same_namespace (campaign_test.Campaign.test_rejects_a_reduced_or_reordered_plan_in_the_same_namespace) ... ok
+test_changed_scenario_manifest_with_matching_claimed_digest_blocks_resume (campaign_v2_test.CampaignV2.test_changed_scenario_manifest_with_matching_claimed_digest_blocks_resume) ... ok
+test_corrupt_prior_archive_blocks_new_launch (campaign_v2_test.CampaignV2.test_corrupt_prior_archive_blocks_new_launch) ... ok
+test_missing_next_input_preserves_committed_batch_and_can_resume (campaign_v2_test.CampaignV2.test_missing_next_input_preserves_committed_batch_and_can_resume) ... ok
+test_mixed_profiles_resume_across_bounded_batches (campaign_v2_test.CampaignV2.test_mixed_profiles_resume_across_bounded_batches) ... ok
+test_policy_changes_and_reduced_prefix_do_not_resume (campaign_v2_test.CampaignV2.test_policy_changes_and_reduced_prefix_do_not_resume) ... ok
+test_understated_checkpoint_result_size_blocks_resume (campaign_v2_test.CampaignV2.test_understated_checkpoint_result_size_blocks_resume) ... ok
+test_insufficient_disk_does_not_invoke_simulator (campaign_v2_test.DiskBarrier.test_insufficient_disk_does_not_invoke_simulator) ... ok
+test_corruption_rejected_by_restore_audit_and_dedup (drive_archive_test.DriveArchiveTest.test_corruption_rejected_by_restore_audit_and_dedup) ... ok
+test_immutable_resume_after_written_part_without_acknowledgement (drive_archive_test.DriveArchiveTest.test_immutable_resume_after_written_part_without_acknowledgement) ... ok
+test_insufficient_restore_space_stops_without_publication (drive_archive_test.DriveArchiveTest.test_insufficient_restore_space_stops_without_publication) ... ok
+test_local_rclone_put_and_restore_in_separate_processes (drive_archive_test.DriveArchiveTest.test_local_rclone_put_and_restore_in_separate_processes) ... skipped 'rclone is required'
+test_locked_partial_resumes_and_existing_output_is_preserved (drive_archive_test.DriveArchiveTest.test_locked_partial_resumes_and_existing_output_is_preserved) ... ok
+test_rejects_wrong_hash_and_quota_before_upload (drive_archive_test.DriveArchiveTest.test_rejects_wrong_hash_and_quota_before_upload) ... ok
+test_zero_length_artifact_and_commit_retry (drive_archive_test.DriveArchiveTest.test_zero_length_artifact_and_commit_retry) ... ok
+test_interrupt_after_first_write_before_read (drive_crypto_darwin_test.DarwinPipeTests.test_interrupt_after_first_write_before_read) ... ok
+test_interrupt_before_selector_setup (drive_crypto_darwin_test.DarwinPipeTests.test_interrupt_before_selector_setup) ... ok
+test_interrupt_during_exec_status_reaps_started_child (drive_crypto_darwin_test.DarwinPipeTests.test_interrupt_during_exec_status_reaps_started_child) ... ok
+test_interrupt_during_normal_wait_reaps_child (drive_crypto_darwin_test.DarwinPipeTests.test_interrupt_during_normal_wait_reaps_child) ... ok
+test_interrupt_during_reap_is_retried (drive_crypto_darwin_test.DarwinPipeTests.test_interrupt_during_reap_is_retried) ... ok
+test_read_failure_reaps_child (drive_crypto_darwin_test.DarwinPipeTests.test_read_failure_reaps_child) ... ok
+test_stalled_child_hits_deadline (drive_crypto_darwin_test.DarwinPipeTests.test_stalled_child_hits_deadline) ... ok
+test_write_failure_reaps_child (drive_crypto_darwin_test.DarwinPipeTests.test_write_failure_reaps_child) ... ok
+test_authentication_and_truncation_fail_closed (drive_crypto_test.DriveCryptoTests.test_authentication_and_truncation_fail_closed) ... ok
+test_bounded_incompressible_block (drive_crypto_test.DriveCryptoTests.test_bounded_incompressible_block) ... ok
+test_decompress_enforces_authenticated_length (drive_crypto_test.DriveCryptoTests.test_decompress_enforces_authenticated_length) ... ok
+test_name_is_opaque_and_specific_to_key (drive_crypto_test.DriveCryptoTests.test_name_is_opaque_and_specific_to_key) ... ok
+test_private_binary_key (drive_crypto_test.DriveCryptoTests.test_private_binary_key) ... ok
+test_roundtrip_randomizes_envelope (drive_crypto_test.DriveCryptoTests.test_roundtrip_randomizes_envelope) ... ok
+test_bounded_capture_and_redacted_errors (drive_transport_test.RcloneStoreTest.test_bounded_capture_and_redacted_errors) ... ok
+test_drive_config_must_be_private_dedicated_and_least_scope (drive_transport_test.RcloneStoreTest.test_drive_config_must_be_private_dedicated_and_least_scope) ... ok
+test_duplicate_or_inaccessible_name_never_treated_as_missing (drive_transport_test.RcloneStoreTest.test_duplicate_or_inaccessible_name_never_treated_as_missing) ... ok
+test_key_bounds_and_unknown_capacity (drive_transport_test.RcloneStoreTest.test_key_bounds_and_unknown_capacity) ... ok
+test_local_path_rejects_links (drive_transport_test.RcloneStoreTest.test_local_path_rejects_links) ... ok
+test_local_round_trip_destination_preserved_and_budget_charged (drive_transport_test.RcloneStoreTest.test_local_round_trip_destination_preserved_and_budget_charged) ... skipped 'rclone required'
+test_archive_manifest_must_bind_both_exact_digest_pairs (evidence_index_test.EvidenceIndex.test_archive_manifest_must_bind_both_exact_digest_pairs) ... ok
+test_cached_next_plan_row_is_authenticated_before_receipt (evidence_index_test.EvidenceIndex.test_cached_next_plan_row_is_authenticated_before_receipt) ... ok
+test_concurrent_writers_cannot_advance_the_same_external_checkpoint_twice (evidence_index_test.EvidenceIndex.test_concurrent_writers_cannot_advance_the_same_external_checkpoint_twice) ... ok
+test_external_plan_pinning_and_unsafe_artifact_path (evidence_index_test.EvidenceIndex.test_external_plan_pinning_and_unsafe_artifact_path) ... ok
+test_integral_audit_detects_historical_tampering_and_missing_files (evidence_index_test.EvidenceIndex.test_integral_audit_detects_historical_tampering_and_missing_files) ... ok
+test_missing_or_corrupt_new_evidence_rolls_back_entire_batch (evidence_index_test.EvidenceIndex.test_missing_or_corrupt_new_evidence_rolls_back_entire_batch) ... ok
+test_recover_matches_external_anchor_and_never_overwrites (evidence_index_test.EvidenceIndex.test_recover_matches_external_anchor_and_never_overwrites) ... ok
+test_tip_check_rejects_stale_anchor_and_tampered_tip (evidence_index_test.EvidenceIndex.test_tip_check_rejects_stale_anchor_and_tampered_tip) ... ok
+test_two_batches_only_read_new_receipts_and_one_tip (evidence_index_test.EvidenceIndex.test_two_batches_only_read_new_receipts_and_one_tip) ... ok
+test_selection_matches_frozen_strata_and_candidate_vectors (evidence_selection_test.EvidenceSelectionTests.test_selection_matches_frozen_strata_and_candidate_vectors) ... ok
+test_bootstrap_preserves_ascending_seed_order_and_historical_no_inference (hs2_analysis_test.Hs2AnalysisTests.test_bootstrap_preserves_ascending_seed_order_and_historical_no_inference) ... ok
+test_historical_reproduction_receipt_pins_every_metadata_file (hs2_analysis_test.Hs2AnalysisTests.test_historical_reproduction_receipt_pins_every_metadata_file) ... ok
+test_historical_summary_uses_window_throughput_and_cohort_percentiles (hs2_analysis_test.Hs2AnalysisTests.test_historical_summary_uses_window_throughput_and_cohort_percentiles) ... ok
+test_projection_pin_and_independent_recalculation (hs2_analysis_test.Hs2AnalysisTests.test_projection_pin_and_independent_recalculation) ... ok
+test_projection_uses_distinct_trace_pins_for_same_logical_pair (hs2_analysis_test.Hs2AnalysisTests.test_projection_uses_distinct_trace_pins_for_same_logical_pair) ... ok
+test_receipt_pin_bundle_drift_and_repinning_against_wrong_plan (hs2_analysis_test.Hs2AnalysisTests.test_receipt_pin_bundle_drift_and_repinning_against_wrong_plan) ... ok
+test_repinning_swapped_traces_scenario_policy_or_seed_is_rejected (hs2_analysis_test.Hs2AnalysisTests.test_repinning_swapped_traces_scenario_policy_or_seed_is_rejected) ... ok
+test_root_execution_plan_pin_is_verified (hs2_analysis_test.Hs2AnalysisTests.test_root_execution_plan_pin_is_verified) ... ok
+test_each_full_trace_pin_is_independent (hs2_projection_test.Hs2ProjectionTests.test_each_full_trace_pin_is_independent) ... ok
+test_input_manifest_and_frozen_counts_hold_full_pins (hs2_projection_test.Hs2ProjectionTests.test_input_manifest_and_frozen_counts_hold_full_pins) ... ok
+test_lockstep_receipt_preserves_separate_trace_pins (hs2_projection_test.Hs2ProjectionTests.test_lockstep_receipt_preserves_separate_trace_pins) ... ok
+test_repinning_a_historical_case_fails_even_with_a_new_manifest_pin (hs2_projection_test.Hs2ProjectionTests.test_repinning_a_historical_case_fails_even_with_a_new_manifest_pin) ... ok
+test_repinning_truncated_or_reordered_traffic_does_not_help (hs2_projection_test.Hs2ProjectionTests.test_repinning_truncated_or_reordered_traffic_does_not_help) ... ok
+test_repinning_wrong_ingress_operation_or_responses_does_not_help (hs2_projection_test.Hs2ProjectionTests.test_repinning_wrong_ingress_operation_or_responses_does_not_help) ... ok
+test_repinning_wrong_scenario_or_policy_does_not_help (hs2_projection_test.Hs2ProjectionTests.test_repinning_wrong_scenario_or_policy_does_not_help) ... ok
+test_authenticated_reference_can_still_fail_byte_reproduction (regen_test.RegenTest.test_authenticated_reference_can_still_fail_byte_reproduction) ... FAIL
+test_capture_rejects_claimed_toolchain_mismatch (regen_test.RegenTest.test_capture_rejects_claimed_toolchain_mismatch) ... ok
+test_checkout_rejects_dirty_bytes_even_if_spec_hash_matches (regen_test.RegenTest.test_checkout_rejects_dirty_bytes_even_if_spec_hash_matches) ... ok
+test_corrupt_pinned_input_is_rejected_before_rebuild (regen_test.RegenTest.test_corrupt_pinned_input_is_rejected_before_rebuild) ... ok
+test_export_requires_intact_externally_pinned_blob_receipt (regen_test.RegenTest.test_export_requires_intact_externally_pinned_blob_receipt) ... FAIL
+test_external_manifest_pin_rejects_adulteration (regen_test.RegenTest.test_external_manifest_pin_rejects_adulteration) ... ok
+test_incompatible_binary_is_rejected (regen_test.RegenTest.test_incompatible_binary_is_rejected) ... ok
+test_interrupt_does_not_publish_partial_artifact (regen_test.RegenTest.test_interrupt_does_not_publish_partial_artifact) ... ok
+test_late_output_collision_rolls_back_staging (regen_test.RegenTest.test_late_output_collision_rolls_back_staging) ... ok
+test_lockfile_change_is_rejected_despite_matching_binary (regen_test.RegenTest.test_lockfile_change_is_rejected_despite_matching_binary) ... ok
+test_real_hsf_result_rebuilds_with_policy_pin (regen_test.RegenTest.test_real_hsf_result_rebuilds_with_policy_pin) ... FAIL
+test_real_round_trip_preserves_all_pinned_inputs (regen_test.RegenTest.test_real_round_trip_preserves_all_pinned_inputs) ... FAIL
+test_recipe_seed_mismatch_prevents_manifest_publication (regen_test.RegenTest.test_recipe_seed_mismatch_prevents_manifest_publication) ... ok
+test_storage_collision_preserves_existing_artifact (regen_test.RegenTest.test_storage_collision_preserves_existing_artifact) ... ok
+test_subprocess_error_does_not_publish_partial_result (regen_test.RegenTest.test_subprocess_error_does_not_publish_partial_result) ... ok
+test_timed_out_subprocess_can_be_retried_without_contaminated_output (regen_test.RegenTest.test_timed_out_subprocess_can_be_retried_without_contaminated_output) ... FAIL
+test_cli_name_and_transfer_report (sces_crypto_test.ScesCryptoTests.test_cli_name_and_transfer_report) ... ok
+test_keygen_is_private_and_exclusive (sces_crypto_test.ScesCryptoTests.test_keygen_is_private_and_exclusive) ... ok
+test_native_cap_counts_complete_envelope_and_refuses_no_split (sces_crypto_test.ScesCryptoTests.test_native_cap_counts_complete_envelope_and_refuses_no_split) ... ok
+test_object_and_index_retry_preserves_original_ciphertext (sces_crypto_test.ScesCryptoTests.test_object_and_index_retry_preserves_original_ciphertext) ... ok
+test_open_checks_ciphertext_pin_before_publication (sces_crypto_test.ScesCryptoTests.test_open_checks_ciphertext_pin_before_publication) ... ok
+test_refuses_conflicting_private_output_and_final_symlink (sces_crypto_test.ScesCryptoTests.test_refuses_conflicting_private_output_and_final_symlink) ... ok
+test_refuses_wrong_kind_key_pin_and_tampering_without_output (sces_crypto_test.ScesCryptoTests.test_refuses_wrong_kind_key_pin_and_tampering_without_output) ... ok
+test_authentication_rejects_tampering_and_wrong_password (sces_key_backup_test.KeyBackupTests.test_authentication_rejects_tampering_and_wrong_password) ... ok
+test_cli_uses_only_private_binding_and_refuses_unpinned_output (sces_key_backup_test.KeyBackupTests.test_cli_uses_only_private_binding_and_refuses_unpinned_output) ... ok
+test_invalid_profile_size_or_anchor_rejected_before_kdf (sces_key_backup_test.KeyBackupTests.test_invalid_profile_size_or_anchor_rejected_before_kdf) ... ok
+test_roundtrip_uses_random_salt_and_nonce (sces_key_backup_test.KeyBackupTests.test_roundtrip_uses_random_salt_and_nonce) ... ok
+test_terminal_confirmation_and_visible_input_refused (sces_key_backup_test.KeyBackupTests.test_terminal_confirmation_and_visible_input_refused) ... ok
+test_cli_output_keeps_selection_private_and_absence_observational (sces_native_reconcile_test.SCESNativeReconcileTests.test_cli_output_keeps_selection_private_and_absence_observational) ... ok
+test_cli_reads_candidate_metadata_only_from_private_directory (sces_native_reconcile_test.SCESNativeReconcileTests.test_cli_reads_candidate_metadata_only_from_private_directory) ... ok
+test_cli_rejects_duplicate_json_fields_and_oversized_transcript (sces_native_reconcile_test.SCESNativeReconcileTests.test_cli_rejects_duplicate_json_fields_and_oversized_transcript) ... ok
+test_complete_absence_and_no_substitution_for_lost_attempt (sces_native_reconcile_test.SCESNativeReconcileTests.test_complete_absence_and_no_substitution_for_lost_attempt) ... ok
+test_duplicate_ids_and_token_cycles_fail_closed (sces_native_reconcile_test.SCESNativeReconcileTests.test_duplicate_ids_and_token_cycles_fail_closed) ... ok
+test_homonyms_require_the_exact_previous_attempt (sces_native_reconcile_test.SCESNativeReconcileTests.test_homonyms_require_the_exact_previous_attempt) ... ok
+test_incomplete_chain_cannot_select_candidate_or_report_absence (sces_native_reconcile_test.SCESNativeReconcileTests.test_incomplete_chain_cannot_select_candidate_or_report_absence) ... ok
+test_lookup_recovers_folder_pin_omitted_by_connector_listing (sces_native_reconcile_test.SCESNativeReconcileTests.test_lookup_recovers_folder_pin_omitted_by_connector_listing) ... ok
+test_metadata_pin_applies_to_the_selected_previous_attempt (sces_native_reconcile_test.SCESNativeReconcileTests.test_metadata_pin_applies_to_the_selected_previous_attempt) ... ok
+test_shape_and_limits (sces_native_reconcile_test.SCESNativeReconcileTests.test_shape_and_limits) ... ok
+test_title_regression_and_empty_intermediate_page (sces_native_reconcile_test.SCESNativeReconcileTests.test_title_regression_and_empty_intermediate_page) ... ok
+test_account_mismatch_stops_before_folder_access (sces_rclone_test.DriveContractTests.test_account_mismatch_stops_before_folder_access) ... ok
+test_drive_byte_counts_reject_lossy_or_overflowing_values (sces_rclone_test.DriveContractTests.test_drive_byte_counts_reject_lossy_or_overflowing_values) ... ok
+test_lookup_is_exact_and_bounded_at_large_cardinality (sces_rclone_test.DriveContractTests.test_lookup_is_exact_and_bounded_at_large_cardinality) ... ok
+test_owner_parent_privacy_and_acl (sces_rclone_test.DriveContractTests.test_owner_parent_privacy_and_acl) ... ok
+test_upload_limit_is_in_bytes (sces_rclone_test.DriveContractTests.test_upload_limit_is_in_bytes) ... ok
+test_absent_uncertain_upload_stays_reserved (sces_rclone_test.TransferTests.test_absent_uncertain_upload_stays_reserved) ... ok
+test_anchor_cannot_be_reset (sces_rclone_test.TransferTests.test_anchor_cannot_be_reset) ... ok
+test_fifo_is_rejected_before_processing_reserved_source (sces_rclone_test.TransferTests.test_fifo_is_rejected_before_processing_reserved_source) ... ok
+test_ledger_allows_only_one_unresolved_write (sces_rclone_test.TransferTests.test_ledger_allows_only_one_unresolved_write) ... ok
+test_live_quota_drops_below_remaining_window (sces_rclone_test.TransferTests.test_live_quota_drops_below_remaining_window) ... ok
+test_lost_acknowledgment_reopens_ledger_and_confirms_after_aead (sces_rclone_test.TransferTests.test_lost_acknowledgment_reopens_ledger_and_confirms_after_aead) ... ok
+test_privacy_and_identity_rechecked_on_reentry (sces_rclone_test.TransferTests.test_privacy_and_identity_rechecked_on_reentry) ... ok
+test_readback_conflict_never_overwrites (sces_rclone_test.TransferTests.test_readback_conflict_never_overwrites) ... ok
+test_readback_receipt_conflict_is_preserved (sces_rclone_test.TransferTests.test_readback_receipt_conflict_is_preserved) ... ok
+test_unledgered_name_never_adopted (sces_rclone_test.TransferTests.test_unledgered_name_never_adopted) ... ok
+test_window_exhausted_even_with_live_capacity (sces_rclone_test.TransferTests.test_window_exhausted_even_with_live_capacity) ... ok
+test_final_delivery_independent_of_index_and_immutable (sces_receipts_test.SCESReceiptTests.test_final_delivery_independent_of_index_and_immutable) ... ok
+test_interrupted_cache_swap_requires_rebuild_before_reuse (sces_receipts_test.SCESReceiptTests.test_interrupted_cache_swap_requires_rebuild_before_reuse) ... ok
+test_one_pending_transfer_and_readback_gate (sces_receipts_test.SCESReceiptTests.test_one_pending_transfer_and_readback_gate) ... ok
+test_rebuild_refuses_nonregular_sidecar_without_removing_any (sces_receipts_test.SCESReceiptTests.test_rebuild_refuses_nonregular_sidecar_without_removing_any) ... ok
+test_rebuild_removes_recognized_stale_sidecars_only (sces_receipts_test.SCESReceiptTests.test_rebuild_removes_recognized_stale_sidecars_only) ... ok
+test_rejects_draft_and_dereference_tampering (sces_receipts_test.SCESReceiptTests.test_rejects_draft_and_dereference_tampering) ... ok
+test_replays_one_pending_index_write_without_rescanning_authorities (sces_receipts_test.SCESReceiptTests.test_replays_one_pending_index_write_without_rescanning_authorities) ... ok
+test_shared_object_confirmed_once_across_plans (sces_receipts_test.SCESReceiptTests.test_shared_object_confirmed_once_across_plans) ... ok
+test_baseline_histograms_and_pins (scientific_statistics_test.ArtifactStatisticsTest.test_baseline_histograms_and_pins) ... ok
+test_censored_run_keeps_denominator_and_has_no_percentiles (scientific_statistics_test.ArtifactStatisticsTest.test_censored_run_keeps_denominator_and_has_no_percentiles) ... ok
+test_hsf_histograms_include_responses_and_confirmation (scientific_statistics_test.ArtifactStatisticsTest.test_hsf_histograms_include_responses_and_confirmation) ... FAIL
+test_interrupted_publication_retries_without_overwriting (scientific_statistics_test.StatisticsTest.test_interrupted_publication_retries_without_overwriting) ... ok
+test_missing_and_null_distinct_without_seed_replacement (scientific_statistics_test.StatisticsTest.test_missing_and_null_distinct_without_seed_replacement) ... ok
+test_pair_rejects_different_traffic_map_seed_and_stratum (scientific_statistics_test.StatisticsTest.test_pair_rejects_different_traffic_map_seed_and_stratum) ... ok
+test_paired_bootstrap_and_primary_decision (scientific_statistics_test.StatisticsTest.test_paired_bootstrap_and_primary_decision) ... ok
+test_physical_reach_uses_original_and_operational_denominators (scientific_statistics_test.StatisticsTest.test_physical_reach_uses_original_and_operational_denominators) ... ok
+test_pinned_plan_and_appendable_receipt_prefix (scientific_statistics_test.StatisticsTest.test_pinned_plan_and_appendable_receipt_prefix) ... ok
+test_ranked_heterogeneous_bootstrap_golden (scientific_statistics_test.StatisticsTest.test_ranked_heterogeneous_bootstrap_golden) ... ok
+test_same_route_fault_pair_keeps_capacity_but_hsf_pair_can_change_envelope (scientific_statistics_test.StatisticsTest.test_same_route_fault_pair_keeps_capacity_but_hsf_pair_can_change_envelope) ... ok
+
+======================================================================
+FAIL: test_authenticated_reference_can_still_fail_byte_reproduction (regen_test.RegenTest.test_authenticated_reference_can_still_fail_byte_reproduction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/tests/regen_test.py", line 253, in test_authenticated_reference_can_still_fail_byte_reproduction
+    self.assertIn("regenerated bytes or observations differ", attempt.stderr)
+AssertionError: 'regenerated bytes or observations differ' not found in 'regen: renameat2 is required for exclusive output publication\n'
+
+======================================================================
+FAIL: test_export_requires_intact_externally_pinned_blob_receipt (regen_test.RegenTest.test_export_requires_intact_externally_pinned_blob_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/tests/regen_test.py", line 300, in test_export_requires_intact_externally_pinned_blob_receipt
+    self.assert_success(self.rebuild(pin, source=export, attestation=(receipt, receipt_pin)))
+  File "<workspace>/tests/regen_test.py", line 125, in assert_success
+    self.assertEqual(process.returncode, 0, f"{process.stdout}\n{process.stderr}")
+AssertionError: 1 != 0 :
+regen: renameat2 is required for exclusive output publication
+
+
+======================================================================
+FAIL: test_real_hsf_result_rebuilds_with_policy_pin (regen_test.RegenTest.test_real_hsf_result_rebuilds_with_policy_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/tests/regen_test.py", line 224, in test_real_hsf_result_rebuilds_with_policy_pin
+    self.assert_success(self.rebuild(pin))
+  File "<workspace>/tests/regen_test.py", line 125, in assert_success
+    self.assertEqual(process.returncode, 0, f"{process.stdout}\n{process.stderr}")
+AssertionError: 1 != 0 :
+regen: renameat2 is required for exclusive output publication
+
+
+======================================================================
+FAIL: test_real_round_trip_preserves_all_pinned_inputs (regen_test.RegenTest.test_real_round_trip_preserves_all_pinned_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/tests/regen_test.py", line 178, in test_real_round_trip_preserves_all_pinned_inputs
+    self.assert_success(self.rebuild(pin))
+  File "<workspace>/tests/regen_test.py", line 125, in assert_success
+    self.assertEqual(process.returncode, 0, f"{process.stdout}\n{process.stderr}")
+AssertionError: 1 != 0 :
+regen: renameat2 is required for exclusive output publication
+
+
+======================================================================
+FAIL: test_timed_out_subprocess_can_be_retried_without_contaminated_output (regen_test.RegenTest.test_timed_out_subprocess_can_be_retried_without_contaminated_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/tests/regen_test.py", line 392, in test_timed_out_subprocess_can_be_retried_without_contaminated_output
+    self.assert_success(self.rebuild(pin, binary=binary, timeout=10))
+  File "<workspace>/tests/regen_test.py", line 125, in assert_success
+    self.assertEqual(process.returncode, 0, f"{process.stdout}\n{process.stderr}")
+AssertionError: 1 != 0 :
+regen: renameat2 is required for exclusive output publication
+
+
+======================================================================
+FAIL: test_hsf_histograms_include_responses_and_confirmation (scientific_statistics_test.ArtifactStatisticsTest.test_hsf_histograms_include_responses_and_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/tests/scientific_statistics_test.py", line 250, in test_hsf_histograms_include_responses_and_confirmation
+    fixture.test_real_hsf_result_rebuilds_with_policy_pin()
+  File "<workspace>/tests/regen_test.py", line 224, in test_real_hsf_result_rebuilds_with_policy_pin
+    self.assert_success(self.rebuild(pin))
+  File "<workspace>/tests/regen_test.py", line 125, in assert_success
+    self.assertEqual(process.returncode, 0, f"{process.stdout}\n{process.stderr}")
+AssertionError: 1 != 0 :
+regen: renameat2 is required for exclusive output publication
+
+
+----------------------------------------------------------------------
+Ran 150 tests in 82.746s
+
+FAILED (failures=6, skipped=2)

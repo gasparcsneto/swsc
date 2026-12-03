@@ -79,15 +79,31 @@ def main():
         mapping.write_text(json.dumps(art["mapping"]))
         output = work / f"recovery-{index}"
         start = time.monotonic_ns()
+        restore = (
+            "--binary", binary, "--key", key, "--index", art["index"],
+            "--sealed-sha256", art["sealed_sha"], "--manifest-sha256", art["manifest_sha"],
+            "--raw-sha256", art["raw_sha"],
+        )
         result = json.loads(custody.python_tool(
-            "sces_restore.py", "--binary", binary, "--key", key, "--index", art["index"],
-            "--mapping", mapping, "--sealed-sha256", art["sealed_sha"],
-            "--manifest-sha256", art["manifest_sha"], "--raw-sha256", art["raw_sha"],
-            "--out", output))
+            "sces_restore.py", *restore, "--mapping", mapping, "--out", output))
         recovery_ns = time.monotonic_ns() - start
         assert result["status"] == "restored"
         assert (output / "restored.bin").read_bytes() == payload
         draft = json.loads((producer / "cas/drafts" / f"{art['raw_sha']}.json").read_bytes())
+        damaged_map = dict(art["mapping"])
+        damaged_id = next(iter(damaged_map))
+        ciphertext = Path(damaged_map[damaged_id]).read_bytes()
+        damaged = work / f"damaged-{index}.cipher"
+        damaged.write_bytes(ciphertext[:-1] + bytes([ciphertext[-1] ^ 1]))
+        damaged_map[damaged_id] = str(damaged)
+        negative_map = work / f"damaged-mapping-{index}.json"
+        negative_map.write_text(json.dumps(damaged_map))
+        rejected = work / f"rejected-{index}"
+        custody.python_tool("sces_restore.py", *restore, "--mapping", negative_map,
+                            "--out", rejected, good=False)
+        assert not (rejected / "restored.bin").exists()
+        assert (output / "restored.bin").read_bytes() == payload
+
         records.append({
             "fixture": ("repeated_SWSC", SEED.decode())[index],
             "raw_bytes": len(payload),
@@ -106,6 +122,7 @@ def main():
             "recovered_receipt_state": rebuilt,
             "restore_aead_and_decompress_ns": recovery_ns,
             "restored_exact": True,
+            "corrupt_ciphertext_rejected_without_raw_output": True,
         })
     key.unlink()
     print(json.dumps({"sces_binary_sha256": custody.sha(binary), "fixtures": records}, indent=2))

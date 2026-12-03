@@ -989,6 +989,8 @@
   "edge_node_macos": {
     "task": "P2-EDGE-NODE",
     "status": "in_review",
+    "pr": 79,
+    "remediation_report": "reports/edge-node-macos-remediation.md",
     "scope": "local_synthetic_macos_intel",
     "branch": "ops/macos-intel-edge-node",
     "source_sha": "04ddfa9a45012d034f74b8873ba52fb93e1da290",

@@ -1,0 +1,9 @@
+ProductName:	macOS
+ProductVersion:	12.7.6
+BuildVersion:	21H1320
+x86_64
+/System/Volumes/Data (apfs, local, journaled, nobrowse)
+Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on
+/dev/disk1s1   937454896 501064968 417439772    55%  650512 4174397720    0%   /System/Volumes/Data
+System Integrity Protection status: enabled.
+Firewall is enabled. (State = 2)

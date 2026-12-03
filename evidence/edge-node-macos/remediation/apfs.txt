@@ -1,0 +1,10 @@
+test_concurrent_publish_has_one_winner (__main__.ExclusivePublication.test_concurrent_publish_has_one_winner) ... ok
+test_interrupt_before_syscall_keeps_stage (__main__.ExclusivePublication.test_interrupt_before_syscall_keeps_stage) ... ok
+test_missing_source_never_creates_destination (__main__.ExclusivePublication.test_missing_source_never_creates_destination) ... ok
+test_occupied_empty_and_nonempty_directories_survive (__main__.ExclusivePublication.test_occupied_empty_and_nonempty_directories_survive) ... ok
+test_post_rename_fsync_failure_or_interrupt_requires_readback (__main__.ExclusivePublication.test_post_rename_fsync_failure_or_interrupt_requires_readback) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.040s
+
+OK

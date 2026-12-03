@@ -1153,7 +1153,7 @@
       ],
       "blockers": [],
       "branch": "ops/macos-intel-edge-node",
-      "pr": null,
+      "pr": 79,
       "acceptance": "Verificar build Darwin, suíte compatível, SCES sintético, checkpoints locais e plano operacional com reserva de 100 GiB. Registrar limitações do gate Linux e do Monterey. A instalação de serviços requer aprovação.",
       "evidence": "reports/edge-node-macos.md"
     }
