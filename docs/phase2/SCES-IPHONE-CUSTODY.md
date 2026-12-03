@@ -1,5 +1,11 @@
 # Custódia SCES com acesso exclusivo pelo iPhone
 
+## Estado após a retomada de 2026-12-03
+
+O teste unitário e o ciclo sintético de selagem, ausência de eco e abertura foram confirmados no iSH com o ajuste na espera pelo processo do terminal. A posse da nova RSA-3072 também foi confirmada. A última localização comprovada da chave original foi a VM produtora de uma tarefa excluída. A descrição da VM ativa abaixo é histórica. A transferência real e a recuperação independente seguem condicionadas à origem disponível e à autorização do canal. [Evidência e preparo](../../evidence/2026-12-03-sces-custody-recovery.md)
+
+## Registro anterior à exclusão
+
 A chave original continua na VM produtora em arquivo regular de 32 bytes, modo `0600`. O runtime foi consultado com a instância ativa. Foram observados zero vínculos de segredos, zero variáveis configuradas e ausência de configuração reutilizável associada à instância original. Nenhum segredo foi lido para os ensaios deste incremento. As três rotas abaixo mantêm `B-SCES-RECOVERY` aberto até uma prova independente.
 
 ## 1. Personal Vault no Safari

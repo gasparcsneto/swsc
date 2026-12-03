@@ -76,17 +76,23 @@ def terminal_command(args, prompts, key=None):
                     raise ValueError("missing private terminal prompt")
             cursor = len(captured)
             os.write(terminal, FIXTURE_PASSWORD + b"\n")
-        while receive():
-            pass
+        eof = False
         while True:
             child, status = os.waitpid(pid, os.WNOHANG)
-            if child != 0:
+            if child:
+                exited = True
                 break
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                raise TimeoutError
-            time.sleep(min(0.05, remaining))
-        exited = True
+                raise TimeoutError(f"{args[0]}: child did not exit")
+            interval = min(0.05, remaining)
+            if eof:
+                time.sleep(interval)
+            elif select.select([terminal], [], [], interval)[0]:
+                eof = not receive()
+        # Check remaining terminal output even when EOF notification is delayed.
+        while not eof and select.select([terminal], [], [], 0)[0]:
+            eof = not receive()
         if os.waitstatus_to_exitcode(status) != 0 or FIXTURE_PASSWORD in captured or FIXTURE_KEY in captured:
             raise ValueError("private terminal or backup verification failed")
     finally:

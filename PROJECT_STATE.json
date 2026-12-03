@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "observed_on": "2026-11-27",
+  "observed_on": "2026-12-03",
   "repository": "gasparcsneto/swsc",
   "phase": {
     "current": 2,
@@ -80,14 +80,14 @@
       "B-SCES-QUOTA",
       "B-SCES-REVIEW"
     ],
-    "action": "Use a matriz para continuar A, B, C e D pelas tarefas existentes, mantendo a pausa de gravação do piloto e C07 inativo. Priorize o preflight iPhone com material sintético, esclarecimento oficial de B-SCES-REVIEW, recuperação de fontes C07 em ambiente distinto e confirmação de CI sem despesas.",
+    "action": "Continue custódia, transporte e C07 pelas tarefas existentes. Preserve a pausa de gravação, a retenção integral e C07 inativo. A rota pública nativa do CI está qualificada por SHA.",
     "fallback_task": "P2-DRIVE-AUTH",
     "minimum_base_sha": "f1419c1574919c227bdb4ddfd697cbff06404d54",
     "runbook": "docs/phase2/SCES.md",
     "independent_scientific_track": "P2-C07-MATERIALIZE",
     "fallback_condition": "considerar Rclone/Pi somente como rota autorizada se a nativa não satisfizer os critérios, após verificar que o transporte é permitido e que a alternativa tem custo adicional zero",
     "release_matrix": "docs/phase2/PHASE26-UNLOCK.md",
-    "custody_next_action": "Comparar em memória a resposta do titular com o recibo privado do desafio nesta VM e confirmar o teste versionado no iSH. Manter a chave original e a pausa de gravação do Drive."
+    "custody_next_action": "Qualificar persistência privada e recuperação em outra VM com fixture, antes de gerar a chave da nova época. Reutilizar a prova RSA e o teste do iPhone aprovados."
   },
   "registries": [
     "TASK_QUEUE.json",
@@ -107,10 +107,24 @@
   },
   "ci": {
     "workflow": ".github/workflows/ci.yml",
-    "runner_status": "not_verified",
-    "verification_mode": "local_bootstrap",
-    "blocker": "B-CI01",
-    "investigation": "reports/ci-b-ci01.md"
+    "runner_status": "verified_github_hosted_standard_public",
+    "verification_mode": "official_native_actions_exact_sha",
+    "investigation": "reports/ci-b-ci01.md",
+    "closed_blocker": "B-CI01",
+    "qualification": {
+      "status": "success",
+      "workflow": ".github/workflows/ci.yml",
+      "runner": "github_hosted_standard_ubuntu_24_04_x64_public",
+      "tested_sha": "9ebe0005a2f56547c77646071dcced1863fead21",
+      "integration_sha": "32ed9eaf4440f1ed74de05278311fb3949ad38f5",
+      "run_id": 47026953713,
+      "job_id": 143982099166,
+      "rust_tests": 82,
+      "python_tests": 161,
+      "artifact_uploads": 0,
+      "additional_cost": false,
+      "evidence": "https://github.com/gasparcsneto/swsc/actions/runs/47026953713"
+    }
   },
   "phase2_increment_2_1": {
     "number": 7,
@@ -437,8 +451,7 @@
     "open_blockers": [
       "B-P2-6-CAP",
       "B-REGEN-DURABLE",
-      "B-REGEN-POLICY",
-      "B-CI01"
+      "B-REGEN-POLICY"
     ]
   },
   "phase2_durable_drive": {
@@ -498,7 +511,6 @@
       "B-SCES-RECOVERY",
       "B-REGEN-DURABLE",
       "B-P2-6-CAP",
-      "B-CI01",
       "B-C07-ENTRIES",
       "B-SCES-REVIEW"
     ],
@@ -648,7 +660,8 @@
       "github_actions": "skipped",
       "steps_executed": 0,
       "open": true,
-      "evidence": "reports/ci-b-ci01.md"
+      "evidence": "reports/ci-b-ci01.md",
+      "historical": true
     },
     "operational_preflight": {
       "status": "integral_stress_budget_preliminary_not_qualified",
@@ -673,7 +686,26 @@
       "evidence": "docs/phase2/SCES-COLD-HANDOFF.md"
     },
     "key_custody_recovery": {
-      "status": "original_key_authenticated_on_producer_vm",
+      "incident_2026_12_03": {
+        "status": "original_key_no_official_recovery_route_identified",
+        "prior_cloud_tasks_deleted_owner_reported": true,
+        "persistent_copy_verified": false,
+        "historical_challenge_superseded": true,
+        "replacement_rsa_public_key_validated": true,
+        "replacement_rsa_der_sha256": "1c4b270c47a138da85a43e0ea2e2a68b3e3bd3e2fe349197940616b6a20fc03d",
+        "replacement_challenge_status": "proof_of_possession_verified",
+        "iphone_source_sha256_verified": 7,
+        "iphone_unit_tests_passed": 5,
+        "iphone_terminal_smoke_status": "passed_with_adjusted_wait_order",
+        "iphone_original_terminal_smoke": "timeout_waiting_for_final_pty_output",
+        "iphone_terminal_smoke_elapsed_seconds": 20.151,
+        "replacement_custody_verified": false,
+        "independent_recovery_verified": false,
+        "evidence": "evidence/2026-12-03-sces-custody-recovery.md",
+        "authorized_real_transfer": "blocked_no_original_key_and_no_qualified_channel",
+        "handoff_prepared": true
+      },
+      "status": "original_key_no_official_recovery_route_identified",
       "key_generation": "sces_v1_keygen_os_urandom_32",
       "local_file_mode": "0600",
       "private_parent_mode": "0700",
@@ -691,7 +723,7 @@
       "operational_segments_authenticated_locally": 104,
       "reserved_local_envelopes_authenticated": 1,
       "iphone_route": {
-        "status": "owner_preflight_reported_recipient_pin_verified_awaiting_challenge_response",
+        "status": "synthetic_cryptographic_qualification_passed",
         "personal_vault_safari_documented_web": true,
         "personal_vault_owner_safari_verified": false,
         "authorized_original_vm_password_binding_verified": false,
@@ -706,17 +738,18 @@
         "owner_exclusive_password_path_verified": false,
         "candidate_iphone_local": "ish_openssl_rsa_oaep_then_owner_tty_argon2id_aesgcm",
         "local_synthetic_owner_tty_roundtrip": true,
-        "owner_iphone_preflight_verified": false,
-        "owner_public_recipient_verified": false,
+        "owner_iphone_preflight_verified": true,
+        "owner_public_recipient_verified": true,
         "challenge": {
-          "status": "awaiting_owner_response",
+          "status": "proof_of_possession_verified",
           "channel": "authenticated_task_conversation",
           "recipient_der_sha256_match": true,
           "rsa_bits": 3072,
           "synthetic_plaintext_bytes": 32,
           "ciphertext_envelope_bytes": 384,
-          "proof_of_possession_verified": false,
-          "expected_digest_stored_only_in_source_vm_private_receipt": true
+          "proof_of_possession_verified": true,
+          "expected_digest_stored_only_in_source_vm_private_receipt": true,
+          "recipient_der_sha256": "1c4b270c47a138da85a43e0ea2e2a68b3e3bd3e2fe349197940616b6a20fc03d"
         },
         "owner_reported_runtime": {
           "alpine": "3.23.8",
@@ -730,9 +763,20 @@
         "device_backup_smoke": {
           "script": "benchmarks/sces/iphone_backup_smoke.py",
           "linux_synthetic": "passed",
-          "iphone": "pending"
+          "iphone": "passed_with_adjusted_wait_order"
+        },
+        "superseded_challenge": {
+          "status": "awaiting_owner_response",
+          "channel": "authenticated_task_conversation",
+          "recipient_der_sha256_match": true,
+          "rsa_bits": 3072,
+          "synthetic_plaintext_bytes": 32,
+          "ciphertext_envelope_bytes": 384,
+          "proof_of_possession_verified": false,
+          "expected_digest_stored_only_in_source_vm_private_receipt": true
         }
-      }
+      },
+      "historical_producer_key_status": "original_key_authenticated_on_producer_vm"
     }
   },
   "phase2_c07": {
@@ -833,10 +877,11 @@
     "custody": {
       "task": "SCES-03-QUALIFY",
       "synthetic_linux_restore_bytes": 9553152,
-      "owner_iphone_verified": false,
+      "owner_iphone_verified": true,
       "independent_restore_verified": false,
       "owner_iphone_preflight_reported": true,
-      "owner_possession_proof_verified": false
+      "owner_possession_proof_verified": true,
+      "owner_iphone_verification_scope": "synthetic_only"
     },
     "transport": {
       "tasks": [
@@ -861,14 +906,18 @@
       "same_vm_cold_build_exact": true,
       "synthetic_publisher_receipt_checkpoint_verified": true,
       "independent_source_recovery_verified": false,
-      "real_campaign_receipts": 0
+      "real_campaign_receipts": 0,
+      "checked_versioned_anchor_count": 6,
+      "anchor_check_scope": "versioned_hashes_only_no_independent_custody"
     },
     "ci": {
       "local_main_suite_exit": 0,
       "local_rust_tests": 82,
       "local_python_tests": 145,
-      "independent_actions_verified": false,
-      "blocker": "B-CI01"
+      "independent_actions_verified": true,
+      "closed_blocker": "B-CI01",
+      "qualification_run": 47026953713,
+      "qualification_sha": "9ebe0005a2f56547c77646071dcced1863fead21"
     },
     "financial_policy": "zero_additional_cost",
     "retention": "full"
