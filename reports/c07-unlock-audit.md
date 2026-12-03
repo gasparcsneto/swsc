@@ -10,6 +10,8 @@
 
 A auditoria reproduziu o plano `91bbb10c9873cea6b24acf3765afe98231de96ef96f96980ab15cb41ce917b6a`, a raiz `7fda7d786b140c64be6f298186a5563ff2d3e934912ce53555cd981fd7d52bed` e o genésico `a7db843ec3cb8a1678924165b912dee1a793a58cfe784b363aca64aec34c6660`. [Plano executável candidato](../benchmarks/c07/execution-candidate-v1.json)
 
+As provas reproduzíveis com fonte pública e fixtures têm execução própria em CI, com jobs separados para entradas e build e sem acesso à custódia. O resultado de cada job registra o SHA de checkout e mantém separado o escopo de recuperação sintética. [Provas independentes](c07-independent-controls.md)
+
 ## Ferramentas e build a frio local
 
 Comparei os 21 blobs Rust com a árvore Git do commit fonte `787740ebe6dd2b03b870bc03944b0ae4eafd9740` e copiei as fontes exatas para um diretório vazio. Criei um cache-semente novo com 21 arquivos `.crate` verificados pelo SHA-256 de `Cargo.lock`, totalizando 2.047.147 bytes, e os metadados esparsos correspondentes. A compilação offline, com fonte, cache e alvo novos, reproduziu os bytes exatos do binário, manifesto e SBOM. Foram 10,874 s e 81.268.736 bytes no pico amostrado da área de trabalho, medido em intervalos de 0,2 s. O binário reproduzido tem 1.483.736 bytes e SHA-256 `38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8`. O runtime Linux incluiu os três componentes ELF diretos já pinados. A toolchain, o compilador nativo, a libc e o carregador foram lidos da VM atual. Custódia durável dessas dependências e reprodução em outro host seguem pendentes. [Build](../docs/phase2/BUILD.md) · [Manifesto](../benchmarks/c07/binary-candidate/manifest.json) · [SBOM](../benchmarks/c07/binary-candidate/sbom.json)
