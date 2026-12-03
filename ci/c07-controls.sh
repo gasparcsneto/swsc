@@ -93,7 +93,7 @@ PY
         "$work/debian_tools.err" "$work/debian_tools.out" >&2 || true
       exit 1
     fi
-    bash "$repo/ci/c07-controls.sh pinned-build" /selected-source /seed /rust-1.85.1
+    bash "$repo/ci/c07-controls.sh" pinned-build /selected-source /seed /rust-1.85.1
     ;;
   pinned-build)
     source=$2
