@@ -74,7 +74,7 @@ Resposta sanitizada da execução, com referências privadas suprimidas.
     "raw_bytes": 1241007,
     "local_aead": true,
     "utc": "2026-12-03T17:41:21.308332+00:00",
-    "upload_guard_absent": true
+    "prior_local_upload_attempt_marker_absent": true
   },
   "destination_preflight": {
     "utc": "2026-12-03T17:41:23.379Z",
