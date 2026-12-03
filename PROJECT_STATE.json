@@ -683,7 +683,9 @@
         "replacement_challenge_status": "proof_of_possession_verified",
         "iphone_source_sha256_verified": 7,
         "iphone_unit_tests_passed": 5,
-        "iphone_terminal_smoke_status": "failed_cause_pending",
+        "iphone_terminal_smoke_status": "passed_with_adjusted_wait_order",
+        "iphone_original_terminal_smoke": "timeout_waiting_for_final_pty_output",
+        "iphone_terminal_smoke_elapsed_seconds": 20.151,
         "replacement_custody_verified": false,
         "independent_recovery_verified": false,
         "evidence": "evidence/2026-12-03-sces-custody-recovery.md"
