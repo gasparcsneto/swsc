@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "kind": "sces_recovery_input_preflight",
+  "measured_utc_date": "2026-12-03",
+  "generator_checkout": "1bdae23e53d26c1bfcadbb4f48b4db42d4650fdc",
+  "python": "3.12.14",
+  "historical_receipt": {
+    "path": "benchmarks/sces/operational-pilot.json",
+    "sha256": "ce8607eb4780598a82806efc385d115e0926b4043a1ade60405d1fb822fbbff8"
+  },
+  "historical_outputs": [
+    {
+      "label": "regen_h_p1_65536",
+      "source_revision": "7cc3216577f02bb0f730094691a900b7a2bfcbb2",
+      "raw_bytes": 134516852,
+      "raw_sha256": "7d5a4bf5697e5a54cdfc658a1e6cad42acbc5971ed9001a700ab6dac9f422e0d",
+      "segments": 15,
+      "lot": "initial_independent_restore_500_mib"
+    },
+    {
+      "label": "hsf_h_s2_175483",
+      "source_revision": "e1b33e333691e0c06fbe736e64b64512124dbeed",
+      "raw_bytes": 384978141,
+      "raw_sha256": "f96eec8efde81b047cb6d4fbcc1c7c3b3b40a22a9b8bb670e37b72328e932b60",
+      "segments": 41,
+      "lot": "initial_independent_restore_500_mib"
+    },
+    {
+      "label": "hsf_h_s2_load01_seed00",
+      "source_revision": "e1b33e333691e0c06fbe736e64b64512124dbeed",
+      "raw_bytes": 18397907,
+      "raw_sha256": "83b291ed8d7feb81db3ca7cfe7ef4577f5891eb210fa4edf63a5b7584699dc1d",
+      "segments": 2,
+      "lot": "initial_independent_restore_500_mib"
+    },
+    {
+      "label": "baseline_h_s2_175483",
+      "source_revision": "e1b33e333691e0c06fbe736e64b64512124dbeed",
+      "raw_bytes": 333072279,
+      "raw_sha256": "3a23f11d58340e368c5ec665d730c4df3a94c00f504ff6513bb8045ae8820aff",
+      "segments": 36,
+      "lot": "deferred_1_gib_qualification"
+    },
+    {
+      "label": "cap04_up_down",
+      "source_revision": "7cc3216577f02bb0f730094691a900b7a2bfcbb2",
+      "raw_bytes": 203276739,
+      "raw_sha256": "9fb1aa69b1b28e3f1b3f450b4195494e7e537e141822bf7be481c6f2e7a4510b",
+      "segments": 22,
+      "lot": "deferred_1_gib_qualification"
+    }
+  ],
+  "input_preflight": {
+    "status": "passed",
+    "scope": "input_only",
+    "file_count": 14,
+    "bytes": 55524305,
+    "files": {
+      "hp1/hp1-seed0-prefix-65536.scenario.json": {
+        "bytes": 67335,
+        "sha256": "8a8767b0a5839e0819da1547f1df43068615e58fc047284f4e702f0b39d528c3"
+      },
+      "hp1/hp1-seed0-prefix-65536.offers.jsonl": {
+        "bytes": 4383741,
+        "sha256": "16d18a7da8b2af69c750714808497f29425d8b3eb8b36ce0b3f93c10e181e7a0"
+      },
+      "hs2/hs2-load01-seed00.offers-v1.jsonl": {
+        "bytes": 447717,
+        "sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c"
+      },
+      "hs2/hs2-load01-seed00.offers-v2.jsonl": {
+        "bytes": 1290850,
+        "sha256": "1cb5577662c73e3e4bf468247df81f10e7ccf0af6b1655e734c5b614d03756be"
+      },
+      "hs2/hs2-load01-seed00.baseline.json": {
+        "bytes": 15744,
+        "sha256": "4e22fdca0ac551fb1da3a901cf578b8a347f94d13d9f25d44dce5ac7afa4a073"
+      },
+      "hs2/hs2-load01-seed00.hsf.json": {
+        "bytes": 15744,
+        "sha256": "84e0c6dd0eb9ab8fce9722675bbc6b71019f0de11fa916526f4943dcd3335e48"
+      },
+      "hs2/hs2-load01-seed00.policy.json": {
+        "bytes": 25919,
+        "sha256": "4da0a9badb948f1b8e6de77239ed2a5066844651242409f955b591ec6e50d7d6"
+      },
+      "hs2/hs2-load25-seed29.offers-v1.jsonl": {
+        "bytes": 11589685,
+        "sha256": "1c4d7c54bab788a09c23d5ffdc825ab92630ca3544609503ca8c3981ceb32c73"
+      },
+      "hs2/hs2-load25-seed29.offers-v2.jsonl": {
+        "bytes": 33183649,
+        "sha256": "d4d24789348481a92b5892317c8140f72f4dd48c7e111399963e77b7e7bf2866"
+      },
+      "hs2/hs2-load25-seed29.baseline.json": {
+        "bytes": 15749,
+        "sha256": "09e7a76115eaf937652c8efd06a066d873e264972eb91fd72e9a57d8076c14e1"
+      },
+      "hs2/hs2-load25-seed29.hsf.json": {
+        "bytes": 15749,
+        "sha256": "dad202b61b9b9d5d9bd93af95bcfcfbda6e657bba23e9a72755247fd3946c31e"
+      },
+      "hs2/hs2-load25-seed29.policy.json": {
+        "bytes": 25919,
+        "sha256": "4da0a9badb948f1b8e6de77239ed2a5066844651242409f955b591ec6e50d7d6"
+      },
+      "cap04/up_down.json": {
+        "bytes": 75207,
+        "sha256": "7d802ac77f0171e4b5810d0493a6633bcdde5b75612061cb1fa7b9cc12b73647"
+      },
+      "cap04/trace.jsonl": {
+        "bytes": 4371297,
+        "sha256": "c926e28bdff9a8783e276f6fda602b47f21c6d2f460c1fb3809c3af6084a4488"
+      }
+    }
+  },
+  "simulator_executed": false,
+  "master_key_generated": false,
+  "remote_transfer_executed": false,
+  "independent_restore_verified": false
+}
