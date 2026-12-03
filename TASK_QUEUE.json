@@ -1077,6 +1077,7 @@
       "acceptance": "Demonstrar orçamento completo, alternativa Zero Additional Cost, durabilidade, recuperação, auditoria e compatibilidade com C07.",
       "evidence": "reports/phase2-sces-preflight.md",
       "critical_path": "reports/phase26-critical-path.md",
+      "storage_alternatives_assessment": "reports/phase26-zero-cost-storage-alternatives.md",
       "outcome": "Orçamento integral calculado sob hipóteses de estresse, com reserva de 1 TB, evidências auxiliares, transferências, staging e auditoria. A viabilidade exige medir saldo, volumes por classe e custos operacionais e comprovar recuperação independente. Campanha permanece bloqueada.",
       "pr": 50,
       "branch": "phase2/durable-sces-v1",

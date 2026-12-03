@@ -949,6 +949,16 @@
         "evidence": "evidence/phase26-sces-bounded-qualification.md",
         "local_container_assessment": "reports/sces-container-layer-local.md"
       },
+      "zero_cost_storage_alternatives": {
+        "report": "reports/phase26-zero-cost-storage-alternatives.md",
+        "observed_at_utc": "2026-12-03",
+        "target_selected": false,
+        "authorized_remote_writes": 0,
+        "existing_compatible_desktop_confirmed": false,
+        "current_account_free_bytes": null,
+        "independent_remote_restore_verified": false,
+        "local_file_handoff_evidence": "benchmarks/sces/file-handoff-results.json"
+      },
       "largest_historical_local_staging_peak_bytes": 1678127104,
       "staging_kind": "authorized_temporary_tmpfs",
       "preparatory_merge_sha": "82c0e1e7714cc44473c64de61b36a7e0e4c4bc1b"
