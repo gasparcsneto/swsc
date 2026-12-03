@@ -1,0 +1,21 @@
+{
+  "scope": "local_synthetic_container_probe",
+  "python": "3.12.14",
+  "cryptography": "50.0.0",
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "raw_bytes": 14155776,
+  "envelopes": 12,
+  "envelope_bytes": 14157198,
+  "container_bytes": [
+    8816020,
+    5341778
+  ],
+  "container_members": [
+    9,
+    3
+  ],
+  "overhead_bytes": 600,
+  "recovered_exact": 12,
+  "negative_cases_passed": 8,
+  "remote_transfers": 0
+}

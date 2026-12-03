@@ -929,6 +929,21 @@
         "scientific_transport_authorized": false,
         "evidence": "evidence/phase26-sces-encrypted-diagnostics.md"
       },
+      "bounded_storage_qualification": {
+        "provenance": "ai_assisted_support_guidance_reported_by_owner",
+        "stage_dates_utc": [
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-05"
+        ],
+        "files_total_limit": 9,
+        "mib_total_limit": 66,
+        "stage1_upload_invocations": 0,
+        "stage1_status": "pending_write_approval_confirmation",
+        "scientific_production_authorized": false,
+        "evidence": "evidence/phase26-sces-bounded-qualification.md",
+        "local_container_assessment": "reports/sces-container-layer-local.md"
+      },
       "largest_historical_local_staging_peak_bytes": 1678127104,
       "staging_kind": "authorized_temporary_tmpfs",
       "preparatory_merge_sha": "82c0e1e7714cc44473c64de61b36a7e0e4c4bc1b"
