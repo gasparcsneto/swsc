@@ -688,9 +688,11 @@
         "iphone_terminal_smoke_elapsed_seconds": 20.151,
         "replacement_custody_verified": false,
         "independent_recovery_verified": false,
-        "evidence": "evidence/2026-12-03-sces-custody-recovery.md"
+        "evidence": "evidence/2026-12-03-sces-custody-recovery.md",
+        "authorized_real_transfer": "blocked_no_original_key_and_no_qualified_channel",
+        "handoff_prepared": true
       },
-      "status": "original_key_authenticated_on_producer_vm",
+      "status": "original_key_no_official_recovery_route_identified",
       "key_generation": "sces_v1_keygen_os_urandom_32",
       "local_file_mode": "0600",
       "private_parent_mode": "0700",
@@ -708,7 +710,7 @@
       "operational_segments_authenticated_locally": 104,
       "reserved_local_envelopes_authenticated": 1,
       "iphone_route": {
-        "status": "owner_preflight_reported_recipient_pin_verified_awaiting_challenge_response",
+        "status": "synthetic_cryptographic_qualification_passed",
         "personal_vault_safari_documented_web": true,
         "personal_vault_owner_safari_verified": false,
         "authorized_original_vm_password_binding_verified": false,
@@ -723,17 +725,18 @@
         "owner_exclusive_password_path_verified": false,
         "candidate_iphone_local": "ish_openssl_rsa_oaep_then_owner_tty_argon2id_aesgcm",
         "local_synthetic_owner_tty_roundtrip": true,
-        "owner_iphone_preflight_verified": false,
-        "owner_public_recipient_verified": false,
+        "owner_iphone_preflight_verified": true,
+        "owner_public_recipient_verified": true,
         "challenge": {
-          "status": "awaiting_owner_response",
+          "status": "proof_of_possession_verified",
           "channel": "authenticated_task_conversation",
           "recipient_der_sha256_match": true,
           "rsa_bits": 3072,
           "synthetic_plaintext_bytes": 32,
           "ciphertext_envelope_bytes": 384,
-          "proof_of_possession_verified": false,
-          "expected_digest_stored_only_in_source_vm_private_receipt": true
+          "proof_of_possession_verified": true,
+          "expected_digest_stored_only_in_source_vm_private_receipt": true,
+          "recipient_der_sha256": "1c4b270c47a138da85a43e0ea2e2a68b3e3bd3e2fe349197940616b6a20fc03d"
         },
         "owner_reported_runtime": {
           "alpine": "3.23.8",
@@ -747,9 +750,20 @@
         "device_backup_smoke": {
           "script": "benchmarks/sces/iphone_backup_smoke.py",
           "linux_synthetic": "passed",
-          "iphone": "pending"
+          "iphone": "passed_with_adjusted_wait_order"
+        },
+        "superseded_challenge": {
+          "status": "awaiting_owner_response",
+          "channel": "authenticated_task_conversation",
+          "recipient_der_sha256_match": true,
+          "rsa_bits": 3072,
+          "synthetic_plaintext_bytes": 32,
+          "ciphertext_envelope_bytes": 384,
+          "proof_of_possession_verified": false,
+          "expected_digest_stored_only_in_source_vm_private_receipt": true
         }
-      }
+      },
+      "historical_producer_key_status": "original_key_authenticated_on_producer_vm"
     }
   },
   "phase2_c07": {
@@ -850,10 +864,11 @@
     "custody": {
       "task": "SCES-03-QUALIFY",
       "synthetic_linux_restore_bytes": 9553152,
-      "owner_iphone_verified": false,
+      "owner_iphone_verified": true,
       "independent_restore_verified": false,
       "owner_iphone_preflight_reported": true,
-      "owner_possession_proof_verified": false
+      "owner_possession_proof_verified": true,
+      "owner_iphone_verification_scope": "synthetic_only"
     },
     "transport": {
       "tasks": [
