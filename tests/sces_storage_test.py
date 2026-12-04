@@ -114,6 +114,222 @@ class StorageTest(unittest.TestCase):
                 catalog = active.result(timeout=10)
         self.assertEqual(self.put(), catalog)
 
+    def test_idempotent_retry_checks_reserve_with_or_without_index(self):
+        self.put()
+        published = self.store.path(self.id)
+        original = published.read_bytes()
+        below = SimpleNamespace(free=storage.RESERVE - 1)
+        with patch.object(storage.shutil, "disk_usage", return_value=below):
+            before = self.store.index.read_bytes()
+            with self.assertRaisesRegex(OSError, "100 GiB"):
+                self.put()
+            self.assertEqual(self.store.index.read_bytes(), before)
+            self.store.index.unlink()
+            with self.assertRaisesRegex(OSError, "100 GiB"):
+                self.put()
+            self.assertFalse(self.store.index.exists())
+        self.assertEqual(published.read_bytes(), original)
+
+    def test_capacity_drop_after_catalog_seal_prevents_publication(self):
+        seal = storage.crypto.seal
+        disk = SimpleNamespace(free=200 << 30)
+
+        def drop(key, context, plain, **kwargs):
+            result = seal(key, context, plain, **kwargs)
+            if context.endswith(b"catalog"):
+                # Still above 100 GiB, but without the SQLite allowance.
+                disk.free = storage.RESERVE + len(result)
+            return result
+
+        with patch.object(storage.shutil, "disk_usage", return_value=disk), patch.object(
+            storage.crypto, "seal", side_effect=drop
+        ):
+            with self.assertRaisesRegex(OSError, "100 GiB"):
+                self.put()
+        self.assertFalse(self.store.path(self.id).exists())
+        self.assertFalse(self.store.index.exists())
+        self.assertFalse(self.store.rebuild_marker.exists())
+
+    def test_capacity_drop_after_marker_prevents_container_link(self):
+        begin = self.store.begin_index_change
+        disk = SimpleNamespace(free=200 << 30)
+
+        def drop():
+            begin()
+            disk.free = storage.RESERVE
+
+        with patch.object(storage.shutil, "disk_usage", return_value=disk), patch.object(
+            self.store, "begin_index_change", side_effect=drop
+        ):
+            with self.assertRaisesRegex(OSError, "100 GiB"):
+                self.put()
+        self.assertFalse(self.store.path(self.id).exists())
+        self.assertTrue(self.store.rebuild_marker.exists())
+        self.assertEqual(self.store.reconcile()["containers"], 0)
+
+    def test_capacity_drop_before_sqlite_commit_blocks_cache_use(self):
+        self.put()
+        first = self.store.path(self.id).read_bytes()
+        second_id = "b" * 64
+        record = self.store.record
+        disk = SimpleNamespace(free=200 << 30)
+
+        def drop(*args):
+            record(*args)
+            disk.free = storage.RESERVE
+
+        with patch.object(storage.shutil, "disk_usage", return_value=disk), patch.object(
+            self.store, "record", side_effect=drop
+        ):
+            with self.assertRaisesRegex(OSError, "100 GiB"):
+                self.store.put(second_id, io.BytesIO(self.raw), len(self.raw), self.sha)
+        self.assertTrue(self.store.path(second_id).exists())
+        self.assertEqual(self.store.path(self.id).read_bytes(), first)
+        with self.assertRaisesRegex(ValueError, "transition interrupted"):
+            next(self.store.read(self.id, ordinal=0))
+        self.assertEqual(self.store.reconcile()["containers"], 2)
+        for ident in (self.id, second_id):
+            self.assertEqual(next(self.store.read(ident, ordinal=0)), self.raw)
+
+    def test_restore_serializes_against_put_restore_and_reconcile(self):
+        self.put()
+        entered, release = Event(), Event()
+        read = self.store.read
+
+        def hold(*args, **kwargs):
+            entered.set()
+            if not release.wait(5):
+                raise TimeoutError("fixture restorer timed out")
+            return read(*args, **kwargs)
+
+        with patch.object(self.store, "read", side_effect=hold):
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                active = pool.submit(self.store.restore, self.id, "first.raw")
+                try:
+                    self.assertTrue(entered.wait(5))
+                    for operation in (self.put, lambda: self.store.restore(self.id, "second.raw"),
+                                      self.store.reconcile):
+                        with self.assertRaises(BlockingIOError):
+                            operation()
+                finally:
+                    release.set()
+                self.assertEqual(active.result(timeout=10).read_bytes(), self.raw)
+        self.assertFalse((self.root / "second.raw").exists())
+
+    def test_retry_with_two_containers_and_lost_or_partial_index_requires_reconcile(self):
+        second_id = "b" * 64
+        self.put()
+        self.store.put(second_id, io.BytesIO(self.raw), len(self.raw), self.sha)
+        self.store.index.unlink()
+        with self.assertRaisesRegex(ValueError, "index missing"):
+            self.put()
+        self.assertFalse(self.store.index.exists())
+        with self.assertRaisesRegex(ValueError, "index missing"):
+            next(self.store.read(second_id, ordinal=0))
+        self.assertEqual(b"".join(self.store.read(second_id)), self.raw)
+        self.assertEqual(self.store.reconcile()["containers"], 2)
+        # Simulate a partial index written by the old implementation.
+        with sqlite3.connect(self.store.index) as db:
+            db.execute("DELETE FROM members WHERE id=?", (second_id,))
+            db.execute("DELETE FROM containers WHERE id=?", (second_id,))
+        with self.assertRaisesRegex(ValueError, "incomplete index"):
+            self.put()
+        with self.assertRaisesRegex(ValueError, "incomplete index"):
+            next(self.store.read(self.id, ordinal=0))
+        self.assertEqual(self.store.reconcile()["containers"], 2)
+        self.assertEqual(self.put()["raw_sha256"], self.sha)
+
+    def make_wal(self):
+        script = """
+import os, sqlite3, sys
+db = sqlite3.connect(sys.argv[1])
+assert db.execute("PRAGMA journal_mode=WAL").fetchone() == ("wal",)
+db.execute("PRAGMA wal_autocheckpoint=0")
+db.execute("DELETE FROM members")
+db.commit()
+os._exit(73)
+"""
+        result = subprocess.run([sys.executable, "-B", "-c", script, self.store.index],
+                                capture_output=True, timeout=30)
+        self.assertEqual(result.returncode, 73, result.stderr)
+        return {path.name: path.read_bytes() for path in self.store.sidecars()}
+
+    def test_interrupted_rebuild_preserves_wal_and_blocks_old_index(self):
+        self.put()
+        sidecars = self.make_wal()
+        self.assertEqual(set(sidecars), {"index.sqlite-wal", "index.sqlite-shm"})
+        script = """
+import os, sys
+from types import SimpleNamespace
+sys.path.insert(0, sys.argv[1])
+import sces_storage
+sces_storage.shutil.disk_usage = lambda path: SimpleNamespace(free=200 << 30)
+store = sces_storage.Storage(sys.argv[2], bytes(32))
+sces_storage.os.replace = lambda *paths: os._exit(74)
+store.reconcile()
+"""
+        result = subprocess.run([sys.executable, "-B", "-c", script, TOOLS, self.root],
+                                capture_output=True, timeout=30)
+        self.assertEqual(result.returncode, 74, result.stderr)
+        self.assertTrue(self.store.rebuild_marker.exists())
+        self.assertEqual(self.store.sidecars(), [])
+        quarantine, = self.root.glob(".index-sidecars-*")
+        for name, data in sidecars.items():
+            self.assertEqual((quarantine / name).read_bytes(), data)
+        with self.assertRaisesRegex(ValueError, "transition interrupted"):
+            self.put()
+        with self.assertRaisesRegex(ValueError, "transition interrupted"):
+            next(self.store.read(self.id, ordinal=0))
+        self.assertEqual(b"".join(self.store.read(self.id)), self.raw)
+        self.assertEqual(self.store.reconcile()["containers"], 1)
+        self.assertFalse(self.store.rebuild_marker.exists())
+        self.assertEqual(next(self.store.read(self.id, ordinal=0)), self.raw)
+
+    def test_reconcile_with_live_wal_files_and_unsafe_sidecar(self):
+        self.put()
+        sidecars = self.make_wal()
+        self.assertTrue(sidecars)
+        unsafe = self.root / "index.sqlite-journal"
+        unsafe.symlink_to(self.store.path(self.id))
+        with self.assertRaisesRegex(ValueError, "invalid SQLite path"):
+            self.store.reconcile()
+        self.assertEqual({p.name for p in self.store.sidecars()}, {*sidecars, unsafe.name})
+        unsafe.unlink()
+        self.assertEqual(self.store.reconcile()["containers"], 1)
+        self.assertEqual(next(self.store.read(self.id, ordinal=0)), self.raw)
+
+    def test_rebuild_below_reserve_keeps_index_and_sidecars_unchanged(self):
+        self.put()
+        sidecars = self.make_wal()
+        index = self.store.index.read_bytes()
+        disk = SimpleNamespace(free=storage.RESERVE - 1)
+        with patch.object(storage.shutil, "disk_usage", return_value=disk):
+            with self.assertRaisesRegex(OSError, "100 GiB"):
+                self.store.reconcile()
+        self.assertFalse(self.store.rebuild_marker.exists())
+        self.assertEqual(self.store.index.read_bytes(), index)
+        self.assertEqual({path.name: path.read_bytes() for path in self.store.sidecars()}, sidecars)
+
+    def test_failed_sync_after_replacement_keeps_marker_until_retry(self):
+        self.put()
+        self.store.index.unlink()
+        sync = storage.sync_directory
+
+        def fail_after_replace(path):
+            if path.name.startswith(".index-"):
+                self.assertTrue(self.store.index.exists())
+                raise OSError("fixture directory sync")
+            sync(path)
+
+        with patch.object(storage, "sync_directory", side_effect=fail_after_replace):
+            with self.assertRaisesRegex(OSError, "fixture directory sync"):
+                self.store.reconcile()
+        self.assertTrue(self.store.rebuild_marker.exists())
+        with self.assertRaisesRegex(ValueError, "transition interrupted"):
+            next(self.store.read(self.id, ordinal=0))
+        self.assertEqual(self.store.reconcile()["containers"], 1)
+        self.assertEqual(next(self.store.read(self.id, ordinal=0)), self.raw)
+
     def test_short_reads_are_assembled_and_wrong_pin_is_rejected(self):
         class Fragmented(io.BytesIO):
             def read(self, size):

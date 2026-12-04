@@ -105,6 +105,8 @@ def case(root, mib, mode):
     with tempfile.TemporaryDirectory(dir=root, prefix="synthetic-") as temp:
         store = storage.Storage(Path(temp).resolve(), KEY, workers=2)
         source = Fixture(mode, mib * MIB)
+        blocks = (mib * MIB + storage.BLOCK - 1) // storage.BLOCK
+        budget = store.put_budget(blocks, store.index_budget(store.index, blocks))
         catalog, write_ns = elapsed(lambda: store.put(id_, source, mib * MIB, pin))
         selected = len(catalog["members"]) // 2
         member, recovery_ns = elapsed(lambda: next(store.read(id_, ordinal=selected)))
@@ -126,8 +128,7 @@ def case(root, mib, mode):
             "container_bytes": container.st_size, "container_allocated_bytes": container.st_blocks * 512,
             "sqlite_bytes": index.st_size, "sqlite_allocated_bytes": index.st_blocks * 512,
             "estimated_peak_container_staging_bytes": container.st_size,
-            "preflight_staging_budget_bytes": ((mib * MIB + storage.BLOCK - 1) // storage.BLOCK)
-                * storage.MAX_ENVELOPE + 2 * storage.MAX_CATALOG + MIB,
+            "preflight_staging_budget_bytes": budget,
             "allocated_write_floor_ratio": (container.st_blocks + index.st_blocks) * 512 / (mib * MIB),
             "cpu_user_seconds": usage.ru_utime + children.ru_utime,
             "cpu_sys_seconds": usage.ru_stime + children.ru_stime,

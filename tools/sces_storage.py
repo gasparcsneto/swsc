@@ -16,13 +16,16 @@ import tempfile
 
 import drive_crypto as crypto
 from drive_archive import canonical, read_regular, sync_directory
-from sces_receipts import state_directory
+from sces_receipts import exclusive_json, state_directory
 
 BLOCK = 4 << 20
 MAX_BLOCKS = 16_384
 MAX_CATALOG = 12 << 20
 MAX_ENVELOPE = BLOCK + (1 << 20)
 RESERVE = 100 << 30
+METADATA_MARGIN = 1 << 20
+INDEX_BYTES_PER_MEMBER = 4 << 10
+INDEX_SUFFIXES = ("journal", "wal", "shm")
 MAGIC = b"SWSCST01"
 TRAILER = struct.Struct(">8sQ")
 HEX = re.compile(r"[a-f0-9]{64}\Z")
@@ -94,14 +97,21 @@ class Storage:
     def __init__(self, root, key, *, workers=2):
         require(type(workers) is int and 1 <= workers <= 2, "use one or two workers")
         require(isinstance(key, bytes) and len(key) == 32, "expected a 32-byte fixture key")
-        self.root = state_directory(Path(root).absolute(), create=True)
+        root = Path(root).absolute()
+        if not os.path.lexists(root):
+            self.check_space(root.parent, METADATA_MARGIN)
+        self.root = state_directory(root, create=True)
         self.key = key
         self.workers = workers
         self.index = self.root / "index.sqlite"
+        self.rebuild_marker = self.root / ".index-rebuild"
 
     @contextmanager
     def lock(self, *, shared=False):
-        fd = os.open(self.root / ".lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+        path = self.root / ".lock"
+        if not os.path.lexists(path):
+            self.ensure_space(METADATA_MARGIN)
+        fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
         try:
             require(stat.S_ISREG(os.fstat(fd).st_mode), "invalid storage lock")
             mode = fcntl.LOCK_SH if shared else fcntl.LOCK_EX
@@ -110,25 +120,112 @@ class Storage:
         finally:
             os.close(fd)
 
-    def ensure_space(self, need):
-        if shutil.disk_usage(self.root).free < RESERVE + need:
+    @staticmethod
+    def check_space(path, need):
+        if shutil.disk_usage(path).free < RESERVE + need:
             raise OSError("insufficient capacity above 100 GiB reserve")
 
-    def check_index_path(self, path=None):
-        path = self.index if path is None else path
-        if os.path.lexists(path):
-            require(stat.S_ISREG(path.lstat().st_mode), "invalid SQLite path")
+    def ensure_space(self, need):
+        self.check_space(self.root, need)
 
     @staticmethod
-    def schema(db):
-        db.executescript("""
-            CREATE TABLE IF NOT EXISTS containers (
-                id TEXT PRIMARY KEY, raw_sha TEXT NOT NULL, raw_bytes INTEGER NOT NULL);
-            CREATE TABLE IF NOT EXISTS members (
+    def check_index_path(path):
+        if os.path.lexists(path):
+            info = path.lstat()
+            require(stat.S_ISREG(info.st_mode) and info.st_uid == os.geteuid(), "invalid SQLite path")
+
+    def sidecars(self):
+        paths = [self.root / f"index.sqlite-{suffix}" for suffix in INDEX_SUFFIXES]
+        return [path for path in paths if os.path.lexists(path)]
+
+    def containers(self):
+        with os.scandir(self.root) as entries:
+            for entry in entries:
+                if entry.name.endswith(".s1"):
+                    yield Path(entry.path)
+
+    @contextmanager
+    def ready_index(self):
+        # The caller holds the store lock. A legacy partial cache also fails
+        # closed, even if it has no marker from this version.
+        require(not os.path.lexists(self.rebuild_marker), "index transition interrupted; run reconcile")
+        self.check_index_path(self.index)
+        require(not self.sidecars(), "SQLite sidecars require reconcile")
+        if not self.index.exists():
+            require(next(self.containers(), None) is None, "index missing; run reconcile")
+            yield None
+            return
+        # Immutable SQLite does not consult sidecars. Reject WAL header versions too.
+        with read_regular(self.index) as file:
+            require(2 not in file.read(20)[18:20], "SQLite WAL cache requires reconcile")
+        with closing(sqlite3.connect(self.index.as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
+            db.execute("PRAGMA trusted_schema=OFF")
+            count = 0
+            for path in self.containers():
+                count += 1
+                summary = db.execute("""
+                    SELECT containers.raw_bytes, count(ordinal), min(ordinal), max(ordinal)
+                    FROM containers LEFT JOIN members USING (id) WHERE id=? GROUP BY id
+                    """, (path.stem,)).fetchone()
+                require(summary is not None, "incomplete index; run reconcile")
+                size, members, first, last = summary
+                require(type(size) is int and 0 <= size <= BLOCK * MAX_BLOCKS
+                        and members == (size + BLOCK - 1) // BLOCK
+                        and (members == 0 or (first, last) == (0, members - 1)),
+                        "incomplete index; run reconcile")
+            require(db.execute("SELECT count(*) FROM containers").fetchone() == (count,),
+                    "incomplete index; run reconcile")
+            yield db
+
+    def begin_index_change(self):
+        self.ensure_space(METADATA_MARGIN)
+        exclusive_json(self.rebuild_marker, {"schema_version": 1, "kind": "storage-index-transition"})
+
+    def finish_index_change(self):
+        self.ensure_space(METADATA_MARGIN)
+        with read_regular(self.index) as file:
+            os.fsync(file.fileno())
+        sync_directory(self.root)
+        self.rebuild_marker.unlink()
+        sync_directory(self.root)
+
+    @staticmethod
+    def index_budget(path, members):
+        # A transaction can journal existing pages and allocate new ones.
+        existing = path.stat().st_size if path.exists() else 0
+        return existing + METADATA_MARGIN + members * INDEX_BYTES_PER_MEMBER
+
+    @staticmethod
+    def put_budget(blocks, index_budget):
+        return blocks * MAX_ENVELOPE + MAX_CATALOG + METADATA_MARGIN + index_budget
+
+    def write_index(self, path, id_=None, catalog=None):
+        members = len(catalog["members"]) if catalog is not None else 0
+        budget = self.index_budget(path, members)
+        self.ensure_space(budget)
+        if not path.exists():
+            path.touch(mode=0o600, exist_ok=False)
+        with closing(sqlite3.connect(path)) as db:
+            db.execute("PRAGMA trusted_schema=OFF")
+            require(db.execute("PRAGMA journal_mode").fetchone() == ("delete",),
+                    "SQLite writer requires rollback journal")
+            db.execute("PRAGMA synchronous=FULL")
+            page_bytes = db.execute("PRAGMA page_size").fetchone()[0]
+            pages = db.execute("PRAGMA page_count").fetchone()[0]
+            growth_pages = (METADATA_MARGIN + members * INDEX_BYTES_PER_MEMBER) // page_bytes
+            db.execute(f"PRAGMA max_page_count={pages + growth_pages}")
+            db.execute("BEGIN IMMEDIATE")
+            self.ensure_space(budget)
+            db.execute("""CREATE TABLE IF NOT EXISTS containers (
+                id TEXT PRIMARY KEY, raw_sha TEXT NOT NULL, raw_bytes INTEGER NOT NULL)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS members (
                 id TEXT NOT NULL, ordinal INTEGER NOT NULL, raw_sha TEXT NOT NULL,
                 wire_sha TEXT NOT NULL, offset INTEGER NOT NULL, length INTEGER NOT NULL,
-                raw_bytes INTEGER NOT NULL, PRIMARY KEY (id, ordinal)) WITHOUT ROWID;
-        """)
+                raw_bytes INTEGER NOT NULL, PRIMARY KEY (id, ordinal)) WITHOUT ROWID""")
+            if catalog is not None:
+                self.record(db, id_, catalog)
+            self.ensure_space(budget)
+            db.commit()
 
     def record(self, db, id_, catalog):
         db.execute("REPLACE INTO containers VALUES (?,?,?)",
@@ -169,7 +266,7 @@ class Storage:
         require(len(raw) == raw_bytes and digest(raw) == raw_sha, "raw member mismatch")
         return raw
 
-    def write_payload(self, target, id_, source, size):
+    def write_payload(self, target, id_, source, size, index_budget):
         raw_hash = hashlib.sha256()
         rows, seen = [], {}
         remaining = size
@@ -194,7 +291,7 @@ class Storage:
                     if not isinstance(row, list):
                         sealed = row.result()
                         require(0 < len(sealed) <= MAX_ENVELOPE, "sealed member exceeds bound")
-                        self.ensure_space(len(sealed) + (MAX_CATALOG + (1 << 20)))
+                        self.ensure_space(len(sealed) + MAX_CATALOG + METADATA_MARGIN + index_budget)
                         row = [sha, digest(sealed), target.tell(), len(sealed), length]
                         target.write(sealed)
                         seen[sha] = row
@@ -207,40 +304,47 @@ class Storage:
                 isinstance(expected_sha, str) and HEX.fullmatch(expected_sha), "invalid source pin")
         final = self.path(id_)
         with self.lock():
+            blocks = (size + BLOCK - 1) // BLOCK
+            self.ensure_space(METADATA_MARGIN)
+            with self.ready_index():
+                pass
             if final.exists():
                 with read_regular(final) as stream:
                     catalog = self.catalog(stream, id_)
                     self.verify_payload(stream, catalog)
                 require((catalog["raw_bytes"], catalog["raw_sha256"]) == (size, expected_sha),
                         "task identifier already represents different bytes")
-            else:
-                blocks = (size + BLOCK - 1) // BLOCK
-                self.ensure_space(blocks * MAX_ENVELOPE + 2 * MAX_CATALOG + (1 << 20))
-                fd, name = tempfile.mkstemp(prefix=".container-", suffix=".part", dir=self.root)
-                stage = Path(name)
-                try:
-                    with os.fdopen(fd, "wb") as target:
-                        catalog = self.write_payload(target, id_, source, size)
-                        require(catalog["raw_sha256"] == expected_sha, "source SHA-256 mismatch")
-                        validate_catalog(catalog, target.tell())
-                        data = canonical(catalog)
-                        require(len(data) <= MAX_CATALOG, "catalog exceeds bound")
-                        sealed = crypto.seal(self.key, context(id_), data, timeout=60)
-                        target.write(sealed)
-                        target.write(TRAILER.pack(MAGIC, len(sealed)))
-                        target.flush()
-                        os.fchmod(target.fileno(), 0o400)
-                        os.fsync(target.fileno())
-                    os.link(stage, final)
-                finally:
-                    stage.unlink(missing_ok=True)
-            sync_directory(self.root)
-            self.check_index_path()
-            with closing(sqlite3.connect(self.index)) as db, db:
-                self.schema(db)
-                self.record(db, id_, catalog)
-            sync_directory(self.root)
-            return catalog
+                return catalog
+
+            index_budget = self.index_budget(self.index, blocks)
+            self.ensure_space(self.put_budget(blocks, index_budget))
+            fd, name = tempfile.mkstemp(prefix=".container-", suffix=".part", dir=self.root)
+            stage = Path(name)
+            try:
+                with os.fdopen(fd, "wb") as target:
+                    catalog = self.write_payload(target, id_, source, size, index_budget)
+                    require(catalog["raw_sha256"] == expected_sha, "source SHA-256 mismatch")
+                    validate_catalog(catalog, target.tell())
+                    data = canonical(catalog)
+                    require(len(data) <= MAX_CATALOG, "catalog exceeds bound")
+                    sealed = crypto.seal(self.key, context(id_), data, timeout=60)
+                    self.ensure_space(len(sealed) + TRAILER.size + index_budget)
+                    target.write(sealed)
+                    target.write(TRAILER.pack(MAGIC, len(sealed)))
+                    target.flush()
+                    os.fchmod(target.fileno(), 0o400)
+                    os.fsync(target.fileno())
+                self.ensure_space(index_budget + METADATA_MARGIN)
+                self.begin_index_change()
+                self.ensure_space(index_budget)
+                os.link(stage, final)
+                stage.unlink()
+                sync_directory(self.root)
+                self.write_index(self.index, id_, catalog)
+                self.finish_index_change()
+                return catalog
+            finally:
+                stage.unlink(missing_ok=True)
 
     def read(self, id_, *, ordinal=None):
         """Yield authenticated members. Full consumers must exhaust and check the iterator."""
@@ -250,8 +354,8 @@ class Storage:
             if ordinal is not None:
                 require(type(ordinal) is int and 0 <= ordinal < len(rows), "invalid ordinal")
                 with self.lock(shared=True):
-                    self.check_index_path()
-                    with closing(sqlite3.connect(self.index.as_uri() + "?mode=ro", uri=True)) as db:
+                    with self.ready_index() as db:
+                        require(db is not None, "index missing; run reconcile")
                         cached = db.execute("SELECT raw_sha,wire_sha,offset,length,raw_bytes FROM members "
                                         "WHERE id=? AND ordinal=?", (id_, ordinal)).fetchone()
                 require(cached == tuple(rows[ordinal]), "index differs from authenticated catalog")
@@ -268,62 +372,64 @@ class Storage:
         """Publish verified raw bytes under a new basename in the private store."""
         require(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9_-]+\.raw", name),
                 "expected a new .raw basename")
-        target = self.root / name
-        with read_regular(self.path(id_)) as stream:
-            size = self.catalog(stream, id_)["raw_bytes"]
-        self.ensure_space(size)
-        fd, staging = tempfile.mkstemp(prefix=".restore-", suffix=".part", dir=self.root)
-        stage = Path(staging)
-        try:
-            with os.fdopen(fd, "wb") as output:
-                for block in self.read(id_):
-                    self.ensure_space(len(block))
-                    output.write(block)
-                output.flush()
-                os.fsync(output.fileno())
-            os.link(stage, target)
-        finally:
-            stage.unlink(missing_ok=True)
-        sync_directory(self.root)
-        return target
+        with self.lock():
+            target = self.root / name
+            with read_regular(self.path(id_)) as stream:
+                size = self.catalog(stream, id_)["raw_bytes"]
+            self.ensure_space(size + METADATA_MARGIN)
+            fd, staging = tempfile.mkstemp(prefix=".restore-", suffix=".part", dir=self.root)
+            stage = Path(staging)
+            try:
+                with os.fdopen(fd, "wb") as output:
+                    for block in self.read(id_):
+                        self.ensure_space(len(block) + METADATA_MARGIN)
+                        output.write(block)
+                    output.flush()
+                    os.fsync(output.fileno())
+                self.ensure_space(METADATA_MARGIN)
+                os.link(stage, target)
+            finally:
+                stage.unlink(missing_ok=True)
+            sync_directory(self.root)
+            return target
 
     def reconcile(self):
         """Recover index from authenticated catalogs. Leave incomplete staging out of the index."""
         with self.lock():
-            self.ensure_space(MAX_CATALOG)
-            fd, name = tempfile.mkstemp(prefix=".index-", suffix=".part", dir=self.root)
-            os.close(fd)
-            stage = Path(name)
+            self.ensure_space(METADATA_MARGIN)
+            self.check_index_path(self.index)
+            sidecars = self.sidecars()
+            for path in sidecars:
+                self.check_index_path(path)
+            self.begin_index_change()
             count = 0
-            try:
-                with closing(sqlite3.connect(stage)) as db, db:
-                    self.schema(db)
-                    with os.scandir(self.root) as entries:
-                        for entry in entries:
-                            if not entry.name.endswith(".s1"):
-                                continue
-                            final = Path(entry.path)
-                            id_ = final.stem
-                            self.path(id_)
-                            with read_regular(final) as stream:
-                                catalog = self.catalog(stream, id_)
-                                self.verify_payload(stream, catalog)
-                            self.ensure_space(MAX_CATALOG)
-                            self.record(db, id_, catalog)
-                            count += 1
-                # A prior SQLite crash can leave sidecars. Preserve them separately
-                # so they cannot be replayed against the reconstructed database.
-                sidecars = [self.root / f"index.sqlite-{suffix}" for suffix in ("journal", "wal", "shm")]
-                for sidecar in sidecars:
-                    if os.path.lexists(sidecar):
-                        self.check_index_path(sidecar)
-                for sidecar in sidecars:
-                    if sidecar.exists():
-                        os.rename(sidecar, stage.with_name(f"{stage.name}-{sidecar.name}"))
+            self.ensure_space(METADATA_MARGIN)
+            with tempfile.TemporaryDirectory(prefix=".index-", dir=self.root) as directory:
+                stage = Path(directory) / "index.sqlite"
+                self.write_index(stage)
+                for final in self.containers():
+                    id_ = final.stem
+                    self.path(id_)
+                    with read_regular(final) as stream:
+                        catalog = self.catalog(stream, id_)
+                        self.verify_payload(stream, catalog)
+                    self.write_index(stage, id_, catalog)
+                    count += 1
+                with closing(sqlite3.connect(stage.as_uri() + "?mode=ro&immutable=1", uri=True)) as db:
+                    require(db.execute("PRAGMA integrity_check").fetchone() == ("ok",),
+                            "rebuilt index failed integrity check")
+                if sidecars:
+                    self.ensure_space(METADATA_MARGIN)
+                    quarantine = Path(tempfile.mkdtemp(prefix=".index-sidecars-", dir=self.root))
+                    for sidecar in sidecars:
+                        self.ensure_space(METADATA_MARGIN)
+                        os.rename(sidecar, quarantine / sidecar.name)
+                    sync_directory(quarantine)
+                    sync_directory(self.root)
+                self.ensure_space(METADATA_MARGIN)
                 os.replace(stage, self.index)
-                sync_directory(self.root)
-            finally:
-                stage.unlink(missing_ok=True)
+                sync_directory(stage.parent)
+                self.finish_index_change()
             with os.scandir(self.root) as entries:
                 incomplete = sum(e.name.startswith(".container-") and e.name.endswith(".part") for e in entries)
             return {"containers": count, "incomplete": incomplete}

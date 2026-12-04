@@ -2,6 +2,8 @@
 
 Tarefa P2-STORAGE-EDGE. Base `85b8497798b16a5ceeccfabaed8dd24ab32dff3f`, integração do PR #79 com parecer técnico independente por IA. A branch anterior e a área local ignorada `.edge-node/` foram preservadas. O agente Codex implementou e executou a bancada. A revisão desta branch é independente da do PR #79. [Base no GitHub](https://github.com/gasparcsneto/swsc/commit/85b8497798b16a5ceeccfabaed8dd24ab32dff3f)
 
+A [remediação](sces-storage-engine-remediation.md) atualiza o protocolo de escrita, reconciliação e orçamento do índice. As medições abaixo foram obtidas antes dessa mudança.
+
 ## Formato e operação
 
 O protótipo `SWSCST01` grava arquivos `.s1` no diretório privado da bancada. Cada arquivo contém envelopes AEAD de membros, um catálogo cifrado e um trailer com magic e comprimento do catálogo. Os membros de até 4 MiB brutos reutilizam Zstandard nível 1 e AES-256-GCM do SCES. Um domínio autenticado específico vincula catálogo, identificador e membros. O catálogo guarda o SHA-256 do artefato, tamanho bruto e referências ordenadas com SHA-256 bruto e cifrado, offset, comprimento cifrado e tamanho bruto. A validação rejeita lacunas, sobreposição, extensão ociosa, duplicatas inconsistentes e limites excedidos. A leitura seletiva autentica o catálogo completo e compara a linha SQLite antes de buscar os bytes do membro. O custo do catálogo cresce com o número de referências. A trilha de produção e o formato SCES v1 permanecem separados do `SWSCST01`. [Implementação](../tools/sces_storage.py)
@@ -12,7 +14,7 @@ A publicação usa fsync do arquivo, hard link exclusivo e fsync do diretório. 
 
 ## Controles de capacidade
 
-Reserva de **100 GiB** em todas as operações de escrita. Antes de abrir staging para um contêiner com bruto de `R` bytes, exija pelo menos `100 GiB + ceil(R / 4 MiB) × 5 MiB + 25 MiB` livres. Reconfira espaço enquanto escreve. Durante restauração atômica, dimensione também o bruto integral. O cálculo inclui margem para envelopes e catálogo introduzidos pela operação e é uma verificação de admissão. Processos de fora do SWSC podem consumir espaço no volume compartilhado entre verificações. Um volume com cerca de 331 GiB livres oferece cerca de 231 GiB acima da reserva naquele instante. Esse saldo não é cota dedicada.
+O orçamento histórico mantinha **100 GiB** de reserva na admissão. Antes de abrir staging para um contêiner com bruto de `R` bytes, exija pelo menos `100 GiB + ceil(R / 4 MiB) × 5 MiB + 25 MiB` livres. Reconfira espaço enquanto escreve. Durante restauração atômica, dimensione também o bruto integral. O cálculo inclui margem para envelopes e catálogo introduzidos pela operação e é uma verificação de admissão. Processos de fora do SWSC podem consumir espaço no volume compartilhado entre verificações. Um volume com cerca de 331 GiB livres oferece cerca de 231 GiB acima da reserva naquele instante. Esse saldo não é cota dedicada.
 
 | Próxima etapa lógica | Staging conservador por contêiner | Estado |
 | ---: | ---: | --- |
