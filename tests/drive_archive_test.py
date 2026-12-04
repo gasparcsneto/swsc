@@ -48,8 +48,10 @@ class MemoryStore:
         return {"total": 1 << 30, "free": self.free, "available": self.free is not None}
 
 
-@unittest.skipUnless(Archive and shutil.which("zstd") and hasattr(os, "memfd_create"),
-                     "AES-GCM, zstd and Linux memfd are required")
+@unittest.skipUnless(
+    Archive and shutil.which("zstd") and (sys.platform == "darwin" or hasattr(os, "memfd_create")),
+    "requires cryptography, zstd, and Darwin or Linux memory files",
+)
 class DriveArchiveTest(unittest.TestCase):
     def setUp(self):
         self.scratch = tempfile.TemporaryDirectory(prefix="swsc-drive-test-")

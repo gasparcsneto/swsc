@@ -1,0 +1,183 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/lib.rs (.edge-node/target/debug/deps/swsc-9f6665b572589fee)
+
+running 8 tests
+test routing::dependencies::tests::four_turns_report_a_closed_cycle_with_route_witnesses ... ok
+test engine::streaming::tests::both_collectors_share_exact_events_and_packet_states ... ok
+test routing::dependencies::tests::response_injection_shares_transport_without_retaining_service ... ok
+test routing::shared::tests::reuses_shared_storage_and_distinguishes_ordered_pairs ... ok
+test engine::streaming::tests::hsf_stream_matches_collector_after_replay_and_revocation ... ok
+test stream::tests::second_pass_hash_prevents_publish_even_with_valid_known_pair ... ok
+test routing::shared::tests::retains_every_node_of_a_full_byte_geometry_path ... ok
+test hsf_stream::tests::changed_second_pass_preserves_existing_result_and_cleans_spools ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/bin/evidence_codec.rs (.edge-node/target/debug/deps/evidence_codec-6531587c413eee0a)
+
+running 5 tests
+test tests::rejects_corruption_version_truncation_and_appended_bytes ... ok
+test tests::rejects_malformed_tokens_and_overflow_without_exceeding_block_bound ... ok
+test tests::failed_publication_preserves_old_bytes_and_allows_retry_at_unused_path ... ok
+test tests::independently_decodable_blocks_keep_whole_stream_order ... ok
+test tests::preserves_templates_opaque_rows_and_split_records_byte_for_byte ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+     Running unittests src/bin/sces.rs (.edge-node/target/debug/deps/sces-1ebd489a814fd96b)
+
+running 4 tests
+test tests::invalid_segment_order_duplicate_index_and_resource_bounds ... ok
+test tests::empty_artifact_roundtrip ... ok
+test tests::publication_and_restore_reject_missing_and_corrupt_segments ... ok
+test tests::ordered_manifest_roundtrip_and_content_deduplication ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.84s
+
+     Running unittests src/main.rs (.edge-node/target/debug/deps/swsc-0ac08019c0b6860a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (.edge-node/target/debug/deps/cli-42e60978e4cd16ce)
+
+running 11 tests
+test does_not_leave_staging_file_after_publication_failure ... ok
+test preserves_existing_manifest_on_failed_publish ... ok
+test publishes_identical_manifests_and_verifiable_scenario_digest ... ok
+test rejects_bad_versions_dimensions_and_arithmetic ... ok
+test rejects_duplicate_ids_incomplete_links_and_asymmetric_up_down_fault ... ok
+test stream_output_cannot_alias_input_scenario_or_trace ... ok
+test validates_hsf_scope_ranges_and_replay_limits ... ok
+test validates_input_file_budget_before_processing ... ok
+test accepts_minimal_and_maximum_geometry_and_adjacent_scalar_limits ... ok
+test enforces_aggregate_replay_bitmap_budget ... ok
+test rejects_aggregate_slots_even_when_each_queue_is_in_range ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.47s
+
+     Running tests/engine.rs (.edge-node/target/debug/deps/engine-3182343665e3591d)
+
+running 16 tests
+test buffered_arbitration_uses_a_snapshot_until_the_next_cycle ... ok
+test due_admission_rechecks_epoch_before_new_attempts_in_the_same_cycle ... ok
+test engine_input_limits_match_scenario_time_and_queue_budgets ... ok
+test exclusive_horizon_retains_pending_and_in_service_ids ... ok
+test event_log_is_invariant_to_link_list_order_and_repeated_runs ... ok
+test large_idle_interval_is_observationally_empty ... ok
+test link_arithmetic_checks_arrival_and_reuse_at_integer_boundary ... ok
+test local_delivery_waits_until_the_cycle_after_admission ... ok
+test malformed_routes_are_rejected_and_empty_route_is_accounted ... ok
+test reception_does_not_use_capacity_freed_after_ejection_substep ... ok
+test reset_does_not_erase_reservations_or_restore_the_old_generation ... ok
+test horizon_snapshots_preserve_causal_prefix_and_count_state_by_id ... ok
+test reset_takes_precedence_when_service_and_reset_are_due_together ... ok
+test revocation_at_commit_cycle_drops_old_epoch_and_admits_fresh_offer ... ok
+test round_robin_keeps_cursor_across_idle_cycles_and_breaks_input_ties ... ok
+test v02_matches_analytic_three_hop_serialization ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/hsf.rs (.edge-node/target/debug/deps/hsf-9deaa798c436c7ce)
+
+running 16 tests
+test invalid_contexts_and_window_capacities_are_rejected_before_execution ... ok
+test censoring_a_reply_is_not_observable_as_confirmation ... ok
+test oversized_geometry_preempts_hsf_provisioning ... ok
+test replay_before_and_after_first_commit_never_causes_a_second_effect_or_reply ... ok
+test policy_in_different_epoch_or_destination_does_not_grant_access ... ok
+test h_s2_authorized_validation_cost_matches_added_service_cycles ... ok
+test replay_window_accepts_unseen_out_of_order_then_rejects_duplicates_and_too_old ... ok
+test reset_prevents_commit_and_a_new_session_can_reuse_its_initial_sequence ... ok
+test response_from_session_before_reset_cannot_confirm_after_restore ... ok
+test replay_windows_are_scoped_to_the_trusted_context ... ok
+test revoked_reply_cannot_confirm_but_prior_commit_is_preserved ... ok
+test saturated_hsf_response_queue_loses_confirmation_without_undoing_write ... ok
+test stale_read_data_is_visible_only_to_audit_and_never_confirmed_to_sender ... ok
+test v05_trusted_binding_overrides_claimed_origin_and_default_denies ... ok
+test v06_revoke_precedes_commit_and_suppresses_old_epoch_effect ... ok
+test policy_rule_count_and_exact_duplicate_limits_match_the_published_contract ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running tests/memory.rs (.edge-node/target/debug/deps/memory-6117306a974266bb)
+
+running 10 tests
+test h_m1_write_confirmation_then_read_observes_the_committed_value ... ok
+test censoring_preserves_request_effect_and_response_queue_or_reservation ... ok
+test saturated_response_fifo_never_blocks_a_commit ... ok
+test read_snapshot_survives_overwrite_before_confirmation ... ok
+test segmented_memory_accepts_the_last_byte_of_a_sparse_u64_object ... ok
+test v07_out_of_range_operations_preserve_atomicity_and_absolute_offsets ... ok
+test validates_object_definitions_and_response_queue_limits ... ok
+test xy_return_route_loss_preserves_effect_and_leaves_knowledge_unknown ... ok
+test h_m1_concurrent_owner_writes_are_read_in_commit_order ... ok
+test symbolic_budget_counts_committed_read_snapshots_as_well_as_live_segments ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.20s
+
+     Running tests/routing.rs (.edge-node/target/debug/deps/routing-dcde0ad2fc94fdc4)
+
+running 12 tests
+test failed_tiles_and_asymmetric_edges_constrain_only_valid_paths ... ok
+test input_budget_rejects_one_offer_past_declared_limit ... ok
+test h_n2_chooses_the_first_legal_shortest_detour_on_four_by_four ... ok
+test routing_tile_budget_accepts_sixteen_square_and_rejects_larger_planner ... ok
+test up_down_ties_prioritize_south_over_west_around_a_cut ... ok
+test shared_routes_preserve_explicit_trace_ids_and_canonical_bytes ... ok
+test v02_routes_into_the_engine_without_changing_analytic_cycles ... ok
+test v01_xy_matches_manhattan_and_axis_order_for_all_intact_pairs ... ok
+test v04_contention_and_admission_refusals_drain_by_id ... ok
+test all_sixteen_two_by_two_masks_have_correct_routes_and_drain ... ok
+test v03_reachable_detour_and_partition_are_distinct ... ok
+test routed_offer_hop_budget_prevents_materializing_oversized_trace ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 43.10s
+
+     Running unittests examples/c07_trace_pins.rs (.edge-node/target/debug/examples/c07_trace_pins-a9f236c5f79c4810)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phase2_differential.rs (.edge-node/target/debug/examples/phase2_differential-e4838604d94cc9d2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/preregistered_counts.rs (.edge-node/target/debug/examples/preregistered_counts-6eda41fc3cafba38)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling generic-array v0.14.7
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling serde_derive v1.0.229
+   Compiling digest v0.10.7
+   Compiling memchr v2.8.3
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling sha2 v0.10.9
+   Compiling swsc v0.1.0 (<workspace>)
+    Finished `release` profile [optimized] target(s) in 2m 29s
+Mach-O 64-bit executable x86_64
+Mach-O 64-bit executable x86_64
+Mach-O 64-bit executable x86_64
+c5ab2776f88d9be58f3207f7026b5eeee941145ae77cd10b880a52572e76d2d4  swsc
+b7832857cd7302612b1ce32c977d154def3b7fb4452134bc7ff2e632574c6a12  sces
+837f1349b6c981b73d41f0dec8dabf6617114186310253bb3e5df4f2df1fd6c6  evidence_codec

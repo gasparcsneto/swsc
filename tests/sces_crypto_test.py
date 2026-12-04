@@ -20,8 +20,10 @@ except ModuleNotFoundError as error:
     sces_crypto = None
 
 
-@unittest.skipUnless(sces_crypto and shutil.which("zstd") and hasattr(os, "memfd_create"),
-                     "SCES crypto requires cryptography, zstd, and Linux memory files")
+@unittest.skipUnless(
+    sces_crypto and shutil.which("zstd") and (sys.platform == "darwin" or hasattr(os, "memfd_create")),
+    "requires cryptography, zstd, and Darwin or Linux memory files",
+)
 class ScesCryptoTests(unittest.TestCase):
     def setUp(self):
         staging = tempfile.TemporaryDirectory()

@@ -1,0 +1,5 @@
+verification tool versions or bytes disagree with pinned manifest
+verification tools changed during regeneration
+original verifier SHA-256 33b36e18570199ea16f0cc62e8851de511f3644d093d14cf52693c291c701e17
+changed fixture SHA-256 f39704c934fa7e5315d25fdfe25d8e0a5d2d9d6e6b5bc96c1ee55176677d0105
+synthetic manifest SHA-256 c3da43129a92508d50bb2103ef9394c215146d4a384cae1fc7d109e20c662c0e

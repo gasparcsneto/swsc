@@ -13,9 +13,12 @@ import hmac
 import os
 from pathlib import Path
 import re
+import selectors
 import stat
 import struct
 import subprocess
+import sys
+import time
 
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -28,6 +31,9 @@ MAGIC = b"SWSCGCM\x01"
 HEADER = struct.Struct(">8sI12s")
 TAG_SIZE = 16
 DOMAIN = b"SWSC Drive storage v1\0"
+DARWIN_DECOMPRESS_SECONDS = 60
+DARWIN_REAP_SECONDS = 5
+PIPE_CHUNK = 64 << 10
 
 
 def load_key(path: str | Path) -> bytes:
@@ -90,6 +96,10 @@ def seal(key: bytes, context: bytes, plaintext: bytes) -> bytes:
 
 
 def _decompress(compressed: bytes, size: int) -> bytes:
+    command = ["zstd", "-q", "-d", "--check", "-M64MiB", "-c"]
+    if sys.platform == "darwin":
+        return _decompress_darwin(command, compressed, size)
+
     # A Linux memory file feeds zstd without a disk pathname or a second pipe
     # that can deadlock while stdout is waiting to drain.
     flags = os.MFD_CLOEXEC
@@ -97,20 +107,104 @@ def _decompress(compressed: bytes, size: int) -> bytes:
         source.write(compressed)
         source.seek(0)
         with subprocess.Popen(
-            ["zstd", "-q", "-d", "--check", "-M64MiB", "-c"], stdin=source,
+            command, stdin=source,
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
         ) as process:
+            return _read_bounded(process, size)
+
+
+def _decompress_darwin(command: list[str], compressed: bytes, size: int) -> bytes:
+    # One thread services both nonblocking pipes. There is no writer to join
+    # if setup, I/O or the child wait is interrupted.
+    deadline = time.monotonic() + DARWIN_DECOMPRESS_SECONDS
+    # Retain the handle even if Popen initialization is interrupted after fork
+    # while it is reading the child's exec status.
+    process = subprocess.Popen.__new__(subprocess.Popen)
+    try:
+        process.__init__(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                         stderr=subprocess.DEVNULL, bufsize=0)
+        return _exchange_darwin(process, compressed, size, deadline)
+    finally:
+        try:
+            if getattr(process, "pid", None) is not None:
+                _reap_darwin(process)
+        finally:
             try:
-                plaintext = process.stdout.read(size + 1)
-                if len(plaintext) > size:
-                    raise ValueError("decompressed block exceeds its declared size")
-                if process.wait() != 0 or len(plaintext) != size:
-                    raise ValueError("invalid compressed block or incorrect plaintext length")
-                return plaintext
+                if getattr(process, "stdin", None) is not None:
+                    process.stdin.close()
             finally:
-                if process.poll() is None:
-                    process.kill()
-                    process.wait()
+                if getattr(process, "stdout", None) is not None:
+                    process.stdout.close()
+
+
+def _reap_darwin(process: subprocess.Popen) -> None:
+    deadline = time.monotonic() + DARWIN_REAP_SECONDS
+    interrupted = None
+    while True:
+        try:
+            if process.poll() is None:
+                process.kill()
+                process.wait(timeout=max(0, deadline - time.monotonic()))
+            break
+        except KeyboardInterrupt as error:
+            interrupted = error
+            if time.monotonic() >= deadline:
+                raise
+    if interrupted is not None:
+        raise interrupted
+
+
+def _exchange_darwin(process: subprocess.Popen, compressed: bytes, size: int,
+                     deadline: float) -> bytes:
+    pending = memoryview(compressed)
+    plaintext = bytearray()
+    with selectors.DefaultSelector() as selector:
+        for pipe, event in ((process.stdin, selectors.EVENT_WRITE),
+                            (process.stdout, selectors.EVENT_READ)):
+            os.set_blocking(pipe.fileno(), False)
+            selector.register(pipe, event)
+
+        while selector.get_map():
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise subprocess.TimeoutExpired(process.args, DARWIN_DECOMPRESS_SECONDS)
+            for key, event in selector.select(remaining):
+                try:
+                    if event == selectors.EVENT_WRITE:
+                        pending = pending[os.write(key.fd, pending[:PIPE_CHUNK]):]
+                        if not pending:
+                            selector.unregister(key.fileobj)
+                            key.fileobj.close()
+                    else:
+                        chunk = os.read(key.fd, min(PIPE_CHUNK, size + 1 - len(plaintext)))
+                        if chunk:
+                            plaintext.extend(chunk)
+                            if len(plaintext) > size:
+                                raise ValueError("decompressed block exceeds its declared size")
+                        else:
+                            selector.unregister(key.fileobj)
+                except BlockingIOError:
+                    continue
+                except BrokenPipeError as error:
+                    raise ValueError("Zstandard did not consume the compressed block") from error
+
+    if process.wait(timeout=max(0, deadline - time.monotonic())) != 0 or len(plaintext) != size:
+        raise ValueError("invalid compressed block or incorrect plaintext length")
+    return bytes(plaintext)
+
+
+def _read_bounded(process: subprocess.Popen, size: int) -> bytes:
+    try:
+        plaintext = process.stdout.read(size + 1)
+        if len(plaintext) > size:
+            raise ValueError("decompressed block exceeds its declared size")
+        if process.wait() != 0 or len(plaintext) != size:
+            raise ValueError("invalid compressed block or incorrect plaintext length")
+        return plaintext
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait()
 
 
 def unseal(key: bytes, context: bytes, ciphertext: bytes, max_plain: int) -> bytes:

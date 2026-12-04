@@ -1,0 +1,43 @@
+# Harness sintético em .edge-node/remediation/regen-publication-wrapper.py
+from pathlib import Path
+import os
+import sys
+
+root = Path.cwd()
+sys.path[:0] = [str(root / "tools"), str(root / "benchmarks/edge-node")]
+import exclusive_publish_probe
+import regen
+
+
+def publish_fixture(staging, output):
+    assert staging.is_relative_to(Path(os.environ["TMPDIR"]))
+    assert output.is_relative_to(Path(os.environ["TMPDIR"]))
+    fd = os.open(output.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        exclusive_publish_probe.publish(fd, staging, output.name)
+    finally:
+        os.close(fd)
+
+
+regen.install_directory = publish_fixture
+raise SystemExit(regen.main())
+
+# Executor em .edge-node/remediation/run-regen-publication.py
+from pathlib import Path
+import sys
+import unittest
+
+root = Path.cwd()
+sys.path.insert(0, str(root / "tests"))
+import regen_test
+
+regen_test.TOOL = root / ".edge-node/remediation/regen-publication-wrapper.py"
+names = [
+    "regen_test.RegenTest.test_authenticated_reference_can_still_fail_byte_reproduction",
+    "regen_test.RegenTest.test_export_requires_intact_externally_pinned_blob_receipt",
+    "regen_test.RegenTest.test_real_hsf_result_rebuilds_with_policy_pin",
+    "regen_test.RegenTest.test_real_round_trip_preserves_all_pinned_inputs",
+    "regen_test.RegenTest.test_timed_out_subprocess_can_be_retried_without_contaminated_output",
+    "scientific_statistics_test.ArtifactStatisticsTest.test_hsf_histograms_include_responses_and_confirmation",
+]
+sys.exit(not unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(names)).wasSuccessful())

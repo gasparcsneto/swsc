@@ -1,0 +1,64 @@
+python-runtime 0
+validate 0
+publish-first 0
+publish-second 0
+reproducible-manifest 0
+smoke-sha 0
+python-tests 1
+cap06 0
+differential 0
+audit 0
+mutations 0
+parity 0
+storage 0
+counts 0
+sces 0
+container 0
+
+[differential]
+Phase 2.5 directed differential: 177/177 pass
+
+[audit]
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.102s
+
+OK
+
+[mutations]
+test_accepting_old_epoch_at_the_effect_is_detected (__main__.MutationChecks.test_accepting_old_epoch_at_the_effect_is_detected) ... ok
+test_invalid_input_does_not_allocate_routing_or_endpoints (__main__.MutationChecks.test_invalid_input_does_not_allocate_routing_or_endpoints) ... ok
+test_removing_directional_capacity_changes_the_trace (__main__.MutationChecks.test_removing_directional_capacity_changes_the_trace) ... ok
+test_y_before_x_is_detected (__main__.MutationChecks.test_y_before_x_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.483s
+
+OK
+
+[parity]
+HSF stream: 21 exact comparisons and 7 refusals verified
+
+[cap06]
+test_h_p1_destinations_and_fault_maps_preserve_the_original_denominators (test_cap_oracles.GeneratorTests.test_h_p1_destinations_and_fault_maps_preserve_the_original_denominators) ... ok
+test_nearest_rank_boundaries (test_cap_oracles.GeneratorTests.test_nearest_rank_boundaries) ... ok
+test_splitmix_known_words_and_rejection (test_cap_oracles.GeneratorTests.test_splitmix_known_words_and_rejection) ... ok
+test_collected_and_streamed_are_equal_despite_terminal_order (test_cap_oracles.LedgerTests.test_collected_and_streamed_are_equal_despite_terminal_order) ... ok
+test_comparison_reports_first_changed_observable (test_cap_oracles.LedgerTests.test_comparison_reports_first_changed_observable) ... ok
+test_duplicate_terminal_is_rejected (test_cap_oracles.LedgerTests.test_duplicate_terminal_is_rejected) ... ok
+test_warmup_and_drain_do_not_change_cohort_definition (test_cap_oracles.LedgerTests.test_warmup_and_drain_do_not_change_cohort_definition) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.071s
+
+OK
+
+[storage]
+test_bounds_literal_resources_and_rejects_other_input_versions (binary_probe_test.BinaryProbeTest.test_bounds_literal_resources_and_rejects_other_input_versions) ... ok
+test_preserves_nonstandard_rows_and_manual_sequence_gaps (binary_probe_test.BinaryProbeTest.test_preserves_nonstandard_rows_and_manual_sequence_gaps) ... ok
+test_rejects_truncation_bad_version_and_trailing_bytes (binary_probe_test.BinaryProbeTest.test_rejects_truncation_bad_version_and_trailing_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK

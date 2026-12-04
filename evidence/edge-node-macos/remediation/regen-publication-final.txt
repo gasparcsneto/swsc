@@ -1,0 +1,11 @@
+test_authenticated_reference_can_still_fail_byte_reproduction (regen_test.RegenTest.test_authenticated_reference_can_still_fail_byte_reproduction) ... ok
+test_export_requires_intact_externally_pinned_blob_receipt (regen_test.RegenTest.test_export_requires_intact_externally_pinned_blob_receipt) ... ok
+test_real_hsf_result_rebuilds_with_policy_pin (regen_test.RegenTest.test_real_hsf_result_rebuilds_with_policy_pin) ... ok
+test_real_round_trip_preserves_all_pinned_inputs (regen_test.RegenTest.test_real_round_trip_preserves_all_pinned_inputs) ... ok
+test_timed_out_subprocess_can_be_retried_without_contaminated_output (regen_test.RegenTest.test_timed_out_subprocess_can_be_retried_without_contaminated_output) ... ok
+test_hsf_histograms_include_responses_and_confirmation (scientific_statistics_test.ArtifactStatisticsTest.test_hsf_histograms_include_responses_and_confirmation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 26.459s
+
+OK

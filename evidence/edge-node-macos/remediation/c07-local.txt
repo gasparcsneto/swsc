@@ -1,0 +1,10 @@
+freeze 0
+maps 0
+inputs 0
+plan 0
+generator 0
+trace-pins 0
+unlock-audit 0
+
+[static and synthetic index audit]
+{"campaign_started": false, "candidate_plan_sha256": "91bbb10c9873cea6b24acf3765afe98231de96ef96f96980ab15cb41ce917b6a", "directed_fixtures": 177, "elapsed_seconds": 7.425, "family_counts": {"hp1": 390, "hs2": 120, "primary": 9600, "sensitivity": 960}, "hs2_corresponding_offers": {"cohort": 7869913, "offered": 8657603}, "hs2_independent_static_bindings": 120, "independent_genesis_checkpoint_sha256": "a7db843ec3cb8a1678924165b912dee1a793a58cfe784b363aca64aec34c6660", "independent_merkle_root_sha256": "7fda7d786b140c64be6f298186a5563ff2d3e934912ce53555cd981fd7d52bed", "indexed_campaign_receipts": 0, "negative_cases_rejected": ["stale_checkpoint", "incomplete_corpus", "swapped_trace_pin", "same_size_changed_artifact", "wrong_plan_pin"], "plan_positions": 11070, "synthetic_audit": {"artifact_bytes_read": 472, "plan_entries_read": 11070, "receipt_bytes_read": 12608, "receipts_read": 16, "tip_rows_read": 1}, "synthetic_batches": [{"artifact_bytes_read": 177, "plan_entries_read": 3, "receipt_bytes_read": 2364, "receipts_read": 3, "tip_rows_read": 0}, {"artifact_bytes_read": 295, "plan_entries_read": 5, "receipt_bytes_read": 3940, "receipts_read": 5, "tip_rows_read": 1}], "synthetic_fixture_classification": "temporary test only, no authoritative campaign receipts", "synthetic_recovery": {"artifact_bytes_read": 472, "plan_entries_read": 11078, "receipt_bytes_read": 6304, "receipts_read": 8, "tip_rows_read": 0}, "trace_groups": 1110}

@@ -1139,6 +1139,23 @@
       "evidence": "docs/phase2/C07-FREEZE.md",
       "outcome": "Binário e plano formalmente selecionados com sha e raiz fixados. 120 pares H-S2 com prova de entrada validada. Sustenta a preparação, ainda sem custódia ou recuperação independente de insumos, ambiente e vínculos operacionais de campanha.",
       "progress_evidence": "reports/c07-unlock-audit.md"
+    },
+    {
+      "id": "P2-EDGE-NODE",
+      "priority": 55,
+      "kind": "verification",
+      "title": "Qualificar nó Intel macOS como bancada local sintética",
+      "status": "in_review",
+      "role": "Technical Coordinator, Verification Engineer e Security Engineer",
+      "depends_on": [
+        "P2-5",
+        "SCES-04-PREP"
+      ],
+      "blockers": [],
+      "branch": "ops/macos-intel-edge-node",
+      "pr": 79,
+      "acceptance": "Verificar build Darwin, suíte compatível, SCES sintético, checkpoints locais e plano operacional com reserva de 100 GiB. Registrar limitações do gate Linux e do Monterey. A instalação de serviços requer aprovação.",
+      "evidence": "reports/edge-node-macos.md"
     }
   ]
 }

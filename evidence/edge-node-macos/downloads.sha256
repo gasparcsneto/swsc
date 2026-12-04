@@ -1,0 +1,8 @@
+e1831309cc3ea8a06d45fe5be23514c378cddc57961ea35e59009d61f34a377a  rust-1.85.1-x86_64-apple-darwin.tar.xz
+c08bc65a81971c1dd5783182826503369466c7e67374d1646519adf05207b684  Python-3.12.13.tar.xz
+# Snapshot gerado pelo GitHub a partir da tag v1.5.7, usado no build inicial
+# https://github.com/facebook/zstd/archive/refs/tags/v1.5.7.tar.gz
+37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3  zstd-1.5.7.tar.gz
+# Ativo publicado separadamente na release v1.5.7, baixado para conferência
+# https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
+eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3  zstd-1.5.7-release.tar.gz

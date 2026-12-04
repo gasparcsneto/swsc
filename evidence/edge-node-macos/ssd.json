@@ -1,0 +1,10 @@
+{
+  "seed": "swsc-edge-ssd-v1",
+  "bytes": 268435456,
+  "sha256": "e1502f2a519d698f51cca7843d391203915410cfd042df86028e6bdcc962ab07",
+  "allocated_bytes": 268435456,
+  "free_before_bytes": 601487929344,
+  "free_after_bytes": 601215614976,
+  "write_fullfsync_ns": 493702523,
+  "read_nocache_and_sha256_ns": 4577663086
+}

@@ -1,1 +1,4 @@
 /target/
+
+# Local Edge Node tools, synthetic fixtures and operational state
+/.edge-node/

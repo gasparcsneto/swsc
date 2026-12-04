@@ -1,0 +1,30 @@
+test_baseline_histograms_and_pins (scientific_statistics_test.ArtifactStatisticsTest.test_baseline_histograms_and_pins) ... ok
+test_censored_run_keeps_denominator_and_has_no_percentiles (scientific_statistics_test.ArtifactStatisticsTest.test_censored_run_keeps_denominator_and_has_no_percentiles) ... ok
+test_hsf_histograms_include_responses_and_confirmation (scientific_statistics_test.ArtifactStatisticsTest.test_hsf_histograms_include_responses_and_confirmation) ... FAIL
+test_interrupted_publication_retries_without_overwriting (scientific_statistics_test.StatisticsTest.test_interrupted_publication_retries_without_overwriting) ... ok
+test_missing_and_null_distinct_without_seed_replacement (scientific_statistics_test.StatisticsTest.test_missing_and_null_distinct_without_seed_replacement) ... ok
+test_pair_rejects_different_traffic_map_seed_and_stratum (scientific_statistics_test.StatisticsTest.test_pair_rejects_different_traffic_map_seed_and_stratum) ... ok
+test_paired_bootstrap_and_primary_decision (scientific_statistics_test.StatisticsTest.test_paired_bootstrap_and_primary_decision) ... ok
+test_physical_reach_uses_original_and_operational_denominators (scientific_statistics_test.StatisticsTest.test_physical_reach_uses_original_and_operational_denominators) ... ok
+test_pinned_plan_and_appendable_receipt_prefix (scientific_statistics_test.StatisticsTest.test_pinned_plan_and_appendable_receipt_prefix) ... ok
+test_ranked_heterogeneous_bootstrap_golden (scientific_statistics_test.StatisticsTest.test_ranked_heterogeneous_bootstrap_golden) ... ok
+test_same_route_fault_pair_keeps_capacity_but_hsf_pair_can_change_envelope (scientific_statistics_test.StatisticsTest.test_same_route_fault_pair_keeps_capacity_but_hsf_pair_can_change_envelope) ... ok
+
+======================================================================
+FAIL: test_hsf_histograms_include_responses_and_confirmation (scientific_statistics_test.ArtifactStatisticsTest.test_hsf_histograms_include_responses_and_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/tests/scientific_statistics_test.py", line 250, in test_hsf_histograms_include_responses_and_confirmation
+    fixture.test_real_hsf_result_rebuilds_with_policy_pin()
+  File "<workspace>/tests/regen_test.py", line 224, in test_real_hsf_result_rebuilds_with_policy_pin
+    self.assert_success(self.rebuild(pin))
+  File "<workspace>/tests/regen_test.py", line 125, in assert_success
+    self.assertEqual(process.returncode, 0, f"{process.stdout}\n{process.stderr}")
+AssertionError: 1 != 0 :
+regen: renameat2 is required for exclusive output publication
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 15.218s
+
+FAILED (failures=1)
