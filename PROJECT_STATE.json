@@ -1005,6 +1005,7 @@
   "sces_storage_engine": {
     "task": "P2-STORAGE-EDGE",
     "status": "in_review",
+    "pr": 80,
     "source_sha": "85b8497798b16a5ceeccfabaed8dd24ab32dff3f",
     "branch": "ops/sces-storage-engine",
     "scope": "local_synthetic_experimental_swscst01",

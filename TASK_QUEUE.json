@@ -1163,6 +1163,7 @@
       "priority": 56,
       "kind": "verification",
       "status": "in_review",
+      "pr": 80,
       "title": "Motor de armazenamento SCES experimental e local",
       "role": "Technical Coordinator e Verification Engineer",
       "depends_on": [
