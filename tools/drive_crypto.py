@@ -78,7 +78,7 @@ def _aad(context: bytes, header: bytes) -> bytes:
     return DOMAIN + header + context
 
 
-def seal(key: bytes, context: bytes, plaintext: bytes) -> bytes:
+def seal(key: bytes, context: bytes, plaintext: bytes, *, timeout=None) -> bytes:
     """Compress a bounded plaintext block, then authenticate and encrypt it."""
     if not isinstance(plaintext, bytes) or len(plaintext) > MAX_PLAIN:
         raise ValueError("plaintext exceeds the envelope limit")
@@ -88,7 +88,7 @@ def seal(key: bytes, context: bytes, plaintext: bytes) -> bytes:
     aad = _aad(context, header)
     compressed = subprocess.run(
         ["zstd", "-q", "-1", "--single-thread", "--check", "-c"],
-        input=plaintext, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True,
+        input=plaintext, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, timeout=timeout,
     ).stdout
     if HEADER.size + len(compressed) + TAG_SIZE > MAX_SEALED:
         raise ValueError("compressed envelope exceeds the storage limit")

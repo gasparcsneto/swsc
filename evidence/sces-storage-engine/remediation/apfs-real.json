@@ -1,0 +1,17 @@
+{
+  "reserve_bytes": 107374182400,
+  "free_before_bytes": 355851120640,
+  "free_after_restore_bytes": 355841658880,
+  "disk_usage_mocked": false,
+  "containers_rebuilt": 2,
+  "artifacts_restored_exact": 2,
+  "immutable_container_sha256": [
+    "eaa95889a8fa6b7fa2e549237da7aa3604dc68549513bd00cb7993e4d0a549e7",
+    "4c67bf4a7807e9c331c360718e4db7ed8bd36aeed94b3126670f836af3b2a946"
+  ],
+  "raw_bytes": 9437184,
+  "raw_sha256": [
+    "26e3d45bdff1fcb8d6e49ba5450f6003a7b10b36f8e292e8169cf8a52086fc70",
+    "2a9bea2fd8ec60beb4fd979857d8e2f6d102455d28622a2ed04ede989c3f1488"
+  ]
+}

@@ -1,0 +1,23 @@
+test_capacity_drop_after_catalog_seal_prevents_publication (sces_storage_test.StorageTest.test_capacity_drop_after_catalog_seal_prevents_publication) ... ok
+test_capacity_drop_after_marker_prevents_container_link (sces_storage_test.StorageTest.test_capacity_drop_after_marker_prevents_container_link) ... ok
+test_capacity_drop_before_sqlite_commit_blocks_cache_use (sces_storage_test.StorageTest.test_capacity_drop_before_sqlite_commit_blocks_cache_use) ... ok
+test_corrupt_index_and_rebuild_without_original (sces_storage_test.StorageTest.test_corrupt_index_and_rebuild_without_original) ... ok
+test_corrupt_segment_never_publishes_raw (sces_storage_test.StorageTest.test_corrupt_segment_never_publishes_raw) ... ok
+test_dedup_order_and_idempotency (sces_storage_test.StorageTest.test_dedup_order_and_idempotency) ... ok
+test_failed_sync_after_replacement_keeps_marker_until_retry (sces_storage_test.StorageTest.test_failed_sync_after_replacement_keeps_marker_until_retry) ... ok
+test_idempotent_retry_checks_reserve_with_or_without_index (sces_storage_test.StorageTest.test_idempotent_retry_checks_reserve_with_or_without_index) ... ok
+test_interrupted_process_before_and_after_publication (sces_storage_test.StorageTest.test_interrupted_process_before_and_after_publication) ... ok
+test_interrupted_rebuild_preserves_wal_and_blocks_old_index (sces_storage_test.StorageTest.test_interrupted_rebuild_preserves_wal_and_blocks_old_index) ... ok
+test_nonblocking_writer_and_simulated_out_of_space (sces_storage_test.StorageTest.test_nonblocking_writer_and_simulated_out_of_space) ... ok
+test_rebuild_below_reserve_keeps_index_and_sidecars_unchanged (sces_storage_test.StorageTest.test_rebuild_below_reserve_keeps_index_and_sidecars_unchanged) ... ok
+test_reconcile_with_live_wal_files_and_unsafe_sidecar (sces_storage_test.StorageTest.test_reconcile_with_live_wal_files_and_unsafe_sidecar) ... ok
+test_restore_serializes_against_put_restore_and_reconcile (sces_storage_test.StorageTest.test_restore_serializes_against_put_restore_and_reconcile) ... ok
+test_retry_with_two_containers_and_lost_or_partial_index_requires_reconcile (sces_storage_test.StorageTest.test_retry_with_two_containers_and_lost_or_partial_index_requires_reconcile) ... ok
+test_short_reads_are_assembled_and_wrong_pin_is_rejected (sces_storage_test.StorageTest.test_short_reads_are_assembled_and_wrong_pin_is_rejected) ... ok
+test_sync_failure_keeps_container_recoverable_without_index (sces_storage_test.StorageTest.test_sync_failure_keeps_container_recoverable_without_index) ... ok
+test_two_publishers_have_one_active_writer (sces_storage_test.StorageTest.test_two_publishers_have_one_active_writer) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.564s
+
+OK

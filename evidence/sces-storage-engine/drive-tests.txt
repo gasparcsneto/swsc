@@ -1,0 +1,14 @@
+test_cli_compression_timeout_does_not_publish_commit (drive_archive_test.DriveArchiveTest.test_cli_compression_timeout_does_not_publish_commit) ... ok
+test_cli_decompression_timeout_does_not_publish (drive_archive_test.DriveArchiveTest.test_cli_decompression_timeout_does_not_publish) ... ok
+test_corruption_rejected_by_restore_audit_and_dedup (drive_archive_test.DriveArchiveTest.test_corruption_rejected_by_restore_audit_and_dedup) ... ok
+test_immutable_resume_after_written_part_without_acknowledgement (drive_archive_test.DriveArchiveTest.test_immutable_resume_after_written_part_without_acknowledgement) ... ok
+test_insufficient_restore_space_stops_without_publication (drive_archive_test.DriveArchiveTest.test_insufficient_restore_space_stops_without_publication) ... ok
+test_local_rclone_put_and_restore_in_separate_processes (drive_archive_test.DriveArchiveTest.test_local_rclone_put_and_restore_in_separate_processes) ... skipped 'rclone is required'
+test_locked_partial_resumes_and_existing_output_is_preserved (drive_archive_test.DriveArchiveTest.test_locked_partial_resumes_and_existing_output_is_preserved) ... ok
+test_rejects_wrong_hash_and_quota_before_upload (drive_archive_test.DriveArchiveTest.test_rejects_wrong_hash_and_quota_before_upload) ... ok
+test_zero_length_artifact_and_commit_retry (drive_archive_test.DriveArchiveTest.test_zero_length_artifact_and_commit_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.470s
+
+OK (skipped=1)

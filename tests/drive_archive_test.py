@@ -1,4 +1,6 @@
+from contextlib import redirect_stderr
 import hashlib
+import io
 from importlib.util import find_spec
 import json
 import os
@@ -68,6 +70,46 @@ class DriveArchiveTest(unittest.TestCase):
 
     def open_archive(self):
         return Archive(self.store, self.key, part_bytes=32)
+
+    def run_timeout_cli(self, operation, arguments, hook, failure_at):
+        import drive_archive
+
+        key = self.root / "key"
+        key.write_bytes(self.key)
+        key.chmod(0o600)
+        argv = ["drive_archive", "--config", str(self.root / "unused.conf"),
+                "--remote", "fixture:", "--key", str(key), "--max-transfer", "100000",
+                "--local-test", operation, "--sha256", self.digest, *arguments]
+        original = getattr(drive_archive.crypto, hook)
+        calls = 0
+
+        def timeout_after_progress(*args, **kwargs):
+            nonlocal calls
+            calls += 1
+            if calls == failure_at:
+                raise subprocess.TimeoutExpired("zstd", 1)
+            return original(*args, **kwargs)
+
+        output = io.StringIO()
+        with patch.object(sys, "argv", argv), patch("drive_transport.RcloneStore", return_value=self.store), patch(
+            "drive_archive.Archive", return_value=self.archive
+        ), patch.object(drive_archive.crypto, hook, side_effect=timeout_after_progress), redirect_stderr(output):
+            self.assertEqual(drive_archive.main(), 1)
+        self.assertEqual(calls, failure_at)
+        self.assertIn("timed out", output.getvalue())
+        self.assertNotIn("Traceback", output.getvalue())
+
+    def test_cli_decompression_timeout_does_not_publish(self):
+        self.archive.put(self.source, self.digest)
+        self.run_timeout_cli("get", ["--output", str(self.output)], "_decompress", 3)
+        self.assertFalse(self.output.exists())
+        stage, = self.root.glob(".swsc-restore-*.part")
+        self.assertEqual(stage.read_bytes(), self.raw[:32])
+
+    def test_cli_compression_timeout_does_not_publish_commit(self):
+        self.run_timeout_cli("put", ["--source", str(self.source)], "seal", 4)
+        self.assertEqual(len(self.store.objects), 3)
+        self.assertTrue(all("/parts/" in path for path in self.store.objects))
 
     def test_immutable_resume_after_written_part_without_acknowledgement(self):
         self.store.failed_write = "/00000001.bin"

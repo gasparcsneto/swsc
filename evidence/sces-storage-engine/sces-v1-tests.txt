@@ -1,0 +1,12 @@
+test_cli_name_and_transfer_report (sces_crypto_test.ScesCryptoTests.test_cli_name_and_transfer_report) ... ok
+test_keygen_is_private_and_exclusive (sces_crypto_test.ScesCryptoTests.test_keygen_is_private_and_exclusive) ... ok
+test_native_cap_counts_complete_envelope_and_refuses_no_split (sces_crypto_test.ScesCryptoTests.test_native_cap_counts_complete_envelope_and_refuses_no_split) ... ok
+test_object_and_index_retry_preserves_original_ciphertext (sces_crypto_test.ScesCryptoTests.test_object_and_index_retry_preserves_original_ciphertext) ... ok
+test_open_checks_ciphertext_pin_before_publication (sces_crypto_test.ScesCryptoTests.test_open_checks_ciphertext_pin_before_publication) ... ok
+test_refuses_conflicting_private_output_and_final_symlink (sces_crypto_test.ScesCryptoTests.test_refuses_conflicting_private_output_and_final_symlink) ... ok
+test_refuses_wrong_kind_key_pin_and_tampering_without_output (sces_crypto_test.ScesCryptoTests.test_refuses_wrong_kind_key_pin_and_tampering_without_output) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.347s
+
+OK

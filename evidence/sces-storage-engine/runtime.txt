@@ -1,0 +1,10 @@
+ProductName:	macOS
+ProductVersion:	12.7.6
+BuildVersion:	21H1320
+x86_64
+Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on
+/dev/disk1s1   937454896 570919120 347585620    63%  655875 3475856200    0%   /System/Volumes/Data
+rustc 1.85.1 (4eb161250 2025-03-15)
+cargo 1.85.1 (d73d2caf9 2024-12-31)
+*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+3.12.13 OpenSSL 3.6.2 7 Apr 2026 3.37.0 48.0.1

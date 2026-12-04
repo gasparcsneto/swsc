@@ -12,7 +12,7 @@ import tempfile
 
 import distributed_protocol as protocol
 from distributed_edge import MIN_RESERVE, check_materialization, discover_worker
-from distributed_journal import Authority
+from distributed_journal import Authority, MAX_ANCHOR_BYTES
 from distributed_protocol import require
 import evidence_index as index
 
@@ -322,10 +322,10 @@ class Coordinator:
         Authority.create(authority, manifest, private_key)
         with coordinator.authority.session() as db:
             manifest, journal, anchor = coordinator.authority.read(db)
-            coordinator.install_cache(manifest, journal, anchor)
+            coordinator._install_cache(manifest, journal, anchor)
         return coordinator
 
-    def install_cache(self, manifest, active, anchor):
+    def _install_cache(self, manifest, active, anchor):
         with tempfile.TemporaryDirectory(prefix=".swsc-runtime-", dir=self.path.parent) as directory:
             staging = Path(directory) / "runtime.sqlite"
             fd = os.open(staging, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
@@ -336,12 +336,12 @@ class Coordinator:
                 db.execute("CREATE TABLE journal (seq INTEGER PRIMARY KEY, data BLOB NOT NULL)")
                 db.execute("INSERT INTO manifest VALUES (?)", (index.canonical(manifest),))
                 db.execute("INSERT INTO anchor VALUES (?)", (index.canonical(anchor),))
-                self.update_cache(db, active, anchor)
+                self._update_cache(db, active, anchor)
             os.link(staging, self.path, follow_symlinks=False)
             index.sync_parent(self.path)
 
     @staticmethod
-    def update_cache(db, active, anchor):
+    def _update_cache(db, active, anchor):
         db.execute("UPDATE anchor SET data=?", (index.canonical(anchor),))
         db.execute("DELETE FROM journal")
         db.executemany("INSERT INTO journal VALUES (?, ?)",
@@ -373,13 +373,13 @@ class Coordinator:
         require([raw for (raw,) in db.execute("SELECT data FROM journal ORDER BY seq")] == active, diagnostic)
 
     @classmethod
-    def recover(cls, database, raw, *, authority, public_key, private_key=None):
+    def recover(cls, database, raw, *, authority, public_key, known_anchor, private_key=None):
         require(isinstance(raw, bytes) and len(raw) <= protocol.MAX_SNAPSHOT,
                 "runtime checkpoint exceeds byte limit")
         protocol.decode(raw, "runtime-checkpoint", ("manifest", "anchor", "active"))
-        require(raw == cls.authority_checkpoint(authority, public_key),
-                "checkpoint is not the latest external anchor")
         coordinator = cls(database, authority=authority, public_key=public_key, private_key=private_key)
+        require(known_anchor is not None, "independently retained latest anchor is required for recovery")
+        trusted = coordinator.authority.verify_anchor(known_anchor)
         if os.path.lexists(coordinator.path):
             # Keep the cache write lock across the authority comparison and repair.
             with ExitStack() as stack:
@@ -389,27 +389,41 @@ class Coordinator:
                     cache.execute("SELECT name FROM sqlite_schema LIMIT 1").fetchone()
                 except sqlite3.DatabaseError as error:
                     raise ValueError("runtime cache is unreadable; recover into a new database") from error
-                coordinator.restore_checkpoint(raw, cache)
+                coordinator._restore_checkpoint(raw, trusted, cache)
         else:
-            coordinator.restore_checkpoint(raw)
+            coordinator._restore_checkpoint(raw, trusted)
         return coordinator
 
-    def restore_checkpoint(self, raw, cache=None):
+    def _local_recovery_anchor(self, cache, manifest):
+        diagnostic = "runtime cache anchor is unreadable; recover into a new database"
+        try:
+            metadata = cache.execute("SELECT typeof(data), length(data) FROM anchor LIMIT 2").fetchall()
+            require(len(metadata) == 1 and metadata[0][0] == "blob"
+                    and 0 < metadata[0][1] <= MAX_ANCHOR_BYTES, diagnostic)
+            known = self.authority.verify_anchor(cache.execute("SELECT data FROM anchor").fetchone()[0])
+        except (sqlite3.DatabaseError, ValueError) as error:
+            raise ValueError(diagnostic) from error
+        encoded = index.canonical(manifest)
+        metadata = cache.execute("SELECT typeof(data), length(data) FROM manifest LIMIT 2").fetchall()
+        require(metadata == [("blob", len(encoded))]
+                and cache.execute("SELECT data FROM manifest").fetchone()[0] == encoded,
+                "runtime cache manifest differs; recover into a new database")
+        return known
+
+    def _restore_checkpoint(self, raw, trusted, cache=None):
         with self.authority.session(write=True) as db:
             manifest, journal, anchor = self.authority.read(db)
+            self.authority.confirm_recovery_tip(db, trusted, anchor)
+            if cache is not None:
+                self.authority.require_extension(db, self._local_recovery_anchor(cache, manifest), anchor)
             active = self.active_entries(journal, anchor["epoch"])
             require(raw == self.checkpoint_bytes(manifest, active, anchor),
                     "checkpoint is not the latest external anchor")
             self.replay(manifest, journal, anchor)
             if cache is None:
-                self.install_cache(manifest, active, anchor)
+                self._install_cache(manifest, active, anchor)
             else:
-                encoded = index.canonical(manifest)
-                metadata = cache.execute("SELECT typeof(data), length(data) FROM manifest LIMIT 2").fetchall()
-                require(metadata == [("blob", len(encoded))]
-                        and cache.execute("SELECT data FROM manifest").fetchone()[0] == encoded,
-                        "runtime cache manifest differs; recover into a new database")
-                self.update_cache(cache, active, anchor)
+                self._update_cache(cache, active, anchor)
 
     @staticmethod
     def checkpoint_bytes(manifest, active, anchor):
@@ -419,13 +433,16 @@ class Coordinator:
         return raw
 
     @classmethod
-    def authority_checkpoint(cls, authority, public_key):
-        """Export the newest checkpoint from the authority without trusting a cache."""
+    def authority_checkpoint(cls, authority, public_key, *, known_anchor):
+        """Export a checkpoint only for an independently established authority tip."""
         external = Authority(authority, public_key)
+        require(known_anchor is not None, "independently retained latest anchor is required for recovery")
+        trusted = external.verify_anchor(known_anchor)
         # Opening writable lets SQLite roll back a hot journal before exporting
         # the last committed authority tip. No receipt is generated here.
         with external.session(write=True) as db:
             manifest, journal, anchor = external.read(db)
+            external.confirm_recovery_tip(db, trusted, anchor)
             return cls.checkpoint_bytes(manifest, cls.active_entries(journal, anchor["epoch"]), anchor)
 
     def replay(self, manifest, journal, anchor):

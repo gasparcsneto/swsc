@@ -14,6 +14,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 import distributed_protocol as protocol
 from distributed_edge import MIN_RESERVE, discover_worker
+from distributed_journal import MAX_ANCHOR_BYTES
 from distributed_runtime import Coordinator, Worker
 from evidence_index import canonical, opened_file, read_limited, sha256
 
@@ -59,6 +60,27 @@ def authority_arguments(command, *, write=False):
         command.add_argument("--private-key", required=True, help="private coordinator key PEM, mode 0600")
 
 
+def witness_arguments(command):
+    command.add_argument("--known-anchor", required=True,
+                         help="latest signed anchor already retained independently of the recovery source")
+
+
+def recovery_witness(args):
+    # This is a layout check. The operator must establish independent custody
+    # and freshness before passing the witness to either recovery command.
+    location = Path(args.known_anchor).resolve(strict=True)
+    source_paths = [args.authority, getattr(args, "database", None), getattr(args, "input", None)]
+    for source in source_paths:
+        if source is None or source == "-":
+            continue
+        path = Path(source).resolve()
+        protocol.require(not location.is_relative_to(path.parent),
+                         "keep the known anchor outside authority, cache and checkpoint directories")
+        protocol.require(not path.exists() or not location.samefile(path),
+                         "known anchor cannot alias a recovery input")
+    return read(args.known_anchor, MAX_ANCHOR_BYTES)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="action", required=True)
@@ -68,7 +90,11 @@ def main():
         if action in ("init", "apply", "recover"):
             command.add_argument("input", help="JSON filename, or - for stdin")
         authority_arguments(command, write=action in ("init", "apply", "rotate"))
-    authority_arguments(commands.add_parser("authority-snapshot", help="export the latest trusted checkpoint"))
+        if action == "recover":
+            witness_arguments(command)
+    authority_snapshot = commands.add_parser("authority-snapshot", help="export the checkpoint for a known tip")
+    authority_arguments(authority_snapshot)
+    witness_arguments(authority_snapshot)
     discover = commands.add_parser("discover")
     discover.add_argument("worker")
     discover.add_argument("workspace")
@@ -106,7 +132,7 @@ def main():
             return protocol.message("request", command="complete", body=worker.completed())
         return protocol.message("request", command="checkpoint", body={**lease, **progress, "release": True})
     if args.action == "authority-snapshot":
-        return Coordinator.authority_checkpoint(args.authority, public_key)
+        return Coordinator.authority_checkpoint(args.authority, public_key, known_anchor=recovery_witness(args))
 
     key_path = getattr(args, "private_key", None)
     key = private_signer(key_path, public_key) if key_path else None
@@ -115,7 +141,8 @@ def main():
                                          private_key=key)
     elif args.action == "recover":
         coordinator = Coordinator.recover(args.database, read(args.input, protocol.MAX_SNAPSHOT),
-                                          authority=args.authority, public_key=public_key)
+                                          authority=args.authority, public_key=public_key,
+                                          known_anchor=recovery_witness(args))
     else:
         coordinator = Coordinator(args.database, authority=args.authority, public_key=public_key, private_key=key)
     if args.action == "apply":

@@ -97,14 +97,31 @@ class Authority:
         raw = db.execute("SELECT data FROM anchors WHERE seq = ?", (seq,)).fetchone()[0]
         return self.verify_anchor(raw, seq)
 
-    def verify_anchor(self, raw, seq):
+    def verify_anchor(self, raw, seq=None):
+        require(isinstance(raw, bytes) and 0 < len(raw) <= MAX_ANCHOR_BYTES,
+                "expected a bounded signed authority anchor")
         signed = protocol.decode(raw, "anchor", (*ANCHOR_FIELDS, "signature"))
         anchor = protocol.verify(self.public_key, signed)
-        require(type(anchor["seq"]) is int and anchor["seq"] == seq
-                and protocol.positive(anchor["epoch"], min(SQLITE_INT_MAX, seq + GENESIS_EPOCH))
+        position = anchor["seq"]
+        require(index.is_uint(position, SQLITE_INT_MAX + 1) and (seq is None or position == seq)
+                and protocol.positive(anchor["epoch"], min(SQLITE_INT_MAX, position + GENESIS_EPOCH))
                 and index.is_hex(anchor["authority_id"], 32) and index.is_hex(anchor["manifest_sha256"])
                 and index.is_hex(anchor["tip_sha256"]), "invalid signed authority high-water")
         return signed
+
+    def require_extension(self, db, known, latest):
+        require(known["authority_id"] == latest["authority_id"],
+                "authority identity differs from the known anchor")
+        require(known["manifest_sha256"] == latest["manifest_sha256"],
+                "authority manifest differs from the known anchor")
+        require(latest["seq"] >= known["seq"] and latest["epoch"] >= known["epoch"],
+                "authority sequence or epoch regressed below the known anchor")
+        require(self.read_anchor(db, known["seq"]) == known,
+                "authority history does not contain the known anchor")
+
+    def confirm_recovery_tip(self, db, known, latest):
+        self.require_extension(db, known, latest)
+        require(known == latest, "independent anchor does not attest the current authority tip")
 
     @staticmethod
     def check_epoch_budget(count, size):
