@@ -988,8 +988,9 @@
   },
   "edge_node_macos": {
     "task": "P2-EDGE-NODE",
-    "status": "in_review",
+    "status": "accepted",
     "pr": 79,
+    "merge_sha": "85b8497798b16a5ceeccfabaed8dd24ab32dff3f",
     "remediation_report": "reports/edge-node-macos-remediation.md",
     "scope": "local_synthetic_macos_intel",
     "branch": "ops/macos-intel-edge-node",
@@ -1000,5 +1001,16 @@
     "independent_recovery_verified": false,
     "report": "reports/edge-node-macos.md",
     "runbook": "docs/phase2/EDGE-NODE-MACOS.md"
+  },
+  "sces_storage_engine": {
+    "task": "P2-STORAGE-EDGE",
+    "status": "in_review",
+    "source_sha": "85b8497798b16a5ceeccfabaed8dd24ab32dff3f",
+    "branch": "ops/sces-storage-engine",
+    "scope": "local_synthetic_experimental_swscst01",
+    "minimum_free_gib": 100,
+    "largest_qualified_mib": 256,
+    "recommended_container_mib": 64,
+    "report": "reports/sces-storage-engine.md"
   }
 }

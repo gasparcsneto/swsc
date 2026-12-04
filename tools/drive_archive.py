@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import subprocess
 import sys
 
 import drive_crypto as crypto
@@ -349,7 +350,7 @@ def main():
                 result = archive.describe(args.sha256)
             result["transfer"] = dict(store.counts)
         print(canonical(result).decode().rstrip())
-    except (OSError, ValueError, RuntimeError) as error:
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
         print(f"drive_archive: {error}", file=sys.stderr)
         return 1
     return 0

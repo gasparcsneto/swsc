@@ -1,0 +1,19 @@
+test_interrupt_after_first_write_before_read (drive_crypto_darwin_test.DarwinPipeTests.test_interrupt_after_first_write_before_read) ... ok
+test_interrupt_before_selector_setup (drive_crypto_darwin_test.DarwinPipeTests.test_interrupt_before_selector_setup) ... ok
+test_interrupt_during_exec_status_reaps_started_child (drive_crypto_darwin_test.DarwinPipeTests.test_interrupt_during_exec_status_reaps_started_child) ... ok
+test_interrupt_during_normal_wait_reaps_child (drive_crypto_darwin_test.DarwinPipeTests.test_interrupt_during_normal_wait_reaps_child) ... ok
+test_interrupt_during_reap_is_retried (drive_crypto_darwin_test.DarwinPipeTests.test_interrupt_during_reap_is_retried) ... ok
+test_read_failure_reaps_child (drive_crypto_darwin_test.DarwinPipeTests.test_read_failure_reaps_child) ... ok
+test_stalled_child_hits_deadline (drive_crypto_darwin_test.DarwinPipeTests.test_stalled_child_hits_deadline) ... ok
+test_write_failure_reaps_child (drive_crypto_darwin_test.DarwinPipeTests.test_write_failure_reaps_child) ... ok
+test_authentication_and_truncation_fail_closed (drive_crypto_test.DriveCryptoTests.test_authentication_and_truncation_fail_closed) ... ok
+test_bounded_incompressible_block (drive_crypto_test.DriveCryptoTests.test_bounded_incompressible_block) ... ok
+test_decompress_enforces_authenticated_length (drive_crypto_test.DriveCryptoTests.test_decompress_enforces_authenticated_length) ... ok
+test_name_is_opaque_and_specific_to_key (drive_crypto_test.DriveCryptoTests.test_name_is_opaque_and_specific_to_key) ... ok
+test_private_binary_key (drive_crypto_test.DriveCryptoTests.test_private_binary_key) ... ok
+test_roundtrip_randomizes_envelope (drive_crypto_test.DriveCryptoTests.test_roundtrip_randomizes_envelope) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.930s
+
+OK

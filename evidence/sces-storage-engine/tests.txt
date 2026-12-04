@@ -1,0 +1,13 @@
+test_corrupt_index_and_rebuild_without_original (sces_storage_test.StorageTest.test_corrupt_index_and_rebuild_without_original) ... ok
+test_corrupt_segment_never_publishes_raw (sces_storage_test.StorageTest.test_corrupt_segment_never_publishes_raw) ... ok
+test_dedup_order_and_idempotency (sces_storage_test.StorageTest.test_dedup_order_and_idempotency) ... ok
+test_interrupted_process_before_and_after_publication (sces_storage_test.StorageTest.test_interrupted_process_before_and_after_publication) ... ok
+test_nonblocking_writer_and_simulated_out_of_space (sces_storage_test.StorageTest.test_nonblocking_writer_and_simulated_out_of_space) ... ok
+test_short_reads_are_assembled_and_wrong_pin_is_rejected (sces_storage_test.StorageTest.test_short_reads_are_assembled_and_wrong_pin_is_rejected) ... ok
+test_sync_failure_keeps_container_recoverable_without_index (sces_storage_test.StorageTest.test_sync_failure_keeps_container_recoverable_without_index) ... ok
+test_two_publishers_have_one_active_writer (sces_storage_test.StorageTest.test_two_publishers_have_one_active_writer) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.465s
+
+OK

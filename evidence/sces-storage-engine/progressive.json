@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "seed": "SWSC edge storage benchmark v1",
+  "workers": 2,
+  "reserve_bytes": 107374182400,
+  "thermal": {
+    "available": false,
+    "exit_code": 0,
+    "diagnostic": "Error:Failed to get thermal warning level with error code 0xe00002bc\nError: Failed to get performance warning level with error code 0xe00002bc\nError: No CPU power status with error code 0xe00002bc"
+  },
+  "stages": [
+    {
+      "mib": 10,
+      "cases": [
+        {
+          "mode": "repeated",
+          "logical_mib": 10,
+          "raw_sha256": "42e5ec4e739b5e6d9cb078a2d4d09e2291eb8c6dba63ef70e16accbedbb55afb",
+          "exact": true,
+          "write_ns": 228254077,
+          "read_and_hash_ns": 161541333,
+          "selective_recovery_ns": 48231334,
+          "write_logical_mib_s": 43.810827527956924,
+          "read_logical_mib_s": 61.903661522961436,
+          "container_bytes": 673,
+          "container_allocated_bytes": 4096,
+          "sqlite_bytes": 16384,
+          "sqlite_allocated_bytes": 16384,
+          "estimated_peak_container_staging_bytes": 673,
+          "preflight_staging_budget_bytes": 41943040,
+          "allocated_write_floor_ratio": 0.001953125,
+          "cpu_user_seconds": 0.5816749999999999,
+          "cpu_sys_seconds": 0.30728999999999995,
+          "peak_self_rss_bytes": 51671040,
+          "peak_child_rss_bytes": 3137536,
+          "aggregate_peak_rss_upper_bound_bytes": 57946112,
+          "before": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1984719,
+            "swapouts_pages": 2124982
+          },
+          "after": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1984719,
+            "swapouts_pages": 2124982
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 150,
+            "compress_ns": 81270838,
+            "decompress_ns": 20893512,
+            "sha256_ns": 14218318,
+            "encrypt_ns": 51527,
+            "authenticate_ns": 13211
+          },
+          "case_wall_seconds": 0.8435797860001912,
+          "mean_total_cpu_pct_of_four_threads": 26.345018418915693
+        },
+        {
+          "mode": "structured",
+          "logical_mib": 10,
+          "raw_sha256": "c381bf8759a3353a857a9a177af82d0d5aee8677ff0a3be0e1566320c597f047",
+          "exact": true,
+          "write_ns": 496726113,
+          "read_and_hash_ns": 167751357,
+          "selective_recovery_ns": 40940779,
+          "write_logical_mib_s": 20.131818598391263,
+          "read_logical_mib_s": 59.61203640218541,
+          "container_bytes": 199193,
+          "container_allocated_bytes": 200704,
+          "sqlite_bytes": 16384,
+          "sqlite_allocated_bytes": 16384,
+          "estimated_peak_container_staging_bytes": 199193,
+          "preflight_staging_budget_bytes": 41943040,
+          "allocated_write_floor_ratio": 0.020703125,
+          "cpu_user_seconds": 0.7580109999999999,
+          "cpu_sys_seconds": 0.580625,
+          "peak_self_rss_bytes": 50577408,
+          "peak_child_rss_bytes": 3305472,
+          "aggregate_peak_rss_upper_bound_bytes": 57188352,
+          "before": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1984719,
+            "swapouts_pages": 2124982
+          },
+          "after": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1984719,
+            "swapouts_pages": 2124982
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 66277,
+            "compress_ns": 77910288,
+            "decompress_ns": 22479037,
+            "sha256_ns": 13683758,
+            "encrypt_ns": 111798,
+            "authenticate_ns": 85415
+          },
+          "case_wall_seconds": 1.125513912000315,
+          "mean_total_cpu_pct_of_four_threads": 29.73388391132621
+        },
+        {
+          "mode": "pseudorandom",
+          "logical_mib": 10,
+          "raw_sha256": "e66df168818ad22d3300377f7c625016a813c0a20c593578f5ac2d0fede0ef44",
+          "exact": true,
+          "write_ns": 649108178,
+          "read_and_hash_ns": 236768778,
+          "selective_recovery_ns": 69615241,
+          "write_logical_mib_s": 15.405752598606146,
+          "read_logical_mib_s": 42.2352984395603,
+          "container_bytes": 10486597,
+          "container_allocated_bytes": 10489856,
+          "sqlite_bytes": 16384,
+          "sqlite_allocated_bytes": 16384,
+          "estimated_peak_container_staging_bytes": 10486597,
+          "preflight_staging_budget_bytes": 41943040,
+          "allocated_write_floor_ratio": 1.001953125,
+          "cpu_user_seconds": 1.059916,
+          "cpu_sys_seconds": 0.7623819999999999,
+          "peak_self_rss_bytes": 52768768,
+          "peak_child_rss_bytes": 3526656,
+          "aggregate_peak_rss_upper_bound_bytes": 59822080,
+          "before": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1984719,
+            "swapouts_pages": 2124982
+          },
+          "after": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1984719,
+            "swapouts_pages": 2124982
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 4194413,
+            "compress_ns": 98203314,
+            "decompress_ns": 104253416,
+            "sha256_ns": 12871673,
+            "encrypt_ns": 4580797,
+            "authenticate_ns": 4996456
+          },
+          "case_wall_seconds": 1.5236809219986753,
+          "mean_total_cpu_pct_of_four_threads": 29.899599937393987
+        }
+      ],
+      "passed": true
+    },
+    {
+      "mib": 64,
+      "cases": [
+        {
+          "mode": "repeated",
+          "logical_mib": 64,
+          "raw_sha256": "ed5aa7a7b7535853319216993db13b8fb13a43c6154660fde124c42877362e45",
+          "exact": true,
+          "write_ns": 614758274,
+          "read_and_hash_ns": 968978122,
+          "selective_recovery_ns": 43122409,
+          "write_logical_mib_s": 104.10595954012325,
+          "read_logical_mib_s": 66.0489628681214,
+          "container_bytes": 469,
+          "container_allocated_bytes": 4096,
+          "sqlite_bytes": 16384,
+          "sqlite_allocated_bytes": 16384,
+          "estimated_peak_container_staging_bytes": 469,
+          "preflight_staging_budget_bytes": 110100480,
+          "allocated_write_floor_ratio": 0.00030517578125,
+          "cpu_user_seconds": 1.7448449999999998,
+          "cpu_sys_seconds": 0.481116,
+          "peak_self_rss_bytes": 76623872,
+          "peak_child_rss_bytes": 3178496,
+          "aggregate_peak_rss_upper_bound_bytes": 82980864,
+          "before": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1984719,
+            "swapouts_pages": 2124982
+          },
+          "after": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1984719,
+            "swapouts_pages": 2124982
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 150,
+            "compress_ns": 82143620,
+            "decompress_ns": 18093316,
+            "sha256_ns": 13354769,
+            "encrypt_ns": 45476,
+            "authenticate_ns": 11151
+          },
+          "case_wall_seconds": 2.222523767999519,
+          "mean_total_cpu_pct_of_four_threads": 25.038663613523184
+        },
+        {
+          "mode": "structured",
+          "logical_mib": 64,
+          "raw_sha256": "ed76397eaa28f8e68473f8bf18b2d28209069db2f335e1031ff9730b9987c8fb",
+          "exact": true,
+          "write_ns": 3404198852,
+          "read_and_hash_ns": 990915099,
+          "selective_recovery_ns": 47873951,
+          "write_logical_mib_s": 18.800311845002643,
+          "read_logical_mib_s": 64.58676436012203,
+          "container_bytes": 1062504,
+          "container_allocated_bytes": 1064960,
+          "sqlite_bytes": 16384,
+          "sqlite_allocated_bytes": 16384,
+          "estimated_peak_container_staging_bytes": 1062504,
+          "preflight_staging_budget_bytes": 110100480,
+          "allocated_write_floor_ratio": 0.01611328125,
+          "cpu_user_seconds": 3.675996,
+          "cpu_sys_seconds": 3.0681139999999996,
+          "peak_self_rss_bytes": 71475200,
+          "peak_child_rss_bytes": 3346432,
+          "aggregate_peak_rss_upper_bound_bytes": 78168064,
+          "before": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1984719,
+            "swapouts_pages": 2124982
+          },
+          "after": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1985545,
+            "swapouts_pages": 2124982
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 66277,
+            "compress_ns": 88850023,
+            "decompress_ns": 19469629,
+            "sha256_ns": 12599546,
+            "encrypt_ns": 114322,
+            "authenticate_ns": 82506
+          },
+          "case_wall_seconds": 5.098707663000823,
+          "mean_total_cpu_pct_of_four_threads": 33.06774209148707
+        },
+        {
+          "mode": "pseudorandom",
+          "logical_mib": 64,
+          "raw_sha256": "9f0ddcd05966235bf3132f19048569d210ba450f48610d86fd16f8363854f76b",
+          "exact": true,
+          "write_ns": 3983543872,
+          "read_and_hash_ns": 1422876998,
+          "selective_recovery_ns": 74355424,
+          "write_logical_mib_s": 16.06609643484805,
+          "read_logical_mib_s": 44.9792920188875,
+          "container_bytes": 67112683,
+          "container_allocated_bytes": 67112960,
+          "sqlite_bytes": 16384,
+          "sqlite_allocated_bytes": 16384,
+          "estimated_peak_container_staging_bytes": 67112683,
+          "preflight_staging_budget_bytes": 110100480,
+          "allocated_write_floor_ratio": 1.00030517578125,
+          "cpu_user_seconds": 4.892116,
+          "cpu_sys_seconds": 3.5506499999999996,
+          "peak_self_rss_bytes": 71327744,
+          "peak_child_rss_bytes": 3633152,
+          "aggregate_peak_rss_upper_bound_bytes": 78594048,
+          "before": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1985545,
+            "swapouts_pages": 2124982
+          },
+          "after": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1985737,
+            "swapouts_pages": 2124982
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 4194413,
+            "compress_ns": 95466323,
+            "decompress_ns": 100872826,
+            "sha256_ns": 12323138,
+            "encrypt_ns": 5026852,
+            "authenticate_ns": 4033417
+          },
+          "case_wall_seconds": 6.456585771999016,
+          "mean_total_cpu_pct_of_four_threads": 32.69052057131599
+        }
+      ],
+      "passed": true
+    },
+    {
+      "mib": 128,
+      "cases": [
+        {
+          "mode": "repeated",
+          "logical_mib": 128,
+          "raw_sha256": "0bb5c27832421eda845939d3bfc12639f38bae5a09065601190dbd40d5353601",
+          "exact": true,
+          "write_ns": 1089728526,
+          "read_and_hash_ns": 1987161245,
+          "selective_recovery_ns": 48834363,
+          "write_logical_mib_s": 117.46044720866561,
+          "read_logical_mib_s": 64.4134945375306,
+          "container_bytes": 469,
+          "container_allocated_bytes": 4096,
+          "sqlite_bytes": 24576,
+          "sqlite_allocated_bytes": 24576,
+          "estimated_peak_container_staging_bytes": 469,
+          "preflight_staging_budget_bytes": 193986560,
+          "allocated_write_floor_ratio": 0.000213623046875,
+          "cpu_user_seconds": 3.165791,
+          "cpu_sys_seconds": 0.73963,
+          "peak_self_rss_bytes": 79847424,
+          "peak_child_rss_bytes": 3153920,
+          "aggregate_peak_rss_upper_bound_bytes": 86155264,
+          "before": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1985737,
+            "swapouts_pages": 2124982
+          },
+          "after": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1985737,
+            "swapouts_pages": 2124982
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 150,
+            "compress_ns": 84049398,
+            "decompress_ns": 17658484,
+            "sha256_ns": 14993627,
+            "encrypt_ns": 46302,
+            "authenticate_ns": 11716
+          },
+          "case_wall_seconds": 3.9390897400007816,
+          "mean_total_cpu_pct_of_four_threads": 24.786316495541588
+        },
+        {
+          "mode": "structured",
+          "logical_mib": 128,
+          "raw_sha256": "6f18d1abad02f97eb4d8f97c4c3544480f2212d0419b83f5df03f2411c5af63c",
+          "exact": true,
+          "write_ns": 6514862193,
+          "read_and_hash_ns": 1989363376,
+          "selective_recovery_ns": 45281645,
+          "write_logical_mib_s": 19.64738412080791,
+          "read_logical_mib_s": 64.34219185102762,
+          "container_bytes": 2124796,
+          "container_allocated_bytes": 3162112,
+          "sqlite_bytes": 24576,
+          "sqlite_allocated_bytes": 24576,
+          "estimated_peak_container_staging_bytes": 2124796,
+          "preflight_staging_budget_bytes": 193986560,
+          "allocated_write_floor_ratio": 0.02374267578125,
+          "cpu_user_seconds": 7.023217000000001,
+          "cpu_sys_seconds": 5.964416,
+          "peak_self_rss_bytes": 71827456,
+          "peak_child_rss_bytes": 3334144,
+          "aggregate_peak_rss_upper_bound_bytes": 78495744,
+          "before": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1985801,
+            "swapouts_pages": 2124982
+          },
+          "after": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1985801,
+            "swapouts_pages": 2124982
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 66277,
+            "compress_ns": 82175396,
+            "decompress_ns": 24128403,
+            "sha256_ns": 12496272,
+            "encrypt_ns": 316678,
+            "authenticate_ns": 174674
+          },
+          "case_wall_seconds": 9.466139907999604,
+          "mean_total_cpu_pct_of_four_threads": 34.30023517036883
+        },
+        {
+          "mode": "pseudorandom",
+          "logical_mib": 128,
+          "raw_sha256": "9ad0a216e87096069908706b52d10f9d7c2f23da5fec92460315472781817ca1",
+          "exact": true,
+          "write_ns": 8158617498,
+          "read_and_hash_ns": 2942130077,
+          "selective_recovery_ns": 77315758,
+          "write_logical_mib_s": 15.688932595672963,
+          "read_logical_mib_s": 43.50589425009981,
+          "container_bytes": 134225148,
+          "container_allocated_bytes": 150999040,
+          "sqlite_bytes": 24576,
+          "sqlite_allocated_bytes": 24576,
+          "estimated_peak_container_staging_bytes": 134225148,
+          "preflight_staging_budget_bytes": 193986560,
+          "allocated_write_floor_ratio": 1.125213623046875,
+          "cpu_user_seconds": 9.657324000000001,
+          "cpu_sys_seconds": 7.16838,
+          "peak_self_rss_bytes": 84340736,
+          "peak_child_rss_bytes": 3670016,
+          "aggregate_peak_rss_upper_bound_bytes": 91680768,
+          "before": {
+            "free_pct": 79,
+            "page_bytes": 4096,
+            "swapins_pages": 1985865,
+            "swapouts_pages": 2124982
+          },
+          "after": {
+            "free_pct": 80,
+            "page_bytes": 4096,
+            "swapins_pages": 1985993,
+            "swapouts_pages": 2148075
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 4194413,
+            "compress_ns": 99593385,
+            "decompress_ns": 100872721,
+            "sha256_ns": 14064408,
+            "encrypt_ns": 6256280,
+            "authenticate_ns": 4084878
+          },
+          "case_wall_seconds": 12.715807214999586,
+          "mean_total_cpu_pct_of_four_threads": 33.08029076626841
+        }
+      ],
+      "passed": true
+    },
+    {
+      "mib": 256,
+      "cases": [
+        {
+          "mode": "repeated",
+          "logical_mib": 256,
+          "raw_sha256": "a628056e985233d39d0f47aeb5fd10d1c924620f0e84f7b8b47c8e74bdeb8ea4",
+          "exact": true,
+          "write_ns": 2022554932,
+          "read_and_hash_ns": 4415487191,
+          "selective_recovery_ns": 51261292,
+          "write_logical_mib_s": 126.57258200985169,
+          "read_logical_mib_s": 57.97774717177296,
+          "container_bytes": 468,
+          "container_allocated_bytes": 4096,
+          "sqlite_bytes": 32768,
+          "sqlite_allocated_bytes": 32768,
+          "estimated_peak_container_staging_bytes": 468,
+          "preflight_staging_budget_bytes": 361758720,
+          "allocated_write_floor_ratio": 0.0001373291015625,
+          "cpu_user_seconds": 6.090149,
+          "cpu_sys_seconds": 1.330103,
+          "peak_self_rss_bytes": 81408000,
+          "peak_child_rss_bytes": 3137536,
+          "aggregate_peak_rss_upper_bound_bytes": 87683072,
+          "before": {
+            "free_pct": 80,
+            "page_bytes": 4096,
+            "swapins_pages": 1985993,
+            "swapouts_pages": 2148075
+          },
+          "after": {
+            "free_pct": 80,
+            "page_bytes": 4096,
+            "swapins_pages": 1985993,
+            "swapouts_pages": 2148075
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 150,
+            "compress_ns": 88117322,
+            "decompress_ns": 17853468,
+            "sha256_ns": 13539584,
+            "encrypt_ns": 49226,
+            "authenticate_ns": 12283
+          },
+          "case_wall_seconds": 7.736680010999407,
+          "mean_total_cpu_pct_of_four_threads": 23.977507113679465
+        },
+        {
+          "mode": "structured",
+          "logical_mib": 256,
+          "raw_sha256": "bb64a7532693ab3473066c34789397edd0d4dc01abb17f47705bc095c3808ba3",
+          "exact": true,
+          "write_ns": 13265145382,
+          "read_and_hash_ns": 3952433379,
+          "selective_recovery_ns": 49215416,
+          "write_logical_mib_s": 19.2986953876417,
+          "read_logical_mib_s": 64.77022518840538,
+          "container_bytes": 4249337,
+          "container_allocated_bytes": 5259264,
+          "sqlite_bytes": 32768,
+          "sqlite_allocated_bytes": 32768,
+          "estimated_peak_container_staging_bytes": 4249337,
+          "preflight_staging_budget_bytes": 361758720,
+          "allocated_write_floor_ratio": 0.01971435546875,
+          "cpu_user_seconds": 13.841469,
+          "cpu_sys_seconds": 11.871004,
+          "peak_self_rss_bytes": 71856128,
+          "peak_child_rss_bytes": 3346432,
+          "aggregate_peak_rss_upper_bound_bytes": 78548992,
+          "before": {
+            "free_pct": 80,
+            "page_bytes": 4096,
+            "swapins_pages": 1985993,
+            "swapouts_pages": 2148075
+          },
+          "after": {
+            "free_pct": 80,
+            "page_bytes": 4096,
+            "swapins_pages": 1987270,
+            "swapouts_pages": 2148075
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 66277,
+            "compress_ns": 79010983,
+            "decompress_ns": 23786183,
+            "sha256_ns": 13994429,
+            "encrypt_ns": 156066,
+            "authenticate_ns": 186590
+          },
+          "case_wall_seconds": 18.720483905999572,
+          "mean_total_cpu_pct_of_four_threads": 34.337350905442705
+        },
+        {
+          "mode": "pseudorandom",
+          "logical_mib": 256,
+          "raw_sha256": "9783eb0cdb3f24e705dfd9283b1d10c1487849813f61de602e3a8e8615810afa",
+          "exact": true,
+          "write_ns": 15546243955,
+          "read_and_hash_ns": 5972546949,
+          "selective_recovery_ns": 70552818,
+          "write_logical_mib_s": 16.46700005101007,
+          "read_logical_mib_s": 42.862785707002736,
+          "container_bytes": 268449998,
+          "container_allocated_bytes": 285216768,
+          "sqlite_bytes": 32768,
+          "sqlite_allocated_bytes": 32768,
+          "estimated_peak_container_staging_bytes": 268449998,
+          "preflight_staging_budget_bytes": 361758720,
+          "allocated_write_floor_ratio": 1.0626373291015625,
+          "cpu_user_seconds": 18.286008000000002,
+          "cpu_sys_seconds": 13.60017,
+          "peak_self_rss_bytes": 79327232,
+          "peak_child_rss_bytes": 3649536,
+          "aggregate_peak_rss_upper_bound_bytes": 86626304,
+          "before": {
+            "free_pct": 80,
+            "page_bytes": 4096,
+            "swapins_pages": 1987270,
+            "swapouts_pages": 2148075
+          },
+          "after": {
+            "free_pct": 80,
+            "page_bytes": 4096,
+            "swapins_pages": 1987395,
+            "swapouts_pages": 2148075
+          },
+          "isolated": {
+            "sample_bytes": 4194304,
+            "frame_bytes": 4194413,
+            "compress_ns": 94846866,
+            "decompress_ns": 99488147,
+            "sha256_ns": 13124370,
+            "encrypt_ns": 5202881,
+            "authenticate_ns": 3916761
+          },
+          "case_wall_seconds": 23.988200631998552,
+          "mean_total_cpu_pct_of_four_threads": 33.23110650227982
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "unevaluated_mib": [
+    512,
+    1024,
+    2048,
+    5120,
+    10240,
+    25600,
+    51200
+  ],
+  "stop_reason": "thermal telemetry unavailable above the 256 MiB pilot cap"
+}
