@@ -1,0 +1,40 @@
+# SWSC Distributed Runtime e recuperação independente
+
+Base `85b8497798b16a5ceeccfabaed8dd24ab32dff3f`. Escopo de desenvolvimento sintético local e Zero Additional Cost. O runtime convencional usa arquivos em vez de rede. A fixture de recuperação usa SCES v1 e P2-INDEX existentes. O Persistent Storage Engine, a árvore C07, o produtor v2, os workflows, Duke OS e os registros compartilhados de governança ficam fora do diff para evitar alterações concorrentes com o MacBook. O estado deste trabalho fica no PR e neste relatório.
+
+## Decisões de arquitetura
+
+| Componente | Implementação experimental | Evidência reutilizada |
+| --- | --- | --- |
+| Coordinator | Diário operacional encadeado, exclusão de concessões, limites de fila e retomada. SQLite é uma projeção recuperável. | O #72 demonstrou reexecução, prefixo e digest de checkpoint com P2-INDEX. O #79 qualificou primitivas locais de publicação exclusiva. |
+| Worker | Passos sintéticos delimitados, progresso verificável, saída por identidade lógica, peso e reserva de recursos distintos. | O #73 mostrou oito hashes iguais entre execução serial e paralela local. O erro médio de 23,31% do proxy ofertas/tempo impede tratar peso como prazo. |
+| Collector | Aceite após oráculo, quarentena e preservação de observações divergentes. Recuperador SCES/P2-INDEX separado da fila. | O #71 reproduziu o binário, os 1.110 grupos de trace e os 120 pares H-S2. O #72 recuperou quatro fixtures em outro runner, sem persistência externa. |
+| Edge Node | Descoberta local de slots e espaço, troca por arquivos e execução Python sem dependências novas para fila. | O #79 registrou a bancada Darwin e a sonda APFS. Monterey continua limitado a síntese local. |
+
+[Controles do #71](https://github.com/gasparcsneto/swsc/actions/runs/47032654270) · [Piloto do #72](https://github.com/gasparcsneto/swsc/actions/runs/47123464756) · [Medição do #73](phase26-critical-path.md#medições-e-estimativa) · [Remediação do #79](edge-node-macos-remediation.md) · [Protocolo](../docs/phase2/DISTRIBUTED-RUNTIME.md)
+
+O oráculo pequeno é restrito ao runtime. A fixture de recuperação é um ensaio separado para que a validação cruzada use criptografia, contêineres e índice do projeto diretamente. Ambos permitem testar recuperação sem executar nenhuma linha científica da campanha. A fixture deriva entradas e SHA-256 dos brutos e do plano deterministicamente de sementes públicas, por origem. A chave é derivada de material público exclusivo da fixture. Cada exportação usa os nonces normais do SCES e produz uma nova âncora que fixa os bytes daquela emissão. Na recuperação, expectativa de origem, tamanho, SHA-256, autenticação, P2-INDEX e conteúdo integral são verificados antes da publicação em destino novo.
+
+## Riscos e limites
+
+| Risco | Mitigação exercitada | Limite residual |
+| --- | --- | --- |
+| Colisão de atribuição ou crash durante atualização | Transação serial, lease aleatório, deduplicação por recibo e rollback. Recuperação reexecuta a cadeia em SQLite novo. | O protocolo tem um único Coordinator ativo. Replicação por consenso e falha de energia ficam sem qualificação. |
+| Atraso, checkpoint corrompido ou replay | Fencing por prazo, oráculo do prefixo e verificação da âncora independente. Um resultado atrasado não conclui a tarefa. | O relógio do Coordinator pode sofrer saltos. Pin com origem não autenticada não confere autoridade. Preserve a âncora mais recente fora do cache. |
+| Divergência ou duplicidade de entrega | Um bruto elegível por ID. Recibos conflitantes levam a quarentena e permanecem auditáveis. | Uma referência SCES intercambiada ainda precisa de readback e AEAD. O runtime não tem destino externo para revogar ou publicar entregas. |
+| Pressão de recursos e estimativas imprecisas | Backpressure, limites de staging e do diário, disponibilidade por worker e distribuição ponderada determinística. | O orçamento de staging é declarado. A v1 não mede RSS, espaço durante execução, disponibilidade de I/O sustentado ou tempo de campanha. |
+| Exposição ou falsa prova de recuperação | Somente entradas sintéticas, nenhuma chave de produção, nenhuma atividade de rede. Guarda separada da âncora no ensaio futuro. | Um teste na mesma VM, mesmo com raiz nova, não comprova independência de host. O destinatário posterior deve registrar o ambiente e sua falta de acesso ao produtor. |
+
+## Validação e continuidade
+
+Execute na raiz do checkout.
+
+```sh
+python3 -B -m unittest discover -s tests -p distributed_runtime_test.py -v
+CARGO_NET_OFFLINE=true cargo build --release --locked --bin sces
+SWSC_RUNTIME_SCES_BIN="$PWD/target/release/sces" python3 -B -m unittest discover -s tests -p runtime_recovery_test.py -v
+```
+
+Em Linux x86_64 com Python 3.12.14 e Zstandard 1.5.7, passaram 11 testes do runtime e 10 da recuperação. O ensaio exercitou dois processos Worker, dois escritores disputando um grant, backpressure, pausa, interrupção durante uma transação, retomada de lease em outro worker, divergência e reconstrução do diário sem o SQLite original. A fixture testou bytes modificados, autenticação AEAD, pin externo, vínculo de origem e publicação sem sobrescrita. Em uma execução adicional com o rótulo Linux, o pacote de 5.900 B restaurou dois brutos de 1.119 B cada. O P2-INDEX reconstruiu uma posição e anexou a segunda, reproduzindo o checkpoint completo `380fdf7f69f7d962bfb3dffd1ab9be6e9a5e951f90a383ccbae7df3d4559162e`. O SO registrado foi Linux nos dois lados. A prova Mac/Linux segue pendente. [Fixture](../benchmarks/runtime_recovery/fixture.py) · [Instruções MacBook](../docs/phase2/DISTRIBUTED-RECOVERY-MAC.md)
+
+O Codex Cloud implementou o Coordinator, a interface, os testes de runtime e a documentação. Um perfil separado implementou a fixture e seus testes. A revisão consultiva por IA separada da autoria motivou a validação de limites e sequências do SQLite antes de carregar os recibos e a instalação exclusiva do diretório completo da fixture. A revisão independente do PR e os checks do head publicado são o próximo gate. Gates de produção, incluindo B-SCES-REVIEW e B-SCES-RECOVERY, permanecem abertos. A Fase 2.6 segue bloqueada. C01–C08, retenção integral e Duke OS somente leitura permanecem vigentes.
