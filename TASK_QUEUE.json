@@ -1145,7 +1145,7 @@
       "priority": 55,
       "kind": "verification",
       "title": "Qualificar nó Intel macOS como bancada local sintética",
-      "status": "in_review",
+      "status": "accepted",
       "role": "Technical Coordinator, Verification Engineer e Security Engineer",
       "depends_on": [
         "P2-5",
@@ -1154,8 +1154,25 @@
       "blockers": [],
       "branch": "ops/macos-intel-edge-node",
       "pr": 79,
+      "merge_sha": "85b8497798b16a5ceeccfabaed8dd24ab32dff3f",
       "acceptance": "Verificar build Darwin, suíte compatível, SCES sintético, checkpoints locais e plano operacional com reserva de 100 GiB. Registrar limitações do gate Linux e do Monterey. A instalação de serviços requer aprovação.",
       "evidence": "reports/edge-node-macos.md"
+    },
+    {
+      "id": "P2-STORAGE-EDGE",
+      "priority": 56,
+      "kind": "verification",
+      "status": "in_review",
+      "pr": 80,
+      "title": "Motor de armazenamento SCES experimental e local",
+      "role": "Technical Coordinator e Verification Engineer",
+      "depends_on": [
+        "P2-EDGE-NODE"
+      ],
+      "blockers": [],
+      "branch": "ops/sces-storage-engine",
+      "acceptance": "Validar persistência sintética, benchmark progressivo e limites operacionais sem acionar transporte.",
+      "evidence": "reports/sces-storage-engine.md"
     }
   ]
 }

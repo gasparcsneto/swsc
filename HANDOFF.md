@@ -60,3 +60,7 @@
 42. A branch `ops/macos-intel-edge-node` registra a bancada sintética no Mac Intel, o build operacional Darwin e a proposta de fila local com reserva de 100 GiB. Mantenha custódia de produção em ambiente elegível e obtenha aprovação antes de configurar launchd. A restauração independente e os gates científicos continuam pendentes. [Relatório](reports/edge-node-macos.md) · [Proposta](docs/phase2/EDGE-NODE-MACOS.md)
 
 43. A remediação do PR #79 elimina o bloqueio dos pipes Darwin e registra a prova APFS de publicação exclusiva como protótipo. Consulte a revisão independente do novo head e os checks oficiais antes do merge. Preserve o verificador REGEN congelado, B-SCES-REVIEW aberto e a Fase 2.6 bloqueada. [Remediação](reports/edge-node-macos-remediation.md)
+
+44. A branch `ops/sces-storage-engine` registra o motor local experimental, a reconstituição do índice e o benchmark sintético até 256 MiB lógicos. Retome pela revisão independente e pela medição de telemetria antes de ampliar escala. Preserve B-SCES-REVIEW, a retenção integral e o bloqueio da Fase 2.6. [Relatório](reports/sces-storage-engine.md)
+
+45. A remediação do PR #80 coordena os três caminhos de escrita, verifica a reserva junto às publicações e impede uso do índice enquanto estiver ausente, parcial ou em reconstrução. Retome pela revisão independente do novo head. O teto experimental permanece 256 MiB e a Fase 2.6 permanece bloqueada. [Remediação](reports/sces-storage-engine-remediation.md)
