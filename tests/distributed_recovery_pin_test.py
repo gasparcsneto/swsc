@@ -1,4 +1,4 @@
-"""Defensive tests for recovery with an independently retained signed high-water."""
+"""Defensive tests for recovery against an independently witnessed high-water."""
 
 from contextlib import closing
 from pathlib import Path
@@ -10,6 +10,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+from uuid import uuid4
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -18,7 +19,9 @@ TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 import distributed_protocol as protocol
 from distributed_runtime import Coordinator
-from evidence_index import canonical, json_obj
+from distributed_witness import RecoverySession
+from distributed_witness_store import TrustWitness
+from evidence_index import canonical, json_obj, sha256
 
 
 TASK = {"id": "fixture", "seed": 7, "steps": 64, "weight": 40,
@@ -28,7 +31,9 @@ import os, sys
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 sys.path.insert(0, sys.argv[1])
+sys.path.insert(0, str(Path(sys.argv[1]).parent / 'tests'))
 from distributed_runtime import Coordinator
+from distributed_recovery_pin_test import fixture_confirmation
 
 original = Coordinator._update_cache
 def stop_after_writes(db, active, anchor):
@@ -38,8 +43,10 @@ def stop_after_writes(db, active, anchor):
 Coordinator._update_cache = staticmethod(stop_after_writes)
 path, authority, checkpoint, witness = map(Path, sys.argv[2:6])
 key = Ed25519PublicKey.from_public_bytes(bytes.fromhex(sys.argv[6]))
+confirm = fixture_confirmation(witness.parent, key, authority, witness.read_bytes())
+session, proof = confirm()
 Coordinator.recover(path, checkpoint.read_bytes(), authority=authority, public_key=key,
-                    known_anchor=witness.read_bytes())
+                    witness=session, confirmation=proof)
 """
 
 
@@ -53,6 +60,25 @@ def read_cached_anchor(path):
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
         encoded, = db.execute("SELECT data FROM anchor").fetchone()
     return encoded
+
+
+def fixture_confirmation(root, producer_key, authority, observed_anchor):
+    """Simulate a separate witness before opening any recovery candidate."""
+    directory = Path(tempfile.mkdtemp(prefix="witness-", dir=root))
+    private_key = Ed25519PrivateKey.generate()
+    public_key = private_key.public_key()
+    witness_id = uuid4().hex
+    store, state = TrustWitness.create(directory / "current.sqlite", witness_id, private_key,
+                                       producer_key, authority, observed_anchor=observed_anchor)
+    key_sha = sha256(public_key.public_bytes_raw())
+    state_sha = sha256(canonical(state))
+
+    def attest():
+        session = RecoverySession.create(witness_id, public_key, public_key_sha256=key_sha,
+                                         state_sha256=state_sha)
+        return session, store.confirm(session.challenge, known_state_sha256=state_sha)
+
+    return attest
 
 
 class DistributedRecoveryPinTest(unittest.TestCase):
@@ -80,19 +106,23 @@ class DistributedRecoveryPinTest(unittest.TestCase):
         target.chmod(0o600)
         return target
 
-    def recover(self, raw, known_anchor, *, path=None, authority=None, writable=False):
+    def attest(self, observed_anchor, *, authority=None):
+        return fixture_confirmation(self.root, self.key, authority or self.authority, observed_anchor)
+
+    def recover(self, raw, proof, *, path=None, authority=None, writable=False):
+        session, confirmation = proof
         return Coordinator.recover(path or self.cache, raw, authority=authority or self.authority,
-                                   public_key=self.key, known_anchor=known_anchor,
+                                   public_key=self.key, witness=session, confirmation=confirmation,
                                    private_key=self.private_key if writable else None)
 
-    def export(self, known_anchor, authority=None):
-        return Coordinator.authority_checkpoint(authority or self.authority, self.key,
-                                                known_anchor=known_anchor)
+    def candidate(self, authority=None):
+        return Coordinator.candidate_checkpoint(authority or self.authority, self.key)
 
     def branch_at_genesis(self, name):
         authority = self.clone(self.authority, name)
         cache = self.cache.with_name(name + ".sqlite")
-        return self.recover(self.genesis, self.genesis_pin, path=cache, authority=authority, writable=True)
+        confirm = self.attest(self.genesis_pin, authority=authority)
+        return self.recover(self.genesis, confirm(), path=cache, authority=authority, writable=True)
 
     @staticmethod
     def register(coordinator, name, now=1):
@@ -122,21 +152,20 @@ class DistributedRecoveryPinTest(unittest.TestCase):
     def test_old_signed_authority_cannot_rewind_verified_delivery_or_reuse_positions(self):
         old = self.clone(self.authority, "old")
         verified = self.finish_fixture()
-        current_pin = canonical(verified["anchor"])
+        current = self.attest(canonical(verified["anchor"]))
+        stale = self.attest(self.genesis_pin, authority=old)
         with self.assertRaises(ValueError):
-            self.recover(self.genesis, current_pin)
+            self.recover(self.genesis, current())
+        self.assertEqual(self.candidate(old), self.genesis)
         with self.assertRaises(ValueError):
-            self.export(current_pin, old)
-        self.assertEqual(self.export(self.genesis_pin, old), self.genesis)
-        with self.assertRaises(ValueError):
-            self.recover(self.genesis, current_pin, authority=old)
+            self.recover(self.genesis, current(), authority=old)
         # Even a stale but genuinely retained witness cannot override the newer cache.
         with self.assertRaises(ValueError):
-            self.recover(self.genesis, self.genesis_pin, authority=old, writable=True)
+            self.recover(self.genesis, stale(), authority=old, writable=True)
         stale_writer = Coordinator(self.cache, authority=old, public_key=self.key, private_key=self.private_key)
         with self.assertRaisesRegex(ValueError, "cache differs from the latest external anchor"):
             self.register(stale_writer, "unrecorded")
-        self.assertEqual(self.export(self.genesis_pin, old), self.genesis)
+        self.assertEqual(self.candidate(old), self.genesis)
         self.assert_intact(verified)
         advanced = self.coordinator.submit(6, "pause", paused=True)
         self.assertEqual(advanced["seq"], 6)
@@ -153,8 +182,9 @@ class DistributedRecoveryPinTest(unittest.TestCase):
         other_status = other.status()
         self.assertNotEqual(verified["anchor"]["authority_id"], other_status["anchor"]["authority_id"])
         self.assertEqual(verified["anchor"]["manifest_sha256"], other_status["anchor"]["manifest_sha256"])
+        confirm = self.attest(canonical(other_status["anchor"]), authority=other.authority.path)
         with self.assertRaisesRegex(ValueError, "authority identity differs"):
-            self.recover(other.checkpoint(), canonical(other_status["anchor"]), authority=other.authority.path)
+            self.recover(other.checkpoint(), confirm(), authority=other.authority.path)
         self.assert_intact(verified)
 
     def test_different_manifest_with_same_plan_and_authority_is_rejected(self):
@@ -171,8 +201,9 @@ class DistributedRecoveryPinTest(unittest.TestCase):
         self.assertEqual(new_anchor["authority_id"], label)
         self.assertEqual(new_anchor["seq"], verified["anchor"]["seq"])
         self.assertNotEqual(new_anchor["manifest_sha256"], verified["anchor"]["manifest_sha256"])
+        confirm = self.attest(canonical(new_anchor), authority=other.authority.path)
         with self.assertRaisesRegex(ValueError, "manifest differs"):
-            self.recover(other.checkpoint(), canonical(new_anchor), authority=other.authority.path)
+            self.recover(other.checkpoint(), confirm(), authority=other.authority.path)
         self.assert_intact(verified)
 
     def test_signed_same_sequence_fork_cannot_replace_observed_cache(self):
@@ -183,8 +214,9 @@ class DistributedRecoveryPinTest(unittest.TestCase):
         for field in ("authority_id", "manifest_sha256", "seq", "epoch"):
             self.assertEqual(current["anchor"][field], fork[field])
         self.assertNotEqual(current["anchor"]["tip_sha256"], fork["tip_sha256"])
+        confirm = self.attest(canonical(fork), authority=other.authority.path)
         with self.assertRaisesRegex(ValueError, "history does not contain"):
-            self.recover(other.checkpoint(), canonical(fork), authority=other.authority.path)
+            self.recover(other.checkpoint(), confirm(), authority=other.authority.path)
         self.assert_intact(current)
 
     def test_higher_sequence_cannot_regress_observed_epoch(self):
@@ -197,8 +229,9 @@ class DistributedRecoveryPinTest(unittest.TestCase):
         current, wrong = self.coordinator.status(), other.status()["anchor"]
         self.assertGreater(wrong["seq"], current["anchor"]["seq"])
         self.assertLess(wrong["epoch"], current["anchor"]["epoch"])
+        confirm = self.attest(canonical(wrong), authority=other.authority.path)
         with self.assertRaisesRegex(ValueError, "sequence or epoch regressed"):
-            self.recover(other.checkpoint(), canonical(wrong), authority=other.authority.path)
+            self.recover(other.checkpoint(), confirm(), authority=other.authority.path)
         self.assert_intact(current)
 
     def test_legitimate_forward_recovery_carries_verified_delivery_across_epoch(self):
@@ -206,49 +239,47 @@ class DistributedRecoveryPinTest(unittest.TestCase):
         verified = self.finish_fixture()
         self.coordinator.submit(6, "rotate")
         current = self.coordinator.status()
-        known = canonical(current["anchor"])
+        confirm = self.attest(canonical(current["anchor"]))
         self.assertGreater(current["anchor"]["epoch"], verified["anchor"]["epoch"])
         self.assertEqual(read_cached_anchor(stale), self.genesis_pin)
-        restored = self.recover(self.export(known), known, path=stale)
+        restored = self.recover(self.candidate(), confirm(), path=stale)
         self.assertEqual(restored.status(), current)
         self.assertEqual(restored.status()["deliveries"], verified["deliveries"])
 
     def test_missing_cache_requires_independent_current_witness(self):
+        stale = self.attest(self.genesis_pin)
         current = self.finish_fixture()
-        known = canonical(current["anchor"])
+        confirm = self.attest(canonical(current["anchor"]))
         fresh = self.cache.with_name("fresh.sqlite")
-        raw = self.export(known)
+        raw = self.candidate()
         with self.assertRaises(ValueError):
-            self.recover(raw, self.genesis_pin, path=fresh)
+            self.recover(raw, stale(), path=fresh)
         self.assertFalse(fresh.exists())
-        self.assertEqual(self.recover(raw, known, path=fresh).status(), current)
+        self.assertEqual(self.recover(raw, confirm(), path=fresh).status(), current)
 
     def test_corrupt_cache_is_preserved_and_recovery_uses_a_fresh_path(self):
         current = self.finish_fixture()
-        known = canonical(current["anchor"])
+        confirm = self.attest(canonical(current["anchor"]))
         corrupt = self.cache.with_name("damaged.sqlite")
         corrupt.write_bytes(b"synthetic unreadable cache")
         corrupt.chmod(0o600)
-        raw = self.export(known)
+        raw = self.candidate()
         with self.assertRaisesRegex(ValueError, "unreadable|new database"):
-            self.recover(raw, known, path=corrupt)
+            self.recover(raw, confirm(), path=corrupt)
         self.assertEqual(corrupt.read_bytes(), b"synthetic unreadable cache")
         fresh = self.cache.with_name("fresh.sqlite")
-        self.assertEqual(self.recover(raw, known, path=fresh).status(), current)
+        self.assertEqual(self.recover(raw, confirm(), path=fresh).status(), current)
 
-    def test_no_independent_witness_cannot_export_or_recover(self):
+    def test_candidate_does_not_authorize_recovery_without_independent_witness(self):
         verified = self.finish_fixture()
-        raw = self.coordinator.checkpoint()
+        raw = self.candidate()
+        self.assertEqual(raw, self.coordinator.checkpoint())
         fresh = self.cache.with_name("fresh.sqlite")
         with self.assertRaises(ValueError):
-            self.export(None)
-        with self.assertRaises(ValueError):
-            self.export(self.genesis_pin)
-        with self.assertRaises(ValueError):
-            self.recover(raw, None, path=fresh)
+            self.recover(raw, (None, None), path=fresh)
         self.assertFalse(fresh.exists())
         with self.assertRaises(ValueError):
-            self.recover(raw, None)
+            self.recover(raw, (None, None))
         self.assert_intact(verified)
 
     def test_process_interruption_rolls_back_cache_replacement(self):
@@ -256,8 +287,9 @@ class DistributedRecoveryPinTest(unittest.TestCase):
         known_file, checkpoint_file = self.root / "witness.json", self.root / "checkpoint.json"
         verified = self.finish_fixture()
         known = canonical(verified["anchor"])
+        confirm = self.attest(known)
         known_file.write_bytes(known)
-        checkpoint_file.write_bytes(self.export(known))
+        checkpoint_file.write_bytes(self.candidate())
         outcome = subprocess.run(
             [sys.executable, "-B", "-c", INTERRUPT_RECOVERY, TOOLS, stale, self.authority,
              checkpoint_file, known_file, self.key.public_bytes_raw().hex()], capture_output=True, timeout=15,
@@ -269,5 +301,5 @@ class DistributedRecoveryPinTest(unittest.TestCase):
         self.assertEqual(encoded, self.genesis_pin)
         self.assertEqual(json_obj(encoded)["seq"], 0)
         self.assert_intact(verified)
-        restored = self.recover(checkpoint_file.read_bytes(), known, path=stale)
+        restored = self.recover(checkpoint_file.read_bytes(), confirm(), path=stale)
         self.assertEqual(restored.status(), verified)

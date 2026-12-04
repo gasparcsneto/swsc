@@ -20,6 +20,7 @@ sys.path.insert(0, str(TOOLS))
 import distributed_protocol as protocol
 from distributed_edge import MIN_RESERVE
 from distributed_journal import Authority
+from distributed_recovery_pin_test import fixture_confirmation
 from distributed_runtime import Collector, Coordinator, discover_worker, Worker
 from evidence_index import canonical, json_obj
 
@@ -82,12 +83,17 @@ class DistributedRuntimeTest(unittest.TestCase):
         return Coordinator(self.path, authority=self.authority, public_key=self.public_key,
                            private_key=self.key if write else None)
 
-    def recover(self, raw, known_anchor, *, path=None):
-        return Coordinator.recover(self.path if path is None else path, raw, authority=self.authority,
-                                   public_key=self.public_key, known_anchor=known_anchor, private_key=self.key)
+    def attest(self, observed_anchor):
+        return fixture_confirmation(self.root, self.public_key, self.authority, observed_anchor)
 
-    def authority_checkpoint(self, known_anchor):
-        return Coordinator.authority_checkpoint(self.authority, self.public_key, known_anchor=known_anchor)
+    def recover(self, raw, proof, *, path=None):
+        session, confirmation = proof
+        return Coordinator.recover(self.path if path is None else path, raw, authority=self.authority,
+                                   public_key=self.public_key, witness=session, confirmation=confirmation,
+                                   private_key=self.key)
+
+    def candidate(self):
+        return Coordinator.candidate_checkpoint(self.authority, self.public_key)
 
     def assignment(self, signed):
         return protocol.validate_assignment(signed, self.manifest, self.public_key)
@@ -302,28 +308,28 @@ class DistributedRuntimeTest(unittest.TestCase):
         self.start(coordinator, grant, 2)
         coordinator.submit(3, "checkpoint", **self.lease(grant), **self.worker(grant).advance(9), release=True)
         state = coordinator.status()
-        retained = canonical(state["anchor"])
+        confirm = self.attest(canonical(state["anchor"]))
         snapshot = coordinator.checkpoint()
-        self.assertEqual(self.authority_checkpoint(retained), snapshot)
+        self.assertEqual(self.candidate(), snapshot)
         self.path.unlink()
         new_path = self.path.with_name("restored.sqlite")
         with self.assertRaises(ValueError):
-            self.recover(snapshot[:-2] + b"xx", retained, path=new_path)
+            self.recover(snapshot[:-2] + b"xx", confirm(), path=new_path)
         tampered = json_obj(snapshot)
         tampered["active"][0]["outcome"] = "Forged"
-        with self.assertRaisesRegex(ValueError, "latest external anchor"):
-            self.recover(canonical(tampered), retained, path=new_path)
+        with self.assertRaisesRegex(ValueError, "candidate authority tip"):
+            self.recover(canonical(tampered), confirm(), path=new_path)
         self.assertFalse(new_path.exists())
-        restored = self.recover(snapshot, retained, path=new_path)
+        restored = self.recover(snapshot, confirm(), path=new_path)
         self.assertEqual(restored.checkpoint(), snapshot)
         self.assertEqual(restored.status(), state)
         retry, = restored.submit(4, "dispatch")["outcome"]
         self.assertEqual(self.assignment(retry)["resume"]["offset"], 9)
-        latest_retained = canonical(restored.status()["anchor"])
+        latest = self.attest(canonical(restored.status()["anchor"]))
         with self.assertRaisesRegex(ValueError, "anchor|authority"):
-            self.recover(snapshot, latest_retained)
+            self.recover(snapshot, latest())
         with self.assertRaisesRegex(ValueError, "anchor|authority"):
-            self.authority_checkpoint(retained)
+            self.recover(self.candidate(), confirm())
         self.assertFalse(self.path.exists())
 
     def test_interrupted_process_rolls_back_sqlite_transaction(self):
@@ -343,7 +349,7 @@ class DistributedRuntimeTest(unittest.TestCase):
     def test_local_index_refuses_wrong_sequences_and_oversize_records(self):
         coordinator = self.coordinator([task("single")])
         self.register(coordinator, "alpha")
-        retained = canonical(coordinator.status()["anchor"])
+        confirm = self.attest(canonical(coordinator.status()["anchor"]))
         snapshot = coordinator.checkpoint()
         corruptions = (
             ("UPDATE journal SET seq=2", ()),
@@ -356,8 +362,8 @@ class DistributedRuntimeTest(unittest.TestCase):
                     database.execute(statement, parameters)
                 with self.assertRaises((ValueError, sqlite3.DatabaseError)):
                     self.reopen(write=False).status()
-                self.assertEqual(self.authority_checkpoint(retained), snapshot)
-                self.assertEqual(self.recover(snapshot, retained).checkpoint(), snapshot)
+                self.assertEqual(self.candidate(), snapshot)
+                self.assertEqual(self.recover(snapshot, confirm()).checkpoint(), snapshot)
 
     def test_latest_authority_detects_rollback_and_truncated_cache(self):
         coordinator = self.coordinator([task("single")])
@@ -366,20 +372,19 @@ class DistributedRuntimeTest(unittest.TestCase):
         rollback_authority = self.authority.read_bytes()
         coordinator.submit(2, "dispatch")
         expected = coordinator.status()
-        retained = canonical(expected["anchor"])
+        confirm = self.attest(canonical(expected["anchor"]))
         latest = coordinator.checkpoint()
         latest_authority = self.authority.read_bytes()
         self.path.write_bytes(rollback_cache)
 
         # Both databases can be rolled back to a mutually consistent, signed older tip.
-        # The separately retained anchor must still stop both recovery entry points.
+        # The newer retained witness must reject the otherwise valid old candidate.
         self.authority.write_bytes(rollback_authority)
         try:
-            with self.assertRaisesRegex(ValueError, "regressed|known anchor"):
-                self.authority_checkpoint(retained)
+            self.assertEqual(self.candidate(), before)
             rejected = self.path.with_name("rolled-back.sqlite")
-            with self.assertRaisesRegex(ValueError, "regressed|known anchor"):
-                self.recover(before, retained, path=rejected)
+            with self.assertRaisesRegex(ValueError, "regressed|anchor|witness"):
+                self.recover(before, confirm(), path=rejected)
             self.assertFalse(rejected.exists())
             self.assertEqual(self.path.read_bytes(), rollback_cache)
         finally:
@@ -387,9 +392,9 @@ class DistributedRuntimeTest(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "cache.*external|recover"):
             self.reopen().submit(3, "tick")
-        with self.assertRaisesRegex(ValueError, "latest external anchor"):
-            self.recover(before, retained)
-        recovered = self.recover(self.authority_checkpoint(retained), retained)
+        with self.assertRaisesRegex(ValueError, "candidate authority tip"):
+            self.recover(before, confirm())
+        recovered = self.recover(self.candidate(), confirm())
         self.assertEqual(recovered.checkpoint(), latest)
         self.assertEqual(recovered.status(), expected)
 
@@ -398,12 +403,12 @@ class DistributedRuntimeTest(unittest.TestCase):
         with self.assertRaises((ValueError, sqlite3.DatabaseError)):
             self.reopen().submit(3, "tick")
         new_path = self.path.with_name("replacement.sqlite")
-        with self.assertRaisesRegex(ValueError, "latest external anchor"):
-            self.recover(before, retained, path=new_path)
+        with self.assertRaisesRegex(ValueError, "candidate authority tip"):
+            self.recover(before, confirm(), path=new_path)
         self.assertFalse(new_path.exists())
         with self.assertRaisesRegex(ValueError, "new database|new cache"):
-            self.recover(latest, retained)
-        restored = self.recover(latest, retained, path=new_path)
+            self.recover(latest, confirm())
+        restored = self.recover(latest, confirm(), path=new_path)
         self.assertEqual(restored.status(), expected)
         self.assertEqual(restored.checkpoint(), latest)
         self.assertEqual(self.path.read_bytes(), truncated)
@@ -427,14 +432,14 @@ class DistributedRuntimeTest(unittest.TestCase):
         self.assertEqual(verified["authority_id"], expected["anchor"]["authority_id"])
         self.assertEqual(verified["epoch"], expected["anchor"]["epoch"] + 1)
         self.assertEqual(verified["seq"], registered["seq"] + 1)
-        retained = canonical(anchor)
-        latest = self.authority_checkpoint(retained)
+        confirm = self.attest(canonical(anchor))
+        latest = self.candidate()
         self.assertNotEqual(latest, before)
         with self.assertRaises((ValueError, sqlite3.DatabaseError)):
             self.reopen(write=False).checkpoint()
-        with self.assertRaisesRegex(ValueError, "latest external anchor"):
-            self.recover(before, retained)
-        restored = self.recover(latest, retained, path=self.path.with_name("after-rotation.sqlite"))
+        with self.assertRaisesRegex(ValueError, "candidate authority tip"):
+            self.recover(before, confirm())
+        restored = self.recover(latest, confirm(), path=self.path.with_name("after-rotation.sqlite"))
         self.assertEqual(restored.checkpoint(), latest)
         self.assertEqual(restored.status(), {**expected, "anchor": anchor, "active_receipts": 1})
         self.assertIs(restored.submit(3, "rotate")["changed"], False)
@@ -447,13 +452,12 @@ class DistributedRuntimeTest(unittest.TestCase):
         coordinator = self.coordinator([task("single")])
         old = self.register(coordinator, "alpha")
         rotation = coordinator.submit(2, "rotate")
-        retained = canonical(coordinator.status()["anchor"])
         snapshot = json_obj(coordinator.checkpoint())
         self.assertEqual(snapshot["active"], [rotation])
         self.assertEqual(protocol.verify(self.public_key, snapshot["anchor"])["seq"], rotation["seq"])
         other = Ed25519PrivateKey.generate().public_key()
         with self.assertRaisesRegex(ValueError, "signature"):
-            Coordinator.authority_checkpoint(self.authority, other, known_anchor=retained)
+            Coordinator.candidate_checkpoint(self.authority, other)
 
         with closing(sqlite3.connect(self.authority)) as database, database:
             archived, = database.execute("SELECT data FROM journal WHERE seq=?", (old["seq"],)).fetchone()
@@ -461,20 +465,20 @@ class DistributedRuntimeTest(unittest.TestCase):
             rewritten = canonical({**old, "outcome": "Rewritten"})
             database.execute("UPDATE journal SET data=? WHERE seq=?", (rewritten, old["seq"]))
         with self.assertRaisesRegex(ValueError, "authority receipt chain|high-water"):
-            self.authority_checkpoint(retained)
+            self.candidate()
         with self.assertRaisesRegex(ValueError, "authority receipt chain|high-water"):
             self.reopen(write=False).status()
 
     def test_cache_cannot_operate_without_the_external_authority(self):
         coordinator = self.coordinator([task("single")])
         self.register(coordinator, "alpha")
-        retained = canonical(coordinator.status()["anchor"])
+        confirm = self.attest(canonical(coordinator.status()["anchor"]))
         snapshot, cache = coordinator.checkpoint(), self.path.read_bytes()
         unavailable = self.authority.with_name("held-authority.sqlite")
         self.authority.rename(unavailable)
         try:
             for operation in (coordinator.status, coordinator.checkpoint,
-                              lambda: coordinator.submit(2, "dispatch"), lambda: self.recover(snapshot, retained)):
+                              lambda: coordinator.submit(2, "dispatch"), lambda: self.recover(snapshot, confirm())):
                 with self.subTest(operation=operation):
                     with self.assertRaises(FileNotFoundError):
                         operation()

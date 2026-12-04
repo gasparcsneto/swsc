@@ -13,6 +13,7 @@ import tempfile
 import distributed_protocol as protocol
 from distributed_edge import MIN_RESERVE, check_materialization, discover_worker
 from distributed_journal import Authority, MAX_ANCHOR_BYTES
+from distributed_witness import RecoverySession
 from distributed_protocol import require
 import evidence_index as index
 
@@ -373,13 +374,13 @@ class Coordinator:
         require([raw for (raw,) in db.execute("SELECT data FROM journal ORDER BY seq")] == active, diagnostic)
 
     @classmethod
-    def recover(cls, database, raw, *, authority, public_key, known_anchor, private_key=None):
+    def recover(cls, database, raw, *, authority, public_key, witness, confirmation, private_key=None):
         require(isinstance(raw, bytes) and len(raw) <= protocol.MAX_SNAPSHOT,
                 "runtime checkpoint exceeds byte limit")
         protocol.decode(raw, "runtime-checkpoint", ("manifest", "anchor", "active"))
+        require(isinstance(witness, RecoverySession) and confirmation is not None,
+                "independent Trust Witness confirmation is required for recovery")
         coordinator = cls(database, authority=authority, public_key=public_key, private_key=private_key)
-        require(known_anchor is not None, "independently retained latest anchor is required for recovery")
-        trusted = coordinator.authority.verify_anchor(known_anchor)
         if os.path.lexists(coordinator.path):
             # Keep the cache write lock across the authority comparison and repair.
             with ExitStack() as stack:
@@ -389,9 +390,9 @@ class Coordinator:
                     cache.execute("SELECT name FROM sqlite_schema LIMIT 1").fetchone()
                 except sqlite3.DatabaseError as error:
                     raise ValueError("runtime cache is unreadable; recover into a new database") from error
-                coordinator._restore_checkpoint(raw, trusted, cache)
+                coordinator._restore_checkpoint(raw, witness, confirmation, cache)
         else:
-            coordinator._restore_checkpoint(raw, trusted)
+            coordinator._restore_checkpoint(raw, witness, confirmation)
         return coordinator
 
     def _local_recovery_anchor(self, cache, manifest):
@@ -410,16 +411,17 @@ class Coordinator:
                 "runtime cache manifest differs; recover into a new database")
         return known
 
-    def _restore_checkpoint(self, raw, trusted, cache=None):
+    def _restore_checkpoint(self, raw, witness, confirmation, cache=None):
         with self.authority.session(write=True) as db:
             manifest, journal, anchor = self.authority.read(db)
-            self.authority.confirm_recovery_tip(db, trusted, anchor)
-            if cache is not None:
-                self.authority.require_extension(db, self._local_recovery_anchor(cache, manifest), anchor)
             active = self.active_entries(journal, anchor["epoch"])
             require(raw == self.checkpoint_bytes(manifest, active, anchor),
-                    "checkpoint is not the latest external anchor")
+                    "checkpoint differs from the candidate authority tip")
+            if cache is not None:
+                self.authority.require_extension(db, self._local_recovery_anchor(cache, manifest), anchor)
             self.replay(manifest, journal, anchor)
+            trusted = witness.authenticate(confirmation, self.public_key)
+            self.authority.confirm_recovery_tip(db, trusted, anchor)
             if cache is None:
                 self._install_cache(manifest, active, anchor)
             else:
@@ -433,16 +435,13 @@ class Coordinator:
         return raw
 
     @classmethod
-    def authority_checkpoint(cls, authority, public_key, *, known_anchor):
-        """Export a checkpoint only for an independently established authority tip."""
+    def candidate_checkpoint(cls, authority, public_key):
+        """Export prospective recovery bytes without attesting their freshness."""
         external = Authority(authority, public_key)
-        require(known_anchor is not None, "independently retained latest anchor is required for recovery")
-        trusted = external.verify_anchor(known_anchor)
         # Opening writable lets SQLite roll back a hot journal before exporting
         # the last committed authority tip. No receipt is generated here.
         with external.session(write=True) as db:
             manifest, journal, anchor = external.read(db)
-            external.confirm_recovery_tip(db, trusted, anchor)
             return cls.checkpoint_bytes(manifest, cls.active_entries(journal, anchor["epoch"]), anchor)
 
     def replay(self, manifest, journal, anchor):

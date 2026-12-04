@@ -16,6 +16,8 @@ import distributed_protocol as protocol
 from distributed_edge import MIN_RESERVE, discover_worker
 from distributed_journal import MAX_ANCHOR_BYTES
 from distributed_runtime import Coordinator, Worker
+from distributed_witness import MAX_MESSAGE, RecoverySession, key_digest, read_message
+from distributed_witness_store import TrustWitness
 from evidence_index import canonical, opened_file, read_limited, sha256
 
 
@@ -61,24 +63,35 @@ def authority_arguments(command, *, write=False):
 
 
 def witness_arguments(command):
-    command.add_argument("--known-anchor", required=True,
-                         help="latest signed anchor already retained independently of the recovery source")
+    command.add_argument("--witness-public-key", required=True)
+    command.add_argument("--witness-key-sha256", required=True, help="independently pinned raw public key digest")
+    command.add_argument("--witness-id", required=True)
 
 
-def recovery_witness(args):
-    # This is a layout check. The operator must establish independent custody
-    # and freshness before passing the witness to either recovery command.
-    location = Path(args.known_anchor).resolve(strict=True)
-    source_paths = [args.authority, getattr(args, "database", None), getattr(args, "input", None)]
+def state_pin_argument(command):
+    command.add_argument("--witness-state-sha256", required=True, help="independently retained current state pin")
+
+
+def witness_public_key(args):
+    key = trusted_key(args.witness_public_key)
+    protocol.require(key_digest(key) == args.witness_key_sha256, "witness key does not match the independent pin")
+    return key
+
+
+def recoverer_session(args):
+    # A directory check is for accidental file mix-ups. It conveys no trust.
+    location = Path(args.pending).resolve(strict=True)
+    source_paths = (args.authority, args.database, args.input, args.confirmation)
     for source in source_paths:
-        if source is None or source == "-":
+        if source == "-":
             continue
         path = Path(source).resolve()
         protocol.require(not location.is_relative_to(path.parent),
-                         "keep the known anchor outside authority, cache and checkpoint directories")
+                         "keep the pending challenge outside recovery input and cache directories")
         protocol.require(not path.exists() or not location.samefile(path),
-                         "known anchor cannot alias a recovery input")
-    return read(args.known_anchor, MAX_ANCHOR_BYTES)
+                         "pending challenge cannot alias a recovery input")
+    return RecoverySession.load(args.pending, args.witness_id, witness_public_key(args),
+                                public_key_sha256=args.witness_key_sha256, state_sha256=args.witness_state_sha256)
 
 
 def main():
@@ -92,9 +105,28 @@ def main():
         authority_arguments(command, write=action in ("init", "apply", "rotate"))
         if action == "recover":
             witness_arguments(command)
-    authority_snapshot = commands.add_parser("authority-snapshot", help="export the checkpoint for a known tip")
-    authority_arguments(authority_snapshot)
-    witness_arguments(authority_snapshot)
+            state_pin_argument(command)
+            command.add_argument("--pending", required=True, help="local pending challenge created by challenge")
+            command.add_argument("--confirmation", required=True, help="signed response from the independent witness")
+    candidate = commands.add_parser("candidate-snapshot", help="export untrusted recovery candidate bytes")
+    authority_arguments(candidate)
+    challenge = commands.add_parser("challenge", help="mint a fresh challenge in the recoverer's private workspace")
+    challenge.add_argument("pending", help="new local pending challenge file")
+    witness_arguments(challenge)
+    state_pin_argument(challenge)
+    for action in ("witness-init", "witness-observe", "witness-confirm"):
+        command = commands.add_parser(action)
+        command.add_argument("witness_database")
+        command.add_argument("--public-key", required=True, help="pinned producer public key")
+        command.add_argument("--witness-private-key", required=True)
+        witness_arguments(command)
+        if action != "witness-confirm":
+            command.add_argument("--authority", required=True)
+            command.add_argument("--observed-anchor", required=True, help="independently observed current producer tip")
+        else:
+            command.add_argument("challenge")
+        if action != "witness-init":
+            state_pin_argument(command)
     discover = commands.add_parser("discover")
     discover.add_argument("worker")
     discover.add_argument("workspace")
@@ -116,7 +148,24 @@ def main():
         profile = discover_worker(args.worker, args.workspace, slots=args.slots,
                                   speed=args.speed, reserve=args.reserve)
         return protocol.message("request", command="register", body={"worker": profile})
+    if args.action == "challenge":
+        return RecoverySession.create(args.witness_id, witness_public_key(args),
+                                      public_key_sha256=args.witness_key_sha256,
+                                      state_sha256=args.witness_state_sha256, pending=args.pending).challenge
     public_key = trusted_key(args.public_key)
+    if args.action.startswith("witness-"):
+        signer = private_signer(args.witness_private_key, witness_public_key(args))
+        options = (args.witness_database, args.witness_id, signer, public_key)
+        if args.action == "witness-init":
+            _, witnessed = TrustWitness.create(*options, args.authority,
+                                               observed_anchor=read(args.observed_anchor, MAX_ANCHOR_BYTES))
+            return witnessed
+        store = TrustWitness(*options)
+        if args.action == "witness-observe":
+            return store.observe(args.authority, observed_anchor=read(args.observed_anchor, MAX_ANCHOR_BYTES),
+                                 known_state_sha256=args.witness_state_sha256)
+        return store.confirm(read_message(read(args.challenge, MAX_MESSAGE)),
+                             known_state_sha256=args.witness_state_sha256)
     if args.action == "work":
         grant = protocol.decode(read(args.assignment, protocol.MAX_RECEIPT), "assignment",
                                 ("plan_sha256", "manifest_sha256", "authority_id", "task", "worker",
@@ -131,8 +180,8 @@ def main():
         if progress["offset"] == grant["spec"]["steps"]:
             return protocol.message("request", command="complete", body=worker.completed())
         return protocol.message("request", command="checkpoint", body={**lease, **progress, "release": True})
-    if args.action == "authority-snapshot":
-        return Coordinator.authority_checkpoint(args.authority, public_key, known_anchor=recovery_witness(args))
+    if args.action == "candidate-snapshot":
+        return Coordinator.candidate_checkpoint(args.authority, public_key)
 
     key_path = getattr(args, "private_key", None)
     key = private_signer(key_path, public_key) if key_path else None
@@ -142,7 +191,8 @@ def main():
     elif args.action == "recover":
         coordinator = Coordinator.recover(args.database, read(args.input, protocol.MAX_SNAPSHOT),
                                           authority=args.authority, public_key=public_key,
-                                          known_anchor=recovery_witness(args))
+                                          witness=recoverer_session(args),
+                                          confirmation=read_message(read(args.confirmation, MAX_MESSAGE)))
     else:
         coordinator = Coordinator(args.database, authority=args.authority, public_key=public_key, private_key=key)
     if args.action == "apply":

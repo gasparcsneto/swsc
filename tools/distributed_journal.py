@@ -21,6 +21,19 @@ ANCHOR_FIELDS = ("authority_id", "manifest_sha256", "seq", "epoch", "tip_sha256"
 RECEIPT_FIELDS = ("seq", "epoch", "previous", "time", "command", "body", "outcome")
 
 
+def verify_authority_anchor(public_key, raw, seq=None):
+    require(isinstance(raw, bytes) and 0 < len(raw) <= MAX_ANCHOR_BYTES,
+            "expected a bounded signed authority anchor")
+    signed = protocol.decode(raw, "anchor", (*ANCHOR_FIELDS, "signature"))
+    anchor = protocol.verify(public_key, signed)
+    position = anchor["seq"]
+    require(index.is_uint(position, SQLITE_INT_MAX + 1) and (seq is None or position == seq)
+            and protocol.positive(anchor["epoch"], min(SQLITE_INT_MAX, position + GENESIS_EPOCH))
+            and index.is_hex(anchor["authority_id"], 32) and index.is_hex(anchor["manifest_sha256"])
+            and index.is_hex(anchor["tip_sha256"]), "invalid signed authority high-water")
+    return signed
+
+
 class Authority:
     """Keep the signed tip and the complete receipt prefix outside the cache."""
 
@@ -98,16 +111,7 @@ class Authority:
         return self.verify_anchor(raw, seq)
 
     def verify_anchor(self, raw, seq=None):
-        require(isinstance(raw, bytes) and 0 < len(raw) <= MAX_ANCHOR_BYTES,
-                "expected a bounded signed authority anchor")
-        signed = protocol.decode(raw, "anchor", (*ANCHOR_FIELDS, "signature"))
-        anchor = protocol.verify(self.public_key, signed)
-        position = anchor["seq"]
-        require(index.is_uint(position, SQLITE_INT_MAX + 1) and (seq is None or position == seq)
-                and protocol.positive(anchor["epoch"], min(SQLITE_INT_MAX, position + GENESIS_EPOCH))
-                and index.is_hex(anchor["authority_id"], 32) and index.is_hex(anchor["manifest_sha256"])
-                and index.is_hex(anchor["tip_sha256"]), "invalid signed authority high-water")
-        return signed
+        return verify_authority_anchor(self.public_key, raw, seq)
 
     def require_extension(self, db, known, latest):
         require(known["authority_id"] == latest["authority_id"],
