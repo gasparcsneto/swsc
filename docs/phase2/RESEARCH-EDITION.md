@@ -1,0 +1,51 @@
+# SWSC Research Edition — formalização e operação
+
+O proprietário aprovou a **Research Edition** como direcionamento principal em 04/12/2026, sujeito à formalização e aos gates. A **Hardened Edition** mantém o código e as evidências de armazenamento cifrado e execução distribuída para desenvolvimento futuro. Ambos os perfis compartilham o simulador, o protocolo científico, os insumos, os oráculos e C01–C08. Este PR formaliza a escolha operacional no escopo de preparação e bancada. [Proposta integral recuperada de `d0ae099`](../../reports/swsc-research-first-architecture.md) · [Matriz de liberação](PHASE26-UNLOCK.md)
+
+## Fluxo operacional mínimo
+
+1. **Fixar o plano e a capacidade.** Registrar SHA da revisão, SHA-256 do binário, versão do gerador, plano v2 e hashes dos insumos. Usar raiz privada e um escritor. No início de cada lote, exigir espaço para o que já está retido, o maior bruto ainda por produzir, o arquivo comprimido em formação, validação/restauração local, metadados e a reserva. A opção `--min-free-bytes` é uma barreira antes de uma nova execução. Ela não reserva fisicamente blocos no volume compartilhado.
+2. **Executar e validar.** Rodar `tools/campaign.py` com `--batch-size 1` na qualificação. O CLI valida os resultados NDJSON e `tools/archive_result.py` preserva os bytes completos em Zstandard. A ferramenta confere a restauração exata antes de descartar a cópia bruta temporária de trabalho. Cada caso conserva manifesto e identidade, mesmo quando o conteúdo coincide.
+3. **Indexar e ancorar.** O piloto verifica o manifesto validado, hashes, perfil e identidade, e emite o recibo canônico usado pelo P2-INDEX existente. O SQLite registra o prefixo. Guardar o SHA do último checkpoint em registro aprovado fora do domínio do produtor, antes de considerar o lote entregue. No piloto este SHA fica em um arquivo separado do banco, na mesma instância.
+4. **Retomar e auditar.** Reusar plano e raiz. Preservar staging parcial para diagnóstico e conferir o que foi publicado. Revalidar o último prefixo. Se o banco divergir do checkpoint, reconstruí-lo em arquivo novo com `evidence_index.py recover` usando o último checkpoint autorizado. Reavaliar recibos ainda sem âncora. Se o checkpoint confiável estiver indisponível, manter o lote pendente. A remoção de temporários da fixture depende de confirmar que são parciais ou cópias reconstituíveis.
+5. **Verificar em outro ambiente antes da coleta.** Entregar por meio autorizado somente plano, insumos, ferramentas, recibos, artefatos e âncora. A instância de verificação deve reconstruir e restaurar sem acesso à origem, cache ou SQLite original. Manter a custódia e a confidencialidade aplicáveis. A montagem de um banco novo no mesmo host verifica o procedimento.
+
+O piloto em `benchmarks/research/qualify.py` reutiliza as CLIs de campanha e as funções do arquivo e do índice. Ele aceita somente o SHA-256 do candidato selecionado, gera seis casos públicos com IDs próprios e usa a gênese do plano de qualificação. A geração de recibos do piloto cobre as saídas desse plano. A aceitação operacional do vínculo para a campanha continua exigida. [Executor v2](RESUME.md) · [Contrato P2-INDEX](EFF_INDEX.md) · [Piloto](../../benchmarks/research/qualify.py)
+
+## Linux x86-64 no MacBook Intel
+
+| Opção | Resultado documental |
+| --- | --- |
+| **UTM 5.0.9**, tag estável `v5.0.9-2` | Candidato preferencial para bancada. O projeto declara macOS 12 como mínimo, oferece DMG oficial gratuito e documenta virtualização com convidado x86-64 no Mac Intel. Selecionar QEMU com `Use Hypervisor` (HVF) quando houver autorização de instalação. O Intel i5-5350U informa VT-x e EPT. A capacidade de ativar HVF neste host ainda precisa ser medida. [Release](https://github.com/utmapp/UTM/releases/tag/v5.0.9-2) · [Instalação oficial](https://docs.getutm.app/installation/macos/) · [Arquitetura UTM](https://docs.getutm.app/settings-qemu/system/) · [Intel](https://www.intel.com/content/www/us/en/products/sku/84990/intel-core-i55350u-processor-3m-cache-up-to-2-90-ghz/specifications.html) |
+| **QEMU independente** | O QEMU documenta HVF em macOS x86. A política upstream de builds para macOS atuais deixa Monterey fora do suporte atual. O empacotamento UTM tem suporte declarado próprio. Compilar ou manter um QEMU antigo aumentaria a carga operacional. [Plataformas QEMU](https://www.qemu.org/docs/master/about/build-platforms.html) · [Downloads QEMU](https://www.qemu.org/download/) |
+| **Oracle VirtualBox 7.1.18 Intel, pacote base** | Contingência documentada. A série 7.1 enumera Monterey Intel e ainda disponibiliza instalador oficial. A série 7.2 começa em Ventura 13 no Mac Intel. A bancada dispensa o Extension Pack. Reavaliar manutenção e compatibilidade exata antes de escolher a série anterior. [Manual 7.1](https://docs.oracle.com/en/virtualization/virtualbox/7.1/user/Introduction.html) · [Pacote 7.1.18](https://download.virtualbox.org/virtualbox/7.1.18/) · [Instalação 7.2](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/installation.html) |
+| **VMware Fusion 13.5.2** | Suporte documentado a Monterey nessa versão. O download gratuito exige conta do fornecedor, e as séries posteriores mudaram a matriz de hosts. O histórico de correções reduz a adequação da versão antiga a este caso. UTM permanece a primeira opção de bancada. [Compatibilidade de hosts](https://knowledge.broadcom.com/external/article/315635/supported-host-operating-systems-for-vmw.html) · [Política de download](https://knowledge.broadcom.com/external/article/368667/download-and-license-information-for-vmw.html) · [Aviso de segurança](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/35877) |
+
+Para uma próxima bancada autorizada, usar **Debian 13 amd64**, convidado em modo console, **2 vCPU**, **3 GiB RAM** iniciais e imagem de disco expansível com teto de **32 GiB**, sem snapshots, pasta compartilhada, clipboard bidirecional ou bridge. São valores propostos para a fixture. No APFS, conferir a reserva de **100 GiB mais o crescimento máximo restante da imagem e os temporários do host** antes de ligar a VM e entre lotes. Dentro do convidado verificar o saldo separadamente. Alocar 4 GiB de RAM só se o Mac mantiver folga sem swap sob carga. O cronômetro da VM deve separar simulação, verificação do bruto, gravação do arquivo, releitura e tempo de retomada. Se HVF estiver indisponível ou houver pressão de memória ou disco, parar a qualificação e registrar a condição. Nenhuma instalação foi realizada. [Debian 13](https://www.debian.org/releases/trixie/) · [Inventário Mac](../../reports/edge-node-macos.md)
+
+O ELF selecionado exige o interpretador `/lib64/ld-linux-x86-64.so.2`, `libc.so.6`, `libgcc_s.so.1` e símbolos até `GLIBC_2.34`, conforme inspeção do binário reproduzido. Confirmar formato e SHA-256 antes e depois da cópia local, loader, bibliotecas, Python 3.11+ com SQLite e Zstandard CLI. Debian 13 é a referência do build congelado e o ambiente usado no piloto Linux. Se for preciso reconstruir o executável, repetir o build frio já pinado com Rust 1.85.1 e conferir binário, manifesto e SBOM. A VM pode executar o ELF intacto se a validação do convidado passar. Uma VM no mesmo Mac não oferece domínio de recuperação independente do SSD e do host. Monterey 12.7.6 tem atualização de segurança publicada em 29/07/2024. Manter SIP, Gatekeeper, firewall e custódia fora da bancada. [Manifesto do binário](../../benchmarks/c07/binary-candidate/manifest.json) · [Build pinado](../../ci/c07-controls.sh) · [Histórico Apple](https://support.apple.com/en-us/100100) · [Monterey 12.7.6](https://support.apple.com/pt-br/120910)
+
+## Execução posterior da qualificação
+
+Em Linux x86-64 autorizado, a partir da raiz do repositório, com o ELF já verificado, escolhe-se uma raiz nova em um volume com capacidade. O valor de `--reserve-gib` na linha abaixo é para um convidado já limitado e com a reserva APFS do host confirmada separadamente. A execução direta usa a reserva do volume real aplicável.
+
+```sh
+sha256sum /caminho/swsc
+python3 -B benchmarks/research/qualify.py \
+  --binary /caminho/swsc --work /volume/qualificacao-nova --reserve-gib 4
+```
+
+O SHA esperado é `38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8`. O piloto cria duas cópias de resultados da fixture para comparar manifestos e arquivos. Seu prefixo de IDs e SHA do plano são independentes. A interrupção é deliberada e restrita ao processo criado pelo harness. A execução local de qualificação fica dentro do orçamento de bancada. [Roteiro de retomada](RESUME.md) · [Medições da qualificação](../../reports/swsc-research-edition-qualification.md)
+
+## Impedimentos restantes
+
+| Gate | Evidência pendente |
+| --- | --- |
+| B-C07-ENTRIES | Ambiente operacional e recuperação independente dos insumos, ferramentas e âncora, vínculo operacional no SHA exato e ativação formal. |
+| B-REGEN-DURABLE e B-P2-6-CAP | Destino integral com autorização, capacidade, crescimento, temporários, prazo e recuperação independente demonstrados. |
+| B-SCES-RECOVERY | Custódia recuperável e restauração independente para o histórico e operações que dependam de SCES. Preservar ciphertext, manifestos e registros de incidente. |
+| B-SCES-REVIEW e B-SCES-QUOTA | Escopo e limites da rota nativa ainda abertos. |
+| B-DRIVE-AUTH e B-REGEN-POLICY | Aplicáveis às contingências previstas e a eventual proposta híbrida, respectivamente. Nenhuma delas foi selecionada. |
+| C08, revisão e checks | Falta evidência do lote integral representativo no ambiente selecionado. Registrar verificações, resultado e aprovação final no SHA exato. |
+
+O proprietário já aprovou o direcionamento. Na preparação desta bancada, só será necessário seu consentimento se um próximo teste exigir instalação ou acesso a um recurso sob seu controle. O restante de preparação e verificação é trabalho técnico. A autorização da coleta segue o gate próprio. Nenhum bloqueio foi encerrado. O PR #81, os componentes científicos congelados, o acervo histórico, Zero Additional Cost, a retenção integral, Duke OS somente leitura e o bloqueio da Fase 2.6 permanecem preservados. [Impedimentos vigentes](../../BLOCKERS.md) · [Governança](../../GOVERNANCE.md)
