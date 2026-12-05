@@ -168,8 +168,8 @@ common=(--rm --pull=never --userns=keep-id --user "$(id -u):$(id -g)"
         --cap-drop=ALL --security-opt=no-new-privileges --cgroupns=private
         --memory=2147483648 --cpu-period=100000 --cpu-quota=200000
         --read-only --workdir /swsc
-        --mount "type=bind,src=$repo,dst=/swsc,ro"
-        --mount "type=bind,src=$lab/work,dst=/out,rw")
+        --mount "type=bind,src=$repo,dst=/swsc,ro=true"
+        --mount "type=bind,src=$lab/work,dst=/out,ro=false")
 test ! -e "$lab/work/bootstrap"
 podman --remote=false run -i "${common[@]}" "$image" bash -euo pipefail <<'PREP' 2>&1 | tee -a "$lab/bootstrap.log"
 umask 077
@@ -201,7 +201,7 @@ stage=offline
 confirm_stage OFFLINE 6 'Reproduzir o ELF, manifesto e SBOM em contêiner sem rede.'
 test ! -e "$lab/work/rebuilt"
 podman --remote=false run -i "${common[@]}" --network=none --http-proxy=false \
-  --mount "type=bind,src=$lab/source,dst=/selected-source,ro" \
+  --mount "type=bind,src=$lab/source,dst=/selected-source,ro=true" \
   "$image" bash -euo pipefail <<'BUILD' 2>&1 | tee -a "$lab/cold-build.log"
 umask 077
 test "$(cat /sys/fs/cgroup/memory.max)" = 2147483648
