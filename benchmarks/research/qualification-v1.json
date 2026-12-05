@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "scope": "public_qualification_only",
+  "started_at_utc": "2026-12-04T03:24:14+00:00",
+  "harness_sha256": "384c2a15ffa37d5de55685cb292037cf4573766895ab27628478f6ae12761f53",
+  "os": "Linux",
+  "kernel": "6.18.64",
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "binary_sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8",
+  "plan_sha256": "4ac862b57823261de0790704225fe56e768c4f5ac0a155019d293a7017f8028c",
+  "checkpoint_sha256": "4b544355b1da31be5d2723b8cc687ed39519475e59e322700bb32c921dcc84c6",
+  "reserve_bytes": 4294967296,
+  "input_allocated_bytes": 58146816,
+  "completed_work_allocated_bytes": 172859392,
+  "events": {
+    "reserve_rejection": {
+      "seconds": 0.072044,
+      "user_seconds": 0.031534,
+      "system_seconds": 0.031283,
+      "child_rss_highwater_kib": 15232,
+      "sampled_allocated_peak_bytes": 4096,
+      "exit_code": 1
+    },
+    "first": {
+      "seconds": 3.189992,
+      "user_seconds": 2.843712,
+      "system_seconds": 0.567512,
+      "child_rss_highwater_kib": 17392,
+      "sampled_allocated_peak_bytes": 95916032,
+      "exit_code": 0
+    },
+    "interrupted": {
+      "seconds": 2.991486,
+      "user_seconds": 2.635884,
+      "system_seconds": 0.374625,
+      "child_rss_highwater_kib": 17396,
+      "sampled_allocated_peak_bytes": 95932416,
+      "exit_code": -9
+    },
+    "research-qual-16-updown": {
+      "seconds": 4.657261,
+      "user_seconds": 4.219544,
+      "system_seconds": 0.60697,
+      "child_rss_highwater_kib": 17396,
+      "sampled_allocated_peak_bytes": 152543232,
+      "exit_code": 0
+    },
+    "research-qual-8-low-baseline": {
+      "seconds": 4.765757,
+      "user_seconds": 4.315832,
+      "system_seconds": 0.610577,
+      "child_rss_highwater_kib": 17396,
+      "sampled_allocated_peak_bytes": 156680192,
+      "exit_code": 0
+    },
+    "research-qual-8-low-hsf": {
+      "seconds": 6.044206,
+      "user_seconds": 5.473945,
+      "system_seconds": 0.710326,
+      "child_rss_highwater_kib": 17396,
+      "sampled_allocated_peak_bytes": 157732864,
+      "exit_code": 0
+    },
+    "research-qual-8-high-baseline": {
+      "seconds": 6.579388,
+      "user_seconds": 6.109275,
+      "system_seconds": 0.623127,
+      "child_rss_highwater_kib": 17396,
+      "sampled_allocated_peak_bytes": 158978048,
+      "exit_code": 0
+    },
+    "research-qual-8-high-hsf": {
+      "seconds": 9.076472,
+      "user_seconds": 8.452249,
+      "system_seconds": 0.84201,
+      "child_rss_highwater_kib": 17396,
+      "sampled_allocated_peak_bytes": 160604160,
+      "exit_code": 0
+    },
+    "verified_retry": {
+      "seconds": 8.845549,
+      "user_seconds": 8.178717,
+      "system_seconds": 0.869233,
+      "child_rss_highwater_kib": 17396,
+      "sampled_allocated_peak_bytes": 185286656,
+      "exit_code": 0
+    },
+    "reproduction": {
+      "seconds": 10.247645,
+      "user_seconds": 9.588804,
+      "system_seconds": 1.145752,
+      "child_rss_highwater_kib": 17524,
+      "sampled_allocated_peak_bytes": 95916032,
+      "exit_code": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "research-qual-16-xy",
+      "offers": 16384,
+      "profile": "baseline",
+      "raw": {
+        "sha256": "c373df0d2424e5cb86f177fbd137c6afd093edb57c19648e07a72fc113cef93c",
+        "bytes": 90296863
+      },
+      "zstd": {
+        "bytes": 5523671,
+        "codec": "zstd",
+        "encoder": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+        "level": 1,
+        "sha256": "e8808f0ebe7c21f1e29a88d7eb59c117a7c131a980f56a0fc04f443376febe1c",
+        "threads": 1
+      },
+      "inputs": {
+        "profile": "baseline",
+        "scenario_sha256": "9feebcdf62e5fcf9a359469bfed982a26e5a53834b21a9bce007631bbba62f89",
+        "trace_sha256": "79e0702fe16d4dc985d4e2bdbbe21d05cb3c51f88bbaf1722b84974bcecd9b98",
+        "policy_sha256": null,
+        "simulator_commit": "787740ebe6dd2b03b870bc03944b0ae4eafd9740",
+        "binary_sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8",
+        "traffic_seed": 0,
+        "fault_seed": 0,
+        "offered": 16384
+      }
+    },
+    {
+      "id": "research-qual-16-updown",
+      "offers": 16384,
+      "profile": "baseline",
+      "raw": {
+        "sha256": "7e478a9df79064c0c374381e1de828413511cb27953704fbe3b0f67be924b990",
+        "bytes": 56535136
+      },
+      "zstd": {
+        "bytes": 4048678,
+        "codec": "zstd",
+        "encoder": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+        "level": 1,
+        "sha256": "235b87d100837e6349b4d7c8a2926c48832af01af86f97aabc584860ae0c489e",
+        "threads": 1
+      },
+      "inputs": {
+        "profile": "baseline",
+        "scenario_sha256": "7d802ac77f0171e4b5810d0493a6633bcdde5b75612061cb1fa7b9cc12b73647",
+        "trace_sha256": "79e0702fe16d4dc985d4e2bdbbe21d05cb3c51f88bbaf1722b84974bcecd9b98",
+        "policy_sha256": null,
+        "simulator_commit": "787740ebe6dd2b03b870bc03944b0ae4eafd9740",
+        "binary_sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8",
+        "traffic_seed": 0,
+        "fault_seed": 0,
+        "offered": 16384
+      }
+    },
+    {
+      "id": "research-qual-8-low-baseline",
+      "offers": 6937,
+      "profile": "baseline",
+      "raw": {
+        "sha256": "2fa3083be357ab83c80d951d6b86b38f86ed4a4c02cc4dc8d469466d3e6a6b73",
+        "bytes": 16074325
+      },
+      "zstd": {
+        "bytes": 1018151,
+        "codec": "zstd",
+        "encoder": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+        "level": 1,
+        "sha256": "6e43f9685df281d0e7e2e39397d674127d28ac6a5427177959d6920dedde9d70",
+        "threads": 1
+      },
+      "inputs": {
+        "profile": "baseline",
+        "scenario_sha256": "4e22fdca0ac551fb1da3a901cf578b8a347f94d13d9f25d44dce5ac7afa4a073",
+        "trace_sha256": "0933c395355b8b516691f657d190a0219d4d48dc1dea25e1537d2b5795e2511c",
+        "policy_sha256": null,
+        "simulator_commit": "787740ebe6dd2b03b870bc03944b0ae4eafd9740",
+        "binary_sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8",
+        "traffic_seed": 0,
+        "fault_seed": 0,
+        "offered": 6937
+      }
+    },
+    {
+      "id": "research-qual-8-low-hsf",
+      "offers": 6937,
+      "profile": "hsf",
+      "raw": {
+        "sha256": "0f24b9891667f688d26029f4e5475ed985669689f43d91a763bd9054e035835b",
+        "bytes": 18397907
+      },
+      "zstd": {
+        "bytes": 1209479,
+        "codec": "zstd",
+        "encoder": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+        "level": 1,
+        "sha256": "24b8f3f47f879504bc34872ca7dd9be90c618d0af74ebac0f17f9733376c4590",
+        "threads": 1
+      },
+      "inputs": {
+        "profile": "hsf",
+        "scenario_sha256": "84e0c6dd0eb9ab8fce9722675bbc6b71019f0de11fa916526f4943dcd3335e48",
+        "trace_sha256": "1cb5577662c73e3e4bf468247df81f10e7ccf0af6b1655e734c5b614d03756be",
+        "policy_sha256": "4da0a9badb948f1b8e6de77239ed2a5066844651242409f955b591ec6e50d7d6",
+        "simulator_commit": "787740ebe6dd2b03b870bc03944b0ae4eafd9740",
+        "binary_sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8",
+        "traffic_seed": 0,
+        "fault_seed": 0,
+        "offered": 6937
+      }
+    },
+    {
+      "id": "research-qual-8-high-baseline",
+      "offers": 12288,
+      "profile": "baseline",
+      "raw": {
+        "sha256": "00e2da80aed4060ddc0e4536bf139f9822fa0806e37711b20aca3c5298dec258",
+        "bytes": 23162835
+      },
+      "zstd": {
+        "bytes": 1591932,
+        "codec": "zstd",
+        "encoder": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+        "level": 1,
+        "sha256": "f835bfd7d72eb100bd9f6e2923988ad3dd985f5f9391a3a10aae228a95e54255",
+        "threads": 1
+      },
+      "inputs": {
+        "profile": "baseline",
+        "scenario_sha256": "09e7a76115eaf937652c8efd06a066d873e264972eb91fd72e9a57d8076c14e1",
+        "trace_sha256": "8122e51a0c4352e8694e26ac3e6c9bfe6dfd0ccb1a9d6680d6f6e845dbbae48e",
+        "policy_sha256": null,
+        "simulator_commit": "787740ebe6dd2b03b870bc03944b0ae4eafd9740",
+        "binary_sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8",
+        "traffic_seed": 29,
+        "fault_seed": 29,
+        "offered": 12288
+      }
+    },
+    {
+      "id": "research-qual-8-high-hsf",
+      "offers": 12288,
+      "profile": "hsf",
+      "raw": {
+        "sha256": "11c52ddc5a119c3c1fbfc1f70378bb06b14d6a5bddceae6e1338a09f31bfe4e9",
+        "bytes": 26751692
+      },
+      "zstd": {
+        "bytes": 1878420,
+        "codec": "zstd",
+        "encoder": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+        "level": 1,
+        "sha256": "403468957f30e43e86311cbc24ec7f4e64ca883cc19385e24dbcf4f9b644ae43",
+        "threads": 1
+      },
+      "inputs": {
+        "profile": "hsf",
+        "scenario_sha256": "dad202b61b9b9d5d9bd93af95bcfcfbda6e657bba23e9a72755247fd3946c31e",
+        "trace_sha256": "ea1ececc10856bded09e98d20825e5ee3e8ae88dd204aa84891174c375860b16",
+        "policy_sha256": "4da0a9badb948f1b8e6de77239ed2a5066844651242409f955b591ec6e50d7d6",
+        "simulator_commit": "787740ebe6dd2b03b870bc03944b0ae4eafd9740",
+        "binary_sha256": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8",
+        "traffic_seed": 29,
+        "fault_seed": 29,
+        "offered": 12288
+      }
+    }
+  ],
+  "receipt_count": 6,
+  "retained_allocated_bytes": 72265728,
+  "independent_host_verified": false,
+  "campaign_started": false
+}
