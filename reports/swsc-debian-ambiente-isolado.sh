@@ -66,7 +66,7 @@ check_checkout() {
   require 'HEAD diferente da revisão aprovada.' test "$(git_local rev-parse HEAD)" = "$rev"
   require 'Origem inesperada.' \
     test "$(git_local remote get-url origin)" = https://github.com/gasparcsneto/swsc.git
-  if git_local config --local --includes --get-regexp '^filter\..*\.(clean|process)$' >/dev/null; then
+  if git_local config --includes --name-only --get-regexp '^filter\..*\.(clean|process)$' >/dev/null; then
     printf '%s\n' 'Filtro executável do checkout.' >&2
     exit 1
   else
@@ -168,7 +168,7 @@ common=(--rm --pull=never --userns=keep-id --user "$(id -u):$(id -g)"
         --cap-drop=ALL --security-opt=no-new-privileges --cgroupns=private
         --memory=2147483648 --cpu-period=100000 --cpu-quota=200000
         --read-only --workdir /swsc
-        --mount "type=bind,src=$repo,dst=/swsc,ro=true"
+        --mount "type=bind,src=$repo,dst=/swsc,ro=true,bind-nonrecursive"
         --mount "type=bind,src=$lab/work,dst=/out,ro=false")
 test ! -e "$lab/work/bootstrap"
 podman --remote=false run -i "${common[@]}" "$image" bash -euo pipefail <<'PREP' 2>&1 | tee -a "$lab/bootstrap.log"
@@ -201,7 +201,7 @@ stage=offline
 confirm_stage OFFLINE 6 'Reproduzir o ELF, manifesto e SBOM em contêiner sem rede.'
 test ! -e "$lab/work/rebuilt"
 podman --remote=false run -i "${common[@]}" --network=none --http-proxy=false \
-  --mount "type=bind,src=$lab/source,dst=/selected-source,ro=true" \
+  --mount "type=bind,src=$lab/source,dst=/selected-source,ro=true,bind-nonrecursive" \
   "$image" bash -euo pipefail <<'BUILD' 2>&1 | tee -a "$lab/cold-build.log"
 umask 077
 test "$(cat /sys/fs/cgroup/memory.max)" = 2147483648
