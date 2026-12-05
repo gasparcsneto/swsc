@@ -4,6 +4,7 @@ from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
+import sqlite3
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -226,6 +227,9 @@ class InputsTest(unittest.TestCase):
             with b.session() as (db, _):
                 history = b.history(db)
                 self.assertEqual([entry[:2] for entry in history], [["claim", "deb"]])
+            with sqlite3.connect(second / "queue.sqlite") as corrupted:
+                corrupted.execute("UPDATE tasks SET state='pending' WHERE id='deb'")
+            self.assertIsNone(b.claim("macos"))
             parent, _ = shared.read(REV)
             author = git(root / "repo", "show", "-s", "--format=%ae %ce", parent).stdout.decode().strip()
             self.assertEqual(author.split(), ["swsc-orchestrator@users.noreply.github.com"] * 2)

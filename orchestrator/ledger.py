@@ -45,13 +45,17 @@ class Ledger:
                 require(self.meta(db, "mode") == ("shared" if self.remote else "local"),
                         "queue mode differs")
                 db.executemany("INSERT OR IGNORE INTO agents VALUES (?)", ((name,) for name in AGENTS))
-                db.executemany("INSERT OR IGNORE INTO tasks(id) VALUES (?)", ((key,) for key in self.tasks))
                 parent = None
                 if self.remote:
                     parent, history = self.remote.read(self.revision)
                     local = self.history(db)
                     require(local == history[:len(local)], "Git history is older or diverges from SQLite")
-                    for event in history[len(local):]:
+                    db.execute("DELETE FROM tasks")
+                    db.execute("DELETE FROM events")
+                    db.execute("DELETE FROM meta WHERE key='paused'")
+                db.executemany("INSERT OR IGNORE INTO tasks(id) VALUES (?)", ((key,) for key in self.tasks))
+                if self.remote:
+                    for event in history:
                         self.apply(db, event)
                 yield db, parent
                 db.commit()
