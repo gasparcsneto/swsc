@@ -105,9 +105,11 @@ class Codex:
         scratch = attempt / "work"
         scratch.mkdir(mode=0o700)
         deadline = time.monotonic() + task.timeout_seconds
-        git(repo, "-c", "core.hooksPath=/dev/null", "clone", "--local", "--no-hardlinks",
-            "--no-checkout", "--", str(repo), str(checkout), timeout=min(task.timeout_seconds, 90))
-        git(checkout, "-c", "core.hooksPath=/dev/null", "checkout", "--detach", revision)
+        git(repo, "init", "--template=", str(checkout), env=auth_env())
+        for source in (revision, *task.source_revisions):
+            git(checkout, "fetch", "--no-tags", "--no-recurse-submodules", "--depth=1",
+                "--", str(repo), source, timeout=min(task.timeout_seconds, 90), env=auth_env())
+        git(checkout, "checkout", "--detach", revision, env=auth_env())
         schema, final = attempt / "schema.json", scratch / "final.json"
         schema.write_text(json.dumps(DEFINITION))
         (attempt / "task.md").write_text(task.prompt + "\n\n"

@@ -21,7 +21,7 @@ REV = "a" * 40
 
 
 def spec(ident, agent, **kw):
-    return replace(Task(ident, agent, (), False, False, True, 20, 1, DIGEST, "public fixture"), **kw)
+    return replace(Task(ident, agent, (), False, False, True, 20, 1, (), DIGEST, "public fixture"), **kw)
 
 
 class Worker:
@@ -163,6 +163,7 @@ class QueueTest(unittest.TestCase):
         git(repo, "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
             "commit", "-m", "Initialize simulation")
         head = git(repo, "rev-parse", "HEAD").stdout.decode().strip()
+        private = git(repo, "hash-object", "-w", "--stdin", data=b"unrelated local object").stdout.decode().strip()
         stub = self.root / "fake-codex"
         stub.write_text(f"#!{sys.executable}\n" + """import os, pathlib, sys
 assert 'OPENAI_API_KEY' not in os.environ
@@ -182,6 +183,7 @@ print('{"type":"turn.completed"}')
                                                target, lambda: False)
         self.assertEqual((outcome, payload), ("ok", b"sanitized fixture"))
         self.assertEqual(git(repo, "status", "--porcelain").stdout, b"")
+        self.assertNotEqual(git(target / "checkout", "cat-file", "-e", private, check=False).returncode, 0)
 
 
 class InputsTest(unittest.TestCase):

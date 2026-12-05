@@ -35,6 +35,7 @@ class Task:
     heavy: bool
     timeout_seconds: int
     reserve_gib: int
+    source_revisions: tuple
     prompt_sha256: str
     prompt: str
 
@@ -55,10 +56,14 @@ def parse(raw, read_prompt):
         require(type(obj["reserve_gib"]) is int and 1 <= obj["reserve_gib"] <= 1000, "invalid reserve")
         require(isinstance(obj["depends"], list) and len(set(obj["depends"])) == len(obj["depends"]),
                 "invalid dependencies")
+        sources = obj["source_revisions"]
+        require(isinstance(sources, list) and len(sources) <= 4
+                and all(SHA.fullmatch(source) for source in sources), "invalid source revisions")
         prompt = read_prompt(f"orchestrator/tasks/{ident}.md")
         require(0 < len(prompt) <= 65536 and hashlib.sha256(prompt).hexdigest() == obj["prompt_sha256"],
                 "prompt hash differs from the manifest")
-        tasks[ident] = Task(**{**obj, "depends": tuple(obj["depends"])}, prompt=prompt.decode())
+        tasks[ident] = Task(**{**obj, "depends": tuple(obj["depends"]),
+                              "source_revisions": tuple(sources)}, prompt=prompt.decode())
     require(tasks, "empty task manifest")
     pending = set(tasks)
     while pending:
@@ -84,4 +89,8 @@ def load(repo, revision):
     def read(path):
         return git(repo, "show", f"{revision}:{path}").stdout
 
-    return parse(read("orchestrator/tasks.json"), read)
+    tasks = parse(read("orchestrator/tasks.json"), read)
+    for source in {source for task in tasks.values() for source in task.source_revisions}:
+        require(git(repo, "merge-base", "--is-ancestor", source, revision, check=False).returncode == 0,
+                "auxiliary source is not in the approved revision history")
+    return tasks
