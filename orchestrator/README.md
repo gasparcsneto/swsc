@@ -38,6 +38,25 @@ Execute cada comando no ambiente correspondente. Apenas uma tarefa local começa
 - **Evidência e revisão.** A saída e os logs permanecem em `runs/<tentativa>/`. O Git recebe somente metadados do histórico e hashes. Publique relatórios sanitizados por PR revisado, nunca a raiz do worker ou logs brutos. `orchestrator review ID --reviewer macos --verdict accept --evidence-sha256 SHA` exige outro agente e o SHA-256 do parecer preservado. O rótulo do revisor representa uma declaração do operador. O parecer e a identidade verificável seguem a governança do GitHub.
 - **Retomada.** Ctrl-C ou SIGTERM pedem encerramento supervisionado. Um recibo só é publicado depois de verificar a parada. Após erro de publicação, reapresente um recibo já gravado com `orchestrator record CAMINHO/receipt.json`. Se a parada for incerta, a tentativa aparece como `blocked` com motivo `cleanup_unconfirmed` e ainda ocupa a concessão. Para reconciliar, volte ao mesmo host, boot e terminal anterior à tentativa, verifique a parada e use `orchestrator recover ID --attempt TENTATIVA --confirmed-stopped`. O comando exige a linha de base local, que o supervisor original esteja inativo e um novo inventário sem sobreviventes não classificados. Só depois uma falha recuperável pode voltar para `retry` e, quando aplicável, `approve`. Preserve a tentativa anterior.
 
+## Evidência científica no status
+
+`orchestrator status` apresenta `scientific_evidence` ao lado de `tasks`. Em uma revisão aprovada que contenha o [dossiê Debian](../reports/debian-research-node/README.md), o campo mostra a preparação `READY`, a reprodução do ELF, os seis casos públicos, as 71.218 ofertas e a recuperação independente pendente. `provenance` atribui a execução e as medições ao proprietário. A conferência documental cobre as referências públicas. A reconstrução do SQLite foi local.
+
+O leitor usa blobs regulares de tamanho limitado no Git da revisão aprovada. Confere os dois recibos v1 com os SHA-256 revisados no PR #88 e verifica os bytes do manifesto, do SBOM e do recibo Cloud presentes nessa mesma árvore. Os SHAs e digests dos roteiros dos PRs #86 e #87 são referências históricas preservadas nos recibos. O leitor não busca objetos desses PRs, não acessa URLs dos recibos e não executa roteiros. Atualizar o conteúdo dos recibos requer nova revisão dos pins.
+
+Se a árvore entregue ao leitor não contém o dossiê, ele retorna `unavailable`. Um formato, escopo ou catálogo incompatível retorna `incompatible`. Erros de leitura, conteúdo ou integridade retornam `invalid`. Em todos os casos, `tasks`, readiness e eventos continuam sob as regras existentes da fila. O carregamento de evidência é local e não gera transições, aprovações ou conclusões. A consulta operacional continua usando o modo local ou compartilhado já configurado.
+
+## Proposta de migração controlada da revisão
+
+A fila v1 e seu cache estão vinculados a uma revisão de catálogo. O checkout em uso precisa continuar no SHA aprovado da configuração e na história da `origin/main` obtida pelo operador. Ambientes fixados em uma revisão com o código anterior continuam com o `status` daquela revisão. A transição exige aprovação e revisão próprias, inclusive quando o catálogo e o Markdown da tarefa permanecem byte a byte iguais.
+
+1. Inventariar a revisão aprovada, a ponta e o histórico da fila, os catálogos, aprovações, recibos e tentativas de todos os ambientes participantes.
+2. Suspender novas concessões mediante autorização e reconciliar tentativas ativas e bloqueios de limpeza usando o procedimento existente. Preservar o histórico, os recibos e o estado anterior.
+3. Revisar a equivalência de IDs, pins do catálogo e transições. Formalizar em proposta separada como a autoridade versionada da nova revisão herdaria o estado permitido. As duas revisões não devem conceder tarefas simultaneamente.
+4. Após verificações e aprovação, coordenar a mudança de todos os participantes e confirmar o estado resultante antes de reabrir admissões. Divergência de revisão ou de histórico impede o corte.
+
+Esta integração não executa a migração nem importa os resultados históricos como eventos da fila. A troca exige um mecanismo aprovado que preserve o histórico. Editar a configuração, o SQLite ou a branch operacional à mão não é um procedimento de migração.
+
 ## Adaptador manual para Cloud
 
 `orchestrator run --agent cloud` reserva uma tarefa atribuída a Cloud e devolve uma instrução curta com URL imutável, hash do prompt e tentativa. Abra voluntariamente uma tarefa no Cloud autorizado, cole apenas a instrução curta e confirme a revisão antes de trabalhar. Registre o relatório sanitizado com `orchestrator record RELATORIO.md --cloud-task ID --attempt TENTATIVA`. O recibo local recebe o digest e segue a política de revisão da tarefa. A fila não declara encerrada uma sessão Cloud remota. Cancele ou reconcilie na interface autorizada antes de liberar uma concessão em execução.
