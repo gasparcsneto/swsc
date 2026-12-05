@@ -85,7 +85,11 @@ def load(repo, revision):
             "revision is absent from the fetched official main")
     require(git(repo, "rev-parse", "HEAD").stdout.decode().strip() == revision
             and not git(repo, "status", "--porcelain").stdout, "use a clean checkout of the approved SHA")
+    return load_catalog(repo, revision)
 
+
+def load_catalog(repo, revision):
+    """Validate the catalog and instructions from a commit already selected by the caller."""
     def read(path):
         return git(repo, "show", f"{revision}:{path}").stdout
 

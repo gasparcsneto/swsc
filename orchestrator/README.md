@@ -46,16 +46,25 @@ O leitor usa blobs regulares de tamanho limitado no Git da revisão aprovada. Co
 
 Se a árvore entregue ao leitor não contém o dossiê, ele retorna `unavailable`. Um formato, escopo ou catálogo incompatível retorna `incompatible`. Erros de leitura, conteúdo ou integridade retornam `invalid`. Em todos os casos, `tasks`, readiness e eventos continuam sob as regras existentes da fila. O carregamento de evidência é local e não gera transições, aprovações ou conclusões. A consulta operacional continua usando o modo local ou compartilhado já configurado.
 
-## Proposta de migração controlada da revisão
+## Migração controlada da revisão compartilhada
 
-A fila v1 e seu cache estão vinculados a uma revisão de catálogo. O checkout em uso precisa continuar no SHA aprovado da configuração e na história da `origin/main` obtida pelo operador. Ambientes fixados em uma revisão com o código anterior continuam com o `status` daquela revisão. A transição exige aprovação e revisão próprias, inclusive quando o catálogo e o Markdown da tarefa permanecem byte a byte iguais.
+Este procedimento fica reservado a uma execução futura autorizada. Escolha um SHA integrado e aprovado que contenha o comando `migrate` e o dossiê. O migrador compara os catálogos em ordem, as instruções e seus pins, a implementação do replay no Ledger e a disponibilidade do dossiê no destino. A revisão operacional de origem é `809f33243f27d70edadeef9563ea34a828236ff7`. [Dossiê Debian](../reports/debian-research-node/README.md)
 
-1. Inventariar a revisão aprovada, a ponta e o histórico da fila, os catálogos, aprovações, recibos e tentativas de todos os ambientes participantes.
-2. Suspender novas concessões mediante autorização e reconciliar tentativas ativas e bloqueios de limpeza usando o procedimento existente. Preservar o histórico, os recibos e o estado anterior.
-3. Revisar a equivalência de IDs, pins do catálogo e transições. Formalizar em proposta separada como a autoridade versionada da nova revisão herdaria o estado permitido. As duas revisões não devem conceder tarefas simultaneamente.
-4. Após verificações e aprovação, coordenar a mudança de todos os participantes e confirmar o estado resultante antes de reabrir admissões. Divergência de revisão ou de histórico impede o corte.
+1. No checkout operacional antigo, consulte o estado e o histórico. Pause as concessões com o comando existente, se ainda necessário. Reconcile tentativas ativas e confirme a limpeza antes do corte. Anote o SHA atual de `refs/heads/swsc-orchestrator-state-v1` obtido por `git ls-remote --exit-code origin refs/heads/swsc-orchestrator-state-v1`. Durante o corte, suspenda também outras operações que escrevem nessa ref.
+2. Nos dois ambientes, busque a `main` oficial e selecione o destino aprovado com checkout limpo. Use os mesmos SHAs de origem, destino e ponta pausada nos dois ambientes. O operador designado publica a transição e ativa seu estado local com a primeira linha abaixo. O outro ambiente usa a segunda linha, com o SHA `transition` devolvido no resultado da primeira.
 
-Esta integração não executa a migração nem importa os resultados históricos como eventos da fila. A troca exige um mecanismo aprovado que preserve o histórico. Editar a configuração, o SQLite ou a branch operacional à mão não é um procedimento de migração.
+```sh
+python3 -B -m orchestrator migrate --from "$SWSC_SOURCE_SHA" --to "$SWSC_APPROVED_SHA" --queue-tip "$SWSC_QUEUE_TIP" --publish
+python3 -B -m orchestrator migrate --from "$SWSC_SOURCE_SHA" --to "$SWSC_APPROVED_SHA" --queue-tip "$SWSC_QUEUE_TIP" --transition "$SWSC_TRANSITION"
+```
+
+3. Confira `status` nos dois ambientes, com a fila ainda pausada. Valide a revisão, o estado das tarefas e `scientific_evidence`. Retome as concessões apenas após a conferência coordenada e a autorização aplicável. Se a ponta avançar antes da segunda ativação, o migrador recusa a operação e a divergência precisa de revisão.
+
+A mesma ref v1 continua sendo a autoridade. O candidato é filho direto da ponta antiga fixada, contém exatamente o mesmo histórico e muda a revisão. A publicação usa uma condição explícita de ponta sobre esse avanço, de modo que concorrência, rewind ou perda da ref interrompem o corte. A migração depende da preservação da ref e do modelo existente de escritores confiáveis. Após a publicação, o cliente antigo recusa a nova revisão, e a nova revisão permanece pausada até a retomada autorizada.
+
+Sob o mesmo `queue.lock`, cada ambiente valida o prefixo do cache, preserva a configuração original byte a byte em `config.before-<origem>.json` e guarda a intenção com o candidato em `migration-<ponta>.json`. Esses arquivos ficam no estado privado local. Só depois de confirmar a ponta publicada, o migrador atualiza a revisão do cache e troca a configuração atomicamente. Os eventos, recibos, logs, pastas de tentativas e aprovações históricas são preservados. Nenhum resultado externo vira evento da fila.
+
+Se a publicação ou a ativação local for interrompida, preserve os arquivos e use o mesmo comando, papel e SHAs. A intenção permite verificar se a ponta anterior ou a transição exata está presente e retomar o passo local que faltou. Uma falha local não autoriza reverter o remoto. Ponta ausente, histórico incompatível, catálogo diferente, tentativa em andamento ou limpeza incerta exigem parada. Preserve as evidências para revisão.
 
 ## Adaptador manual para Cloud
 
