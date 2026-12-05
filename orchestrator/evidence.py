@@ -148,5 +148,5 @@ def load_scientific_evidence(repo, revision, tasks):
         return {**result, "status": "unavailable", "reason": "missing_evidence_blob"}
     except IncompatibleReceipt:
         return {**result, "status": "incompatible", "reason": "unsupported_receipt_or_catalog"}
-    except (ValueError, TypeError, KeyError, OSError, subprocess.SubprocessError):
+    except (ValueError, TypeError, KeyError, OSError, RecursionError, subprocess.SubprocessError):
         return {**result, "status": "invalid", "reason": "evidence_validation_failed"}

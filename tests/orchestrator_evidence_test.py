@@ -67,6 +67,8 @@ class ScientificEvidenceTest(unittest.TestCase):
         original = self.blobs[PREP_PATH]
         self.blobs[PREP_PATH] = b"{"
         self.assertEqual(self.evidence()["status"], "invalid")
+        self.blobs[PREP_PATH] = b"[" * 2000 + b"]" * 2000
+        self.assertEqual(self.evidence()["status"], "invalid")
         self.blobs[PREP_PATH] = original
         self.edit_receipt(PREP_PATH, schema_version=True)
         self.assertEqual(self.evidence()["status"], "invalid")

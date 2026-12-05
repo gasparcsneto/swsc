@@ -44,11 +44,11 @@ Execute cada comando no ambiente correspondente. Apenas uma tarefa local começa
 
 O leitor usa blobs regulares de tamanho limitado no Git da revisão aprovada. Confere os dois recibos v1 com os SHA-256 revisados no PR #88 e verifica os bytes do manifesto, do SBOM e do recibo Cloud presentes nessa mesma árvore. Os SHAs e digests dos roteiros dos PRs #86 e #87 são referências históricas preservadas nos recibos. O leitor não busca objetos desses PRs, não acessa URLs dos recibos e não executa roteiros. Atualizar o conteúdo dos recibos requer nova revisão dos pins.
 
-Uma revisão anterior sem o dossiê retorna `unavailable`. Um formato, escopo ou catálogo incompatível retorna `incompatible`. Erros de leitura, conteúdo ou integridade retornam `invalid`. Em todos os casos, `tasks`, readiness e eventos continuam sob as regras existentes da fila. O carregamento de evidência é local e não gera transições, aprovações ou conclusões. A consulta operacional continua usando o modo local ou compartilhado já configurado.
+Se a árvore entregue ao leitor não contém o dossiê, ele retorna `unavailable`. Um formato, escopo ou catálogo incompatível retorna `incompatible`. Erros de leitura, conteúdo ou integridade retornam `invalid`. Em todos os casos, `tasks`, readiness e eventos continuam sob as regras existentes da fila. O carregamento de evidência é local e não gera transições, aprovações ou conclusões. A consulta operacional continua usando o modo local ou compartilhado já configurado.
 
 ## Proposta de migração controlada da revisão
 
-A fila v1 e seu cache estão vinculados a uma revisão de catálogo. Os ambientes que continuam nessa revisão podem manter o uso atual. Uma transição exige aprovação e revisão próprias, inclusive quando o catálogo e o Markdown da tarefa permanecem byte a byte iguais.
+A fila v1 e seu cache estão vinculados a uma revisão de catálogo. O checkout em uso precisa continuar no SHA aprovado da configuração e na história da `origin/main` obtida pelo operador. Ambientes fixados em uma revisão com o código anterior continuam com o `status` daquela revisão. A transição exige aprovação e revisão próprias, inclusive quando o catálogo e o Markdown da tarefa permanecem byte a byte iguais.
 
 1. Inventariar a revisão aprovada, a ponta e o histórico da fila, os catálogos, aprovações, recibos e tentativas de todos os ambientes participantes.
 2. Suspender novas concessões mediante autorização e reconciliar tentativas ativas e bloqueios de limpeza usando o procedimento existente. Preservar o histórico, os recibos e o estado anterior.
