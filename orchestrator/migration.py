@@ -76,6 +76,18 @@ def validate_cache(db, local_revision, source, target, events):
     require(local == events[:len(local)], "local queue history differs from shared prefix")
 
 
+def stage_candidate(remote, tip, target, events):
+    ref = f"refs/swsc/orchestrator-migrations/{tip}/{target}"
+    existing = git(remote.repo, "--no-replace-objects", "rev-parse", "--verify",
+                   "--quiet", ref, check=False)
+    if existing.returncode == 0:
+        return existing.stdout.decode().strip()
+    require(existing.returncode == 1, "could not read local migration candidate")
+    candidate = remote.prepare(target, tip, events)
+    git(remote.repo, "update-ref", ref, candidate, "0" * 40)
+    return candidate
+
+
 def migrate_state(root, remote, source, target, tip, tasks, *, publish=False, transition=None):
     require(all(SHA.fullmatch(sha) for sha in (source, target, tip)) and source != target
             and ((publish and transition is None) or (not publish and transition
@@ -95,7 +107,7 @@ def migrate_state(root, remote, source, target, tip, tasks, *, publish=False, tr
         if backup.exists() or backup.is_symlink():
             require(bounded_file(backup, 4096) == previous, "configuration archive differs")
 
-        snapshot = remote.read_at(tip)
+        snapshot = remote.read_at(tip, queue_only=True)
         require(snapshot["revision"] == source, "queue tip does not belong to source revision")
         events = snapshot["events"]
         check_quiescent(root, source, events, tasks)
@@ -109,13 +121,16 @@ def migrate_state(root, remote, source, target, tip, tasks, *, publish=False, tr
         with connection as db:
             validate_cache(db, local["revision"], source, target, events)
             intent = {"source": source, "target": target, "source_tip": tip,
+                      "role": "publish" if publish else "attach",
                       "original_config_sha256": hashlib.sha256(previous).hexdigest()}
             if record_path.exists() or record_path.is_symlink():
                 stored = json.loads(bounded_file(record_path, 4096))
                 require(isinstance(stored, dict), "invalid migration intent")
                 candidate = stored.get("transition")
+                confirmed = stored.get("confirmed")
                 require(isinstance(candidate, str) and SHA.fullmatch(candidate)
-                        and stored == {**intent, "transition": candidate}
+                        and type(confirmed) is bool
+                        and stored == {**intent, "transition": candidate, "confirmed": confirmed}
                         and (transition is None or transition == candidate), "migration intent differs")
             else:
                 require(local["revision"] == source
@@ -123,29 +138,32 @@ def migrate_state(root, remote, source, target, tip, tasks, *, publish=False, tr
                         "migration intent is missing")
                 if publish:
                     require(current == tip, "source queue moved; do not publish")
-                    candidate = remote.prepare(target, tip, events)
+                    candidate = stage_candidate(remote, tip, target, events)
                 else:
                     candidate = transition
                     require(current == candidate, "published transition is not current")
                 stored = None
+                confirmed = False
 
             require(current in (tip, candidate), "shared queue diverged from migration intent")
             require(publish or current == candidate, "published transition is not current")
-            require(remote.read_at(candidate) == {**snapshot, "revision": target}
+            require(remote.read_at(candidate, queue_only=True) == {**snapshot, "revision": target}
                     and remote.parents(candidate) == [tip], "transition changes queue history")
             if current == tip:
-                require(local["revision"] == source
+                require(not confirmed and local["revision"] == source
                         and (db is None or Ledger.meta(db, "revision") == source),
                         "shared queue regressed after local activation")
 
             if not backup.exists():
                 write_local(backup, previous, archive=True)
+            intent = {**intent, "transition": candidate}
             if stored is None:
-                write_local(record_path, json.dumps({**intent, "transition": candidate}).encode(),
-                            archive=True)
+                write_local(record_path, json.dumps({**intent, "confirmed": False}).encode(), archive=True)
             if current == tip:
                 remote.publish(candidate, expected_parent=tip)
             require(remote.tip() == candidate, "shared queue moved; local activation stopped")
+            if not confirmed:
+                write_local(record_path, json.dumps({**intent, "confirmed": True}).encode())
 
             if db is not None and Ledger.meta(db, "revision") == source:
                 with db:

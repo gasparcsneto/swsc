@@ -81,20 +81,23 @@ def load(repo, revision):
             "origin must be the official SWSC HTTPS URL")
     require(git(repo, "remote", "get-url", "--push", "origin").stdout.decode().strip() == ORIGIN,
             "push origin must be the official SWSC HTTPS URL")
-    require(git(repo, "merge-base", "--is-ancestor", revision, MAIN, check=False).returncode == 0,
+    require(git(repo, "--no-replace-objects", "merge-base", "--is-ancestor",
+                revision, MAIN, check=False).returncode == 0,
             "revision is absent from the fetched official main")
     require(git(repo, "rev-parse", "HEAD").stdout.decode().strip() == revision
-            and not git(repo, "status", "--porcelain").stdout, "use a clean checkout of the approved SHA")
+            and not git(repo, "--no-replace-objects", "status", "--porcelain").stdout,
+            "use a clean checkout of the approved SHA")
     return load_catalog(repo, revision)
 
 
 def load_catalog(repo, revision):
     """Validate the catalog and instructions from a commit already selected by the caller."""
     def read(path):
-        return git(repo, "show", f"{revision}:{path}").stdout
+        return git(repo, "--no-replace-objects", "show", f"{revision}:{path}").stdout
 
     tasks = parse(read("orchestrator/tasks.json"), read)
     for source in {source for task in tasks.values() for source in task.source_revisions}:
-        require(git(repo, "merge-base", "--is-ancestor", source, revision, check=False).returncode == 0,
+        require(git(repo, "--no-replace-objects", "merge-base", "--is-ancestor",
+                    source, revision, check=False).returncode == 0,
                 "auxiliary source is not in the approved revision history")
     return tasks

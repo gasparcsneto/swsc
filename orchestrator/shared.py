@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 
 from .catalog import SHA, git, require
 
@@ -23,11 +24,15 @@ class Shared:
         require(SHA.fullmatch(parent), "invalid queue revision")
         return parent
 
-    def read_at(self, parent):
+    def read_at(self, parent, *, queue_only=False):
         require(SHA.fullmatch(parent), "invalid queue commit")
         if git(self.repo, "--no-replace-objects", "cat-file", "-e",
                f"{parent}^{{commit}}", check=False).returncode:
             git(self.repo, "fetch", "--no-tags", self.remote, parent)
+        if queue_only:
+            tree = git(self.repo, "--no-replace-objects", "ls-tree", "-z", parent).stdout
+            require(re.fullmatch(rb"100644 blob [0-9a-f]{40}\tqueue\.json\x00", tree),
+                    "queue commit contains unexpected paths or mode")
         spec = f"{parent}:queue.json"
         require(int(git(self.repo, "--no-replace-objects", "cat-file", "-s", spec).stdout)
                 <= MAX_BYTES, "queue size limit")

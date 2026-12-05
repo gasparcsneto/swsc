@@ -129,6 +129,8 @@ class MigrationTest(unittest.TestCase):
         candidate = self.intent(tip)["transition"]
         self.assertEqual(self.a.tip(), tip)
         self.assertEqual(self.local_revision(self.one), OLD)
+        git(self.a.repo, "prune", "--expire=now")
+        self.assertEqual(self.a.parents(candidate), [tip])
 
         real_publish = self.a.publish
 
@@ -165,6 +167,27 @@ class MigrationTest(unittest.TestCase):
             self.original.claim("debian")
         self.assertEqual(self.publish(tip)["transition"], self.a.tip())
         self.assertEqual(self.local_revision(self.one), NEW)
+
+    def test_refuses_an_observed_transition_rolled_back_before_local_activation(self):
+        tip, _ = self.pause()
+
+        def fail_config(path, contents, **kwargs):
+            if path.name == "config.json":
+                raise OSError("activation interrupted")
+            write_local(path, contents, **kwargs)
+
+        # This node has no cache, so the intent is its durable proof of confirmation.
+        (self.one / "queue.sqlite").unlink()
+        with patch("orchestrator.migration.write_local", side_effect=fail_config):
+            with self.assertRaises(OSError):
+                self.publish(tip)
+        candidate = self.a.tip()
+        self.assertIs(self.intent(tip)["confirmed"], True)
+        git(self.bare, "update-ref", REF, tip, candidate)
+        with self.assertRaisesRegex(ValueError, "regressed"):
+            self.publish(tip)
+        self.assertEqual(self.a.tip(), tip)
+        self.assertEqual(self.local_revision(self.one), OLD)
 
     def test_rejects_changed_or_rewound_remote_tip_at_publication(self):
         tip, _ = self.pause()
@@ -207,6 +230,20 @@ class MigrationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not current"):
             self.attach(tip, "c" * 40)
         self.assertFalse(list(self.two.glob("migration-*.json")))
+
+    def test_attachment_requires_the_original_queue_tree_shape(self):
+        tip, events = self.pause()
+        valid = self.a.prepare(NEW, tip, events)
+        blob = git(self.a.repo, "rev-parse", f"{valid}:queue.json").stdout.strip()
+        tree = git(self.a.repo, "mktree", data=(b"100644 blob " + blob + b"\tqueue.json\n"
+                                               b"100644 blob " + blob + b"\tunexpected.txt\n")).stdout
+        candidate = git(self.a.repo, "-c", "user.name=SWSC test",
+                        "-c", "user.email=test@example.invalid", "commit-tree",
+                        tree.decode().strip(), "-p", tip, "-m", "unexpected tree").stdout.decode().strip()
+        self.a.publish(candidate, expected_parent=tip)
+        with self.assertRaisesRegex(ValueError, "unexpected paths"):
+            self.attach(tip, candidate)
+        self.assertEqual(self.local_revision(self.two), OLD)
 
 
 class CatalogMigrationTest(unittest.TestCase):
