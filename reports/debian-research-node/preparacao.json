@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "receipt_type": "scientific_environment_preparation",
+  "task_reference": "debian-research-node",
+  "scope": "research_edition_debian_u4",
+  "executed_runbook": {
+    "commit": "0bfed81452162f23704543cdbf8f053a069ba4b6",
+    "path": "reports/swsc-debian-ambiente-isolado.sh",
+    "sha256": "35bd27ea68b28ab2ce5fd0191836bffa94a53b8d78455f5e235cd307596f44c0",
+    "url": "https://github.com/gasparcsneto/swsc/blob/0bfed81452162f23704543cdbf8f053a069ba4b6/reports/swsc-debian-ambiente-isolado.sh"
+  },
+  "scientific_checkout_commit": "d93dda55af78ab90b2b8b404b4178e0505f7b75e",
+  "frozen_simulator_source_commit": "787740ebe6dd2b03b870bc03944b0ae4eafd9740",
+  "owner_report": {
+    "url": "https://github.com/gasparcsneto/swsc/pull/86#issuecomment-7433583294",
+    "bootstrap": {
+      "result": "READY",
+      "rust_version": "1.85.1",
+      "rust_components_verified": 3,
+      "native_packages_verified": 10,
+      "cargo_dependencies_verified": 21,
+      "offline_resolved": true,
+      "receipt_utc": "2026-12-05T06:36:46+00:00"
+    },
+    "environment": {
+      "os": "Debian 13",
+      "architecture": "amd64",
+      "python_version": "3.13.5",
+      "sqlite_version": "3.46.1",
+      "zstandard_version": "1.5.7",
+      "checkout_read_only": true,
+      "cgroup_limits": {
+        "memory_max_bytes": 2147483648,
+        "cpu_quota_us": 200000,
+        "cpu_period_us": 100000
+      }
+    },
+    "offline_reproduction": {
+      "artifacts_verified_locally": true,
+      "artifact_sha256": {
+        "elf": "38b884cf3e9c68d38f7617f1eb195cfd1d7f94dbddfa25cc4d9c4832b8eacdc8",
+        "manifest": "3fb112b4b41166529c953b67dc56dd516911f68cc38cbf092bd8f09dec741dc8",
+        "sbom": "f347626fa31b201d647c66196e8878c50753cc8fa0a9bc15a7fe97a80f815359"
+      }
+    },
+    "storage": {
+      "guest_free_at_end_approx_gib": 21,
+      "laboratory_approx_gib": 1.2
+    },
+    "zero_additional_cost": true
+  },
+  "documentary_verification": {
+    "scope": "public_reference_comparison",
+    "url": "https://github.com/gasparcsneto/swsc/pull/86#issuecomment-7433583294",
+    "compared": [
+      "elf_sha256",
+      "manifest_sha256",
+      "sbom_sha256"
+    ],
+    "result": "matches_public_pins",
+    "frozen_manifest": {
+      "commit": "d93dda55af78ab90b2b8b404b4178e0505f7b75e",
+      "path": "benchmarks/c07/binary-candidate/manifest.json",
+      "sha256": "3fb112b4b41166529c953b67dc56dd516911f68cc38cbf092bd8f09dec741dc8",
+      "url": "https://github.com/gasparcsneto/swsc/blob/d93dda55af78ab90b2b8b404b4178e0505f7b75e/benchmarks/c07/binary-candidate/manifest.json"
+    },
+    "frozen_sbom": {
+      "commit": "d93dda55af78ab90b2b8b404b4178e0505f7b75e",
+      "path": "benchmarks/c07/binary-candidate/sbom.json",
+      "sha256": "f347626fa31b201d647c66196e8878c50753cc8fa0a9bc15a7fe97a80f815359",
+      "url": "https://github.com/gasparcsneto/swsc/blob/d93dda55af78ab90b2b8b404b4178e0505f7b75e/benchmarks/c07/binary-candidate/sbom.json"
+    }
+  },
+  "independent_reviews": [
+    {
+      "type": "supervisor_document_review",
+      "reviewed_commit": "58e88d1f95f21e38e358d7498e0efa911c69cb5e",
+      "scope": "runbook_documentation_only",
+      "verdict": "fit_within_review_scope",
+      "url": "https://github.com/gasparcsneto/swsc/pull/86#pullrequestreview-6200989148"
+    },
+    {
+      "type": "ai_static_review",
+      "reviewed_commit": "0bfed81452162f23704543cdbf8f053a069ba4b6",
+      "scope": "runbook_documentation_only",
+      "verdict": "fit_within_review_scope",
+      "url": "https://github.com/gasparcsneto/swsc/pull/86#pullrequestreview-6201054451"
+    }
+  ],
+  "limitations": {
+    "independent_local_execution_verified": false,
+    "independent_local_artifacts_inspected": false,
+    "performance_measurements_available": false
+  },
+  "pinned_glibc_version": "2.41-12+deb13u4"
+}
