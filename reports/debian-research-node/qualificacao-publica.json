@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "receipt_type": "public_scientific_qualification",
+  "task_reference": "debian-research-node",
+  "scope": "public_qualification_only",
+  "executed_runbook": {
+    "commit": "ce41e1a6242ea632b8c21813250adaea6049e4c9",
+    "path": "reports/swsc-debian-u4-seis-casos.sh",
+    "sha256": "3bdda344d7e13d2349e722a61708a8cce00f701ee48c7bf6990d9689cb93d029",
+    "url": "https://github.com/gasparcsneto/swsc/blob/ce41e1a6242ea632b8c21813250adaea6049e4c9/reports/swsc-debian-u4-seis-casos.sh"
+  },
+  "pinned_scientific_checkout_commit": "d93dda55af78ab90b2b8b404b4178e0505f7b75e",
+  "preparation_receipt": "preparacao.json",
+  "owner_report": {
+    "url": "https://github.com/gasparcsneto/swsc/pull/87#issuecomment-7433953052",
+    "started_at_utc": "2026-12-05T07:02:17+00:00",
+    "environment": {
+      "profile": "Debian u4",
+      "python_version": "3.13.5",
+      "sqlite_version": "3.46.1",
+      "cpu_quota_cores": 2,
+      "memory_limit_bytes": 2147483648
+    },
+    "results": {
+      "cases": 6,
+      "offers": 71218,
+      "raw_bytes": 231218758,
+      "zstandard_bytes": 15270331,
+      "plan_sha256": "4ac862b57823261de0790704225fe56e768c4f5ac0a155019d293a7017f8028c",
+      "checkpoint_sha256": "4b544355b1da31be5d2723b8cc687ed39519475e59e322700bb32c921dcc84c6",
+      "case_inputs_identities_artifact_hashes_and_sizes_reported_equal_to_cloud": true
+    },
+    "performance": {
+      "windows": {
+        "production": {
+          "wall_seconds": 125.515831,
+          "child_cpu_seconds": 124.777605,
+          "offers_per_second": 567.4
+        },
+        "serial_reproduction": {
+          "wall_seconds": 33.171695,
+          "child_cpu_seconds": 33.52336,
+          "offers_per_second": 2146.95
+        },
+        "verification_retry": {
+          "wall_seconds": 29.215132,
+          "child_cpu_seconds": 29.068078,
+          "offers_per_second": null
+        },
+        "controlled_interruption": {
+          "wall_seconds": 12.882084,
+          "child_cpu_seconds": 12.659518,
+          "offers_per_second": null
+        }
+      },
+      "child_rss_highwater_kib": 24484,
+      "sampled_output_peak_allocated_bytes": 248029184,
+      "input_allocated_bytes": 58146816,
+      "retained_allocated_bytes": 72265728,
+      "completed_work_allocated_bytes": 172859392
+    },
+    "checks": {
+      "capacity_rejection": "confirmed",
+      "controlled_interruption": "confirmed",
+      "resume": "confirmed",
+      "verification_retry_without_new_production": "confirmed",
+      "serial_reproduction": "confirmed",
+      "single_raw_result_restoration": "confirmed",
+      "sqlite_rebuild": "confirmed",
+      "recovery_scope": "same_instance"
+    },
+    "zero_additional_cost": true
+  },
+  "cloud_reference": {
+    "pull_request": 82,
+    "commit": "ed1a7dd8c2c57c1894276daf12397c276e35cb6a",
+    "path": "benchmarks/research/qualification-v1.json",
+    "sha256": "7979d6ebfe31b579a636f10d3d6d122253cbec32d15279dcb56b02358da3c1b2",
+    "url": "https://github.com/gasparcsneto/swsc/blob/ed1a7dd8c2c57c1894276daf12397c276e35cb6a/benchmarks/research/qualification-v1.json",
+    "environment": {
+      "profile": "Codex Cloud Linux x86-64",
+      "python_version": "3.12.14",
+      "sqlite_version": "3.53.1",
+      "cpu_quota_cores": 4,
+      "memory_limit_bytes": 17179869184
+    },
+    "results": {
+      "cases": 6,
+      "offers": 71218,
+      "raw_bytes": 231218758,
+      "zstandard_bytes": 15270331,
+      "plan_sha256": "4ac862b57823261de0790704225fe56e768c4f5ac0a155019d293a7017f8028c",
+      "checkpoint_sha256": "4b544355b1da31be5d2723b8cc687ed39519475e59e322700bb32c921dcc84c6"
+    },
+    "performance": {
+      "windows": {
+        "production": {
+          "wall_seconds": 34.313076,
+          "child_cpu_seconds": 35.375079,
+          "offers_per_second": 2075.54
+        },
+        "serial_reproduction": {
+          "wall_seconds": 10.247645,
+          "child_cpu_seconds": 10.734556,
+          "offers_per_second": 6949.69
+        },
+        "verification_retry": {
+          "wall_seconds": 8.845549,
+          "child_cpu_seconds": 9.04795,
+          "offers_per_second": null
+        },
+        "controlled_interruption": {
+          "wall_seconds": 2.991486,
+          "child_cpu_seconds": 3.010509,
+          "offers_per_second": null
+        }
+      },
+      "child_rss_highwater_kib": 17524,
+      "sampled_output_peak_allocated_bytes": 185286656,
+      "input_allocated_bytes": 58146816,
+      "retained_allocated_bytes": 72265728,
+      "completed_work_allocated_bytes": 172859392
+    },
+    "started_at_utc": "2026-12-04T03:24:14+00:00"
+  },
+  "documentary_verification": {
+    "scope": "published_reference_comparison",
+    "url": "https://github.com/gasparcsneto/swsc/pull/87#issuecomment-7433953052",
+    "matched_aggregate_fields": [
+      "cases",
+      "offers",
+      "raw_bytes",
+      "zstandard_bytes",
+      "plan_sha256",
+      "checkpoint_sha256"
+    ],
+    "cloud_window_totals_and_rates_recomputed": true,
+    "debian_rates_recomputed_from_reported_times": true,
+    "all_listed_fields_match": true
+  },
+  "independent_reviews": [
+    {
+      "type": "ai_static_review",
+      "reviewed_commit": "ce41e1a6242ea632b8c21813250adaea6049e4c9",
+      "scope": "runbook_documentation_only",
+      "verdict": "fit_within_review_scope",
+      "url": "https://github.com/gasparcsneto/swsc/pull/87#pullrequestreview-6201216232"
+    }
+  ],
+  "limitations": {
+    "independent_local_execution_verified": false,
+    "independent_local_artifacts_inspected": false,
+    "independent_recovery_verified": false,
+    "campaign_scope": false
+  }
+}
