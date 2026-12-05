@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "debian-research-node",
+      "agent": "debian",
+      "depends": [],
+      "approval": true,
+      "review": true,
+      "heavy": true,
+      "timeout_seconds": 3600,
+      "reserve_gib": 4,
+      "source_revisions": ["787740ebe6dd2b03b870bc03944b0ae4eafd9740"],
+      "prompt_sha256": "8fb3c7cf7746da7ab4768503586ea363bde74a3d00248b24d6e0388b1fd42984"
+    }
+  ]
+}
