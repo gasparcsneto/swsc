@@ -1,0 +1,57 @@
+# SWSC Task Orchestrator v1
+
+MVP de primeiro plano para distribuir tarefas públicas e aprovadas a `debian`, `macos` e `cloud`. Usa Python 3.11+, SQLite da biblioteca padrão e Git. A única tarefa inicial é a qualificação delimitada do Debian Research Node. A coleta científica continua bloqueada. [Tarefa](tasks/debian-research-node.md) · [Research Edition](../docs/phase2/RESEARCH-EDITION.md) · [Governança](../GOVERNANCE.md)
+
+## Instalação e início
+
+Use um checkout dedicado, Git e Python já instalados. O modo local precisa também do Codex CLI já instalado e autenticado no ChatGPT. Confira no GitHub que a revisão escolhida foi integrada à `main` do repositório oficial. Defina `SWSC_APPROVED_SHA` com o SHA completo. Use o mesmo SHA em todos os ambientes participantes. Não inicie o worker a partir da branch deste PR antes da integração.
+
+```sh
+git fetch origin main:refs/remotes/origin/main
+git switch --detach "$SWSC_APPROVED_SHA"
+python3 -B -m orchestrator init --revision "$SWSC_APPROVED_SHA" --shared
+python3 -B -m orchestrator status
+```
+
+O arquivo de configuração e o SQLite ficam fora do checkout, em `~/.local/state/swsc-orchestrator/`. Use `--state /volume/autorizado/swsc-state` antes do subcomando para escolher outro armazenamento local persistente. A raiz pertence ao operador e tem modo 0700. O `init` é feito uma vez por ambiente. Use `--shared` em todos os ambientes numa operação conjunta. O modo sem `--shared` é um laboratório de uma única autoridade SQLite. Bancos locais independentes não coordenam entre si. Use as credenciais GitHub existentes do operador e as permissões vigentes. O primeiro evento autenticado no modo compartilhado cria a branch operacional `swsc-orchestrator-state-v1`. Ela contém apenas estado público e requer acesso de escrita autorizado. Restrinja sua escrita aos operadores confiáveis. Preserve proteções de GitHub, mesma revisão e histórico dessa branch.
+
+Confirme Zero Additional Cost antes de cada execução. `codex login status` confirma apenas autenticação. Prossiga após conferir que o plano disponível cobre a tarefa e que controles da conta impedem cobrança ou consumo de créditos pagos. Ao atingir limite, pare. O orquestrador não oferece fallback para API, recarga ou repetição automática. [Autenticação](https://learn.chatgpt.com/docs/auth) · [Créditos pessoais](https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans)
+
+```sh
+alias orchestrator='python3 -B -m orchestrator'
+orchestrator status
+orchestrator approve debian-research-node
+orchestrator run --agent debian --confirm-included
+orchestrator run --agent macos --confirm-included
+orchestrator pause
+orchestrator resume
+```
+
+Execute cada comando no ambiente correspondente. Apenas uma tarefa local começa por chamada. Para a primeira tarefa, confira antes a reserva de 100 GiB no APFS do host e o ambiente Debian autorizado. Dependências faltantes são preparadas pelo operador numa etapa autorizada. Consulte `docs/phase2/RESEARCH-EDITION.md` e o procedimento de build pinado. `SWSC_SEED_CACHE` e `SWSC_RUST_TOOLCHAIN` apontam, quando necessários, para dependências locais verificadas e legíveis pelo sandbox. A autorização do operador para dispensar uma instalação ou usar outro host não altera pins científicos.
+
+## Arquitetura e operação
+
+- **Origem e distribuição.** O controle resolve apenas o SHA explicitamente fixado e encontrado na `origin/main` buscada do HTTPS oficial. Exige checkout limpo no SHA, manifesto de esquema v1 e SHA-256 do Markdown. IDs, agente, dependências e limites vêm do manifesto. A branch operacional fornece somente eventos de um esquema fechado. Issues, comentários, PRs alheios e conteúdo de resultados ficam fora da entrada do agente.
+- **Coordenação.** SQLite registra agentes, tarefas, tentativa, estado, aprovação, digest de resultado e histórico. Cada mutação usa transação serializada. No modo compartilhado, busca-se o histórico oficial e a atualização só vale após push fast-forward confirmado. Dois escritores que partam da mesma ponta não ganham a mesma concessão. O histórico remoto é reaplicado sobre o prefixo já conhecido. Um histórico antigo ou divergente bloqueia a concessão. Tarefa em andamento impede outra do mesmo agente. Uma tarefa pesada impede outra pesada em toda a fila coordenada.
+- **Estados.** `pending` aguarda dependências, aprovação, recursos ou retomada da fila. `running` reserva a tentativa. Falha explícita retorna `failed`. Interrupção, falta de capacidade ou cancelamento produzem `blocked` com motivo. Resultado que exige revisão vai a `review`. Somente `completed` satisfaz dependências. `pause` impede novas concessões e deixa concluir a tentativa ativa. `cancel ID` bloqueia pendentes e solicita parada de ativos. `retry ID` aceita falha ou bloqueio recuperável, exige nova aprovação quando aplicável e gera outro identificador de tentativa em novo diretório.
+- **Execução local.** `codex exec` recebe Markdown aprovado via stdin e devolve JSONL e uma resposta final de esquema restrito. Usa checkout descartável por tentativa, sandbox `workspace-write`, rede de comandos e pesquisa web desabilitadas, sem aprovações automáticas para sair do sandbox. O grupo de processos fica em primeiro plano, sob tempo máximo da tarefa, limite por arquivo, limite de logs observado e aferição de disco. A preparação de dependências é anterior à execução. [Modo não interativo](https://learn.chatgpt.com/docs/non-interactive-mode) · [Referência](https://developers.openai.com/codex/cli/reference/)
+- **Evidência e revisão.** A saída e os logs permanecem em `runs/<tentativa>/`. O Git recebe somente metadados do histórico e hashes. Publique relatórios sanitizados por PR revisado, nunca a raiz do worker ou logs brutos. `orchestrator review ID --reviewer macos --verdict accept --evidence-sha256 SHA` exige outro agente e o SHA-256 do parecer preservado. O rótulo do revisor representa uma declaração do operador. O parecer e a identidade verificável seguem a governança do GitHub.
+- **Retomada.** Ctrl-C interrompe o grupo ativo e guarda um recibo quando a parada é confirmada. Após erro de publicação, recupere um recibo já gravado com `orchestrator record CAMINHO/receipt.json`. Se nada foi gravado, verifique que o processo e seus filhos terminaram antes de usar `orchestrator recover ID --attempt TENTATIVA --confirmed-stopped`. Use `retry` e, quando aplicável, `approve` para iniciar nova tentativa. Preserve a anterior para diagnóstico e retomada científica do próprio harness. O orquestrador não retoma uma sessão Codex automaticamente.
+
+## Adaptador manual para Cloud
+
+`orchestrator run --agent cloud` reserva uma tarefa atribuída a Cloud e devolve uma instrução curta com URL imutável, hash do prompt e tentativa. Abra voluntariamente uma tarefa no Cloud autorizado, cole apenas a instrução curta e confirme a revisão antes de trabalhar. Registre o relatório sanitizado com `orchestrator record RELATORIO.md --cloud-task ID --attempt TENTATIVA`. O recibo local recebe o digest e segue a política de revisão da tarefa. A fila não declara encerrada uma sessão Cloud remota. Cancele ou reconcilie na interface autorizada antes de liberar uma concessão em execução.
+
+A OpenAI documenta `codex cloud exec` como opção experimental assíncrona, usando a autenticação da CLI e um ambiente Cloud. Elegibilidade, permissões e cobrança dependem da conta. O MVP preserva a opção manual porque a execução automática e a franquia da conta não foram verificadas e porque a integração teria de reconciliar IDs de submissão e cancelamento remotamente. [Referência CLI](https://developers.openai.com/codex/cli/reference/) · [Codex Cloud](https://learn.chatgpt.com/docs/cloud) · [Disponibilidade por plano](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
+
+## Limites do MVP
+
+A branch operacional é uma autoridade de coordenação para escritores confiáveis, sem autenticação independente de cada papel. Proteja contra exclusão e force-push pelas configurações disponíveis. A cópia local detecta retrocesso em relação ao histórico que já observou. Uma instalação sem histórico depende da branch controlada e da origem fixada. Diante de perda da branch ou divergência, interrompa. O histórico público tem teto de 1 MiB e a revisão do catálogo é fixa por fila. A migração para outro catálogo exige revisão e coordenação deliberada.
+
+Limites de tempo e disco são aferidos pelo supervisor enquanto ativo, com atraso de sondagem e chamadas Git limitadas. O limite por arquivo é herdado por subprocessos. O MVP não contabiliza CPU ou RAM cumulativa da árvore e não substitui limites do convidado, do APFS ou do sistema operacional. Queda abrupta do supervisor mantém a concessão até reconciliação. Comando executado fora do orquestrador, configuração Git alterada por um operador ou perda simultânea de referências ficam fora do modelo de coordenação. Não use serviços persistentes, SSH, cron, launchd ou systemd.
+
+Uma aprovação ou um recibo do orquestrador não libera a coleta. C07 continua inativo, Fase 2.6 bloqueada, C01–C08 e retenção integral preservados, Duke OS somente leitura e os impedimentos SCES vigentes. GitHub permanece restrito a tarefas e evidências públicas ou sanitizadas. [Matriz](../docs/phase2/PHASE26-UNLOCK.md) · [Impedimentos](../BLOCKERS.md)
+
+```sh
+python3 -B -m unittest orchestrator.test_orchestrator -v
+```
