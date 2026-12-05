@@ -3,18 +3,23 @@
 from dataclasses import replace
 import hashlib
 import json
+import os
 from pathlib import Path
+import signal
 import sqlite3
+import subprocess
 import sys
 import tempfile
+import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 from .catalog import Task, git, parse
 from .ledger import Ledger
-from .runner import Codex, run_local, terminate
+from .runner import Codex, run_local
 from .shared import Shared
+from .supervision import CleanupUnconfirmed, Supervisor, process
 
 
 DIGEST = hashlib.sha256(b"report").hexdigest()
@@ -140,21 +145,27 @@ class QueueTest(unittest.TestCase):
         self.assertEqual(entry["effective_reason"], "cancelled")
         self.assertEqual(entry["effective_state"], "blocked")
 
-    def test_cleanup_signals_group_even_when_leader_exited(self):
-        class Exited:
-            pid = 50000
+    def test_cleanup_uncertainty_retains_slot_and_preserves_evidence(self):
+        class Uncertain(Worker):
+            def execute(self, cli, repo, rev, task, path, cancelled):
+                (path / "partial.txt").write_text("retained")
+                raise CleanupUnconfirmed("inventory unavailable")
 
-            def poll(self):
-                return 0
-
-            def wait(self, timeout):
-                return 0
-
-        with patch("orchestrator.runner.group_exists", side_effect=[True, False]), \
-             patch("orchestrator.runner.os.killpg") as signal_group, \
-             patch("orchestrator.runner.time.sleep"):
-            terminate(Exited())
-        self.assertEqual(signal_group.call_count, 2)
+        with self.assertRaises(CleanupUnconfirmed):
+            run_local(self.queue, "macos", None, self.root, Uncertain("ok"))
+        row = self.row("macos")
+        self.assertEqual((row["state"], row["reason"]), ("blocked", "cleanup_unconfirmed"))
+        self.approved()
+        self.assertIsNone(self.queue.claim("debian"))
+        attempt = row["attempt"]
+        self.assertEqual((self.root / "runs" / attempt / "partial.txt").read_text(), "retained")
+        self.assertTrue((self.root / "runs" / attempt / "cleanup-unconfirmed.json").is_file())
+        with self.assertRaises(ValueError):
+            self.mutate("retry", "macos")
+        with self.assertRaises(ValueError):
+            self.queue.finish("macos", attempt, "ok", DIGEST)
+        self.mutate("reconcile", "macos", attempt)
+        self.assertIsNotNone(self.queue.claim("debian"))
 
     def test_simulated_cli_runs_only_in_disposable_checkout(self):
         repo = self.root / "repo"
@@ -185,6 +196,208 @@ print('{"type":"turn.completed"}')
         self.assertEqual((outcome, payload), ("ok", b"sanitized fixture"))
         self.assertEqual(git(repo, "status", "--porcelain").stdout, b"")
         self.assertNotEqual(git(target / "checkout", "cat-file", "-e", private, check=False).returncode, 0)
+
+
+class ProcessTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.repo = self.root / "repo"
+        git(self.root, "init", str(self.repo))
+        (self.repo / "baseline").write_text("fixture")
+        git(self.repo, "add", "baseline")
+        git(self.repo, "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
+            "commit", "-m", "Initialize")
+        self.head = git(self.repo, "rev-parse", "HEAD").stdout.decode().strip()
+        self.stub = self.root / "synthetic-worker"
+        self.stub.write_text(f"#!{sys.executable}\n" + """import os, pathlib, signal, subprocess, sys, time
+signal.signal(signal.SIGTERM, signal.SIG_IGN)
+work = pathlib.Path(os.environ["SWSC_WORK_PARENT"])
+producer = r'''
+import os, pathlib, signal, time
+signal.signal(signal.SIGTERM, signal.SIG_IGN)
+work = pathlib.Path(os.environ["SWSC_WORK_PARENT"])
+(work / "ready").write_text(str(os.getpid()))
+time.sleep(90)
+'''
+subprocess.Popen([sys.executable, "-c", producer], start_new_session=True)
+(work / "leader").write_text(str(os.getpid()))
+time.sleep(90)
+""")
+        self.stub.chmod(0o700)
+
+    def attempt(self, name):
+        path = self.root / name
+        path.mkdir()
+        return path
+
+    def is_live(self, pid):
+        entry = process(pid)
+        return entry is not None and not entry.zombie
+
+    def cleanup_fixture(self, path):
+        for name in ("ready", "leader"):
+            file = path / "work" / name
+            if file.exists() and file.read_text().isdigit():
+                pid = int(file.read_text())
+                if self.is_live(pid):
+                    os.kill(pid, signal.SIGKILL)
+
+    def test_original_pgid_disappears_while_detached_fixture_is_live(self):
+        path = self.attempt("legacy")
+        work = path / "work"
+        work.mkdir()
+        env = {**os.environ, "SWSC_WORK_PARENT": str(work)}
+        leader = subprocess.Popen([str(self.stub)], env=env, start_new_session=True)
+        try:
+            ready = work / "ready"
+            deadline = time.monotonic() + 5
+            while not ready.exists() or not ready.read_text().isdigit():
+                self.assertLess(time.monotonic(), deadline, "synthetic producer did not start")
+                time.sleep(0.01)
+            producer = int(ready.read_text())
+            self.assertNotEqual(os.getsid(producer), leader.pid)
+            os.killpg(leader.pid, signal.SIGKILL)
+            leader.wait(timeout=5)
+            with self.assertRaises(ProcessLookupError):
+                os.killpg(leader.pid, 0)
+            self.assertTrue(self.is_live(producer))
+        finally:
+            self.cleanup_fixture(path)
+            if leader.poll() is None:
+                leader.kill()
+                leader.wait(timeout=5)
+
+    def test_cancel_timeout_and_external_kill_clear_new_session_producer(self):
+        for case in ("cancelled", "timeout", "leader-killed"):
+            with self.subTest(case=case):
+                path = self.attempt(case)
+                self.addCleanup(self.cleanup_fixture, path)
+                ready = path / "work" / "ready"
+                ticks = 0
+
+                def interrupt():
+                    nonlocal ticks
+                    if not ready.exists() or not ready.read_text().isdigit():
+                        return None
+                    ticks += 1
+                    if ticks == 2:
+                        if case == "cancelled":
+                            return "cancelled"
+                        if case == "leader-killed":
+                            pid = int((path / "work" / "leader").read_text())
+                            self.assertNotEqual(os.getsid(pid), os.getsid(int(ready.read_text())))
+                            os.kill(pid, signal.SIGKILL)
+                    return None
+
+                timeout = 2 if case == "timeout" else 15
+                outcome, _ = Codex().execute(str(self.stub), self.repo, self.head,
+                                             spec("fixture", "macos", timeout_seconds=timeout), path, interrupt)
+                self.assertEqual(outcome, "failed" if case == "leader-killed" else case)
+                self.assertTrue(ready.is_file())
+                self.assertFalse(self.is_live(int(ready.read_text())))
+                self.assertTrue((path / "events.jsonl").is_file())
+
+    def test_sigterm_to_foreground_supervisor_clears_producer_before_finishing(self):
+        task = spec("fixture", "macos", timeout_seconds=15)
+        ledger = Ledger(self.root, self.head, {task.id: task})
+        outer = self
+
+        class TermProbe(Codex):
+            def preflight(self, *_):
+                return str(outer.stub)
+
+            def execute(self, cli, repo, rev, task, path, interrupted):
+                outer.addCleanup(outer.cleanup_fixture, path)
+                ready = path / "work" / "ready"
+                sent = False
+
+                def send_term():
+                    nonlocal sent
+                    if not sent and ready.exists() and ready.read_text().isdigit():
+                        sent = True
+                        os.kill(os.getpid(), signal.SIGTERM)
+                    return interrupted()
+
+                return super().execute(cli, repo, rev, task, path, send_term)
+
+        result = run_local(ledger, "macos", None, self.repo, TermProbe())
+        self.assertEqual(result["effective_reason"], "interrupted")
+        ready = self.root / "runs" / result["attempt"] / "work" / "ready"
+        self.assertFalse(self.is_live(int(ready.read_text())))
+
+    def test_unknown_process_blocks_cleanup_and_recovery_until_stopped(self):
+        path = self.attempt("incomplete")
+        supervisor = Supervisor(path)
+        unknown = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(90)"],
+                                   start_new_session=True)
+        leader = subprocess.Popen([sys.executable, "-c", "pass"], start_new_session=True)
+        try:
+            leader.wait(timeout=5)
+            with self.assertRaises(CleanupUnconfirmed):
+                supervisor.stop(leader, timeout=0.2)
+            self.assertIsNone(unknown.poll(), "unknown process must never be signalled")
+            with self.assertRaises(CleanupUnconfirmed):
+                Supervisor.verify_recovery(path)
+        finally:
+            unknown.kill()
+            unknown.wait(timeout=5)
+        Supervisor.verify_recovery(path)
+
+    def test_sigkill_of_supervisor_retains_claim_until_recovery(self):
+        driver = r"""
+from pathlib import Path
+import sys
+from orchestrator.catalog import Task
+from orchestrator.ledger import Ledger
+from orchestrator.runner import Codex, run_local
+
+root, repo, cli = map(Path, sys.argv[1:4])
+rev = sys.argv[4]
+task = Task("fixture", "macos", (), False, False, True, 15, 1, (), "0" * 64, "fixture")
+other = Task("other", "debian", (), False, False, True, 15, 1, (), "0" * 64, "fixture")
+ledger = Ledger(root, rev, {task.id: task, other.id: other})
+class Stub(Codex):
+    def preflight(self, *_):
+        return str(cli)
+run_local(ledger, "macos", None, repo, Stub())
+"""
+        leader = subprocess.Popen([sys.executable, "-B", "-c", driver, str(self.root),
+                                   str(self.repo), str(self.stub), self.head])
+        path = None
+        try:
+            deadline = time.monotonic() + 7
+            while time.monotonic() < deadline and leader.poll() is None:
+                ready = next((self.root / "runs").glob("*/work/ready"), None)
+                if ready is not None and ready.read_text().isdigit():
+                    path = ready.parent.parent
+                    break
+                time.sleep(0.02)
+            self.assertIsNotNone(path, "synthetic producer was not launched")
+            leader.kill()
+            self.assertEqual(leader.wait(timeout=5), -signal.SIGKILL)
+            tasks = {name: spec(name, agent) for name, agent in (("fixture", "macos"), ("other", "debian"))}
+            ledger = Ledger(self.root, self.head, tasks)
+            self.assertIsNone(ledger.claim("debian"))
+            self.assertFalse((path / "receipt.json").exists())
+            with self.assertRaises(CleanupUnconfirmed):
+                Supervisor.verify_recovery(path)
+            self.cleanup_fixture(path)
+            until = time.monotonic() + 5
+            while any(self.is_live(int((path / "work" / name).read_text())) for name in ("leader", "ready")):
+                self.assertLess(time.monotonic(), until, "synthetic workers did not stop")
+                time.sleep(0.05)
+            Supervisor.verify_recovery(path)
+            with ledger.session() as (db, parent):
+                ledger.change(db, parent, "reconcile", "fixture", path.name)
+            self.assertIsNotNone(ledger.claim("debian"))
+        finally:
+            if leader.poll() is None:
+                leader.kill()
+                leader.wait(timeout=5)
+            for attempt in (self.root / "runs").glob("*"):
+                self.cleanup_fixture(attempt)
 
 
 class InputsTest(unittest.TestCase):

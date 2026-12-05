@@ -13,6 +13,7 @@ import sys
 import time
 
 from .catalog import git, require
+from .supervision import CleanupUnconfirmed, Supervisor, attempt_guard
 
 
 GIB = 1 << 30
@@ -27,7 +28,12 @@ _, maximum = resource.getrlimit(resource.RLIMIT_FSIZE)
 if maximum != resource.RLIM_INFINITY:
     limit = min(limit, maximum)
 resource.setrlimit(resource.RLIMIT_FSIZE, (limit, limit))
-os.execvpe(sys.argv[2], sys.argv[2:], os.environ)
+gate = int(sys.argv[2])
+released = os.read(gate, 1)
+os.close(gate)
+if released != b"1":
+    sys.exit(1)
+os.execvpe(sys.argv[3], sys.argv[3:], os.environ)
 """
 
 
@@ -54,32 +60,6 @@ def auth_env():
             "XDG_CONFIG_HOME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS",
             "SSL_CERT_FILE", "SSL_CERT_DIR", "SWSC_SEED_CACHE", "SWSC_RUST_TOOLCHAIN")
     return {key: os.environ[key] for key in keep if key in os.environ}
-
-
-def group_exists(pid):
-    try:
-        os.killpg(pid, 0)
-    except ProcessLookupError:
-        return False
-    return True
-
-
-def terminate(child):
-    child.poll()
-    if not group_exists(child.pid):
-        return
-    try:
-        os.killpg(child.pid, signal.SIGTERM)
-        time.sleep(0.5)
-        os.killpg(child.pid, signal.SIGKILL)
-    except ProcessLookupError:
-        pass
-    child.wait(timeout=5)
-    deadline = time.monotonic() + 5
-    while group_exists(child.pid):
-        if time.monotonic() >= deadline:
-            raise subprocess.TimeoutExpired("process-group cleanup", 5)
-        time.sleep(0.05)
 
 
 class Codex:
@@ -123,30 +103,52 @@ class Codex:
                 "--add-dir", str(scratch), "--json", "--output-schema", str(schema),
                 "--output-last-message", str(final), "-"]
         event_log, err_log = attempt / "events.jsonl", attempt / "stderr.txt"
-        with (attempt / "task.md").open("rb") as prompt, event_log.open("xb") as out, err_log.open("xb") as err:
-            try:
-                child = subprocess.Popen([sys.executable, "-c", LIMIT_EXEC, str(FILE_LIMIT), *argv],
+        try:
+            supervisor = Supervisor(attempt)
+        except (OSError, ValueError, IndexError, subprocess.SubprocessError) as error:
+            raise CleanupUnconfirmed("baseline process inventory is unavailable") from error
+        gate, release = os.pipe()
+        child = None
+        try:
+            with (attempt / "task.md").open("rb") as prompt, event_log.open("xb") as out, err_log.open("xb") as err:
+                child = subprocess.Popen([sys.executable, "-c", LIMIT_EXEC, str(FILE_LIMIT), str(gate), *argv],
                                          cwd=checkout, env=env, stdin=prompt, stdout=out, stderr=err,
-                                         start_new_session=True)
-            except KeyboardInterrupt as error:
-                raise subprocess.TimeoutExpired("interrupted process launch", 0) from error
-            try:
+                                         pass_fds=(gate,), start_new_session=True)
+                supervisor.identify(child.pid)
+                request = interrupted()
+                if request:
+                    return request, b""
+                os.write(release, b"1")
                 while child.poll() is None:
+                    supervisor.observe()
                     if time.monotonic() >= deadline:
                         return "timeout", b""
                     if shutil.disk_usage(attempt).free < floor:
                         return "capacity", b""
                     if max(event_log.stat().st_size, err_log.stat().st_size) > LOG_LIMIT:
                         return "capacity", b""
-                    if interrupted():
-                        return "cancelled", b""
-                    time.sleep(0.25)
-            finally:
+                    request = interrupted()
+                    if request:
+                        return request, b""
+                    time.sleep(0.1)
+        except KeyboardInterrupt as error:
+            if child is None:
+                raise CleanupUnconfirmed("interrupted worker launch") from error
+            raise
+        except CleanupUnconfirmed:
+            raise
+        except (OSError, ValueError, IndexError, subprocess.SubprocessError) as error:
+            raise CleanupUnconfirmed("worker launch or supervision was inconclusive") from error
+        finally:
+            os.close(release)
+            os.close(gate)
+            if child is not None:
                 try:
-                    terminate(child)
+                    supervisor.stop(child)
                 except (KeyboardInterrupt, OSError) as error:
-                    # Keep the lease held if process cleanup cannot be confirmed.
-                    raise subprocess.TimeoutExpired("process-group cleanup", 5) from error
+                    if isinstance(error, CleanupUnconfirmed):
+                        raise
+                    raise CleanupUnconfirmed("worker teardown was inconclusive") from error
         if child.returncode or not final.exists():
             return "failed", b""
         if git(checkout, "diff", "HEAD", "--quiet", "--", check=False).returncode:
@@ -172,26 +174,48 @@ def run_local(ledger, agent, ident, repo, adapter, *, interval=8):
     path = ledger.root / "runs" / attempt
     path.mkdir(mode=0o700, parents=True)
     next_probe = 0.0
+    stop_requested = False
+
+    def request_stop(_sig, _frame):
+        nonlocal stop_requested
+        stop_requested = True
 
     def interrupted():
         nonlocal next_probe
+        if stop_requested:
+            return "interrupted"
         now = time.monotonic()
         if now < next_probe:
-            return False
+            return None
         next_probe = now + interval
         with ledger.session() as (db, _):
             row = ledger.rows(db)[task.id]
-            return row["attempt"] != attempt or bool(row["cancelling"])
+            if row["state"] != "running" or row["attempt"] != attempt or row["cancelling"]:
+                return "cancelled"
+        return None
 
-    try:
-        outcome, data = adapter.execute(cli, repo, ledger.revision, task, path, interrupted)
-    except KeyboardInterrupt:
-        outcome, data = "interrupted", b""
-    except (ValueError, subprocess.CalledProcessError) as error:
-        outcome, data = "failed", b""
-        (path / "failure.txt").write_text(str(error), encoding="utf-8")
-    entry = {"id": task.id, "attempt": attempt, "outcome": outcome,
-             "sha256": hashlib.sha256(data).hexdigest()}
-    receipt(path / "receipt.json", entry)
-    effective = ledger.finish(task.id, attempt, outcome, entry["sha256"])
-    return {**entry, "effective_state": effective["state"], "effective_reason": effective["reason"]}
+    with attempt_guard(path):
+        previous = signal.signal(signal.SIGTERM, request_stop)
+        try:
+            try:
+                outcome, data = adapter.execute(cli, repo, ledger.revision, task, path, interrupted)
+            except CleanupUnconfirmed as error:
+                try:
+                    receipt(path / "cleanup-unconfirmed.json", {"reason": str(error)})
+                finally:
+                    ledger.hold(task.id, attempt)
+                raise
+            except KeyboardInterrupt:
+                outcome, data = "interrupted", b""
+            except (ValueError, subprocess.CalledProcessError) as error:
+                outcome, data = "failed", b""
+                (path / "failure.txt").write_text(str(error), encoding="utf-8")
+            if stop_requested and outcome == "ok":
+                outcome = "interrupted"
+            entry = {"id": task.id, "attempt": attempt, "outcome": outcome,
+                     "sha256": hashlib.sha256(data).hexdigest()}
+            receipt(path / "receipt.json", entry)
+            effective = ledger.finish(task.id, attempt, outcome, entry["sha256"])
+            return {**entry, "effective_state": effective["state"], "effective_reason": effective["reason"]}
+        finally:
+            signal.signal(signal.SIGTERM, previous)

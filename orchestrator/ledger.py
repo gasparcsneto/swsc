@@ -90,7 +90,8 @@ class Ledger:
             return "dependencies"
         for ident, other in rows.items():
             spec = self.tasks[ident]
-            if other["state"] == "running" and (spec.agent == task.agent or (spec.heavy and task.heavy)):
+            holding = other["state"] == "running" or other["reason"] == "cleanup_unconfirmed"
+            if holding and (spec.agent == task.agent or (spec.heavy and task.heavy)):
                 return "capacity"
         return "ready"
 
@@ -136,6 +137,15 @@ class Ledger:
                     outcome, "blocked")
                 db.execute("UPDATE tasks SET state=?, reason=?, digest=?, cancelling=0 WHERE id=?",
                            (result, outcome, digest, ident))
+            elif action == "hold":
+                require(state == "running" and attempt == row["attempt"] and not value,
+                        "only a running attempt can retain its claim")
+                db.execute("UPDATE tasks SET state='blocked', reason='cleanup_unconfirmed' WHERE id=?", (ident,))
+            elif action == "reconcile":
+                require((state == "running" or row["reason"] == "cleanup_unconfirmed")
+                        and attempt == row["attempt"] and not value, "attempt cannot be reconciled")
+                reason = "cancelled" if row["cancelling"] else "interrupted"
+                db.execute("UPDATE tasks SET state='blocked', reason=?, cancelling=0 WHERE id=?", (reason, ident))
             elif action == "cancel":
                 require(state in ("pending", "running", "review") and not (attempt or value),
                         "task cannot be cancelled")
@@ -144,7 +154,7 @@ class Ledger:
                 else:
                     db.execute("UPDATE tasks SET state='blocked', reason='cancelled' WHERE id=?", (ident,))
             elif action == "retry":
-                require(state in ("blocked", "failed") and row["reason"] != "cancelled"
+                require(state in ("blocked", "failed") and row["reason"] not in ("cancelled", "cleanup_unconfirmed")
                         and not (attempt or value), "task cannot be retried")
                 db.execute("UPDATE tasks SET state='pending', attempt=NULL, reason=NULL, digest=NULL,"
                            " approved=0 WHERE id=?", (ident,))
@@ -178,3 +188,7 @@ class Ledger:
             if ["finish", ident, attempt, value] not in [event[:4] for event in self.history(db)]:
                 self.change(db, parent, "finish", ident, attempt, value)
             return self.rows(db)[ident]
+
+    def hold(self, ident, attempt):
+        with self.session() as (db, parent):
+            self.change(db, parent, "hold", ident, attempt)

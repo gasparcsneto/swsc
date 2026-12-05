@@ -13,6 +13,7 @@ from .catalog import AGENTS, ORIGIN, load, require
 from .ledger import ATTEMPT, Ledger
 from .runner import Codex, bounded_file, run_local
 from .shared import Shared
+from .supervision import Supervisor, attempt_guard
 
 
 def output(value):
@@ -119,6 +120,19 @@ def execute(args, repo):
             ledger.finish(entry["id"], entry["attempt"], entry["outcome"], entry["sha256"])
         return
 
+    if cmd == "recover":
+        require(args.id in tasks and ATTEMPT.fullmatch(args.attempt), "invalid recovery target")
+        if tasks[args.id].agent != "cloud":
+            path = root / "runs" / args.attempt
+            with attempt_guard(path):
+                Supervisor.verify_recovery(path)
+                with ledger.session() as (db, parent):
+                    ledger.change(db, parent, "reconcile", args.id, args.attempt)
+        else:
+            with ledger.session() as (db, parent):
+                ledger.change(db, parent, "reconcile", args.id, args.attempt)
+        return
+
     with ledger.session() as (db, parent):
         rows = ledger.rows(db)
         if cmd == "status":
@@ -136,9 +150,6 @@ def execute(args, repo):
             require(args.id in rows, "unknown task")
             ledger.change(db, parent, cmd, args.id, rows[args.id]["attempt"] or "",
                           f"{args.reviewer}:{args.verdict}:{args.evidence_sha256}")
-        elif cmd == "recover":
-            ledger.change(db, parent, "finish", args.id, args.attempt,
-                          "interrupted:" + hashlib.sha256(b"").hexdigest())
 
 
 def main():
