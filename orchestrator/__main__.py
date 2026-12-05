@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 from .catalog import AGENTS, ORIGIN, load, require
+from .evidence import load_scientific_evidence
 from .ledger import ATTEMPT, Ledger
 from .runner import Codex, bounded_file, run_local
 from .shared import Shared
@@ -133,20 +134,26 @@ def execute(args, repo):
                 ledger.change(db, parent, "reconcile", args.id, args.attempt)
         return
 
+    if cmd == "status":
+        with ledger.session() as (db, _):
+            rows = ledger.rows(db)
+            status = {"revision": revision, "agents": AGENTS, "paused": ledger.meta(db, "paused") == "1",
+                      "tasks": [{**row, "agent": tasks[key].agent, "depends": tasks[key].depends,
+                                 "readiness": ledger.readiness(db, tasks[key], rows)}
+                                for key, row in rows.items()]}
+        status["scientific_evidence"] = load_scientific_evidence(repo, revision, tasks)
+        output(status)
+        return
+
     with ledger.session() as (db, parent):
-        rows = ledger.rows(db)
-        if cmd == "status":
-            output({"revision": revision, "agents": AGENTS, "paused": ledger.meta(db, "paused") == "1",
-                    "tasks": [{**row, "agent": tasks[key].agent, "depends": tasks[key].depends,
-                               "readiness": ledger.readiness(db, tasks[key], rows)}
-                              for key, row in rows.items()]})
-        elif cmd == "history":
+        if cmd == "history":
             output(ledger.history(db))
         elif cmd in ("pause", "resume"):
             ledger.change(db, parent, cmd)
         elif cmd in ("approve", "retry", "cancel"):
             ledger.change(db, parent, cmd, args.id)
         elif cmd == "review":
+            rows = ledger.rows(db)
             require(args.id in rows, "unknown task")
             ledger.change(db, parent, cmd, args.id, rows[args.id]["attempt"] or "",
                           f"{args.reviewer}:{args.verdict}:{args.evidence_sha256}")
