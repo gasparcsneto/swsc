@@ -13,7 +13,7 @@ import sys
 from .catalog import AGENTS, ORIGIN, load, require
 from .evidence import load_scientific_evidence
 from .ledger import ATTEMPT, Ledger
-from .migration import migrate
+from .migration import CONFIG_MAX_BYTES, migrate
 from .runner import Codex, bounded_file, run_local
 from .shared import Shared
 from .supervision import Supervisor, attempt_guard
@@ -85,7 +85,7 @@ def execute(args, repo):
         output(migrate(repo, root, args.source, args.target, args.queue_tip,
                        publish=args.publish, transition=args.transition))
         return
-    local = json.loads(bounded_file(config, 4096))
+    local = json.loads(bounded_file(config, CONFIG_MAX_BYTES))
     revision = local["revision"]
     tasks = load(repo, revision)
     ledger = Ledger(root, revision, tasks, Shared(repo) if local["shared"] else None)
