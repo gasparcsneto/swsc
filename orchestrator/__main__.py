@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sqlite3
 import stat
 import subprocess
 import sys
@@ -12,6 +13,7 @@ import sys
 from .catalog import AGENTS, ORIGIN, load, require
 from .evidence import load_scientific_evidence
 from .ledger import ATTEMPT, Ledger
+from .migration import CONFIG_MAX_BYTES, migrate
 from .runner import Codex, bounded_file, run_local
 from .shared import Shared
 from .supervision import Supervisor, attempt_guard
@@ -51,6 +53,13 @@ def make_parser():
     recover.add_argument("id")
     recover.add_argument("--attempt", required=True)
     recover.add_argument("--confirmed-stopped", action="store_true", required=True)
+    migration = commands.add_parser("migrate", help="move a paused shared queue to an equivalent revision")
+    migration.add_argument("--from", dest="source", required=True)
+    migration.add_argument("--to", dest="target", required=True)
+    migration.add_argument("--queue-tip", required=True)
+    role = migration.add_mutually_exclusive_group(required=True)
+    role.add_argument("--publish", action="store_true", help="publish the fast-forward migration")
+    role.add_argument("--transition", help="attach locally to this exact published migration commit")
     return parser
 
 
@@ -72,7 +81,11 @@ def execute(args, repo):
 
     require(stat.S_IMODE(root.stat().st_mode) == 0o700 and root.stat().st_uid == os.geteuid(),
             "state directory must be owned by the operator with mode 0700")
-    local = json.loads(bounded_file(config, 4096))
+    if args.command == "migrate":
+        output(migrate(repo, root, args.source, args.target, args.queue_tip,
+                       publish=args.publish, transition=args.transition))
+        return
+    local = json.loads(bounded_file(config, CONFIG_MAX_BYTES))
     revision = local["revision"]
     tasks = load(repo, revision)
     ledger = Ledger(root, revision, tasks, Shared(repo) if local["shared"] else None)
@@ -165,7 +178,7 @@ def main():
     os.umask(0o077)
     try:
         execute(args, Path.cwd().resolve())
-    except (ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError) as error:
+    except (ValueError, OSError, KeyError, TypeError, sqlite3.Error, subprocess.SubprocessError) as error:
         parser.exit(1, f"orchestrator: {error}\n")
 
 
